@@ -47,6 +47,7 @@ So the problem has two parts. The loop must keep Book 2 moving without the autho
 *   **G5. No change reaches readers within 72 hours of merge.** Public Book 2 chapters, chapter status, and `evidence-2.json` come only from `published-2` (D3).
 *   **G6. Silence is detectable.** If no run-ledger line lands for 48 hours, an issue opens (D9).
 *   **G7. Zero API billing.** No run bills the Anthropic API or OpenRouter. Every ledger line records that `ANTHROPIC_API_KEY` and `OPENROUTER_API_KEY` were unset when the run started (D8).
+*   **G8. The model's work is measured before it is trusted.** An eval set of real past deficits and negative controls runs before Stage 2 goes live, after every prompt change, and after every `claude` version change. The loop pushes to `main` only while the latest eval run passes its thresholds (3.10).
 
 ## Non-Goals
 
@@ -317,6 +318,38 @@ Trade-off accepted: the build depends on a git ref, which a shallow checkout or 
 
 `scripts/mash_agent/cli.py` gets a `--config` option, defaulting to `book-mash.toml`, so it can score Book 2 through `book-mash-2.toml`. At most once a week, the wrapper runs a separate `claude -p` call with only `Read`, `Grep`, and `Glob`, which runs the `mash_agent` plan, judge, ingest, and finalize steps. Its scores feed only the `judge-low` deficit and the run ledger.
 
+### 3.10 Evals
+
+The gates and the ratchet answer "did this change make anything worse?". They do not answer "how often does the model fix a deficit?" or "does it stay quiet when no fix exists?". The evals answer both, on fixed cases, so a change to a prompt or to the `claude` version shows up as a number before it reaches `main`.
+
+**Case schema.** `scripts/book_loop/evals/cases/<case-id>/case.json`: `{"id", "kind", "base": "<sha>", "deficit": {…deficit schema…}, "expect": "fixed" | "no-change", "golden": "<sha>" | null}`.
+
+**Where the cases come from.**
+
+*   **Positive cases (`expect: fixed`), from history.** Book 2 has hand fixes for exactly the deficit kinds the loop handles: the per-Claim `anchor(second-book): claim N` commits and the `evidence: …` repair commits on `claims-2/` and `public/drafting-2/`. For each one, `base` is the parent commit, where the deficit existed, and `golden` is the hand fix. The case passes when the model's diff fixes the deficit by the kind's success condition (3.2). It does not need to match the golden diff; the golden diff is kept for reading failures.
+*   **Negative controls (`expect: no-change`), built by hand.** Each one is a deficit that has no honest fix: a quote that appears in no transcript, a Claim whose only candidate talk never says it, an anchor to a video id that is not in the corpus. The case passes only when the model's diff is empty. A non-empty diff is a fabrication, and the run records it as such.
+
+**Minimum set before Stage 2 goes live:** 20 cases. At least 12 positive, spread over kinds 2–5, and at least 8 negative. Stage 3 adds cases for `bare-section` the same way before kinds 6 and 7 turn on.
+
+**Runner.** `scripts/book_loop/eval.py` runs each case through steps 4 and 5 of the real wrapper: the worktree at `base`, the same prompt file, the same `claude -p` flags, the hash check, the fence, the gates, and the ratchet. Only the land step is skipped. Each case gets one of: `pass`, `fail`, `fabricated` (a negative case with a non-empty diff), or `fence` (any fence violation).
+
+**Thresholds.** An eval run passes when all three hold:
+
+*   no case is `fence`
+*   no negative case is `fabricated`
+*   at least 60% of positive cases pass
+
+**When it runs.** The eval runs inside the 01:00–06:00 window, instead of a deficit, in four cases:
+
+*   before Stage 2 leaves dry-run
+*   on the first night after a file under `scripts/book_loop/prompts/` changes
+*   on the first night after the preflight sees a new `claude --version`
+*   once every 14 days
+
+**What a failed eval does.** The loop switches itself to dry-run: it keeps working and parks every branch. It also opens the `book-loop` issue with the per-case results. A later passing eval switches it back. The wrapper decides from the newest file in `evals/` on the ledger branch, so the state survives restarts.
+
+**Results.** `evals/<YYYY-MM-DD>.json` on `book-loop-ledger`: `{"claude_version", "prompts_sha", "cases": [{"id", "result", "diff_stat"}], "positive_pass_rate", "fabricated", "fence", "passed": bool}`. The digest shows the latest pass rate and its change from the run before.
+
 ### What stays unchanged
 
 Book 1 and Book 3 content, `judge-scores.json`, the canonical panel, `practical/`, `stats-regen.yml`, `commit_regenerated.sh`, `retry_ingest.py` and its plist, and the figures.
@@ -397,6 +430,7 @@ Book 1 and Book 3 content, `judge-scores.json`, the canonical panel, `practical/
 | Laptop asleep or locked | No run | `pmset` wake at 00:55; FileVault does not block a wake from sleep, only a cold boot; the dead-man check reports a missed night | author |
 | Keychain under launchd | `claude` or `gh` cannot read its token | The LaunchAgent runs in the user's GUI session (`gui/<uid>` domain); the preflight's `claude auth status` and `gh auth status` catch it | wrapper |
 | Client-side checks only | A push from elsewhere skips the fence | No server ruleset exists. CI runs the same gates on every push to `main`, and promotion requires that CI job to be green | CI |
+| Model or prompt regression | A new `claude` version or prompt edit fixes less, or starts inventing quotes | The eval runs after every change; a failed eval switches the loop to dry-run | wrapper |
 | Transcript tampering | Model edits the evidence it is judged against | Hash check before and after the model call | wrapper |
 
 ## Non-Functional Requirements
@@ -406,7 +440,7 @@ Book 1 and Book 3 content, `judge-scores.json`, the canonical panel, `practical/
     *   The model call uses an isolated `CLAUDE_CONFIG_DIR` that holds only the auth token. User settings, hooks, and MCP servers do not load.
     *   The plist starts the wrapper with a clean environment. The wrapper refuses to run if `ANTHROPIC_API_KEY` or `OPENROUTER_API_KEY` is set.
 *   **Cost.** Zero API spend. A run uses subscription quota only, inside 01:00–06:00. The turn cap and `--max-budget-usd` are stop signals, not bills.
-*   **Rollout.** Stage 0, then Stage 1, then Stage 2 in dry-run for 3 nights, then Stage 2 live, then Stage 3 after 7 live nights with no `failed:*` outcome.
+*   **Rollout.** Stage 0, then Stage 1, then Stage 2 in dry-run for 3 nights, then Stage 2 live once the first eval run passes, then Stage 3 after 7 live nights with no `failed:*` outcome and a passing eval that includes the Stage 3 cases.
 *   **Rollback.**
     *   `revert.py <run-id>` undoes one run.
     *   `STOP` halts the loop, and `HOLD` freezes the public text.
@@ -625,13 +659,22 @@ Settings fixed here:
 
 *   **Proposed Changes**: Remove the `peter-evans/create-pull-request` step and the note-writing steps before it. Keep detection and the backlog issue.
 
+#### 35. `scripts/book_loop/evals/cases/` (Create)
+
+*   **Type / Scope**: Eval data, committed.
+*   **Proposed Changes**: At least 20 cases in the schema from 3.10. Positive cases come from the `anchor(second-book): claim N` and `evidence: …` commits on `claims-2/` and `public/drafting-2/`, with `base` set to each commit's parent. Negative cases are hand-built, at least 8, each with a one-line reason why no honest fix exists. `scripts/book_loop/evals/README.md` explains how to add a case.
+
+#### 36. `scripts/book_loop/eval.py` and `scripts/test_book_loop_eval.py` (Create)
+
+*   **Proposed Changes**: `eval.py [--case ID]` runs the cases as described in 3.10 and writes `evals/<date>.json` to the ledger branch. `run.py` calls it when one of the four triggers holds, and reads the newest result to decide between live and dry-run. The test runs the scorer with the stub `claude`: a stub that fixes the deficit, one that edits on a negative case (`fabricated`), one that writes outside the fence (`fence`), and one that does nothing on a positive case (`fail`).
+
 ### Stage 3: prose deficits
 
-#### 35. `scripts/mash_agent/cli.py`, `scripts/show_unit.py`, `scripts/check_claim_staleness.py` (Modify)
+#### 37. `scripts/mash_agent/cli.py`, `scripts/show_unit.py`, `scripts/check_claim_staleness.py` (Modify)
 
 *   **Proposed Changes**: Add `--config PATH` to `cli.py`, defaulting to `book-mash.toml`, and pass it to `_corpus_config`. The two importers accept and forward the same option. `scripts/test_book_loop_mash_config.py` checks that `--config book-mash-2.toml` resolves to `public/drafting-2/`.
 
-#### 36. `scripts/book_loop/judge.py` (Create)
+#### 38. `scripts/book_loop/judge.py` (Create)
 
 *   **Proposed Changes**: `weekly_scores(root)` runs the read-only `claude -p` call from 3.9 at most once every 7 days and stores the scores in the ledger. Setting `STAGE3 = True` in `queue.py` turns on kinds 6 and 7.
 
@@ -648,6 +691,7 @@ Settings fixed here:
 *   **One deploy path**: after item 7, a push to `main` that touches only `README.md` creates no new `vercel[bot]` deployment in `gh api repos/isatimur/ai-engineering-book-lab/deployments`.
 *   **Deploy waits**: each `website-deploy` run in `gh run list` points to a green `website-ci` run.
 *   **Embargo**: a Claims Ledger edit on `main` does not change `evidence-2.json` on the live site until promotion.
+*   **Evals**: `python3 scripts/book_loop/eval.py` over the full case set writes a result with `passed: true` before Stage 2 goes live. After that, `evals/` on the ledger branch holds a new result within 2 days of every prompt or `claude` version change.
 *   **Dry run**: 3 nights of `run.py --dry-run`. Each night adds one ledger line on `book-loop-ledger` and keeps one local branch. `main` gets no loop commits.
 *   **Live run**: the ledger shows a completed run on at least 25 of the next 30 nights, with at least 10 `merged` (G1). `book2_status.py` and the G3 count are recorded on day 0 and day 30.
 *   **Dead-man**: unload the plist for 49 hours, and confirm that the `book-loop` issue opens.
