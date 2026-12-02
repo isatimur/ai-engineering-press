@@ -1,0 +1,12 @@
+{
+  "measured": "2026-12-02T00:37:20Z",
+  "commit": "3f1bc36bb5dc92491a8f831e69dc779b7877744f",
+  "ceilings": {
+    "prose quotes verbatim": 10,
+    "agenda quotes": 1,
+    "label quotes": 0,
+    "questioner quotes": 1,
+    "time-bound evidence": 0,
+    "truncated negation": 2
+  }
+}

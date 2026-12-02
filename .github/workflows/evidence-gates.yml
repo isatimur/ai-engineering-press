@@ -38,10 +38,16 @@ name: evidence-gates
 #
 # The ceilings live here, not as script defaults, so raising one shows up in a
 # diff and needs a reviewer.
+#
+# BOOK 2 is different. It runs as one job, `book-2-gates`, through the tiered
+# runner (scripts/check_claims_integrity.py --book 2 --gates); its ceilings live
+# in scripts/book2_baseline.json. That job is NOT dormant without CORPUS_TOKEN:
+# a gate that does not run is a failed gate (docs/designs/book-loop.md, D4), and
+# the book loop merges only on a green `book-2-gates` check on the exact commit.
 
 on:
   push:
-    branches: [main]
+    branches: [main, book-loop, book-loop-merge]
     paths:
       - 'public/drafting/**'
       - 'public/drafting-2/**'
@@ -49,6 +55,10 @@ on:
       - 'claims-2/**'
       - '01_Videos/**'
       - '99_Meta/scripts/anchor/**'
+      - 'scripts/check_claims_integrity.py'
+      - 'scripts/book2_metrics.py'
+      - 'scripts/book2_baseline.json'
+      - 'scripts/book_loop/**'
       - '.github/workflows/evidence-gates.yml'
   pull_request:
     paths:
@@ -58,6 +68,10 @@ on:
       - 'claims-2/**'
       - '01_Videos/**'
       - '99_Meta/scripts/anchor/**'
+      - 'scripts/check_claims_integrity.py'
+      - 'scripts/book2_metrics.py'
+      - 'scripts/book2_baseline.json'
+      - 'scripts/book_loop/**'
   schedule:
     - cron: '0 9 * * *'   # 09:00 UTC daily safety net
   workflow_dispatch:
@@ -66,7 +80,7 @@ env:
   # Current unmatched counts. A rise means a newly printed quote appears in no
   # transcript. Lower these when a pass reduces them; raise only deliberately.
   BOOK1_MAX_UNMATCHED: '29'
-  BOOK2_MAX_UNMATCHED: '10'
+  # Book 2's ceilings live in scripts/book2_baseline.json.
 
 jobs:
   gates:
@@ -131,44 +145,19 @@ jobs:
         if: steps.guard.outputs.enabled == 'true'
         run: python3 99_Meta/scripts/anchor/verify_ledger.py
 
-      - name: Ledger anchors resolve — book 2 (blocking)
-        if: steps.guard.outputs.enabled == 'true'
-        run: |
-          python3 99_Meta/scripts/anchor/verify_ledger.py \
-            --ledger 'claims-2/Claims Ledger.md'
-
       - name: Quote speakers — book 1 (blocking)
         if: steps.guard.outputs.enabled == 'true'
         run: python3 99_Meta/scripts/anchor/check_quote_speakers.py --strict
 
-      - name: Quote speakers — book 2 (blocking)
-        if: steps.guard.outputs.enabled == 'true'
-        run: |
-          python3 99_Meta/scripts/anchor/check_quote_speakers.py \
-            --glob 'public/drafting-2/*.md' --strict
-
       - name: Title-as-speech — book 1 (blocking)
         if: steps.guard.outputs.enabled == 'true'
         run: python3 99_Meta/scripts/anchor/check_title_quotes.py --strict
-
-      - name: Title-as-speech — book 2 (blocking)
-        if: steps.guard.outputs.enabled == 'true'
-        run: |
-          python3 99_Meta/scripts/anchor/check_title_quotes.py \
-            --glob 'public/drafting-2/*.md' --strict
 
       - name: Prose quotes verbatim — book 1 (ceiling)
         if: steps.guard.outputs.enabled == 'true'
         run: |
           python3 99_Meta/scripts/anchor/verify_prose_quotes.py \
             --max-unmatched "${BOOK1_MAX_UNMATCHED}"
-
-      - name: Prose quotes verbatim — book 2 (ceiling)
-        if: steps.guard.outputs.enabled == 'true'
-        run: |
-          python3 99_Meta/scripts/anchor/verify_prose_quotes.py \
-            --glob 'public/drafting-2/*.md' \
-            --max-unmatched "${BOOK2_MAX_UNMATCHED}"
 
       # The ceiling above catches an ADDED unmatched quote. It cannot catch a
       # swap: exchange one unmatched span for another and the count holds. This
@@ -178,21 +167,13 @@ jobs:
         if: steps.guard.outputs.enabled == 'true'
         run: python3 99_Meta/scripts/anchor/check_credited_unmatched.py --strict
 
-      - name: Credited but unmatched — book 2 (blocking)
-        if: steps.guard.outputs.enabled == 'true'
-        run: |
-          python3 99_Meta/scripts/anchor/check_credited_unmatched.py \
-            --glob 'public/drafting-2/*.md' --strict
-
       - name: Dropped ledger quotes still in prose (advisory)
         if: steps.guard.outputs.enabled == 'true'
         continue-on-error: true
         run: |
-          for b in 1 2; do
-            echo "--- book $b ---"
-            python3 99_Meta/scripts/anchor/check_dropped_quotes_in_prose.py \
-              --since a7de746 --book "$b" || true
-          done
+          # Book 2 runs this as an advisory tier in book-2-gates.
+          python3 99_Meta/scripts/anchor/check_dropped_quotes_in_prose.py \
+            --since a7de746 --book 1 || true
 
       - name: Open issue on scheduled-run failure
         if: ${{ failure() && github.event_name == 'schedule' }}
@@ -213,3 +194,48 @@ jobs:
             --title "evidence-gates: attribution or anchor failure (${DATE})" \
             --body "${BODY}" \
             --label "automated"
+
+  # Book 2: one tiered runner, the same command the laptop and the book loop run.
+  # Not dormant without CORPUS_TOKEN — see the header.
+  book-2-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the transcript corpus
+        env:
+          CORPUS_TOKEN: ${{ secrets.CORPUS_TOKEN }}
+        run: |
+          if [ -z "${CORPUS_TOKEN}" ]; then
+            echo "::error::CORPUS_TOKEN is not set, so Book 2's gates cannot run."
+            echo "::error::A gate that does not run is a failed gate (book-loop design, D4)."
+            exit 1
+          fi
+
+      # Full history: the dropped-quotes gate compares against origin/main.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check out the transcript corpus
+        uses: actions/checkout@v4
+        with:
+          repository: isatimur/ai-engineer-corpus-transcripts
+          token: ${{ secrets.CORPUS_TOKEN }}
+          path: 99_Meta/transcripts
+
+      - name: Confirm the corpus is actually present
+        run: |
+          COUNT=$(find 99_Meta/transcripts/plain -name '*.txt' 2>/dev/null | wc -l)
+          echo "transcripts on disk: ${COUNT}"
+          if [ "${COUNT}" -lt 500 ]; then
+            echo "::error::Only ${COUNT} transcripts present."
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Book 2 tiered gates (invariant, count, advisory)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 scripts/check_claims_integrity.py --book 2 --gates --since origin/main

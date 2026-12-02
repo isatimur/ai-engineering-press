@@ -87,6 +87,22 @@ def attribution_holds(lead: str, tail: str, matched_slugs: list[str]) -> bool:
     return any(n.split()[-1].lower() in sl for n in window for sl in matched_slugs)
 
 
+_SUMMARY_OPEN = re.compile(r"^## Summary\s*\n+(.{0,160})", re.MULTILINE)
+
+
+def presenter_text(note: str) -> str:
+    """The opening of a note's Summary paragraph, which names the presenter.
+
+    Some slugs carry no speaker ("mission-critical-evals-at-scale-learnings-
+    from-100k-medical-decisions"), and ASR mangles names in the transcript
+    ("Christopher ljy" for Lovejoy). The Summary opens with the presenter, so
+    its first 160 characters fill that gap. Only the opening is read: further
+    on, the Summary names the third parties a speaker cites.
+    """
+    m = _SUMMARY_OPEN.search(note)
+    return m.group(1) if m else ""
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--glob", default="public/drafting/Chapter *.md")
@@ -99,7 +115,8 @@ def main() -> int:
     for p in VIDEOS.glob("*.md"):
         m = re.match(r"^\d+-([A-Za-z0-9_-]{11})-(.+)$", p.stem)
         if m:
-            slug[m.group(1)] = m.group(2).replace("-", " ").lower()
+            slug[m.group(1)] = (m.group(2).replace("-", " ") + " "
+                                + presenter_text(p.read_text(errors="ignore"))).lower()
 
     corpus = {p.stem: norm(p.read_text(errors="ignore")).split()
               for p in PLAIN.iterdir() if p.is_file()}

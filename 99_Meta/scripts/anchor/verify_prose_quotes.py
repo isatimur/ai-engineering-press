@@ -97,6 +97,14 @@ def main() -> int:
                          "truncated console form) to PATH as JSON, so another "
                          "check can run over exactly THIS span set instead of "
                          "re-deriving its own and silently diverging.")
+    ap.add_argument("--report", metavar="PATH",
+                    help="write EVERY checked span as JSON: file, line, quote, "
+                         "matched, and the video ids of the transcripts it "
+                         "matched. The book loop reads this to tell which "
+                         "sections are anchored.")
+    ap.add_argument("--count", action="store_true",
+                    help="print COUNT=<unmatched> as the last line, for the "
+                         "tiered gate runner")
     args = ap.parse_args()
 
     print("[prose] loading transcripts…", flush=True)
@@ -107,15 +115,18 @@ def main() -> int:
     hits = misses = 0
     unmatched: list[tuple[str, str]] = []
     skipped: list[tuple[str, str]] = []
+    report: list[dict] = []
     for f in sorted(_REPO.glob(args.glob)):
         text = f.read_text()
         # A quoted span must not cross a paragraph or heading boundary: an
         # unmatched opening quote would otherwise swallow the next heading and
         # report a span nobody wrote (seen twice in book 2's chapters).
-        spans = [q for q in re.findall(r'[“"]([^”"]{20,300})[”"]', text)
+        spans = [(m.group(1), text.count("\n", 0, m.start()) + 1)
+                 for m in re.finditer(r'[“"]([^”"]{20,300})[”"]', text)]
+        spans = [(q, ln) for q, ln in spans
                  if len(q.split()) >= args.min_words
                  and "\n\n" not in q and "\n#" not in q]
-        for q in spans:
+        for q, line in spans:
             # Elided quotes ("A ... B") can never match verbatim as one span.
             # Split on the ellipsis and require every fragment of >=4 words to
             # appear in the SAME transcript — that is what the elision claims.
@@ -125,24 +136,30 @@ def main() -> int:
                 skipped.append((f.name, q))   # too short / all elision
                 continue
             nfr = [norm(x) for x in frags]
-            matched = any(all(fr in body for fr in nfr) for body in corpus.values())
-            if not matched:
+            ids = sorted(k for k, body in corpus.items() if all(fr in body for fr in nfr))
+            if not ids:
                 toks = [fr.split() for fr in nfr]
-                matched = any(
-                    all(subseq_match(t, btoks) for t in toks)
-                    for btoks in corpus_tokens.values()
+                ids = sorted(
+                    k for k, btoks in corpus_tokens.items()
+                    if all(subseq_match(t, btoks) for t in toks)
                 )
-            if matched:
+            if ids:
                 hits += 1
             else:
                 misses += 1
                 unmatched.append((f.name, q))
+            report.append({"file": f.name, "line": line, "quote": q,
+                           "matched": bool(ids), "video_ids": ids})
 
     if args.json:
         import json as _json
         Path(args.json).write_text(_json.dumps(
             [{"file": n, "quote": q} for n, q in unmatched], indent=2))
         print(f"[prose] wrote {len(unmatched)} unmatched span(s) to {args.json}")
+    if args.report:
+        import json as _json
+        Path(args.report).write_text(_json.dumps(report, indent=2, ensure_ascii=False))
+        print(f"[prose] wrote {len(report)} checked span(s) to {args.report}")
 
     print(f"[prose] verbatim in a transcript: {hits}/{hits+misses}")
     if skipped:
@@ -155,8 +172,12 @@ def main() -> int:
         print(f"\nFAIL — {len(unmatched)} unmatched exceeds the ceiling of "
               f"{args.max_unmatched}. Either a new quote does not appear in any "
               f"transcript, or the ceiling needs a deliberate, reviewed raise.")
-        return 1
-    return 0
+        rc = 1
+    else:
+        rc = 0
+    if args.count:
+        print(f"COUNT={len(unmatched)}")
+    return rc
 
 
 if __name__ == "__main__":

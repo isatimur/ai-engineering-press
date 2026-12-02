@@ -18,13 +18,21 @@ Exit 1 if any ANCHOR fails to resolve — that is a hard defect. Prose misses ar
 reported but do not fail by default: a chapter legitimately differs from an ASR
 transcript (the book prints "GPT-4" where the transcript has "GPD 4"), so prose
 output is a reading list, not a gate. --strict overrides that.
+
+Book 2 also has tiered gates (invariant, count, advisory):
+
+    python3 scripts/check_claims_integrity.py --book 2 --gates
+    python3 scripts/check_claims_integrity.py --book 2 --measure --write-baseline /tmp/b.json
 """
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
+import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 _REPO = Path(__file__).resolve().parents[1]
@@ -116,12 +124,187 @@ def crashed(rc: int, out: str, *, ok_codes: tuple[int, ...]) -> bool:
     return "Traceback (most recent call last)" in out or rc not in ok_codes
 
 
+# ---------------------------------------------------------------------------
+# Book 2 tiered gates (docs/designs/book-loop.md, "Stage 0").
+#
+# The code owns each gate's argv and tier; scripts/book2_baseline.json holds
+# only the ceilings of the count gates. D4: a gate that does not run is a
+# failed gate, in every tier — a crash, an empty input, a missing COUNT= line,
+# or a count gate with no ceiling all fail.
+# ---------------------------------------------------------------------------
+_A = "99_Meta/scripts/anchor/"
+_G2 = "public/drafting-2/*.md"
+_L2 = "claims-2/Claims Ledger.md"
+BASELINE = _REPO / "scripts" / "book2_baseline.json"
+
+# (name, script, argv, tier, input). "{R}" is the report dir, "{SINCE}" the
+# revision the dropped-quotes gate compares against.
+BOOK2_GATES: list[tuple[str, str, list[str], str, str]] = [
+    ("ledger anchors", _A + "verify_ledger.py", ["--ledger", _L2, "--quiet"], "invariant", "ledger"),
+    ("artifact anchors", "scripts/verify_artifact_anchors.py", ["--ledger", _L2, "--repo", "."],
+     "invariant", "ledger"),
+    ("prose quotes verbatim", _A + "verify_prose_quotes.py",
+     ["--glob", _G2, "--report", "{R}/prose.json", "--count"], "count", "glob"),
+    ("quote speakers", _A + "check_quote_speakers.py", ["--glob", _G2, "--strict"], "invariant", "glob"),
+    ("title as speech", _A + "check_title_quotes.py", ["--glob", _G2, "--strict"], "invariant", "glob"),
+    ("credited but unmatched", _A + "check_credited_unmatched.py", ["--glob", _G2, "--strict"],
+     "invariant", "glob"),
+    ("agenda quotes", _A + "check_agenda_quotes.py", ["--ledger", "claims-2", "--count"], "count", "ledger"),
+    ("label quotes", _A + "check_label_quotes.py", ["--ledger", "claims-2", "--count"], "count", "ledger"),
+    ("questioner quotes", _A + "check_questioner_quotes.py", ["--ledger", "claims-2", "--count"],
+     "count", "ledger"),
+    ("time-bound evidence", _A + "check_time_bound_evidence.py", ["--ledger", "claims-2", "--count"],
+     "count", "ledger"),
+    ("truncated negation", _A + "check_truncated_negation.py", ["--ledger", "claims-2", "--count"],
+     "count", "ledger"),
+    ("support levels", _A + "check_support_levels.py", ["--ledger", "claims-2", "--count"],
+     "advisory", "ledger"),
+    ("dropped quotes", _A + "check_dropped_quotes_in_prose.py",
+     ["--book", "2", "--since", "{SINCE}", "--count"], "advisory", "glob"),
+]
+
+_COUNT_RE = re.compile(r"^COUNT=(\d+)$")
+
+
+def parse_count(out: str) -> int | None:
+    """The gate's COUNT=<n>, which must be its last non-empty line."""
+    lines = [ln.strip() for ln in out.splitlines() if ln.strip()]
+    m = _COUNT_RE.match(lines[-1]) if lines else None
+    return int(m.group(1)) if m else None
+
+
+def run_gate(script: str, argv: list[str]) -> tuple[int, str]:
+    p = subprocess.run([sys.executable, str(_REPO / script), *argv],
+                       cwd=_REPO, capture_output=True, text=True)
+    return p.returncode, p.stdout + p.stderr
+
+
+def input_present(kind: str) -> bool:
+    if kind == "glob":
+        return any(_REPO.glob(_G2))
+    ledger = _REPO / _L2
+    return ledger.exists() and count_claims(ledger) > 0
+
+
+def judge_gate(tier: str, rc: int, out: str, ceiling: int | None, *,
+               measure: bool, artifact: bool = False) -> tuple[str, int | None]:
+    """Return (status, count). Status is `pass` or the reason it failed."""
+    if tier == "invariant":
+        if crashed(rc, out, ok_codes=(0, 1)):
+            return "crash", None
+        # --measure reports a red invariant but does not fail on it: the author
+        # must see it on day 0, and it says nothing about the count ceilings.
+        verdict = "unverifiable" if (artifact and count_unverifiable(out)) else (
+            "pass" if rc == 0 else "fail")
+        if measure and verdict != "pass":
+            verdict += " (ignored by --measure)"
+        return verdict, None
+    if crashed(rc, out, ok_codes=(0,)):
+        return "crash", None
+    count = parse_count(out)
+    if count is None:
+        return "no-count", None
+    if tier == "advisory" or measure:
+        return "pass", count
+    if ceiling is None:
+        return "no-ceiling", count
+    return ("pass" if count <= ceiling else "over-ceiling"), count
+
+
+def _git(*args: str) -> str:
+    p = subprocess.run(["git", *args], cwd=_REPO, capture_output=True, text=True)
+    return p.stdout.strip() if p.returncode == 0 else ""
+
+
+def run_book2_gates(*, measure: bool, report_dir: Path, since: str) -> tuple[int, dict]:
+    ceilings: dict[str, int] = {}
+    if not measure:
+        if BASELINE.exists():
+            ceilings = json.loads(BASELINE.read_text()).get("ceilings", {})
+        else:
+            print(f"[gates] no baseline at {BASELINE}; every count gate fails. "
+                  "Create one with --measure --write-baseline.")
+    since_sha = _git("rev-parse", "--verify", since + "^{commit}") or since
+    results: dict[str, dict] = {}
+    outputs: dict[str, str] = {}
+    for name, script, argv, tier, kind in BOOK2_GATES:
+        argv = [a.replace("{R}", str(report_dir)).replace("{SINCE}", since_sha) for a in argv]
+        if not input_present(kind):
+            status, count, rc = "empty-input", None, None
+        else:
+            rc, out = run_gate(script, argv)
+            outputs[name] = out
+            status, count = judge_gate(tier, rc, out, ceilings.get(name), measure=measure,
+                                       artifact=(name == "artifact anchors"))
+        results[name] = {"tier": tier, "status": status, "count": count,
+                         "ceiling": ceilings.get(name), "rc": rc}
+        shown = "" if count is None else f" COUNT={count}"
+        cap = "" if tier != "count" or measure else f" (ceiling {ceilings.get(name)})"
+        print(f"  [{tier:9}] {name:24} {status}{shown}{cap}")
+        if status != "pass":
+            print("    " + "\n    ".join(outputs.get(name, "").rstrip().splitlines()[-8:]))
+    failed = [n for n, r in results.items()
+              if r["status"] != "pass" and not r["status"].endswith("(ignored by --measure)")]
+    return (1 if failed else 0), {"gates": results, "outputs": outputs}
+
+
+def gates_main(args: argparse.Namespace) -> int:
+    report_dir = Path(args.report_dir) if args.report_dir else Path(tempfile.mkdtemp(prefix="gates-"))
+    report_dir.mkdir(parents=True, exist_ok=True)
+    mode = "measure" if args.measure else "gates"
+    print(f"[gates] book 2 · mode {mode} · reports in {report_dir}")
+    rc, res = run_book2_gates(measure=args.measure, report_dir=report_dir, since=args.since)
+
+    metrics = None
+    prose = report_dir / "prose.json"
+    if prose.exists():
+        import book2_metrics
+        failing = book2_metrics.verify_failures(res["outputs"].get("ledger anchors", ""))
+        metrics = book2_metrics.measure(_REPO, json.loads(prose.read_text()), failing)
+        print(f"[gates] metrics: unmatched {metrics['unmatched_quotes']} · bare sections "
+              f"{metrics['bare_sections']}/{metrics['sections']} · D2 Claims in use "
+              f"{metrics['d2_claims_in_use']}")
+    commit = _git("rev-parse", "HEAD")
+    if args.json:
+        Path(args.json).write_text(json.dumps(
+            {"commit": commit, "mode": mode, "gates": res["gates"], "metrics": metrics},
+            indent=2, ensure_ascii=False))
+    if args.measure and args.write_baseline:
+        if rc:
+            print("[gates] NOT writing a baseline: a gate did not run, so its number means nothing.")
+        else:
+            ceilings = {n: r["count"] for n, r in res["gates"].items() if r["tier"] == "count"}
+            Path(args.write_baseline).write_text(json.dumps(
+                {"measured": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                 "commit": commit, "ceilings": ceilings}, indent=2) + "\n")
+            print(f"[gates] draft baseline written to {args.write_baseline}. Read it, then commit "
+                  f"it as {BASELINE.relative_to(_REPO)}.")
+    print("[gates] FAIL" if rc else "[gates] PASS")
+    return rc
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--book", choices=["1", "2", "3"], default=None)
     ap.add_argument("--strict", action="store_true",
                     help="also fail on unmatched prose quotes")
+    ap.add_argument("--gates", action="store_true",
+                    help="book 2 only: run the tiered gates against scripts/book2_baseline.json")
+    ap.add_argument("--measure", action="store_true",
+                    help="book 2 only: run every gate with no ceiling and no invariant verdict; "
+                         "still fails when a gate does not run")
+    ap.add_argument("--write-baseline", metavar="PATH",
+                    help="with --measure: write a draft baseline of the count gates")
+    ap.add_argument("--report-dir", metavar="DIR", help="where gate reports go (default: temp dir)")
+    ap.add_argument("--json", metavar="PATH", help="write the gate results and metrics as JSON")
+    ap.add_argument("--since", default="origin/main",
+                    help="revision for the dropped-quotes gate (default: origin/main)")
     args = ap.parse_args()
+
+    if args.gates or args.measure:
+        if args.book != "2":
+            ap.error("--gates and --measure need --book 2")
+        return gates_main(args)
 
     books = [args.book] if args.book else ["1", "2", "3"]
     anchor_fail = False
