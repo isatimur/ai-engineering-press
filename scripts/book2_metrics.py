@@ -7,7 +7,7 @@ ones in docs/designs/book-loop.md (D1, D2, "Sections").
 
 The ledger parse is deliberately NOT build_evidence.parse_ledger: that function
 drops every Claim with no anchors and reads a missing Support level as
-`moderate`. Both would let a chapter count as Finished against D1 rule 3. Only
+`moderate`. Both would let a chapter count as Finished against D1 rule 2. Only
 the line-level regexes are shared, so an anchor counts here exactly when
 evidence-2.json would publish it.
 
