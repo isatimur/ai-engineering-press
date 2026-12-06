@@ -136,11 +136,29 @@ def chapter_number(name: str) -> int | None:
     return int(m.group(1)) if m else None
 
 
+def load_exempt(baseline_path: str | Path) -> dict[str, list[str]]:
+    """`exempt_sections` from a baseline file: {chapter file: [heading, …]}.
+
+    Framing and synthesis sections argue from the chapter, not from a talk.
+    Counting them as bare would push the loop to stuff a quote into each one.
+    Only a human commit edits the list.
+    """
+    p = Path(baseline_path)
+    if not p.exists():
+        return {}
+    return json.loads(p.read_text(encoding="utf-8")).get("exempt_sections", {})
+
+
 def measure(root: str | Path, prose_report: list[dict],
-            failing_lines: set[int] | None = None) -> dict:
-    """The ratchet numbers and the per-section anchored flags for one tree."""
+            failing_lines: set[int] | None = None,
+            exempt: dict[str, list[str]] | None = None) -> dict:
+    """The ratchet numbers and the per-section anchored flags for one tree.
+
+    An exempt section is never bare. It still appears in `sections`, flagged.
+    """
     root = Path(root)
     failing_lines = failing_lines or set()
+    exempt = exempt or {}
     claims = parse_claims(root / LEDGER)
     by_chapter: dict[int, set[str]] = {}
     for c in claims:
@@ -153,20 +171,24 @@ def measure(root: str | Path, prose_report: list[dict],
         text = path.read_text(encoding="utf-8")
         spans = [r for r in prose_report if r["file"] == path.name]
         backing = by_chapter.get(n, set()) if n else set()
+        skip = set(exempt.get(path.name, []))
         sections = []
         for s in split_sections(text):
             inside = [r for r in spans if s.start <= r["line"] <= s.end]
             anchored = any(r["matched"] and backing.intersection(r["video_ids"])
                            for r in inside)
             sections.append({"heading": s.heading, "start": s.start, "end": s.end,
-                             "anchored": anchored})
+                             "anchored": anchored, "exempt": s.heading in skip})
         chapters[path.name] = {
             "number": n,
             "words": len(text.split()),
             "quotes": len(spans),
             "unmatched": sum(1 for r in spans if not r["matched"]),
             "sections": sections,
-            "bare": sum(1 for s in sections if not s["anchored"]),
+            "bare": sum(1 for s in sections if not s["anchored"] and not s["exempt"]),
+            # An exempt heading that matches no section is a typo or a renamed
+            # heading; report it rather than silently exempting nothing.
+            "unknown_exempt": sorted(skip - {s["heading"] for s in sections}),
         }
 
     return {
@@ -174,6 +196,7 @@ def measure(root: str | Path, prose_report: list[dict],
         "d2_claims_in_use": sum(1 for c in claims if c.candidates and meets_d2(c, failing_lines)),
         "bare_sections": sum(c["bare"] for c in chapters.values()),
         "sections": sum(len(c["sections"]) for c in chapters.values()),
+        "exempt_sections": sum(1 for c in chapters.values() for s in c["sections"] if s["exempt"]),
         "chapters": chapters,
     }
 
@@ -205,7 +228,8 @@ def main() -> int:
                     help="verify_prose_quotes.py --report output for this tree")
     ap.add_argument("--root", default=str(_REPO))
     args = ap.parse_args()
-    m = measure(args.root, json.loads(Path(args.report).read_text()))
+    m = measure(args.root, json.loads(Path(args.report).read_text()),
+                exempt=load_exempt(Path(args.root) / "scripts" / "book2_baseline.json"))
     for name, c in m["chapters"].items():
         print(f"  {name[:40]:42} words {c['words']:>5}  quotes {c['quotes']:>3}  "
               f"unmatched {c['unmatched']:>2}  bare {c['bare']}/{len(c['sections'])}")

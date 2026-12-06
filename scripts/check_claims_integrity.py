@@ -260,10 +260,16 @@ def gates_main(args: argparse.Namespace) -> int:
     if prose.exists():
         import book2_metrics
         failing = book2_metrics.verify_failures(res["outputs"].get("ledger anchors", ""))
-        metrics = book2_metrics.measure(_REPO, json.loads(prose.read_text()), failing)
+        metrics = book2_metrics.measure(_REPO, json.loads(prose.read_text()), failing,
+                                        book2_metrics.load_exempt(BASELINE))
         print(f"[gates] metrics: unmatched {metrics['unmatched_quotes']} · bare sections "
-              f"{metrics['bare_sections']}/{metrics['sections']} · D2 Claims in use "
+              f"{metrics['bare_sections']}/{metrics['sections']} "
+              f"({metrics['exempt_sections']} exempt) · D2 Claims in use "
               f"{metrics['d2_claims_in_use']}")
+        unknown = {n: c["unknown_exempt"] for n, c in metrics["chapters"].items()
+                   if c["unknown_exempt"]}
+        if unknown:
+            print(f"[gates] WARNING: exempt headings that match no section: {unknown}")
     commit = _git("rev-parse", "HEAD")
     if args.json:
         Path(args.json).write_text(json.dumps(
@@ -274,9 +280,15 @@ def gates_main(args: argparse.Namespace) -> int:
             print("[gates] NOT writing a baseline: a gate did not run, so its number means nothing.")
         else:
             ceilings = {n: r["count"] for n, r in res["gates"].items() if r["tier"] == "count"}
-            Path(args.write_baseline).write_text(json.dumps(
-                {"measured": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                 "commit": commit, "ceilings": ceilings}, indent=2) + "\n")
+            draft = {"measured": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                     "commit": commit, "ceilings": ceilings}
+            # The exempt list is a human decision, not a measurement: carry it over.
+            import book2_metrics
+            exempt = book2_metrics.load_exempt(BASELINE)
+            if exempt:
+                draft["exempt_sections"] = exempt
+            Path(args.write_baseline).write_text(json.dumps(draft, indent=2,
+                                                            ensure_ascii=False) + "\n")
             print(f"[gates] draft baseline written to {args.write_baseline}. Read it, then commit "
                   f"it as {BASELINE.relative_to(_REPO)}.")
     print("[gates] FAIL" if rc else "[gates] PASS")

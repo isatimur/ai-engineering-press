@@ -53,10 +53,65 @@ guard flips with no code change.
 | `check_note_frontmatter.py` | malformed note frontmatter | ingest-channel.yml |
 | `check_diagram_sync.py` | a figure whose source moved past its render | diagrams-check.yml |
 | `commit_regenerated.sh` | a regen job republishing a stale derived value | stats-regen.yml · evidence-regen.yml |
-| `scripts/test_*.py` | the controls above, actually executed | script-tests.yml |
+| `scripts/test_*.py`, `99_Meta/scripts/test_*.py`, `99_Meta/scripts/anchor/test_*.py` | the controls above, actually executed | script-tests.yml |
 
 `scripts/check_claims_integrity.py` describes itself as "one command for every
-quote-fidelity check". It runs two of them. Read that docstring as intent.
+quote-fidelity check". Without flags it runs two of them. For Book 2,
+`--gates` runs thirteen (next section).
+
+## Book 2: tiered gates
+
+Added 2026-12-02 for the book loop (`docs/designs/book-loop.md`, Stage 0). One
+command runs every Book 2 gate, the same way on the laptop and in CI:
+
+```bash
+python3 scripts/check_claims_integrity.py --book 2 --gates
+```
+
+Each gate has a tier:
+
+* **invariant** must pass: exit 0 is a pass, exit 1 a fail.
+* **count** prints `COUNT=<n>` as its last line, and `n` must not exceed its
+  ceiling in `scripts/book2_baseline.json`.
+* **advisory** is recorded only.
+
+**A gate that does not run is a failed gate, in every tier.** That covers a
+traceback, an unexpected exit code, a glob that matches no chapter, a ledger
+with no Claims, a missing `COUNT=` line, and a count gate with no ceiling.
+
+| Gate | Script | Tier | Day 0 (2026-12-02) |
+|---|---|---|---|
+| ledger anchors | `verify_ledger.py` | invariant | 88/88 resolve |
+| artifact anchors | `verify_artifact_anchors.py` | invariant | none in Book 2 |
+| prose quotes verbatim | `verify_prose_quotes.py` | count | 10 |
+| quote speakers | `check_quote_speakers.py` | invariant | 0 |
+| title as speech | `check_title_quotes.py` | invariant | 0 |
+| credited but unmatched | `check_credited_unmatched.py` | invariant | 0 |
+| agenda quotes | `check_agenda_quotes.py` | count | 1 |
+| label quotes | `check_label_quotes.py` | count | 0 |
+| questioner quotes | `check_questioner_quotes.py` | count | 1 |
+| time-bound evidence | `check_time_bound_evidence.py` | count | 0 |
+| truncated negation | `check_truncated_negation.py` | count | 2 |
+| support levels | `check_support_levels.py` | advisory | 12 |
+| dropped quotes | `check_dropped_quotes_in_prose.py` | advisory | 0 |
+
+The day-0 run found one real gate defect. `check_quote_speakers.py` flagged two
+correct Christopher Lovejoy quotes, because his talk's slug carries no speaker
+and the transcript spells his name "ljy". The check now also reads the opening
+of the note's Summary, which names the presenter.
+
+**Ceilings.** `--measure --write-baseline PATH` runs every gate with no ceiling
+and writes a draft baseline; it still fails if any gate does not run. A human
+reads the draft and commits it. Ceilings never move by themselves.
+
+**Exempt sections.** `exempt_sections` in the baseline lists framing and
+synthesis headings per chapter. They never count as bare. Only a human commit
+edits the list, and `--measure` carries it over.
+
+**In CI** the gates run as the `book-2-gates` job in `evidence-gates.yml`.
+Unlike the Book 1 job, it is not dormant without `CORPUS_TOKEN`: it fails. The
+controls are `scripts/test_book_loop_gates.py`: one test per failure mode with
+a faked gate, plus end-to-end runs of the real scripts in a copied tree.
 
 ## Running them by hand
 
@@ -66,6 +121,9 @@ The anchor gates need the transcript mirror present at
 ```bash
 # the two the integrity runner covers, both books
 python3 scripts/check_claims_integrity.py
+
+# every Book 2 gate, tiered, against scripts/book2_baseline.json
+python3 scripts/check_claims_integrity.py --book 2 --gates
 
 # any single gate; --ledger claims-2 for book 2, --strict to exit 1
 python3 99_Meta/scripts/anchor/check_truncated_negation.py
