@@ -112,6 +112,16 @@ Four were checker defects in `verify_prose_quotes.py`, now fixed and tested:
   as speech. It is now set aside, but only if it matches a real talk title.
   Book 1's one labelled title moved from "matched" to "title".
 
+The other count gates were read against the tape the same day. The agenda
+quote (claim 9) was real: its anchor now holds the argument, not the
+announcement, and that cap is 0. The three flags left are false alarms, so
+their caps stay at their counts:
+
+* questioner, claim 41: the `>>` turn after the quote is the live demo's DJ
+  voice, not an audience question.
+* truncated negation, claims 37 and 40: the "not" ends the sentence before
+  the quote ("I'm sorry I can't answer that question. Call 911…").
+
 **Ceilings.** `--measure --write-baseline PATH` runs every gate with no ceiling
 and writes a draft baseline; it still fails if any gate does not run. A human
 reads the draft and commits it. Ceilings never move by themselves.
