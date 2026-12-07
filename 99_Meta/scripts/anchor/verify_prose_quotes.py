@@ -81,6 +81,50 @@ def norm(t: str) -> str:
     return re.sub(r"[^a-z0-9' ]+", " ", re.sub(r"\s+", " ", t).lower()).strip()
 
 
+_TITLE_LABEL = re.compile(r"\btitles?\b|\bsubtitle\b|\btitled\b")
+
+
+def quoted_spans(text: str, min_words: int) -> list[tuple[str, int, int]]:
+    """(quote, line, offset) for every quoted span worth checking.
+
+    Marks pair by position first, and only then are short spans dropped. Doing
+    it the other way round (a {20,} length floor inside the regex) skips a short
+    quote such as "root node" and pairs its CLOSING mark with the next span's
+    opening mark, so the author's own words in between get checked as a quote.
+    """
+    out = []
+    for m in re.finditer(r'[“"]([^”"]{1,300})[”"]', text):
+        q = m.group(1)
+        if (len(q) >= 20 and len(q.split()) >= min_words
+                and "\n\n" not in q and "\n#" not in q):
+            out.append((q, text.count("\n", 0, m.start()) + 1, m.start()))
+    return out
+
+
+def load_titles(videos: Path) -> list[list[str]]:
+    """Talk titles as normalised tokens, from 001-<videoid>-<slug>.md names."""
+    out = []
+    for p in videos.glob("*.md"):
+        m = re.match(r"^\d+-[A-Za-z0-9_-]{11}-(.+)$", p.stem)
+        if m:
+            out.append(norm(m.group(1).replace("-", " ")).split())
+    return out
+
+
+def labelled_title(text: str, offset: int, quote: str, titles: list[list[str]]) -> bool:
+    """A quoted span that IS a talk's title and that the prose labels as one.
+
+    Both are required. The label alone would let invented words through; the
+    title match alone would excuse a title printed as speech, which
+    check_title_quotes.py exists to catch. Same 90-character label window as
+    that script, so the two cannot disagree about what "labelled" means.
+    """
+    if not _TITLE_LABEL.search(text[max(0, offset - 90):offset].lower()):
+        return False
+    toks = norm(quote).split()
+    return any(subseq_match(toks, t, max_gap=2) for t in titles)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--glob", default="public/drafting/Chapter *.md")
@@ -115,18 +159,20 @@ def main() -> int:
     hits = misses = 0
     unmatched: list[tuple[str, str]] = []
     skipped: list[tuple[str, str]] = []
+    titled: list[tuple[str, str]] = []
+    titles = load_titles(_REPO / "01_Videos")
     report: list[dict] = []
     for f in sorted(_REPO.glob(args.glob)):
         text = f.read_text()
         # A quoted span must not cross a paragraph or heading boundary: an
         # unmatched opening quote would otherwise swallow the next heading and
         # report a span nobody wrote (seen twice in book 2's chapters).
-        spans = [(m.group(1), text.count("\n", 0, m.start()) + 1)
-                 for m in re.finditer(r'[“"]([^”"]{20,300})[”"]', text)]
-        spans = [(q, ln) for q, ln in spans
-                 if len(q.split()) >= args.min_words
-                 and "\n\n" not in q and "\n#" not in q]
-        for q, line in spans:
+        for q, line, offset in quoted_spans(text, args.min_words):
+            # A talk title, labelled as one, is a citation, not speech. It is
+            # neither a miss nor evidence, so it stays out of the report too.
+            if labelled_title(text, offset, q, titles):
+                titled.append((f.name, q))
+                continue
             # Elided quotes ("A ... B") can never match verbatim as one span.
             # Split on the ellipsis and require every fragment of >=4 words to
             # appear in the SAME transcript — that is what the elision claims.
@@ -164,6 +210,8 @@ def main() -> int:
     print(f"[prose] verbatim in a transcript: {hits}/{hits+misses}")
     if skipped:
         print(f"[prose] {len(skipped)} span(s) too short after elision to check")
+    if titled:
+        print(f"[prose] {len(titled)} span(s) are labelled talk titles, not speech")
     if unmatched:
         print(f"\nUNMATCHED ({len(unmatched)}) — drifted, external, or self-quotation:")
         for name, q in unmatched:

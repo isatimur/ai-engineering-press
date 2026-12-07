@@ -100,6 +100,18 @@ correct Christopher Lovejoy quotes, because his talk's slug carries no speaker
 and the transcript spells his name "ljy". The check now also reads the opening
 of the note's Summary, which names the presenter.
 
+**2026-12-07: the prose cap is 0.** None of the ten unmatched quotes was
+invented. Six were real speech that ASR spelled differently ("surpass GPD 4",
+"big laps", "KH Academy"); the prose now quotes only the words the tape holds.
+Four were checker defects in `verify_prose_quotes.py`, now fixed and tested:
+
+* A length floor inside the span regex skipped a short quote ("root node")
+  and paired its closing mark with the next opening mark, so the author's own
+  words were checked as speech. The same shift hid a real, drifted Patel quote.
+* A talk title the prose labels as one ("the talk's own title, …") was checked
+  as speech. It is now set aside, but only if it matches a real talk title.
+  Book 1's one labelled title moved from "matched" to "title".
+
 **Ceilings.** `--measure --write-baseline PATH` runs every gate with no ceiling
 and writes a draft baseline; it still fails if any gate does not run. A human
 reads the draft and commits it. Ceilings never move by themselves.
