@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-26T01:56:46+00:00",
+  "generated_at": "2026-12-14T12:25:41+00:00",
   "corpus": {
     "videos": 1482
   },
@@ -47,12 +47,12 @@
     "claims": {
       "total": 43,
       "strong": 19,
-      "moderate": 23,
-      "tentative": 1
+      "moderate": 24,
+      "tentative": 0
     },
     "anchors": {
-      "total": 88,
-      "high": 84,
+      "total": 89,
+      "high": 85,
       "medium": 4,
       "low": 0
     },
