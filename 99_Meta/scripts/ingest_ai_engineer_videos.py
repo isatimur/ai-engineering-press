@@ -8,7 +8,7 @@ import re
 import shutil
 import subprocess
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from html import unescape
 from pathlib import Path
@@ -377,6 +377,36 @@ def detect_themes(video: Video, transcript_text: str | None) -> list[str]:
     hay = f"{video.title}\n{video.description}\n{transcript_text or ''}".lower()
     themes = [name for name, needles in THEME_RULES if any(n in hay for n in needles)]
     return themes[:3] or ["General AI Engineering"]
+
+
+_NOTE_NUMBER = re.compile(r"^(\d+)-")
+
+
+def next_note_number(video_dir: Path) -> int:
+    """One past the highest note number on disk, read from the file names."""
+    numbers = [int(m.group(1)) for p in video_dir.glob("*.md")
+               if (m := _NOTE_NUMBER.match(p.name))]
+    return max(numbers, default=0) + 1
+
+
+def number_at_write_time(video: Video, video_dir: Path) -> Video:
+    """Give a note the next free number, decided when it is written.
+
+    update_ai_engineer_channel.py numbers EVERY missing talk up front,
+    max + 1 .. max + n, before anything is fetched. Under a caption rate limit
+    most of those fetches are skipped and leave no note, so the one talk that
+    gets through kept a number far past the end: from 2026-12-08 to 12-14 the
+    laptop loop wrote 1751, 1824, 1896, 1968 … 2341, a gap of about 73 per
+    talk. main already carried 52 such gaps when this was found.
+
+    Only a number PAST the next free one moves. A full bulk run, where every
+    fetch succeeds in order, keeps the numbers it was given. Committed notes
+    never move: the ledger and the chapters cite them by number.
+    """
+    nxt = next_note_number(video_dir)
+    if video.playlist_index is not None and video.playlist_index > nxt:
+        return replace(video, playlist_index=nxt)
+    return video
 
 
 def write_note(video: Video, transcript_status: str, plain_path: Path | None) -> Path:
@@ -887,6 +917,7 @@ def main() -> None:
     batch_name = args.batch_name or f"recent-{args.offset + 1:03d}-{args.offset + len(videos):03d}"
 
     notes: list[Path] = []
+    written: list[Video] = []
     skipped: list[tuple[str, str]] = []
     for video in videos:
         try:
@@ -901,10 +932,15 @@ def main() -> None:
             skipped.append((video.id, str(exc)))
             print(f"[ingest] SKIP {video.id}: {exc}")
             continue
+        video = number_at_write_time(video, VIDEO_DIR)
         note_path = write_note(video, transcript_status, plain_path)
         notes.append(note_path)
+        written.append(video)
 
-    batch_file = write_batch_file(videos, notes, batch_name)
+    # Only the talks that got a note. Passing `videos` here zipped the first
+    # ATTEMPTED talk with the first WRITTEN note, so after any skip the batch
+    # file named the wrong talk for each note.
+    batch_file = write_batch_file(written, notes, batch_name)
     all_records = rebuild_corpus_artifacts(notes, batch_name)
 
     print(json.dumps({
