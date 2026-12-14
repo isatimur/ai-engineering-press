@@ -69,14 +69,19 @@ def main() -> int:
                     help="revision to compare against (the state before the audit)")
     ap.add_argument("--book", choices=sorted(BOOKS), help="default: both")
     ap.add_argument("--strict", action="store_true", help="exit 1 if any hit")
+    ap.add_argument("--count", action="store_true",
+                    help="print COUNT=<n> as the last line. A skipped book prints "
+                         "no COUNT, so the gate runner fails it.")
     args = ap.parse_args()
 
     total = 0
+    skipped_any = False
     for book in ([args.book] if args.book else sorted(BOOKS)):
         ledger, globs = BOOKS[book]
         before = ledger_at(args.since, ledger)
         if before is None:
             print(f"book {book}: no ledger at {args.since} — skipped\n")
+            skipped_any = True
             continue
         now = ledger_at("HEAD", ledger) or set()
         dropped = sorted(before - now)
@@ -108,6 +113,8 @@ def main() -> int:
         print("Read the prose around each. The quote is probably still verbatim — the\n"
               "question is whether the passage still leans on it for the thing the audit\n"
               "removed it for.")
+    if args.count and not skipped_any:
+        print(f"COUNT={total}")
     return 1 if (total and args.strict) else 0
 
 

@@ -81,6 +81,50 @@ def norm(t: str) -> str:
     return re.sub(r"[^a-z0-9' ]+", " ", re.sub(r"\s+", " ", t).lower()).strip()
 
 
+_TITLE_LABEL = re.compile(r"\btitles?\b|\bsubtitle\b|\btitled\b")
+
+
+def quoted_spans(text: str, min_words: int) -> list[tuple[str, int, int]]:
+    """(quote, line, offset) for every quoted span worth checking.
+
+    Marks pair by position first, and only then are short spans dropped. Doing
+    it the other way round (a {20,} length floor inside the regex) skips a short
+    quote such as "root node" and pairs its CLOSING mark with the next span's
+    opening mark, so the author's own words in between get checked as a quote.
+    """
+    out = []
+    for m in re.finditer(r'[“"]([^”"]{1,300})[”"]', text):
+        q = m.group(1)
+        if (len(q) >= 20 and len(q.split()) >= min_words
+                and "\n\n" not in q and "\n#" not in q):
+            out.append((q, text.count("\n", 0, m.start()) + 1, m.start()))
+    return out
+
+
+def load_titles(videos: Path) -> list[list[str]]:
+    """Talk titles as normalised tokens, from 001-<videoid>-<slug>.md names."""
+    out = []
+    for p in videos.glob("*.md"):
+        m = re.match(r"^\d+-[A-Za-z0-9_-]{11}-(.+)$", p.stem)
+        if m:
+            out.append(norm(m.group(1).replace("-", " ")).split())
+    return out
+
+
+def labelled_title(text: str, offset: int, quote: str, titles: list[list[str]]) -> bool:
+    """A quoted span that IS a talk's title and that the prose labels as one.
+
+    Both are required. The label alone would let invented words through; the
+    title match alone would excuse a title printed as speech, which
+    check_title_quotes.py exists to catch. Same 90-character label window as
+    that script, so the two cannot disagree about what "labelled" means.
+    """
+    if not _TITLE_LABEL.search(text[max(0, offset - 90):offset].lower()):
+        return False
+    toks = norm(quote).split()
+    return any(subseq_match(toks, t, max_gap=2) for t in titles)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--glob", default="public/drafting/Chapter *.md")
@@ -97,6 +141,14 @@ def main() -> int:
                          "truncated console form) to PATH as JSON, so another "
                          "check can run over exactly THIS span set instead of "
                          "re-deriving its own and silently diverging.")
+    ap.add_argument("--report", metavar="PATH",
+                    help="write EVERY checked span as JSON: file, line, quote, "
+                         "matched, and the video ids of the transcripts it "
+                         "matched. The book loop reads this to tell which "
+                         "sections are anchored.")
+    ap.add_argument("--count", action="store_true",
+                    help="print COUNT=<unmatched> as the last line, for the "
+                         "tiered gate runner")
     args = ap.parse_args()
 
     print("[prose] loading transcripts…", flush=True)
@@ -107,15 +159,20 @@ def main() -> int:
     hits = misses = 0
     unmatched: list[tuple[str, str]] = []
     skipped: list[tuple[str, str]] = []
+    titled: list[tuple[str, str]] = []
+    titles = load_titles(_REPO / "01_Videos")
+    report: list[dict] = []
     for f in sorted(_REPO.glob(args.glob)):
         text = f.read_text()
         # A quoted span must not cross a paragraph or heading boundary: an
         # unmatched opening quote would otherwise swallow the next heading and
         # report a span nobody wrote (seen twice in book 2's chapters).
-        spans = [q for q in re.findall(r'[“"]([^”"]{20,300})[”"]', text)
-                 if len(q.split()) >= args.min_words
-                 and "\n\n" not in q and "\n#" not in q]
-        for q in spans:
+        for q, line, offset in quoted_spans(text, args.min_words):
+            # A talk title, labelled as one, is a citation, not speech. It is
+            # neither a miss nor evidence, so it stays out of the report too.
+            if labelled_title(text, offset, q, titles):
+                titled.append((f.name, q))
+                continue
             # Elided quotes ("A ... B") can never match verbatim as one span.
             # Split on the ellipsis and require every fragment of >=4 words to
             # appear in the SAME transcript — that is what the elision claims.
@@ -125,28 +182,36 @@ def main() -> int:
                 skipped.append((f.name, q))   # too short / all elision
                 continue
             nfr = [norm(x) for x in frags]
-            matched = any(all(fr in body for fr in nfr) for body in corpus.values())
-            if not matched:
+            ids = sorted(k for k, body in corpus.items() if all(fr in body for fr in nfr))
+            if not ids:
                 toks = [fr.split() for fr in nfr]
-                matched = any(
-                    all(subseq_match(t, btoks) for t in toks)
-                    for btoks in corpus_tokens.values()
+                ids = sorted(
+                    k for k, btoks in corpus_tokens.items()
+                    if all(subseq_match(t, btoks) for t in toks)
                 )
-            if matched:
+            if ids:
                 hits += 1
             else:
                 misses += 1
                 unmatched.append((f.name, q))
+            report.append({"file": f.name, "line": line, "quote": q,
+                           "matched": bool(ids), "video_ids": ids})
 
     if args.json:
         import json as _json
         Path(args.json).write_text(_json.dumps(
             [{"file": n, "quote": q} for n, q in unmatched], indent=2))
         print(f"[prose] wrote {len(unmatched)} unmatched span(s) to {args.json}")
+    if args.report:
+        import json as _json
+        Path(args.report).write_text(_json.dumps(report, indent=2, ensure_ascii=False))
+        print(f"[prose] wrote {len(report)} checked span(s) to {args.report}")
 
     print(f"[prose] verbatim in a transcript: {hits}/{hits+misses}")
     if skipped:
         print(f"[prose] {len(skipped)} span(s) too short after elision to check")
+    if titled:
+        print(f"[prose] {len(titled)} span(s) are labelled talk titles, not speech")
     if unmatched:
         print(f"\nUNMATCHED ({len(unmatched)}) — drifted, external, or self-quotation:")
         for name, q in unmatched:
@@ -155,8 +220,12 @@ def main() -> int:
         print(f"\nFAIL — {len(unmatched)} unmatched exceeds the ceiling of "
               f"{args.max_unmatched}. Either a new quote does not appear in any "
               f"transcript, or the ceiling needs a deliberate, reviewed raise.")
-        return 1
-    return 0
+        rc = 1
+    else:
+        rc = 0
+    if args.count:
+        print(f"COUNT={len(unmatched)}")
+    return rc
 
 
 if __name__ == "__main__":

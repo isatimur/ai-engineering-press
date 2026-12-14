@@ -121,6 +121,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ledger", default="claims")
     ap.add_argument("--strict", action="store_true", help="exit 1 if any hit")
+    ap.add_argument("--count", action="store_true",
+                    help="print COUNT=<n> as the last line, for the tiered gate runner")
     args = ap.parse_args()
 
     path = REPO / args.ledger
@@ -163,6 +165,8 @@ def main() -> int:
     if no_markers:
         print("[coverage] Unmarked transcripts cannot be checked at all. "
               "A clean run here does not mean the ledger has no misattributions.")
+    if args.count:
+        print(f"COUNT={len(hits)}")
     return 1 if (hits and args.strict) else 0
 
 

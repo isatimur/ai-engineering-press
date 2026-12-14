@@ -27,6 +27,8 @@ on:
     paths:
       - 'scripts/**'
       - '99_Meta/scripts/**'
+      - 'claims-2/**'
+      - 'public/drafting-2/**'
       - 'claims-3/**'
       - 'public/drafting-3/**'
       - 'research_passes/**'
@@ -42,6 +44,8 @@ on:
     paths:
       - 'scripts/**'
       - '99_Meta/scripts/**'
+      - 'claims-2/**'
+      - 'public/drafting-2/**'
       - 'claims-3/**'
       - 'public/drafting-3/**'
       - 'research_passes/**'
@@ -101,10 +105,15 @@ jobs:
           # ever run one of them — the exact failure this job was created to
           # fix, one directory over. They all passed when wired up on
           # 2026-11-18; nothing was broken, which is luck rather than cover.
+          #
+          # The same hole was one level deeper: -maxdepth 1 never reached the
+          # seven controls in 99_Meta/scripts/anchor/, the anchor gates' own
+          # tests. They read only anchor/testdata, so they run without the
+          # corpus. All seven passed when wired up on 2026-12-06.
           TESTS=()
           while IFS= read -r t; do
             TESTS+=("$t")
-          done < <(find scripts 99_Meta/scripts -maxdepth 1 -name 'test_*.py' | sort)
+          done < <(find scripts 99_Meta/scripts 99_Meta/scripts/anchor -maxdepth 1 -name 'test_*.py' | sort)
 
           # A glob that matches nothing would otherwise make this job a green
           # tick that ran no assertions.

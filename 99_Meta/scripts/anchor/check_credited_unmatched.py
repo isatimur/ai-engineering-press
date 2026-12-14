@@ -111,7 +111,9 @@ def main() -> int:
     if unlocatable:
         print("WARNING: some spans could not be relocated in their file, so their "
               "attribution was never checked.")
-    return 1 if (flagged and a.strict) else 0
+    # A span whose attribution was never checked did not pass; under --strict it
+    # fails, the same as a gate that did not run (book-loop design, D4).
+    return 1 if ((flagged or unlocatable) and a.strict) else 0
 
 
 if __name__ == "__main__":
