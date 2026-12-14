@@ -7,15 +7,21 @@ labelled "(blocking)".
 
 Verified 2026-11-14 by reading the workflow files and one live run of each.
 
-## The headline: CI is green and checks nothing
+## The headline: CI was green and checked nothing, until 2026-12-14
 
 `evidence-gates.yml` carries every anchor gate. Each step is conditioned on
-`steps.guard.outputs.enabled == 'true'`, which requires a `CORPUS_TOKEN` secret
-with read access to the private transcripts mirror. **That secret does not
-exist.** Repo secrets today are `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`,
-`VERCEL_TOKEN`.
+`steps.guard.outputs.enabled == 'true'`, which requires a `CORPUS_SSH_KEY`
+secret with read access to the private transcripts mirror.
 
-So on every push the job skips all eleven gate steps — eight "(blocking)", two
+**Armed 2026-12-14.** The secret is the private half of a read-only deploy key
+on `isatimur/ai-engineer-corpus-transcripts`, titled "evidence-gates CI". It
+reads that one repo and nothing else. The plan had been a personal access token
+named `CORPUS_TOKEN`; a deploy key gives CI less power and does not depend on a
+person's account. To rotate it, add a new read-only deploy key on the mirror
+and replace the secret.
+
+The history below is why the rule "treat green as not run" exists. Before that
+date, on every push the job skipped all eleven gate steps — eight "(blocking)", two
 "(ceiling)", one "(advisory)" — and reports **success**. The latest run shows
 `Is the transcript corpus reachable? -> success`, then 16 `-> skipped` (the
 eleven gates plus checkout, corpus checkout, the corpus-present assertion,
@@ -24,11 +30,8 @@ setup-python and the failure-issue step), then `gates: success`.
 This is not neglect — it is documented in ROADMAP under 2026-09-17, because the
 gates resolve quotes against a 26 MB gitignored corpus a runner cannot see. The
 problem is that a dormant gate and a passing gate look identical on a pull
-request. **Until `CORPUS_TOKEN` is set, treat a green check as "not run".**
-
-To arm them: create a fine-grained PAT with read access to
-`isatimur/ai-engineer-corpus-transcripts`, add it as `CORPUS_TOKEN`, and the
-guard flips with no code change.
+request. **If `CORPUS_SSH_KEY` is ever removed, treat a green check as "not
+run" again.** The guard step prints a notice when it skips.
 
 ## Where each check runs
 
@@ -131,7 +134,7 @@ synthesis headings per chapter. They never count as bare. Only a human commit
 edits the list, and `--measure` carries it over.
 
 **In CI** the gates run as the `book-2-gates` job in `evidence-gates.yml`.
-Unlike the Book 1 job, it is not dormant without `CORPUS_TOKEN`: it fails. The
+Unlike the Book 1 job, it is not dormant without `CORPUS_SSH_KEY`: it fails. The
 controls are `scripts/test_book_loop_gates.py`: one test per failure mode with
 a faked gate, plus end-to-end runs of the real scripts in a copied tree.
 
