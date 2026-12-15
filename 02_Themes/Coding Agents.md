@@ -2,12 +2,12 @@
 
 ## Corpus coverage
 
-- Total tagged videos: 932
+- Total tagged videos: 942
 
 ## Cross-video synthesis
 
-- This theme appears across 932 talks, suggesting it is a durable pillar rather than a one-off trend.
-- Most common adjacent themes: Agent Architecture (763), Evals & Reliability (712), MCP & Tooling (124).
+- This theme appears across 942 talks, suggesting it is a durable pillar rather than a one-off trend.
+- Most common adjacent themes: Agent Architecture (773), Evals & Reliability (722), MCP & Tooling (124).
 - Representative talks: #1 It Ain't Broke: Why Software Fundamentals Matter More Than Ever — Matt Pocock, AI Hero @mattpocockuk; #4 Building Generative Image & Video models at Scale - Sander Dieleman (Veo and Nano Banana); #5 How AI is changing Software Engineering: A Conversation with Gergely Orosz, @The Pragmatic Engineer.
 
 ## Seed videos
@@ -944,6 +944,16 @@
 - [[1665-SE6POOEjh4I-can-ai-agents-beat-wall-street-at-predicting-earnings-ashwin-paranjape-samaya-ai|#1665 — Can AI Agents Beat Wall Street at Predicting Earnings? - Ashwin Paranjape, Samaya AI]]
 - [[1672-1NWnSwCB4NM-your-kv-cache-can-spot-attacks-on-your-ai-agents-ari-azarafrooz-intrinsec-ai|#1672 — Your KV Cache Can Spot Attacks on Your AI Agents - Ari Azarafrooz, Intrinsec AI]]
 - [[1678-LF8V0RGJU0I-will-ai-agents-pretend-to-be-human-to-get-past-a-check-maty-bohacek-stanford|#1678 — Will AI Agents Pretend to Be Human to Get Past a Check? - Maty Bohacek, Stanford]]
+- [[1679-AnUH-wLTizU-i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid-google-deepmind|#1679 — I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind]]
+- [[1680-1KedACPCONk-the-rise-of-the-agent-workforce-rethinking-agent-infrastructure-ankit-mathur-databricks|#1680 — The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks]]
+- [[1681-BLXKd0IUqM8-one-rule-one-throwaway-skill-agent-migrations-with-ast-grep-justin-poehnelt-helen-s-foundr|#1681 — One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry]]
+- [[1682-8ySD9XA19_Y-build-your-own-agent-harness-with-eve-and-vercel-owen-kephart-vercel|#1682 — Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel]]
+- [[1683-G1vNAkHrKIQ-afk-engineering-part-3-gemini-audio-live-api-thor-schaeff-google-deepmind|#1683 — AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind]]
+- [[1684-GURwzKssTnk-afk-engineering-part-1-from-terminal-to-remote-agents-ivan-leo-google-deepmind|#1684 — AFK Engineering (Part 1): From Terminal to Remote Agents — Ivan Leo, Google DeepMind]]
+- [[1685-dhlpFrzDyoU-ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro|#1685 — Ship More as a Team of One with Kiro Crew — Doug Clauson, Kiro]]
+- [[1686-c3Zw3I_aowU-building-a-safe-software-factory-andrew-finch-sonar|#1686 — Building a Safe Software Factory — Andrew Finch, Sonar]]
+- [[1687--ZQHi-OiED0-forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meijer|#1687 — Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer]]
+- [[1688-TqWEJhxcWzk-agentic-code-review-with-omnigent-elise-gonzales-bradford-chang-databricks|#1688 — Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks]]
 
 ## Notes
 
