@@ -2,12 +2,12 @@
 
 ## Corpus coverage
 
-- Total tagged videos: 188
+- Total tagged videos: 189
 
 ## Cross-video synthesis
 
-- This theme appears across 188 talks, suggesting it is a durable pillar rather than a one-off trend.
-- Most common adjacent themes: Coding Agents (124), Agent Architecture (117), Evals & Reliability (28).
+- This theme appears across 189 talks, suggesting it is a durable pillar rather than a one-off trend.
+- Most common adjacent themes: Coding Agents (125), Agent Architecture (118), Evals & Reliability (28).
 - Representative talks: #11 Code Mode: Let the Code do the Talking - Sunil Pai, Cloudflare; #12 The Future of MCP — David Soria Parra, Anthropic; #21 One Registry to Rule them All - Sonny Merla, Mauro Luchetti, & Mattia Redaelli, Quantyca.
 
 ## Seed videos
@@ -200,6 +200,7 @@
 - [[1499-LnQce-eHm8k-your-ai-agent-wants-your-data-here-s-how-to-lock-it-down-jeff-smith-oracle|#1499 — Your AI Agent Wants Your Data. Here's How to Lock It Down - Jeff Smith, Oracle]]
 - [[1631-EaOit1mmR9g-how-financial-planners-with-zero-coding-experience-built-their-own-agents-matt-ragone-rang|#1631 — How Financial Planners With Zero Coding Experience Built Their Own Agents - Matt Ragone, Range]]
 - [[1649-YV1x6gCdgQA-teach-your-ai-agent-to-build-products-everyone-can-use-jemima-abu-cais|#1649 — Teach Your AI Agent to Build Products Everyone Can Use - Jemima Abu, CAIS]]
+- [[1697-jff02Et8VvA-multiplayer-software-factories-patrick-debois-tessl|#1697 — Multiplayer Software Factories — Patrick Debois, Tessl]]
 
 ## Notes
 

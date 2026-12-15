@@ -2,12 +2,12 @@
 
 ## Corpus coverage
 
-- Total tagged videos: 878
+- Total tagged videos: 887
 
 ## Cross-video synthesis
 
-- This theme appears across 878 talks, suggesting it is a durable pillar rather than a one-off trend.
-- Most common adjacent themes: Coding Agents (722), Agent Architecture (701), Models & Inference (36).
+- This theme appears across 887 talks, suggesting it is a durable pillar rather than a one-off trend.
+- Most common adjacent themes: Coding Agents (731), Agent Architecture (710), Models & Inference (36).
 - Representative talks: #16 Harness Engineering: How to Build Software When Humans Steer, Agents Execute — Ryan Lopopolo, OpenAI; #20 What Do Models Still Suck At? - Peter Gostev, Arena.ai, BullshitBench; #23 Judge the Judge: Building LLM Evaluators That Actually Work with GEPA — Mahmoud Mabrouk, Agenta AI.
 
 ## Seed videos
@@ -890,6 +890,15 @@
 - [[1686-c3Zw3I_aowU-building-a-safe-software-factory-andrew-finch-sonar|#1686 — Building a Safe Software Factory — Andrew Finch, Sonar]]
 - [[1687--ZQHi-OiED0-forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meijer|#1687 — Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer]]
 - [[1688-TqWEJhxcWzk-agentic-code-review-with-omnigent-elise-gonzales-bradford-chang-databricks|#1688 — Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks]]
+- [[1689-u-Gy1PQ4dYw-inference-engineering-for-coding-agents-philip-kiely-baseten|#1689 — Inference Engineering for Coding Agents — Philip Kiely, Baseten]]
+- [[1690-_uyN-ie7L9g-machine-trust-cj-avilla-anthropic|#1690 — Machine Trust — CJ Avilla, Anthropic]]
+- [[1691-4P4T9fvAsmA-what-your-ai-doesn-t-know-the-latest-trends-in-agent-searches-jeffrey-pinner-exa|#1691 — What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa]]
+- [[1692-PEkRWqhBbl4-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory|#1692 — Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory]]
+- [[1693-UexsaUJzmjg-what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio|#1693 — What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio]]
+- [[1694-8qaJcrhTraA-keep-the-harness-own-your-inference-francisco-javier-arceo-baseten|#1694 — Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten]]
+- [[1695-G5HSZdJKzCQ-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognition|#1695 — Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition]]
+- [[1696-8y9S9nh60zQ-afk-engineering-part-2-gemini-managed-agents-philipp-schmid-google-deepmind|#1696 — AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind]]
+- [[1698-8DEN90VhnRo-warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin|#1698 — Warning: This Pull Request Contains Graphic Content — Stephen Chin & Cassandra Chin]]
 
 ## Notes
 

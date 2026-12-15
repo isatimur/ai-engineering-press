@@ -1,6 +1,6 @@
 # Video Inventory
 
-Total videos: 1492
+Total videos: 1502
 
 1. [It Ain't Broke: Why Software Fundamentals Matter More Than Ever — Matt Pocock, AI Hero @mattpocockuk](https://www.youtube.com/watch?v=v4F1gFy-hqg) — `v4F1gFy-hqg` — 18:26
 2. [The End of Apps — Kitze, Sizzy.co](https://www.youtube.com/watch?v=4fntwuOoedA) — `4fntwuOoedA` — 20:18
@@ -1494,3 +1494,13 @@ Total videos: 1492
 1686. [Building a Safe Software Factory — Andrew Finch, Sonar](https://www.youtube.com/watch?v=c3Zw3I_aowU) — `c3Zw3I_aowU` — 14:40
 1687. [Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer](https://www.youtube.com/watch?v=-ZQHi-OiED0) — `-ZQHi-OiED0` — 52:32
 1688. [Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks](https://www.youtube.com/watch?v=TqWEJhxcWzk) — `TqWEJhxcWzk` — 1:02:02
+1689. [Inference Engineering for Coding Agents — Philip Kiely, Baseten](https://www.youtube.com/watch?v=u-Gy1PQ4dYw) — `u-Gy1PQ4dYw` — 24:32
+1690. [Machine Trust — CJ Avilla, Anthropic](https://www.youtube.com/watch?v=_uyN-ie7L9g) — `_uyN-ie7L9g` — 26:12
+1691. [What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa](https://www.youtube.com/watch?v=4P4T9fvAsmA) — `4P4T9fvAsmA` — 11:52
+1692. [Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory](https://www.youtube.com/watch?v=PEkRWqhBbl4) — `PEkRWqhBbl4` — 15:47
+1693. [What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio](https://www.youtube.com/watch?v=UexsaUJzmjg) — `UexsaUJzmjg` — 22:12
+1694. [Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten](https://www.youtube.com/watch?v=8qaJcrhTraA) — `8qaJcrhTraA` — 39:43
+1695. [Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition](https://www.youtube.com/watch?v=G5HSZdJKzCQ) — `G5HSZdJKzCQ` — 45:45
+1696. [AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind](https://www.youtube.com/watch?v=8y9S9nh60zQ) — `8y9S9nh60zQ` — 40:02
+1697. [Multiplayer Software Factories — Patrick Debois, Tessl](https://www.youtube.com/watch?v=jff02Et8VvA) — `jff02Et8VvA` — 32:19
+1698. [Warning: This Pull Request Contains Graphic Content — Stephen Chin & Cassandra Chin](https://www.youtube.com/watch?v=8DEN90VhnRo) — `8DEN90VhnRo` — 25:32
