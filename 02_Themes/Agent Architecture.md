@@ -2,12 +2,12 @@
 
 ## Corpus coverage
 
-- Total tagged videos: 858
+- Total tagged videos: 859
 
 ## Cross-video synthesis
 
-- This theme appears across 858 talks, suggesting it is a durable pillar rather than a one-off trend.
-- Most common adjacent themes: Coding Agents (773), Evals & Reliability (701), MCP & Tooling (117).
+- This theme appears across 859 talks, suggesting it is a durable pillar rather than a one-off trend.
+- Most common adjacent themes: Coding Agents (774), Evals & Reliability (702), MCP & Tooling (117).
 - Representative talks: #19 Paperclip: Open Source Human Control Plane for AI Labor — Dotta Bippa; #20 What Do Models Still Suck At? - Peter Gostev, Arena.ai, BullshitBench; #22 AgentCraft: Putting the Orc in Orchestration — Ido Salomon.
 
 ## Seed videos
@@ -870,6 +870,7 @@
 - [[1686-c3Zw3I_aowU-building-a-safe-software-factory-andrew-finch-sonar|#1686 — Building a Safe Software Factory — Andrew Finch, Sonar]]
 - [[1687--ZQHi-OiED0-forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meijer|#1687 — Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer]]
 - [[1688-TqWEJhxcWzk-agentic-code-review-with-omnigent-elise-gonzales-bradford-chang-databricks|#1688 — Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks]]
+- [[1689-_uyN-ie7L9g-machine-trust-cj-avilla-anthropic|#1689 — Machine Trust — CJ Avilla, Anthropic]]
 
 ## Notes
 

@@ -1,6 +1,6 @@
 # Video Inventory
 
-Total videos: 1492
+Total videos: 1493
 
 1. [It Ain't Broke: Why Software Fundamentals Matter More Than Ever — Matt Pocock, AI Hero @mattpocockuk](https://www.youtube.com/watch?v=v4F1gFy-hqg) — `v4F1gFy-hqg` — 18:26
 2. [The End of Apps — Kitze, Sizzy.co](https://www.youtube.com/watch?v=4fntwuOoedA) — `4fntwuOoedA` — 20:18
@@ -1494,3 +1494,4 @@ Total videos: 1492
 1686. [Building a Safe Software Factory — Andrew Finch, Sonar](https://www.youtube.com/watch?v=c3Zw3I_aowU) — `c3Zw3I_aowU` — 14:40
 1687. [Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer](https://www.youtube.com/watch?v=-ZQHi-OiED0) — `-ZQHi-OiED0` — 52:32
 1688. [Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks](https://www.youtube.com/watch?v=TqWEJhxcWzk) — `TqWEJhxcWzk` — 1:02:02
+1689. [Machine Trust — CJ Avilla, Anthropic](https://www.youtube.com/watch?v=_uyN-ie7L9g) — `_uyN-ie7L9g` — 26:12

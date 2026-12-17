@@ -2,12 +2,12 @@
 
 ## Corpus coverage
 
-- Total tagged videos: 942
+- Total tagged videos: 943
 
 ## Cross-video synthesis
 
-- This theme appears across 942 talks, suggesting it is a durable pillar rather than a one-off trend.
-- Most common adjacent themes: Agent Architecture (773), Evals & Reliability (722), MCP & Tooling (124).
+- This theme appears across 943 talks, suggesting it is a durable pillar rather than a one-off trend.
+- Most common adjacent themes: Agent Architecture (774), Evals & Reliability (723), MCP & Tooling (124).
 - Representative talks: #1 It Ain't Broke: Why Software Fundamentals Matter More Than Ever — Matt Pocock, AI Hero @mattpocockuk; #4 Building Generative Image & Video models at Scale - Sander Dieleman (Veo and Nano Banana); #5 How AI is changing Software Engineering: A Conversation with Gergely Orosz, @The Pragmatic Engineer.
 
 ## Seed videos
@@ -954,6 +954,7 @@
 - [[1686-c3Zw3I_aowU-building-a-safe-software-factory-andrew-finch-sonar|#1686 — Building a Safe Software Factory — Andrew Finch, Sonar]]
 - [[1687--ZQHi-OiED0-forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meijer|#1687 — Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer]]
 - [[1688-TqWEJhxcWzk-agentic-code-review-with-omnigent-elise-gonzales-bradford-chang-databricks|#1688 — Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks]]
+- [[1689-_uyN-ie7L9g-machine-trust-cj-avilla-anthropic|#1689 — Machine Trust — CJ Avilla, Anthropic]]
 
 ## Notes
 

@@ -1,13 +1,13 @@
 # Corpus Stats
 
-- Total notes: 1492
-- Transcript status mix: {'auto_en': 5, 'auto_en_orig': 1486, 'whisper_base_en': 1}
+- Total notes: 1493
+- Transcript status mix: {'auto_en': 5, 'auto_en_orig': 1487, 'whisper_base_en': 1}
 
 ## Theme counts
 
-- Agent Architecture: 858
-- Coding Agents: 942
-- Evals & Reliability: 878
+- Agent Architecture: 859
+- Coding Agents: 943
+- Evals & Reliability: 879
 - General AI Engineering: 5
 - MCP & Tooling: 188
 - Models & Inference: 138

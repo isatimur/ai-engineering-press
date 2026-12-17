@@ -2,12 +2,12 @@
 
 ## Corpus coverage
 
-- Total tagged videos: 878
+- Total tagged videos: 879
 
 ## Cross-video synthesis
 
-- This theme appears across 878 talks, suggesting it is a durable pillar rather than a one-off trend.
-- Most common adjacent themes: Coding Agents (722), Agent Architecture (701), Models & Inference (36).
+- This theme appears across 879 talks, suggesting it is a durable pillar rather than a one-off trend.
+- Most common adjacent themes: Coding Agents (723), Agent Architecture (702), Models & Inference (36).
 - Representative talks: #16 Harness Engineering: How to Build Software When Humans Steer, Agents Execute — Ryan Lopopolo, OpenAI; #20 What Do Models Still Suck At? - Peter Gostev, Arena.ai, BullshitBench; #23 Judge the Judge: Building LLM Evaluators That Actually Work with GEPA — Mahmoud Mabrouk, Agenta AI.
 
 ## Seed videos
@@ -890,6 +890,7 @@
 - [[1686-c3Zw3I_aowU-building-a-safe-software-factory-andrew-finch-sonar|#1686 — Building a Safe Software Factory — Andrew Finch, Sonar]]
 - [[1687--ZQHi-OiED0-forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meijer|#1687 — Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer]]
 - [[1688-TqWEJhxcWzk-agentic-code-review-with-omnigent-elise-gonzales-bradford-chang-databricks|#1688 — Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks]]
+- [[1689-_uyN-ie7L9g-machine-trust-cj-avilla-anthropic|#1689 — Machine Trust — CJ Avilla, Anthropic]]
 
 ## Notes
 
