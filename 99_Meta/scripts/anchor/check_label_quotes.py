@@ -97,6 +97,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ledger", default="claims")
     ap.add_argument("--strict", action="store_true", help="exit 1 if any fail")
+    ap.add_argument("--count", action="store_true",
+                    help="print COUNT=<n> as the last line, for the tiered gate runner")
     args = ap.parse_args()
 
     path = REPO / args.ledger
@@ -145,6 +147,8 @@ def main() -> int:
               f"so confirm by eye.")
     else:
         print("PASS — every prose quotation resolves to its cited talk.")
+    if args.count:
+        print(f"COUNT={len(failures)}")
     return 1 if (failures and args.strict) else 0
 
 

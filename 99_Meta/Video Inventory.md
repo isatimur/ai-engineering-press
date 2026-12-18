@@ -1,6 +1,6 @@
 # Video Inventory
 
-Total videos: 1482
+Total videos: 1492
 
 1. [It Ain't Broke: Why Software Fundamentals Matter More Than Ever — Matt Pocock, AI Hero @mattpocockuk](https://www.youtube.com/watch?v=v4F1gFy-hqg) — `v4F1gFy-hqg` — 18:26
 2. [The End of Apps — Kitze, Sizzy.co](https://www.youtube.com/watch?v=4fntwuOoedA) — `4fntwuOoedA` — 20:18
@@ -1484,3 +1484,13 @@ Total videos: 1482
 1665. [Can AI Agents Beat Wall Street at Predicting Earnings? - Ashwin Paranjape, Samaya AI](https://www.youtube.com/watch?v=SE6POOEjh4I) — `SE6POOEjh4I` — 15:21
 1672. [Your KV Cache Can Spot Attacks on Your AI Agents - Ari Azarafrooz, Intrinsec AI](https://www.youtube.com/watch?v=1NWnSwCB4NM) — `1NWnSwCB4NM` — 7:12
 1678. [Will AI Agents Pretend to Be Human to Get Past a Check? - Maty Bohacek, Stanford](https://www.youtube.com/watch?v=LF8V0RGJU0I) — `LF8V0RGJU0I` — 17:57
+1679. [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](https://www.youtube.com/watch?v=AnUH-wLTizU) — `AnUH-wLTizU` — 16:00
+1680. [The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks](https://www.youtube.com/watch?v=1KedACPCONk) — `1KedACPCONk` — 17:05
+1681. [One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry](https://www.youtube.com/watch?v=BLXKd0IUqM8) — `BLXKd0IUqM8` — 24:05
+1682. [Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel](https://www.youtube.com/watch?v=8ySD9XA19_Y) — `8ySD9XA19_Y` — 1:00:14
+1683. [AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind](https://www.youtube.com/watch?v=G1vNAkHrKIQ) — `G1vNAkHrKIQ` — 40:27
+1684. [AFK Engineering (Part 1): From Terminal to Remote Agents — Ivan Leo, Google DeepMind](https://www.youtube.com/watch?v=GURwzKssTnk) — `GURwzKssTnk` — 28:43
+1685. [Ship More as a Team of One with Kiro Crew — Doug Clauson, Kiro](https://www.youtube.com/watch?v=dhlpFrzDyoU) — `dhlpFrzDyoU` — 18:38
+1686. [Building a Safe Software Factory — Andrew Finch, Sonar](https://www.youtube.com/watch?v=c3Zw3I_aowU) — `c3Zw3I_aowU` — 14:40
+1687. [Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer](https://www.youtube.com/watch?v=-ZQHi-OiED0) — `-ZQHi-OiED0` — 52:32
+1688. [Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks](https://www.youtube.com/watch?v=TqWEJhxcWzk) — `TqWEJhxcWzk` — 1:02:02

@@ -597,12 +597,12 @@
       "anchors": [
         {
           "video_id": "zTLJNHj0DeQ",
-          "start": "00:00:54.080",
-          "end": "00:01:00.800",
-          "start_seconds": 54,
+          "start": "00:02:08.600",
+          "end": "00:02:17.870",
+          "start_seconds": 128,
           "confidence": "high",
           "label": "#670 — Prince Canuma, Neywa Labs",
-          "quote": "I want to convince you today to offload some of that subscription completely on device and then all you need to pay is your energy bill."
+          "quote": "compute on the cloud doesn't necessarily solve all of these use cases because my dad lives in Africa and there we don't have internet as easy as we have here"
         },
         {
           "video_id": "a2muGkT4WD4",
@@ -1021,12 +1021,12 @@
       "anchors": [
         {
           "video_id": "zTLJNHj0DeQ",
-          "start": "00:00:54.080",
-          "end": "00:01:00.800",
-          "start_seconds": 54,
+          "start": "00:02:08.600",
+          "end": "00:02:17.870",
+          "start_seconds": 128,
           "confidence": "high",
           "label": "#670 — Prince Canuma, Neywa Labs",
-          "quote": "I want to convince you today to offload some of that subscription completely on device and then all you need to pay is your energy bill."
+          "quote": "compute on the cloud doesn't necessarily solve all of these use cases because my dad lives in Africa and there we don't have internet as easy as we have here"
         },
         {
           "video_id": "a2muGkT4WD4",
@@ -1160,7 +1160,7 @@
     {
       "claim_id": "claims#23",
       "text": "Generative media is productized as an orchestration stack, not a single model",
-      "support_level": "tentative",
+      "support_level": "moderate",
       "anchors": [
         {
           "video_id": "BcWFc3H7Khg",
@@ -1170,6 +1170,15 @@
           "confidence": "high",
           "label": "#692 — Guillaume Vernade, DeepMind",
           "quote": "basically we are going to use uh Gemini to come up with prompts and then the gen media to create uh the content for the prompts"
+        },
+        {
+          "video_id": "CoaL4JZKsWI",
+          "start": "00:45:05.440",
+          "end": "00:45:10.910",
+          "start_seconds": 2705,
+          "confidence": "high",
+          "label": "#477 — Phlo Young",
+          "quote": "GPT will actually produce some coherent lyrics and it allows for better music generation when you uh come in with the lyrics"
         }
       ]
     },

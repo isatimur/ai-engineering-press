@@ -44,6 +44,8 @@ BOUND = re.compile(
 ap = argparse.ArgumentParser()
 ap.add_argument("--ledger", default="claims")
 ap.add_argument("--strict", action="store_true", help="exit 1 if any hit")
+ap.add_argument("--count", action="store_true",
+                help="print COUNT=<n> as the last line, for the tiered gate runner")
 a = ap.parse_args()
 
 path = REPO / a.ledger / "Claims Ledger.md"
@@ -63,4 +65,6 @@ for e, ln, t in hits:
 if hits:
     print("\nCandidates, not verdicts: naming a source's thesis can be the honest\n"
           "choice. Read each against its claim before replacing it.")
+if a.count:
+    print(f"COUNT={len(hits)}")
 sys.exit(1 if (a.strict and hits) else 0)

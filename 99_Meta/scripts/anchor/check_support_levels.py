@@ -49,6 +49,9 @@ def entries(path: Path) -> list[tuple[int, str, int, int]]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ledger", default="claims")
+    ap.add_argument("--count", action="store_true",
+                    help="print COUNT=<'strong' entries on fewer than 3 sources> "
+                         "as the last line, for the tiered gate runner")
     args = ap.parse_args()
 
     path = REPO / args.ledger
@@ -78,6 +81,8 @@ def main() -> int:
 
     print("\nA count is not a rubric. Read the entry before re-rating it — one "
           "on-point\nsource can outweigh three adjacent ones.")
+    if args.count:
+        print(f"COUNT={len(thin)}")
     return 0
 
 

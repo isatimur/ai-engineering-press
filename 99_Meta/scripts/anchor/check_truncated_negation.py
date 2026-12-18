@@ -66,6 +66,8 @@ def main() -> int:
     ap.add_argument("--lookback", type=int, default=LOOKBACK,
                     help=f"words before the quote to inspect (default {LOOKBACK})")
     ap.add_argument("--strict", action="store_true", help="exit 1 if any quote is flagged")
+    ap.add_argument("--count", action="store_true",
+                    help="print COUNT=<n> as the last line, for the tiered gate runner")
     a = ap.parse_args()
 
     lines = (REPO / a.ledger / "Claims Ledger.md").read_text().split("\n")
@@ -113,6 +115,8 @@ def main() -> int:
         print("\nRead the tape for each. If the negation belongs to the quoted sentence, widen "
               "the anchor\nwith cli.py to the sentence boundary. If it belongs to the previous "
               "sentence, nothing is wrong.")
+    if a.count:
+        print(f"COUNT={len(flagged)}")
     return 1 if (a.strict and flagged) else 0
 
 

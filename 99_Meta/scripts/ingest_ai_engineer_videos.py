@@ -7,8 +7,9 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from html import unescape
 from pathlib import Path
@@ -243,11 +244,16 @@ def fetch_transcript(video: Video) -> tuple[str, Path | None, Path | None]:
             if _says_no_subtitles(proc.stderr):
                 return "unavailable", None, None
             tail = (proc.stderr or "").strip().splitlines()
-            raise TranscriptFetchBlocked(
-                f"{video.id}: captions not retrievable right now"
-                + (f" ({tail[-1][:160]})" if tail else "")
-                + ". No note written; re-run this batch later."
-            )
+            blocked = (f"{video.id}: captions not retrievable right now"
+                       + (f" ({tail[-1][:160]})" if tail else ""))
+            # Captions rate-limited: transcribe the audio instead, if this run
+            # allows it. transcribe_audio raises TranscriptFetchBlocked on any
+            # failure, so a talk still gets no note unless it gets a transcript.
+            if _is_transient(proc.stderr) and os.environ.get("INGEST_AUDIO_FALLBACK") == "1":
+                print(f"[ingest] {video.id}: captions rate-limited; transcribing audio")
+                transcribe_audio(video, raw_base.parent / f"{video.id}.en.vtt", blocked)
+            else:
+                raise TranscriptFetchBlocked(blocked + ". No note written; re-run this batch later.")
         existing_vtt = list(raw_base.parent.glob(f"{video.id}*.vtt"))
     preferred = None
     for suffix in [".en-orig.vtt", ".en.vtt"]:
@@ -272,12 +278,107 @@ def fetch_transcript(video: Video) -> tuple[str, Path | None, Path | None]:
             f"subtitle file. Treating as retryable, not as 'no captions'. "
             f"No note written; re-run this batch later."
         )
-    transcript_status = "auto_en_orig" if preferred.name.endswith(".en-orig.vtt") else "auto_en"
+    if preferred.name.endswith(".en-orig.vtt"):
+        transcript_status = "auto_en_orig"
+    elif WHISPER_MARK in preferred.read_text(errors="ignore")[:400]:
+        transcript_status = "whisper"
+    else:
+        transcript_status = "auto_en"
     plain_path = TRANSCRIPT_DIR / "plain" / f"{video.id}.txt"
     if not plain_path.exists():
         plain_text = vtt_to_text(preferred.read_text(errors="ignore"))
         plain_path.write_text(plain_text)
     return transcript_status, preferred, plain_path
+
+
+# --- audio fallback: Whisper on the talk's audio ----------------------------
+#
+# Since 2026-12 YouTube answers HTTP 429 on the caption endpoint for this
+# laptop most of the time, while audio downloads fine (a 17 MB talk in 2 s on
+# 2026-12-14). Whisper large-v3-turbo under MLX transcribes 7-11x faster than
+# real time on Apple silicon, and spells names the auto-captions miss: on the
+# Khan Academy talk (3E7VAZaTG9M) it wrote "Khan Academy" 16 times where the
+# captions had it right once and "KH Academy" 7 times.
+#
+# Off unless INGEST_AUDIO_FALLBACK=1, which only the laptop loop sets: CI has
+# no MLX, and an audio fetch there would only add load to a blocked runner.
+WHISPER_MODEL = os.environ.get("INGEST_WHISPER_MODEL", "mlx-community/whisper-large-v3-turbo")
+WHISPER_MARK = "NOTE transcript_source: whisper"
+MIN_WHISPER_WORDS = 300   # a real talk is thousands; fewer means silence or a bad decode
+
+
+def _vtt_ts(seconds: float) -> str:
+    h, rem = divmod(max(seconds, 0.0), 3600)
+    m, s = divmod(rem, 60)
+    return f"{int(h):02d}:{int(m):02d}:{s:06.3f}"
+
+
+def whisper_vtt(segments: list[dict], model: str) -> str:
+    """Whisper segments as a VTT the anchor tools can read.
+
+    anchor/vtt.py takes words ONLY from cue lines that carry inline
+    <HH:MM:SS.mmm> timestamps, the shape YouTube's auto-captions use. A plain
+    text cue yields zero words, and every Source Anchor on the talk would fail
+    to resolve. So every word gets its own inline timestamp.
+    """
+    out = ["WEBVTT", "", f"{WHISPER_MARK} ({model}, local, from the talk's audio)", ""]
+    for seg in segments:
+        words = [w for w in seg.get("words") or [] if w.get("word", "").strip()]
+        if not words:
+            continue
+        out.append(f"{_vtt_ts(seg['start'])} --> {_vtt_ts(seg['end'])}")
+        out.append("".join(f"<{_vtt_ts(w['start'])}><c>{w['word']}</c>" for w in words))
+        out.append("")
+    return "\n".join(out)
+
+
+def looks_like_a_talk(segments: list[dict]) -> bool:
+    """Reject silence and Whisper's repetition loops before they become evidence."""
+    words = [w["word"].strip().lower() for s in segments for w in s.get("words") or []]
+    if len(words) < MIN_WHISPER_WORDS:
+        return False
+    texts = [s.get("text", "").strip().lower() for s in segments if s.get("text", "").strip()]
+    # A decoding loop repeats one segment many times in a row.
+    run = longest = 1
+    for a, b in zip(texts, texts[1:]):
+        run = run + 1 if a == b else 1
+        longest = max(longest, run)
+    return longest < 8
+
+
+def transcribe_audio(video: Video, vtt_path: Path, blocked: str) -> Path:
+    """Download the talk's audio to a temp dir, transcribe it, write vtt_path.
+
+    Raises TranscriptFetchBlocked on every failure, so the caller writes no
+    note and the talk stays queued. The audio itself is never kept.
+    """
+    def fail(why: str) -> TranscriptFetchBlocked:
+        return TranscriptFetchBlocked(f"{blocked}; audio fallback failed: {why}. "
+                                      "No note written; re-run this batch later.")
+    try:
+        import mlx_whisper  # Apple silicon only; imported here so CI never needs it
+    except ImportError:
+        raise fail("mlx_whisper is not installed") from None
+    with tempfile.TemporaryDirectory() as tmp:
+        proc = run([shutil.which("yt-dlp") or "yt-dlp", "-f", "bestaudio[ext=m4a]/bestaudio",
+                    "--sleep-requests", os.environ.get("INGEST_SLEEP_REQUESTS", "2"),
+                    "--retries", "2", "--extractor-retries", "1",
+                    "-o", str(Path(tmp) / "audio.%(ext)s"), video.url])
+        audio = sorted(Path(tmp).glob("audio.*"))
+        if proc.returncode != 0 or not audio:
+            tail = (proc.stderr or "").strip().splitlines()
+            raise fail(tail[-1][:160] if tail else "no audio file")
+        try:
+            result = mlx_whisper.transcribe(str(audio[0]), path_or_hf_repo=WHISPER_MODEL,
+                                            language="en", word_timestamps=True,
+                                            condition_on_previous_text=False)
+        except Exception as exc:  # a decode error must not write a note
+            raise fail(f"transcription error: {exc}") from None
+    segments = result.get("segments") or []
+    if not looks_like_a_talk(segments):
+        raise fail("transcript too short or looping")
+    vtt_path.write_text(whisper_vtt(segments, WHISPER_MODEL), encoding="utf-8")
+    return vtt_path
 
 
 def vtt_to_text(vtt: str) -> str:
@@ -286,6 +387,8 @@ def vtt_to_text(vtt: str) -> str:
     for raw_line in vtt.splitlines():
         line = raw_line.strip()
         if not line or line == "WEBVTT" or line.startswith("Kind:") or line.startswith("Language:"):
+            continue
+        if line.startswith("NOTE"):   # VTT comment, e.g. the Whisper provenance line
             continue
         if "-->" in line:
             continue
@@ -377,6 +480,36 @@ def detect_themes(video: Video, transcript_text: str | None) -> list[str]:
     hay = f"{video.title}\n{video.description}\n{transcript_text or ''}".lower()
     themes = [name for name, needles in THEME_RULES if any(n in hay for n in needles)]
     return themes[:3] or ["General AI Engineering"]
+
+
+_NOTE_NUMBER = re.compile(r"^(\d+)-")
+
+
+def next_note_number(video_dir: Path) -> int:
+    """One past the highest note number on disk, read from the file names."""
+    numbers = [int(m.group(1)) for p in video_dir.glob("*.md")
+               if (m := _NOTE_NUMBER.match(p.name))]
+    return max(numbers, default=0) + 1
+
+
+def number_at_write_time(video: Video, video_dir: Path) -> Video:
+    """Give a note the next free number, decided when it is written.
+
+    update_ai_engineer_channel.py numbers EVERY missing talk up front,
+    max + 1 .. max + n, before anything is fetched. Under a caption rate limit
+    most of those fetches are skipped and leave no note, so the one talk that
+    gets through kept a number far past the end: from 2026-12-08 to 12-14 the
+    laptop loop wrote 1751, 1824, 1896, 1968 … 2341, a gap of about 73 per
+    talk. main already carried 52 such gaps when this was found.
+
+    Only a number PAST the next free one moves. A full bulk run, where every
+    fetch succeeds in order, keeps the numbers it was given. Committed notes
+    never move: the ledger and the chapters cite them by number.
+    """
+    nxt = next_note_number(video_dir)
+    if video.playlist_index is not None and video.playlist_index > nxt:
+        return replace(video, playlist_index=nxt)
+    return video
 
 
 def write_note(video: Video, transcript_status: str, plain_path: Path | None) -> Path:
@@ -887,6 +1020,7 @@ def main() -> None:
     batch_name = args.batch_name or f"recent-{args.offset + 1:03d}-{args.offset + len(videos):03d}"
 
     notes: list[Path] = []
+    written: list[Video] = []
     skipped: list[tuple[str, str]] = []
     for video in videos:
         try:
@@ -901,10 +1035,15 @@ def main() -> None:
             skipped.append((video.id, str(exc)))
             print(f"[ingest] SKIP {video.id}: {exc}")
             continue
+        video = number_at_write_time(video, VIDEO_DIR)
         note_path = write_note(video, transcript_status, plain_path)
         notes.append(note_path)
+        written.append(video)
 
-    batch_file = write_batch_file(videos, notes, batch_name)
+    # Only the talks that got a note. Passing `videos` here zipped the first
+    # ATTEMPTED talk with the first WRITTEN note, so after any skip the batch
+    # file named the wrong talk for each note.
+    batch_file = write_batch_file(written, notes, batch_name)
     all_records = rebuild_corpus_artifacts(notes, batch_name)
 
     print(json.dumps({
