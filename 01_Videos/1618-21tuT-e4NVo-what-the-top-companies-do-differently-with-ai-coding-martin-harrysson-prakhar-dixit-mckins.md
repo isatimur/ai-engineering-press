@@ -15,17 +15,19 @@ themes:
   - "Evals & Reliability"
 ingested_at: 2026-11-17T21:43:34+00:00
 source_inventory: "/tmp/ai-engineer-videos.jsonl"
-summary: "Martin Harrysson & Prakhar Dixit shares a practical take on What the Top Companies Do Differently With AI Coding. Key angle: focuses on agent design and orchestration; frames the problem through enterprise constraints."
+summary: "McKinsey surveyed a few hundred large enterprises: a top 20-25% see 2x end-to-end gains from AI coding, not 10-20% faster typing. They redesigned the flow (one- to two-day loops, pods of two to four, standard artifacts), built a context layer, and moved review effort to curated golden examples as quality per PR falls."
 ---
 
 # What the Top Companies Do Differently With AI Coding - Martin Harrysson & Prakhar Dixit, McKinsey
 
 ## Summary
-Martin Harrysson & Prakhar Dixit shares a practical take on What the Top Companies Do Differently With AI Coding. Key angle: focuses on agent design and orchestration; frames the problem through enterprise constraints.
+Three McKinsey consultants report what separates the enterprises that get results from AI coding. A survey of a few hundred large clients found most still report modest gains, but a top 20-25% see 2x end-to-end improvement across the PDLC, not 10-20% faster coding. The talk names four levers. Operating model: two-week scrum gives way to one- to two-day loops where "agents are running the night shift" and humans validate, with standard artifacts (PRDs, specs) feeding each loop. Talent: smaller teams, "Pods of two to four", with roles collapsing into "definer" and "builder". Tech: the tools are largely solved; the edge is the semantic and context layer, plus a trust layer for governance. Change: pilots are easy, scaling to thousands of engineers needs preparation, including AI FinOps. Shilpa adds that quality is falling even per developer and per PR, so review skill needs equal weight, and that faster build and test moves the bottleneck upstream to requirements and downstream to release.
 
 ## Why it matters
-- Helps map the current AI engineering landscape into reusable patterns, tradeoffs, and case studies.
-- Useful as raw material for theme synthesis and future book chapters.
+- Survey evidence, not one team's anecdote: the gap between the top 20-25% and the rest is end-to-end flow redesign, not tool choice.
+- A concrete operating model to cite: one- to two-day loops, human review placed where confidence is low and removed as it grows, and pods of two to four.
+- Names the quality cost of speed and the fix: "You really want to curate golden examples" that define good, rather than let the agent learn from "the average of your code base".
+- Shows the bottleneck moving out of coding into requirements, release, and enterprise process, and skill curation as the new problem (a client found 1,700 downloadable skills for writing one PRD).
 
 ## Metadata
 - Video: https://www.youtube.com/watch?v=21tuT-e4NVo
