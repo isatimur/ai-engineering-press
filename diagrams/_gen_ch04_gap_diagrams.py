@@ -1,14 +1,8 @@
-"""Builds the gap inline figures for Chapter 4 — "Evals Are the Control System".
-Fills the 7 under-illustrated H2 sections; existing ch04-fig1/2/3 are reused
-at their new index positions. Geometry follows templates/inline-figure.excalidraw
-(760x460 canvas, 24px title, sig at y=88, caption y=398, citation y=422).
-Helper pattern + palette copied from _gen_gap_diagrams.py (STYLE.md §1/§2)."""
 import json, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 INLINE = os.path.join(ROOT, "inline")
 
-# palette (STYLE.md §1)
 BLUE_S, BLUE_F = "#1e3a5f", "#93c5fd"
 GREEN_S, GREEN_F, GREEN_T = "#047857", "#a7f3d0", "#065f46"
 RED_S, RED_F, RED_T = "#dc2626", "#fee2e2", "#991b1b"
@@ -67,8 +61,8 @@ def node(e, x, y, w, h, label, s, f, size=15, tcol=None):
 def header4(e, fignum, title):
     e.append(T(f"CHAPTER 4  ·  FIGURE {fignum}", 40, 30, 13, GREY))
     e.append(T(title, 40, 50, 24, TITLE))
-    e.append(ln(40, 88, 150, 88, "#3b82f6", sw=3))   # signature — blue (copilot)
-    e.append(ln(150, 88, 260, 88, "#047857", sw=3))  # signature — green (colleague)
+    e.append(ln(40, 88, 150, 88, "#3b82f6", sw=3))
+    e.append(ln(150, 88, 260, 88, "#047857", sw=3))
 
 def footer4(e, caption, citation=None):
     e.append(T(caption, 40, 398, 13, CAP))
@@ -82,31 +76,24 @@ def save(name, els):
     print("wrote inline/" + name)
 
 
-# ── fig4 (index 2) · H2 "A failure slice from the factory floor" — admin-override regression ──
 def ch04_fig4():
     e = []
     header4(e, 2, "The admin-override regression")
-    # the agent's change (purple = AI)
     node(e, 44, 208, 150, 94, "Rate-limit\nrule\n(agent added)", PURP_S, PURP_F, 14, PURP_T)
-    # split from rule to the two paths
     e.append(arr(196, 236, 246, 200, NEU_S))
     e.append(arr(196, 274, 246, 320, NEU_S))
-    # path A — normal writes: rule is correct
     node(e, 250, 178, 180, 44, "Normal API writes", BLUE_S, BLUE_F, 14)
     e.append(arr(432, 200, 484, 200, NEU_S))
     node(e, 488, 178, 218, 44, "✓ throttled correctly", GREEN_S, GREEN_F, 14, GREEN_T)
     e.append(T("the rule this path needed", 488, 224, 11, GREEN_S, "center", 218))
-    # why it slipped (amber = transient/hidden knowledge)
     e.append(box(250, 244, 456, 52, AMBER_S, AMBER_F, sw=1))
     e.append(T("WHY IT SLIPPED", 260, 250, 10, AMBER_S))
     e.append(T("the backfill exception lived only in an old review comment\n"
                "+ the one engineer who remembered that path was special", 260, 264, 11.5, AMBER_T))
-    # path B — admin backfill: same rule, wrong here
     node(e, 250, 320, 180, 44, "Admin backfill path", BLUE_S, BLUE_F, 14)
     e.append(arr(432, 342, 484, 342, NEU_S))
     node(e, 488, 320, 218, 44, "✗ same throttle,\nwrong rule", RED_S, RED_F, 13, RED_T)
     e.append(T("backfills stall in production — found 2 days later", 488, 366, 11, RED_S, "center", 218))
-    # all gates green (under the rule box, left column)
     e.append(box(44, 320, 190, 62, RED_S, "#fff5f5", sw=1))
     e.append(T("ALL GATES GREEN", 54, 326, 10, RED_T))
     e.append(T("type-checks ✓\nunit tests ✓\nPR “looks fine” ✓", 54, 340, 11.5, RED_T))
@@ -114,7 +101,6 @@ def ch04_fig4():
     save("ch04-fig4-admin-override-regression.excalidraw", e)
 
 
-# ── fig5 (index 4) · H4 "Real-world tasks beat synthetic cleverness" — revert & reproduce ──
 def ch04_fig5():
     e = []
     header4(e, 4, "Revert, then reproduce")
@@ -131,11 +117,9 @@ def ch04_fig5():
         node(e, xs[i], 186, 120, 74, lbl, s, f, sz, tc)
         if i < 4:
             e.append(arr(xs[i] + 120, 223, xs[i] + 134, 223, NEU_S))
-    # the standard
     e.append(box(44, 288, 662, 40, GREEN_S, "#f0fdf4", sw=1))
     e.append(T("THE STANDARD", 56, 295, 10, GREEN_S))
     e.append(T("tasks natural  ·  sourced from the real world  ·  reliably gradable", 56, 308, 13, GREEN_T))
-    # the two rejected temptations
     e.append(box(44, 338, 322, 44, RED_S, "#fff5f5", sw=1))
     e.append(T("✗ SYNTHETIC CLEVERNESS", 54, 344, 10, RED_T))
     e.append(T("easy to score, unlike real work", 54, 358, 11.5, RED_S))
@@ -147,7 +131,6 @@ def ch04_fig5():
     save("ch04-fig5-revert-and-reproduce.excalidraw", e)
 
 
-# ── fig6 (index 5) · H5 "Reliability got harder, not easier" — layers of evidence ──
 def ch04_fig6():
     e = []
     header4(e, 5, "Self-verification is one layer, not proof")
@@ -174,17 +157,14 @@ def ch04_fig6():
     save("ch04-fig6-layers-of-evidence.excalidraw", e)
 
 
-# ── fig7 (index 6) · H6 "Application-layer evals ..." — weight slices by consequence ──
 def ch04_fig7():
     e = []
     header4(e, 6, "Weight slices by consequence")
-    # naive — one averaged score
     e.append(box(44, 150, 300, 206, RED_S, "#fff5f5", sw=2))
     e.append(T("ONE AVERAGED SCORE", 44, 162, 13, RED_T, "center", 300))
     e.append(T("92%", 44, 194, 44, RED_T, "center", 300))
     e.append(T("every slice weighted the same", 44, 264, 12, RED_S, "center", 300))
     e.append(T("the rare, costly miss\nvanishes into the mean", 44, 294, 12, RED_S, "center", 300))
-    # engineered — weighted by consequence
     e.append(box(376, 150, 330, 206, GREEN_S, "#f0fdf4", sw=2))
     e.append(T("WEIGHTED BY CONSEQUENCE", 376, 162, 13, GREEN_T, "center", 330))
     rows = [
@@ -203,7 +183,6 @@ def ch04_fig7():
     save("ch04-fig7-weight-by-consequence.excalidraw", e)
 
 
-# ── fig8 (index 8) · H8 "Evals are how teams externalize judgment" ──
 def ch04_fig8():
     e = []
     header4(e, 8, "Evals externalize judgment")
@@ -224,18 +203,15 @@ def ch04_fig8():
     save("ch04-fig8-externalize-judgment.excalidraw", e)
 
 
-# ── fig9 (index 9) · H9 "The control system is organizational, not only technical" ──
 def ch04_fig9():
     e = []
     header4(e, 9, "From one hero to shared infrastructure")
-    # hero phase (before)
     e.append(box(44, 158, 262, 196, RED_S, "#fff5f5", sw=2))
     e.append(T("THE HERO PHASE", 44, 168, 13, RED_T, "center", 262))
     e.append(T("one careful engineer\none spreadsheet\none growing pile\nof examples", 60, 198, 13.5, RED_T))
     e.append(T("single point of failure —\n“knows where the\nbodies are buried”", 44, 280, 11.5, RED_S, "center", 262))
     e.append(T("a start, not an end", 44, 334, 12, RED_T, "center", 262))
     e.append(arr(310, 256, 352, 256, ORNG_S, sw=3))
-    # institutional (after) — shared object several groups feed
     chips = ["Eng", "Product", "Design", "Ops", "Domain"]
     for i, c in enumerate(chips):
         x = 358 + i * 70
@@ -251,7 +227,6 @@ def ch04_fig9():
     save("ch04-fig9-organizational-control.excalidraw", e)
 
 
-# ── fig10 (index 10) · H10 "Evals are what make delegation trustworthy" ──
 def ch04_fig10():
     e = []
     header4(e, 10, "The control system, assembled")
@@ -264,7 +239,6 @@ def ch04_fig10():
     node(e, 360, 222, 150, 110, "THE\nCONTROL\nSYSTEM", PURP_S, PURP_F, 16, PURP_T)
     e.append(arr(510, 277, 556, 277, GREEN_S, sw=3))
     node(e, 560, 246, 150, 64, "SAFE TO\nTRUST", GREEN_S, GREEN_F, 16, GREEN_T)
-    # the rejected default
     e.append(box(560, 150, 150, 44, RED_S, "#fff5f5", sw=1))
     e.append(T("ship on vibes", 560, 160, 13, RED_T, "center", 150))
     e.append(ln(578, 168, 692, 168, RED_S, sw=2))

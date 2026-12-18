@@ -1,8 +1,3 @@
-/* Postcard riddle figure (FigureFlip.tsx). A port of the approved prototype.
-   Colours come from the page's book theme (lib/bookTheme.ts) unless the card
-   sets its own; sizes inside the card are container-query units, so the card
-   scales as one piece. */
-
 .pc {
   --pc-accent: var(--color-accent, #c2410c);
   --pc-ink: var(--color-ink, #1f1d1b);
@@ -72,7 +67,6 @@
   transform: rotateY(180deg);
 }
 
-/* FRONT: the picture, a white print border, the riddle */
 .pc-front {
   padding: 14px;
 }
@@ -115,7 +109,6 @@
   content: '↻ ';
 }
 
-/* BACK: a postcard's reverse — message left, divider, stamp and address right */
 .pc-back {
   display: grid;
   grid-template-columns: 1fr 1px 34%;
@@ -342,8 +335,6 @@
   font-style: italic;
 }
 
-/* Narrow screens: a taller card; the back stacks into one column with the
-   stamp on top, and the quote and address lines go. */
 @media (max-width: 700px) {
   .pc-label {
     font-size: 11px;
@@ -449,8 +440,6 @@
   }
 }
 
-/* Reduced motion: the faces crossfade instead of turning. The class comes
-   from usePrefersReducedMotion; the media query covers the first paint. */
 .pc--reduced .pc-card {
   transition: none;
   transform: none !important;

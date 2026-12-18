@@ -3,13 +3,11 @@ from audiobook_gen.cost import build_plan
 
 
 def test_counts_chars_and_chunks():
-    # "word " is 5 chars; 800 words = 4000 chars (splits into 2 chunks),
-    # 200 words = 1000 chars (fits in 1 chunk).
     chapters = [Chapter("Chapter 1 — A", "word " * 800), Chapter("Chapter 2 — B", "word " * 200)]
     plan = build_plan(chapters, max_chars=3500)
     assert plan.chapters == 2
     assert plan.chars == 5000
-    assert plan.chunks == 3  # 4000 chars -> 2 chunks, 1000 chars -> 1 chunk
+    assert plan.chunks == 3
 
 
 def test_cost_estimate_uses_rate():

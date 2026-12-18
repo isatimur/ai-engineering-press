@@ -19,7 +19,6 @@ export const ShareModal = ({ isOpen, onClose }: Props) => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // ignore — share targets still work
     }
   };
 

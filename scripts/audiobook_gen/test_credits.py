@@ -5,7 +5,7 @@ def test_opening_includes_title_author_and_ai_disclosure():
     t = opening_text("From Copilot to Colleague", "Timur Isachenko")
     assert "From Copilot to Colleague" in t
     assert "Timur Isachenko" in t
-    assert "AI" in t  # AI-narration disclosure
+    assert "AI" in t
 
 
 def test_closing_thanks_listener():

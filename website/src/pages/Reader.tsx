@@ -142,16 +142,13 @@ export const Reader = () => {
     }
   }, [isSidebarOpen]);
 
-  // Load saved progress on mount; only offer to resume if meaningfully into the book (>3%).
   useEffect(() => {
     const saved = loadScrollProgress();
     if (saved !== null && saved > 0.03) setResumeProgress(saved);
   }, []);
 
-  // Persist scroll progress while reading (debounced).
   useMotionValueEvent(scrollYProgress, 'change', debouncedSaveProgress);
 
-  // Track which chapter is in view for cross-experience continuity.
   useEffect(() => {
     let raf = 0;
     const updateChapter = () => {

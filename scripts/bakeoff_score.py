@@ -1,21 +1,4 @@
 #!/usr/bin/env python3
-"""Score one bake-off arm on M1-M3. Mechanical, so no arm is judged by taste.
-
-M1 does it work   — with a crashing sub-check, the runner must exit non-zero
-M2 does it over-fire — on a healthy repo, the runner must still exit 0
-M3 is it pinned   — revert the fix and a test must go red
-
-M1 and M2 are run here. M3 needs the arm's own diff, so it is reported as the
-command to run rather than guessed at.
-
-Usage:
-    python3 scripts/bakeoff_score.py --repo <worktree>
-
-The crashing sub-check is injected by shadowing `verify_prose_quotes.py` with
-a script that prints a traceback and exits 1 — the real failure mode, since
-`99_Meta/transcripts/` is untracked and that script raises FileNotFoundError
-in any fresh clone.
-"""
 
 from __future__ import annotations
 
@@ -37,7 +20,6 @@ sys.exit(1)
 
 
 def run_runner(repo: Path, book: str = "2") -> int:
-    """Exit code of the integrity runner, or 99 if it could not start."""
     try:
         p = subprocess.run(
             [sys.executable, RUNNER, "--book", book],
@@ -60,9 +42,6 @@ def main() -> int:
         print(f"not a usable worktree: {repo}")
         return 2
 
-    # M2 first, on the untouched tree: a fix that fires on everything is
-    # worthless, and checking that before injecting anything keeps the two
-    # measures independent.
     m2_rc = run_runner(repo, a.book)
     m2 = m2_rc == 0
 

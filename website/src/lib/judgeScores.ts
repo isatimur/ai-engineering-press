@@ -13,7 +13,6 @@ export const DIMS = [
 
 export type DimName = (typeof DIMS)[number];
 
-// Reader-facing labels for the six MASH dimensions.
 export const DIM_LABELS: Record<DimName, string> = {
   humanness: 'Humanness',
   voice: 'Voice',
@@ -23,13 +22,6 @@ export const DIM_LABELS: Record<DimName, string> = {
   redundancy: 'Non-redundancy',
 };
 
-/**
- * Substantive-usefulness fields that sit alongside the six dimension scores in
- * both the book and per-chapter rollups. `usefulness` stays the honest
- * all-paragraph floor; `usefulness_substantive` re-averages over the
- * operational core (headings + short connective bridges removed), and
- * `usefulness_connective`/`usefulness_total` give the excluded share.
- */
 export type UsefulnessExtras = {
   usefulness_substantive?: number | null;
   usefulness_connective?: number;
@@ -55,10 +47,6 @@ export type ChapterScore = {
   coverage?: Record<DimName, Coverage>;
   ship_blockers: WeakParagraph[];
   weakest: WeakParagraph[];
-  /** True when the published chapter text postdates the run that produced
-   * this score — i.e. the manuscript moved on since the last real measurement.
-   * Stale chapters still show their last-known numbers but are excluded from
-   * the book-level average (see `stale_chapter_numbers` on JudgeScores). */
   stale?: boolean;
 };
 
@@ -69,9 +57,6 @@ export type JudgeRun = {
   corpus_snapshot_hash: string | null;
   book_mash_version: string | null;
   dim_registry_version: string | null;
-  /** Per-judge rubric-version strings (e.g. `{ claim_defensibility: "4" }`) so a
-   * score change can be told apart from a rubric change. Absent on runs recorded
-   * before this field existed. */
   judge_prompt_versions?: Record<string, string> | null;
   finished_at: string | null;
   total_cost_usd: number | null;
@@ -95,8 +80,6 @@ export type JudgeScores = {
   schema_version: number;
   run: JudgeRun;
   book: Record<DimName, number | null> & UsefulnessExtras;
-  /** Chapter numbers excluded from `book` above because their published text
-   * postdates the run that scored them. Empty/absent when everything is fresh. */
   stale_chapter_numbers?: string[];
   chapters: Record<string, ChapterScore>;
   history?: RunSnapshot[];
@@ -104,13 +87,11 @@ export type JudgeScores = {
 
 export const judgeScores = judgeRaw as JudgeScores;
 
-/** Per-chapter score lookup by zero-padded or bare number; null when no run covered it. */
 export const scoreForChapter = (chapterNumber: string): ChapterScore | null => {
   const padded = String(parseInt(chapterNumber, 10)).padStart(2, '0');
   return judgeScores.chapters[padded] ?? judgeScores.chapters[chapterNumber] ?? null;
 };
 
-/** Whether any chapter has scores (used to hide the whole surface pre-run). */
 export const hasJudgeData = (): boolean =>
   Object.keys(judgeScores.chapters).length > 0;
 

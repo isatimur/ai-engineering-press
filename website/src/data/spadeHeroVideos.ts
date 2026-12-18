@@ -1,7 +1,3 @@
-/**
- * Background video sources for the Spade hero.
- * Generated via OpenArt MCP on 2026-07-14.
- */
 export type SpadeVideoSlot = {
   id: string;
   label: string;

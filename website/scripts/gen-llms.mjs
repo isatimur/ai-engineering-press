@@ -1,10 +1,3 @@
-// website/scripts/gen-llms.mjs
-// Generates machine-readable views of the book for LLMs and agents:
-//   public/llms.txt        — the llmstxt.org map (overview + curated links)
-//   public/llms-full.txt   — the entire book concatenated as clean markdown
-//   public/read/<n>-<slug>.md — each chapter as standalone markdown
-// Mirrors the "never fail the build" contract of gen-sitemap.mjs: any parse
-// failure falls back to a sensible default so the files are always written.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -12,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const websiteRoot = resolve(__dirname, '..');
-// These files describe book 1, so they name book 1's own domain.
 const ORIGIN = 'https://fromcopilottocolleague.com';
 const REPO = 'https://github.com/isatimur/ai-engineering-book-lab';
 const AUTHOR = 'Timur Isachenko';
@@ -20,11 +12,6 @@ const TITLE = 'From Copilot to Colleague';
 const SUBTITLE = 'How AI Engineering Turns Models into Dependable Systems';
 const log = (...a) => console.log('[gen-llms]', ...a);
 
-// Parse {number, slug, title, promise} from bookChapters.ts. Do NOT require the
-// fields to be adjacent: an SEO change once inserted `seoTitle` between `title`
-// and `promise`, which silently dropped 6 of 10 chapters from llms.txt (the
-// generator is deliberately fail-soft, so nothing complained). Each field is
-// matched independently within a chapter block, and the count is asserted below.
 const chaptersSrc = readFileSync(resolve(websiteRoot, 'src/data/bookChapters.ts'), 'utf8');
 const chapters = chaptersSrc
   .split(/(?=\s*number: ')/)
@@ -38,9 +25,6 @@ const chapters = chaptersSrc
   })
   .filter(Boolean);
 
-// Fail loudly on a PARTIAL parse, not just an empty one: the real incident was
-// 6 of 10 chapters silently disappearing. Every `number:` key in the source must
-// yield a fully-parsed chapter.
 const declaredChapters = (chaptersSrc.match(/\n\s*number: '/g) || []).length;
 if (chapters.length !== declaredChapters) {
   throw new Error(
@@ -50,7 +34,6 @@ if (chapters.length !== declaredChapters) {
 }
 if (chapters.length === 0) throw new Error('gen-llms: parsed 0 chapters from bookChapters.ts');
 
-// Live corpus counts for the summary (fall back to omitting if unavailable).
 let counts = '';
 try {
   const s = JSON.parse(readFileSync(resolve(websiteRoot, 'src/data/stats.json'), 'utf8'));
@@ -63,7 +46,6 @@ const chapterUrl = (c) => `${ORIGIN}/read/${c.number}-${c.slug}`;
 const chapterMdUrl = (c) => `${ORIGIN}/read/${c.number}-${c.slug}.md`;
 const body = (c) => readFileSync(resolve(websiteRoot, `src/content/chapter-${c.number}.md`), 'utf8').trim();
 
-// --- llms.txt : the curated map -------------------------------------------
 const llms = `# ${TITLE}
 
 > ${SUBTITLE}. An online book synthesized from a corpus of AI Engineer conference talks, where no claim ships without a source anchor — a precise pointer to the moment in a video where it came from.
@@ -88,14 +70,12 @@ ${chapters
 `;
 writeFileSync(resolve(websiteRoot, 'public/llms.txt'), llms);
 
-// --- per-chapter markdown --------------------------------------------------
 mkdirSync(resolve(websiteRoot, 'public/read'), { recursive: true });
 for (const c of chapters) {
   const md = `${body(c)}\n\n---\n\n_From "${TITLE}: ${SUBTITLE}" by ${AUTHOR} · ${chapterUrl(c)}_\n`;
   writeFileSync(resolve(websiteRoot, `public/read/${c.number}-${c.slug}.md`), md);
 }
 
-// --- llms-full.txt : the whole book ---------------------------------------
 const full = `# ${TITLE}
 > ${SUBTITLE}
 

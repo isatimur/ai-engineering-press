@@ -12,52 +12,12 @@ import chapter10 from '../content-3/chapter-10.md?raw';
 import chapter11 from '../content-3/chapter-11.md?raw';
 import chapter12 from '../content-3/chapter-12.md?raw';
 
-// Third book — a sibling data file to bookChapters.ts and bookChaptersTwo.ts,
-// not a merge into either. Reuses book 1's `BookChapter` shape so the generic
-// reading components work unmodified, but keeps its own array so book 1's
-// `chapters.length` assumptions elsewhere (gen-llms.mjs's sanity check,
-// readingStats.ts, etc.) are untouched.
-//
-// All twelve chapters are drafted and imported above. To add or replace one,
-// write it in public/drafting-3/, run `node scripts/sync-third-book.mjs` to
-// generate src/content-3/, then add the import and the entry. Never import a
-// file that does not exist yet; the build fails. The shape:
-//
-//   import chapter01 from '../content-3/chapter-01.md?raw';
-//   ...
-//   {
-//     number: '01',
-//     slug: 'the-chapter-slug',
-//     title: 'Chapter title',
-//     promise: 'One sentence on what the reader gains.',
-//     status: 'Drafting',
-//     content: chapter01,
-//     wordCount: countWords(chapter01),
-//   },
-//
-// Keep the literal field order `number`, then `slug`, each with single quotes.
-// scripts/gen-sitemap.mjs parses book 2's file with
-// /number: '(\d+)',\s*slug: '([^']+)'/g, and the same regex will read this one.
-
 const countWords = (content: string) => content.trim().split(/\s+/).filter(Boolean).length;
 
-// Interim, unconfirmed public title — matches ThirdBookReader's own <h1> so
-// both pages agree, but the author has not finalized a title for book 3 yet.
-// Taken from the working title in
-// docs/superpowers/specs/2026-11-15-third-book-design.md, which is a real
-// placeholder rather than a slot-filler: "Book Three (Foundations)" named the
-// build track, not the book, and it was rendering on the public /books page.
 export const BOOK_THREE_TITLE = 'The Shape of the Work';
 
-// The cover's subtitle line, drawn from the spec's framing: when generating
-// code stops being the constraint, the constraint moves to everything around
-// it. scripts/compose-cover.sh prints this string, so the words on the cover
-// have a source that a check can read. Same reasoning as BOOK_TWO_SUBTITLE.
 export const BOOK_THREE_SUBTITLE = 'When Writing the Code Stops Being the Constraint';
 
-// Same caveat as the title: the cover carries it, so a retitle means a new
-// cover. Sizes mirror book 1's set — `.png` 1024x1536 for OG and print,
-// `.webp` the same, `-600w.webp` for the page itself.
 export const BOOK_THREE_COVER = '/covers/the-shape-of-the-work.png';
 export const BOOK_THREE_COVER_600 = '/covers/the-shape-of-the-work-600w.webp';
 
@@ -184,16 +144,12 @@ export const chaptersThree: BookChapter[] = [
   },
 ];
 
-/** Total word count across all book-3 chapters — mirrors `totalWordCount` in `../lib/readingStats`. */
 export const chaptersThreeWordCount = chaptersThree.reduce((sum, c) => sum + c.wordCount, 0);
 
-/** Canonical per-chapter URL, e.g. `/third-book/some-slug`. */
 export const chapterThreePath = (c: BookChapter): string => `/third-book/${c.slug}`;
 
-/** The `:slug` route param for a book-3 chapter. */
 export const chapterThreeParam = (c: BookChapter): string => c.slug;
 
-/** Resolve a book-3 chapter from a `:slug` route param. */
 export const chapterThreeByParam = (param: string): BookChapter | undefined =>
   chaptersThree.find((c) => c.slug === param);
 

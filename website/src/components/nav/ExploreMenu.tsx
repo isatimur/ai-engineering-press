@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 export type ExploreItem = {
   href: string;
   label: string;
-  /** Use <a> for external or non-SPA paths (e.g. /experience). */
   external?: boolean;
   description?: string;
 };
@@ -28,7 +27,6 @@ export const EXPLORE_ITEMS: ExploreItem[] = [
 ];
 
 type Props = {
-  /** dark catalogue chrome vs reader paper chrome */
   variant?: 'light' | 'dark';
   className?: string;
 };
@@ -123,7 +121,6 @@ export const ExploreMenu = ({ variant = 'light', className = '' }: Props) => {
   );
 };
 
-/** Compact hamburger for mobile — same destinations as ExploreMenu. */
 export const MobileNavMenu = ({ variant = 'light', className = '' }: Props) => {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);

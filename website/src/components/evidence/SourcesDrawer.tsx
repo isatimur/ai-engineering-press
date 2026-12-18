@@ -12,7 +12,6 @@ type Props = {
   chapterNumber: string;
   isOpen: boolean;
   onClose: () => void;
-  /** Books 2 and 3 pass their own graph. Omitted for book 1. */
   book?: GraphBook;
 };
 

@@ -12,8 +12,7 @@ describe('diff', () => {
     const blocks = diffMarkdown(oldMd, newMd);
     const ops = blocks.map((b) => b.op);
     expect(ops).toContain('equal');
-    expect(ops).toContain('changed'); // the removed+added pair coalesces
-    // first block is the unchanged intro
+    expect(ops).toContain('changed');
     expect(blocks[0]).toMatchObject({ op: 'equal', text: 'Intro stays.' });
   });
 

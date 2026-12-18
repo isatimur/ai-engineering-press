@@ -1,30 +1,4 @@
 #!/usr/bin/env python3
-"""Is each quoted span credited to the person who actually said it?
-
-verify_prose_quotes.py answers "are these words in the corpus". That leaves the
-other half of the promise untested: a span can be verbatim in some transcript and
-still be credited to the wrong speaker. Book 1's quotations were checked by hand
-on 2026-09-02 (77 matched, 0 misattributed); nothing checked book 2, and nothing
-made the check repeatable. This does both.
-
-Method: for every quoted span, find which transcripts contain it, then read the
-speaker straight off those video filenames - `NNN-<videoid>-<title-speaker-org>`
-already encodes the name. No name parsing is needed, because the question is only
-whether the name the prose credits appears in the matching video's slug. If the
-prose says "X says" and X is absent from every transcript the words were found in,
-that is a misattribution candidate.
-
-LIMITS - candidates, not verdicts:
-  * A speaker quoting a THIRD party is correct prose and will flag here. The book
-    does this deliberately (Rogut relaying Jeff Dean, Zakariasson citing Dan
-    Shapiro), so read the context before acting.
-  * Common surnames may coincide with an unrelated slug word.
-  * Only spans matched in some transcript are checked. Unmatched spans are
-    verify_prose_quotes.py's job.
-
-    python3 99_Meta/scripts/anchor/check_quote_speakers.py
-    python3 99_Meta/scripts/anchor/check_quote_speakers.py --glob 'public/drafting-2/*.md'
-"""
 from __future__ import annotations
 
 import argparse
@@ -39,16 +13,12 @@ REPO = Path(__file__).resolve().parents[3]
 PLAIN = REPO / "99_Meta" / "transcripts" / "plain"
 VIDEOS = REPO / "01_Videos"
 
-# "Name says", "Name's phrase", "says Name", "(Name, Org)" - the shapes the book uses.
 LEAD = re.compile(
     r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z'’]+){0,2})(?:'s|’s)?\s+"
     r"(?:says?|said|puts?|put|insists?|argues?|notes?|noted|calls?|describes?|"
     r"reports?|observes?|warns?|frames?|adds?|tells?|explains?|states?)\b"
 )
 TRAILING = re.compile(r"\bsays\s+([A-Z][a-z]+(?:\s+[A-Z][a-z'’]+){0,2})")
-# "Matt Carey's phrase ... lands", "Hetzel's framing puts it" - a possessive plus a
-# noun before the verb. Without this the span is skipped entirely rather than
-# checked, because a span with no credited name is never examined at all.
 POSSESSIVE = re.compile(
     r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z'’]+){0,2})(?:'s|’s)\s+"
     r"(?:\w+\s+){1,2}"
@@ -58,29 +28,18 @@ POSSESSIVE = re.compile(
 
 PAREN = re.compile(r"\(([A-Z][a-z]+(?:\s+[A-Z][a-z'’]+){0,2})\s*(?:,|\))")
 
-# Words that look like surnames but are org/role nouns in these slugs.
-# Any capitalised multi-word name-shaped token run, used to widen the window.
 ALL_NAMES = re.compile(r"\b([A-Z][a-z]+\s+[A-Z][a-z'\u2019]+)\b")
 
 IGNORE = {"The", "This", "That", "And", "But", "For", "One", "His", "Her", "Their",
           "Every", "Most", "Both", "When", "While", "What", "How", "Why", "Here"}
 
 def credited_names(lead: str, tail: str) -> list[str]:
-    """Names the prose credits near a quote, nearest last."""
     names = (LEAD.findall(lead) + POSSESSIVE.findall(lead)
              + TRAILING.findall(tail) + PAREN.findall(tail))
     return [n for n in names if n.split()[0] not in IGNORE]
 
 
 def attribution_holds(lead: str, tail: str, matched_slugs: list[str]) -> bool:
-    """True if any name near the quote belongs to a talk the words were found in.
-
-    A sentence often credits TWO speakers, one quote each: "Chowdhery describes X,
-    and Leonard Tang at Haize Labs has Y". Picking the nearest attribution verb
-    credits the wrong one, because "Tang at Haize Labs has" matches no verb
-    pattern. So this passes when ANY name in the window matches, which keeps the
-    check a candidate generator rather than a false-positive mill.
-    """
     window = credited_names(lead, tail) + [
         n for n in ALL_NAMES.findall(lead) if n.split()[0] not in IGNORE
     ]
@@ -91,14 +50,6 @@ _SUMMARY_OPEN = re.compile(r"^## Summary\s*\n+(.{0,160})", re.MULTILINE)
 
 
 def presenter_text(note: str) -> str:
-    """The opening of a note's Summary paragraph, which names the presenter.
-
-    Some slugs carry no speaker ("mission-critical-evals-at-scale-learnings-
-    from-100k-medical-decisions"), and ASR mangles names in the transcript
-    ("Christopher ljy" for Lovejoy). The Summary opens with the presenter, so
-    its first 160 characters fill that gap. Only the opening is read: further
-    on, the Summary names the third parties a speaker cites.
-    """
     m = _SUMMARY_OPEN.search(note)
     return m.group(1) if m else ""
 
@@ -127,7 +78,6 @@ def main() -> int:
         text = f.read_text()
         for m in re.finditer(r'[“"]([^”"\n]{20,300})[”"]', text):
             q = m.group(1)
-            # Elided quotes: every fragment must land in the SAME transcript.
             frags = [norm(x).split() for x in re.split(r"\s*(?:\.\.\.|…)\s*", q)]
             frags = [t for t in frags if len(t) >= a.min_words]
             if not frags:
@@ -135,7 +85,7 @@ def main() -> int:
             where = [vid for vid, body in corpus.items()
                      if all(subseq_match(t, body) for t in frags)]
             if not where:
-                continue  # unmatched spans belong to verify_prose_quotes
+                continue
             checked += 1
 
             lead = text[max(0, m.start() - 260):m.start()]
@@ -153,10 +103,6 @@ def main() -> int:
             print(f"    quote: {q[:110]!r}\n")
 
     print(f"{checked} attributed+matched span(s) checked · {flagged} misattribution candidate(s)")
-    # Both books sit at zero candidates, so --strict can be blocking in CI without
-    # a baseline. A candidate here is a quote credited to someone whose words are
-    # in a different speaker's transcript — the defect class that put a framing
-    # Samuel Colvin never gave into a shipped chapter (2026-09-14).
     return 1 if (flagged and a.strict) else 0
 
 

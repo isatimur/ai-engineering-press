@@ -2,11 +2,6 @@ import { describe, it, expect } from 'vitest';
 import middleware from '../../middleware';
 import { PRESS_PATH_PREFIXES } from '../data/book';
 
-/**
- * The middleware decides which of the two sites a request belongs to. Preview
- * deployments run on vercel.app hosts, where it passes everything through, so
- * these tests are the only place the real-domain routing runs before it ships.
- */
 
 const hit = (url: string) => middleware(new Request(url, { headers: { host: new URL(url).host } }));
 
@@ -65,8 +60,6 @@ describe('other hosts', () => {
   });
 });
 
-// middleware.ts keeps its own copy of the press paths (it runs at the edge,
-// outside the app bundle). This catches the two lists drifting apart.
 describe('press path list', () => {
   it('matches src/data/book.ts', () => {
     for (const p of PRESS_PATH_PREFIXES) {

@@ -1,23 +1,4 @@
 #!/usr/bin/env python3
-"""Negative controls for diagrams/covers/_grow_specimen.py.
-
-The covers are grown from `01_Videos/`, so they are the same kind of artifact
-as the corpus diagrams: correct the day they are made and quietly wrong
-afterwards. The gate exists for the same reason, and these controls are
-mostly about its ability to FAIL:
-
-  * a plate grown from a corpus that has since moved a long way fails;
-  * a plate a few talks behind does not, because the ingest runs most nights
-    and a gate that fires every night is a gate everyone learns to ignore;
-  * a theme with no colour assigned fails rather than rendering as grey;
-  * a plate grown as one organism and relabelled as another fails;
-  * a missing plate fails.
-
-They also pin the two facts about the drawing that are easy to break by
-accident: every talk gets exactly one mark, and the marks carry no text.
-
-Run: python3 scripts/test_grow_specimen.py
-"""
 from __future__ import annotations
 
 import json
@@ -58,14 +39,10 @@ class CorpusReading(unittest.TestCase):
         self.assertEqual(untagged, [], f"{len(untagged)} notes carry no theme tag")
 
     def test_every_live_theme_has_an_ink(self):
-        # An unmapped theme does not crash; it silently renders as grey, so
-        # it has to be caught here and in the gate rather than on the cover.
         mix = gs.theme_mix(gs.read_corpus())
         self.assertEqual([t for t in mix if t not in gs.THEME_INK], [])
 
     def test_primary_theme_mix_is_not_the_all_tags_tally(self):
-        # These two numbers are different on purpose and have been confused
-        # before. Coding Agents is ~906 as a primary theme and ~945 as a tag.
         mix = gs.theme_mix(gs.read_corpus())
         stats = (REPO / "99_Meta" / "Corpus Stats.md").read_text(encoding="utf-8")
         tagged = int(
@@ -87,9 +64,6 @@ class Drawing(unittest.TestCase):
                 self.assertGreaterEqual(drawn, len(FIXTURE), name)
 
     def test_no_form_emits_text(self):
-        # The plates are deliberately wordless: scripts/compose-cover.sh sets
-        # the type from the data files. A <text> element here would put an
-        # unproofread, unsourced string on a printed cover.
         for name, form in gs.FORMS.items():
             with self.subTest(form=name):
                 markup = gs.svg(form(FIXTURE))
@@ -97,16 +71,11 @@ class Drawing(unittest.TestCase):
                 self.assertNotIn("<tspan", markup)
 
     def test_the_paper_gradient_survives_into_the_markup(self):
-        # ImageMagick's own SVG renderer drops this gradient and paints the
-        # paper black. The raster step uses rsvg-convert for that reason;
-        # this pins the gradient the renderer is chosen to support.
         markup = gs.svg(gs.FORMS["rosette"](FIXTURE))
         self.assertIn('<radialGradient id="paper"', markup)
         self.assertIn('fill="url(#paper)"', markup)
 
     def test_the_plate_declares_the_full_canvas(self):
-        # This is what the old test_marks_land_inside_the_plate actually
-        # asserted. It is worth keeping; it is just not a containment check.
         for name, form in gs.FORMS.items():
             with self.subTest(form=name):
                 markup = gs.svg(form(FIXTURE))
@@ -114,15 +83,6 @@ class Drawing(unittest.TestCase):
                 self.assertIn(f'height="{gs.H}"', markup)
 
     def test_marks_land_inside_the_plate(self):
-        # The test that used to carry this name checked the <svg> element's
-        # declared width and height — the size of the paper, not where any
-        # ink fell. It could not fail for an off-canvas mark, and it did not:
-        # at 1,552 talks book 3's fan reached x = -82 on a 1,696-wide plate
-        # and the gold grains were sliced off at the trim. Only looking at
-        # the render caught it.
-        #
-        # Six fixture marks can never overflow, so this has to run against a
-        # corpus big enough to push a form outward.
         crowd = FIXTURE * 300
         for name, form in gs.FORMS.items():
             with self.subTest(form=name):
@@ -144,7 +104,6 @@ class Drawing(unittest.TestCase):
                 )
 
     def test_a_drawing_that_would_spill_is_pulled_in(self):
-        # Drive the guard itself: a mark far off the right edge must come back.
         spilling = [
             '<ellipse cx="100.0" cy="2000.0" rx="10.0" ry="10.0"/>',
             f'<ellipse cx="{gs.W + 900.0}" cy="2000.0" rx="10.0" ry="10.0"/>',
@@ -154,21 +113,14 @@ class Drawing(unittest.TestCase):
         self.assertLessEqual(x1, gs.W)
 
     def test_a_drawing_already_inside_is_left_alone(self):
-        # Scaling only ever shrinks. A form composed against the type above it
-        # must not be quietly restaged because it happens to sit small.
         snug = ['<ellipse cx="800.0" cy="2000.0" rx="10.0" ry="10.0"/>']
         self.assertIs(gs.fit_to_plate(snug), snug)
 
     def test_bounds_refuse_to_measure_nothing(self):
-        # A containment check that silently measures an empty set passes on
-        # every plate forever. If the markup changes shape, fail loudly.
         with self.assertRaises(SystemExit):
             gs.drawn_bounds(['<circle data-not-a-mark="1"/>'])
 
     def test_the_heaviest_channel_sits_near_the_middle_of_the_fan(self):
-        # The fan tapers from a heavy centre to light edges. Inverted, it put
-        # 959 Coding Agents talks in the outermost slot, which is both
-        # lopsided and what drove the plate off its own paper.
         counts = gs.theme_mix(gs.read_corpus())
         order = [counts[t] for t in gs.fan_order(sorted(counts, key=lambda t: -counts[t]))]
         peak = order.index(max(order))
@@ -183,11 +135,8 @@ class Drawing(unittest.TestCase):
 
 
 class Gate(unittest.TestCase):
-    """What counts as the plates being stale, and what is only lag."""
 
     def test_a_few_new_talks_are_lag_not_staleness(self):
-        # The ingest added one talk the night this was written. A gate that
-        # failed on that would be switched off within a week.
         now = len(FIXTURE) * 200
         drawn = now - 3
         self.assertLessEqual(abs(now - drawn) / now, gs.TOLERANCE)

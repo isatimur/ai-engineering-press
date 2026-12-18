@@ -6,7 +6,6 @@ type Props = {
   className?: string;
 };
 
-/** Mobile-only landing choice — fly through in 3D or stay in text. */
 export const MobileChapterChoice = ({ chapterNumber, onReadText, className = '' }: Props) => (
   <div className={`md:hidden ${className}`}>
     <div className="grid grid-cols-2 gap-3">

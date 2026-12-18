@@ -13,8 +13,6 @@ FFMPEG = os.environ.get("RUN_FFMPEG_TESTS") == "1"
 
 
 def test_concat_filter_resamples_every_input():
-    # Each input must be aresampled to the common rate before concat, otherwise
-    # mixed-rate inputs (24 kHz TTS + 44.1 kHz silence) corrupt the stream.
     graph = concat_filter(3)
     assert graph.count(f"aresample={SR}") == 3
     assert "concat=n=3:v=0:a=1[out]" in graph
@@ -59,9 +57,6 @@ def _probe(path: Path, entry: str) -> str:
 
 @pytest.mark.skipif(not FFMPEG, reason="set RUN_FFMPEG_TESTS=1")
 def test_concat_handles_mismatched_sample_rates(tmp_path):
-    # Regression: 24 kHz TTS chunks + 44.1 kHz silence must concat without the
-    # speed/pitch corruption the concat demuxer produced. Build a 24 kHz clip
-    # and a 44.1 kHz clip, concat, and assert correct rate AND total duration.
     ensure_ffmpeg()
     lo = tmp_path / "lo24k.wav"
     subprocess.run(
@@ -69,10 +64,9 @@ def test_concat_handles_mismatched_sample_rates(tmp_path):
          "-t", "1.0", "-ar", "24000", "-ac", "1", str(lo)],
         capture_output=True, text=True, check=True,
     )
-    hi = make_silence(tmp_path / "hi44k.wav", 1.0)  # 44.1 kHz
+    hi = make_silence(tmp_path / "hi44k.wav", 1.0)
 
     out = concat_wavs([hi, lo], tmp_path / "out.wav", tmp_path)
 
     assert _probe(out, "stream=sample_rate") == SR
-    # ~2.0s total; mismatched-rate corruption would skew this badly.
     assert abs(float(_probe(out, "format=duration")) - 2.0) < 0.1

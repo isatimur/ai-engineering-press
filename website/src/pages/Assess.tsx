@@ -93,7 +93,6 @@ const DimensionStep = ({
 
   return (
     <section className="mx-auto max-w-3xl px-6 py-12 lg:px-12">
-      {/* Progress */}
       <div className="no-print mb-8 flex items-center gap-2">
         {DIMENSIONS.map((_, i) => (
           <div

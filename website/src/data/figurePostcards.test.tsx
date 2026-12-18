@@ -7,9 +7,6 @@ import { bookTwo, bookThree } from './draftBooks';
 import { contrastRatio } from '../lib/bookTheme';
 import { FigureFlip } from '../components/chapter/FigureFlip';
 
-// A postcard's back is a claim in miniature, so nothing on it may be invented.
-// Quotes must appear verbatim in the chapter or the book's Claims Ledger; each
-// number's `basis` must appear verbatim in the chapter.
 const website = resolve(__dirname, '../..');
 const repo = resolve(website, '..');
 
@@ -19,7 +16,6 @@ const SOURCES: Record<PostcardBook, { content: string; claims: string }> = {
   book3: { content: 'src/content-3', claims: 'claims-3/Claims Ledger.md' },
 };
 
-/** Same words, ignoring case, curly-vs-straight quotes and spacing. */
 const norm = (s: string) =>
   s
     .toLowerCase()
@@ -85,7 +81,6 @@ describe('figure postcards', () => {
       bookThree.theme,
     ];
     for (const t of themes) {
-      // The card is near-white; the paper is the darker bound.
       expect(contrastRatio(t.accent!, t.paper!)).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(t.ink!, t.paper!)).toBeGreaterThanOrEqual(4.5);
     }

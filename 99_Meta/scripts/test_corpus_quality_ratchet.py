@@ -1,22 +1,4 @@
 #!/usr/bin/env python3
-"""Negative controls for the enrichment ratchet in corpus_health.py.
-
-243 of 1,469 notes carry real analysis; the rest are the ingest's template.
-What the ratio should be is a scope decision (issue #114) and is deliberately
-not gated here. What IS gated is the one thing that never happens by itself:
-an enriched note quietly becoming un-enriched again.
-
-So these controls are mostly about the gate's ability to FAIL:
-
-  * losing analysis fails, at any corpus size;
-  * gaining it passes, and says to raise the floor;
-  * adding stub notes does NOT fail, because the ingest does that most
-    nights and a gate that fires every night is one everyone silences;
-  * the stub detector reads the body boilerplate, not only the summary
-    phrasing — the phrasing alone missed 40 notes.
-
-Run: python3 99_Meta/scripts/test_corpus_quality_ratchet.py
-"""
 from __future__ import annotations
 
 import json
@@ -69,9 +51,6 @@ class StubDetection(unittest.TestCase):
         self.assertFalse(ch.is_stub(ENRICHED_NOTE))
 
     def test_template_body_is_a_stub_even_when_the_summary_reads_well(self):
-        # This is the case the summary phrasebook missed on 40 real notes:
-        # a second template the markers do not name, with the generator's
-        # "Why it matters" bullets still underneath it.
         self.assertTrue(ch.is_stub(STUB_BY_BODY))
 
     def test_template_summary_is_a_stub_even_when_the_body_was_edited(self):
@@ -83,7 +62,6 @@ class StubDetection(unittest.TestCase):
         enriched = len(notes) - stubs
         recorded = json.loads(FLOOR_FILE.read_text())
         self.assertGreaterEqual(enriched, recorded["enriched_floor"])
-        # The corpus grows, so only the stub count may move upward.
         self.assertGreaterEqual(stubs, recorded["stub_at_record"])
 
 
@@ -103,9 +81,6 @@ class Ratchet(unittest.TestCase):
         self.assertIn("raise the floor", reason)
 
     def test_a_night_of_new_stubs_does_not_trip_the_gate(self):
-        # 48 talks were queued the day this was written. They will land as
-        # stubs, dropping the enriched SHARE from 16.5% to 16.0% while the
-        # enriched COUNT does not move. The gate must not care.
         enriched, before, after = 243, 1469, 1469 + 48
         self.assertLess(enriched / after, enriched / before)
         ok, _ = ch.enrichment_verdict(enriched, 243)

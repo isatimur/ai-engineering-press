@@ -54,19 +54,11 @@ const Root = () => (
   </SettingsProvider>
 );
 
-/**
- * "/" is two pages. On aiepress.com the middleware serves press.html at "/",
- * but the address stays "/", so the browser's router must also pick the press
- * page there. Otherwise it hydrates book 1's homepage over the press markup
- * (React #418) and the visitor sees the wrong site. The build has no window
- * and renders book 1, which is what index.html should hold.
- */
 export const homeFor = (hostname: string | undefined) =>
   hostname === PRESS_HOST ? <Press /> : <Catalogue />;
 
 const Home = () => homeFor(typeof window === 'undefined' ? undefined : window.location.hostname);
 
-// getStaticPaths returns paths relative to the root route ('/'), per vite-react-ssg.
 export const routes: RouteRecord[] = [
   {
     path: '/',
@@ -85,12 +77,8 @@ export const routes: RouteRecord[] = [
         getStaticPaths: () => manifest.maps.map((m) => `visual-guide/maps/${m.id}`),
       },
       { path: 'read', element: <Reader /> },
-      // One scroll-driven excerpt per book (pages/BookExcerpt.tsx). Book 1's
-      // sits at the root like its other top-level pages; books 2 and 3 sit
-      // under their own prefix, before `:slug`.
       { path: 'excerpt', element: <BookOneExcerpt /> },
       { path: 'books', element: <Books /> },
-      // The press homepage. vercel.json serves it at aiepress.com/.
       { path: 'press', element: <Press /> },
       { path: 'read/graph', element: <EvidenceGraphPage /> },
       { path: 'evidence', element: <EvidenceReference /> },
@@ -105,20 +93,12 @@ export const routes: RouteRecord[] = [
         element: <ChapterDetail />,
         getStaticPaths: () => chapters.map((c) => `read/${chapterParam(c)}`),
       },
-      // Russian edition of Book 1 (chapters appear as content/ru/*.md lands).
       { path: 'ru/read', element: <RuReader /> },
       {
         path: 'ru/read/:slug',
         element: <RuChapterDetail />,
         getStaticPaths: () => ruChapters.map((c) => ruChapterPath(c).slice(1)),
       },
-      // Books 2 and 3 share one set of pages (pages/DraftBook*.tsx), bound to
-      // each book in data/draftBooks.ts: chapters with figures, contents,
-      // sources drawer, focus text and share; an evidence graph page; and a
-      // figures gallery. No audiobook, videos or judge scores yet. Not in the
-      // top nav, but the Catalogue (Books.tsx) links here with a visible card,
-      // so these routes are public. The static graph/figures routes come
-      // before `:slug` so they are not read as chapter slugs.
       { path: 'second-book', element: <SecondBookReader /> },
       { path: 'second-book/graph', element: <SecondBookGraph /> },
       { path: 'second-book/figures', element: <SecondBookFigures /> },

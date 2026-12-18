@@ -1,4 +1,3 @@
-"""One-command audiobook generation. Run: python -m audiobook_gen [--dry-run]."""
 from __future__ import annotations
 
 import argparse
@@ -15,12 +14,9 @@ from audiobook_gen.normalize import normalize_markdown
 from audiobook_gen.package import build_m4b, zip_marketplace
 from audiobook_gen.qa import check_acx, measure, write_report
 
-# Canonical source: website/src/content relative to the repo root
-# (this file lives at scripts/audiobook_gen/__main__.py, so go up 3 levels)
 _PACKAGE_DIR = Path(__file__).parent
 _CANONICAL_DIR = _PACKAGE_DIR.parent.parent / "website" / "src" / "content"
 
-# Pattern that matches chapter-NN.md or Chapter N - ....md (case-insensitive)
 _CHAPTER_FILE_RE = re.compile(r"[Cc]hapter[- _]*0*(\d+)", re.IGNORECASE)
 
 
@@ -53,8 +49,6 @@ def slug(title: str) -> str:
 
 
 def _collect_dir(d: Path) -> str:
-    """Read all chapter-*.md files from *d* in chapter-number order and return
-    concatenated markdown (blank line between files so H1 boundaries are clean)."""
     entries: list[tuple[int, Path]] = []
     for p in d.iterdir():
         if not p.suffix.lower() == ".md":
@@ -70,13 +64,6 @@ def _collect_dir(d: Path) -> str:
 
 
 def resolve_source_text(args) -> str:
-    """Return the full markdown text to synthesise.
-
-    Priority:
-      1. ``--source FILE``  – read a single combined file (original behaviour).
-      2. ``--source-dir DIR`` – concatenate chapter files from DIR.
-      3. Default – use the canonical ``website/src/content`` directory.
-    """
     if args.source is not None:
         p = Path(args.source)
         if not p.exists():
@@ -93,15 +80,12 @@ def resolve_source_text(args) -> str:
         print(f"Source directory: {d.resolve()}")
         return _collect_dir(d)
 
-    # Default: canonical manuscript
     d = _CANONICAL_DIR
     print(f"Source directory (canonical default): {d.resolve()}")
     return _collect_dir(d)
 
 
 def make_synth(engine: str, voice: str | None, model: str | None, cache_dir: Path):
-    """Return a chunk synth callable bound to the chosen engine, voice, model,
-    and cache dir. Fails fast if the engine's key is missing."""
     if engine == "elevenlabs":
         from audiobook_gen import eleven
         from audiobook_gen.eleven_prepare import context_snippet, prepare_chunk_text
@@ -155,7 +139,6 @@ def make_synth(engine: str, voice: str | None, model: str | None, cache_dir: Pat
 
 
 def run_dry(args):
-    """Parse the manuscript determined by *args* and return a cost plan."""
     md = resolve_source_text(args)
     chapters = normalize_markdown(md)
     return build_plan(chapters)
@@ -186,7 +169,6 @@ def main(argv=None) -> int:
 
     synth = make_synth(args.engine, args.voice, args.model, cache)
 
-    # Build the ordered narration list: opening credits, chapters, closing credits.
     segments: list[tuple[str, str]] = [("Opening Credits", opening_text(args.title, args.author))]
     segments += [(c.title, c.text) for c in chapters]
     segments += [("Closing Credits", closing_text(args.title))]

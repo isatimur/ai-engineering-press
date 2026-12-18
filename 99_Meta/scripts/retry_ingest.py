@@ -1,17 +1,4 @@
 #!/usr/bin/env python3
-"""Ingest the missing channel videos in small, slow chunks, backing off when YouTube says 429.
-
-One run:
-  1. refresh the channel inventory (update_ai_engineer_channel.py --dry-run) and read the missing list;
-  2. ingest at most CHUNK of them with long pauses between requests;
-  3. if nothing could be ingested (all rate-limited), double the wait before the next run (3h -> 24h);
-     if anything was ingested, reset the wait.
-
-Meant to be started every few hours by launchd. It never commits. It writes no note for a video whose
-captions could not be fetched, so a skipped video simply stays in the next run's missing list.
-
-    python3 99_Meta/scripts/retry_ingest.py [--chunk 8] [--force]
-"""
 from __future__ import annotations
 
 import argparse
@@ -25,43 +12,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "99_Meta" / "scripts"
-STATE = ROOT / "99_Meta" / ".ingest-backoff.json"   # {"next_run_after": epoch seconds, "wait_hours": n}
+STATE = ROOT / "99_Meta" / ".ingest-backoff.json"
 BASE_WAIT_H, MAX_WAIT_H = 3, 24
 
-PACING = {  # slower than the ingest defaults (2 / 3 / 2) on purpose
+PACING = {
     "INGEST_SLEEP_REQUESTS": "8",
     "INGEST_SLEEP_SUBTITLES": "15",
     "INGEST_ATTEMPTS": "3",
-    # On a caption 429, transcribe the audio with local Whisper instead of
-    # skipping the talk. Laptop only: see transcribe_audio in the ingest.
     "INGEST_AUDIO_FALLBACK": "1",
 }
 
 
 def notes_in_other_refs() -> dict[str, str]:
-    """Map video id -> a git ref that already carries a note for it.
-
-    This job decides what is missing by globbing 01_Videos in the working tree,
-    so any talk whose note lives only on some other branch looks missing. Fetch
-    it again and the ingest numbers it `max(playlist_index on disk) + offset`
-    (update_ai_engineer_channel.py), which is lower than the number it already
-    has elsewhere — one talk, two notes, two sequence numbers.
-
-    That happened three times on 2026-11-14 (1543/1538, 1547/1542, 1558/1543)
-    while a corpus PR was open: ten caption fetches for five talks, against a
-    rate limit that takes days to recover.
-
-    Checking the branch name instead would miss the common path, which is to
-    open the PR and go back to main — main lacks those notes too. So ask the
-    object store, which needs no network and does not care what is checked out.
-
-    Known limit: a note on an abandoned branch keeps its talk out of the ingest
-    forever. Every caller logs the ref it skipped for, so that is visible rather
-    than silent. On 2026-11-14 the only such notes across 33 refs were the two
-    talks withdrawn at speaker request, which never reach the missing list
-    anyway. The nightly `bot/ingest-channel` workflow is a second ingester that
-    this cannot see; it runs from a fresh checkout of main.
-    """
     refs = subprocess.run(["git", "for-each-ref", "--format=%(refname)",
                            "refs/heads", "refs/remotes"],
                           cwd=ROOT, capture_output=True, text=True)
@@ -91,14 +53,6 @@ def save_state(state: dict) -> None:
 
 
 def first_json(text: str) -> dict:
-    """Read the JSON report, tolerating any chatter printed before it.
-
-    The update script used to print a '[channel] ...' line to stdout ahead of
-    its report. This loop coped; CI did not, and parsed the report with jq into
-    an empty missing_count for two months (fixed 2026-11-14 by sending that line
-    to stderr). The tolerance stays as a belt — a future diagnostic on stdout
-    should not stop the ingest — but it is no longer load-bearing.
-    """
     return json.loads(text[text.index("{"):])
 
 
@@ -162,9 +116,6 @@ def main() -> int:
         subprocess.run([str(SCRIPTS / "build_book_synthesis.py")], cwd=ROOT, capture_output=True, text=True)
         save_state({"next_run_after": 0, "wait_hours": BASE_WAIT_H})
         print(f"[retry] ingested {done}; {len(rows) - done} still missing")
-        # Backstop to the branch guard above, which only covers the cause we
-        # know about. Nobody reads this log until something looks wrong, so a
-        # duplicate has to be loud enough to find by grepping for FAIL.
         health = subprocess.run([sys.executable, str(SCRIPTS / "corpus_health.py")],
                                 cwd=ROOT, capture_output=True, text=True)
         if health.returncode != 0:

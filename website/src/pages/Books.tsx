@@ -4,14 +4,6 @@ import { JsonLd } from '../components/JsonLd';
 import { LIBRARY, type LibraryEntry } from '../data/library';
 import { booksCollectionJsonLd } from '../lib/structuredData';
 
-/**
- * The cover beside a card.
- *
- * Width and height are set on the element, not only in CSS, so the row does
- * not reflow when the image arrives — the same reason the catalogue's cover
- * carries them. The served file is the 600w WebP: these render at 112px wide,
- * so the 1024px PNG would be about nine times the pixels nobody sees.
- */
 const Cover = ({ src, alt }: { src: string; alt: string }) => (
   <img
     src={src}
@@ -24,11 +16,6 @@ const Cover = ({ src, alt }: { src: string; alt: string }) => (
   />
 );
 
-/**
- * Maturity reads without a legend: the border runs solid (published) →
- * dashed (drafting) → dotted (early), and the published book is the one card
- * printed in reverse.
- */
 const CARD_STYLE: Record<LibraryEntry['maturity'], string> = {
   published:
     'flex items-start gap-5 rounded-sm border border-[var(--color-ink)] bg-[var(--color-ink)] px-6 py-6 text-[var(--color-paper)] transition-opacity hover:opacity-90',
@@ -38,7 +25,6 @@ const CARD_STYLE: Record<LibraryEntry['maturity'], string> = {
     'flex items-start gap-5 rounded-sm border border-dotted border-[var(--color-border)] px-6 py-6 transition-colors hover:border-[var(--color-ink)]',
 };
 
-// The reversed card needs opacity, not an ink colour, to stay legible.
 const MUTED: Record<LibraryEntry['maturity'], string> = {
   published: 'opacity-70',
   drafting: 'text-[var(--color-ink-muted)]',
@@ -79,13 +65,6 @@ export const Books = () => {
           Books
         </h1>
 
-        {/*
-          The three cards below read from data/library.ts, which the
-          catalogue homepage also reads. They used to carry their own copies
-          of every title, blurb and maturity label, which is the arrangement
-          where a book is "Drafting" on one page and "First draft" on
-          another.
-        */}
         <div className="flex flex-col gap-6">
           {LIBRARY.map((book) => (
             <a key={book.id} href={book.href} className={CARD_STYLE[book.maturity]}>

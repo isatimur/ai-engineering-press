@@ -1,11 +1,3 @@
-// website/scripts/sync-audio.mjs
-// Copies rendered chapter MP3s from ../../dist/audiobook/marketplace/ into
-// ./public/audiobook/ch-NN.mp3 and refreshes approxSeconds in src/data/audiobook.ts.
-//
-// Marketplace naming from audiobook_gen: 01-<slug>.mp3 … 10-<slug>.mp3
-// (opening/closing credits at 00-* and 11-* are skipped for the web player).
-//
-// If no render exists, exits cleanly — the committed MP3s + audiobook.ts stay as-is.
 
 import { copyFile, mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';

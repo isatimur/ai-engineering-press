@@ -19,13 +19,6 @@ const MetaRow = ({ label, value }: { label: string; value: string }) => (
   </div>
 );
 
-/**
- * A draft book's landing page (books 2 and 3): the book's colours, a
- * two-column hero (cover left; label, title, author, description, facts and
- * actions right), then the contents the page passes in, the explainer films,
- * the author, the colophon and the neighbouring books. `fullText` follows
- * last. Esc returns to the catalogue.
- */
 export const DraftBookLanding = ({
   book,
   contents,
@@ -35,7 +28,6 @@ export const DraftBookLanding = ({
   book: DraftBook;
   contents: ReactNode;
   fullText?: ReactNode;
-  /** For a book with no prose yet: how many chapters the outline plans. */
   plannedChapters?: number;
 }) => {
   useEscToCatalogue();

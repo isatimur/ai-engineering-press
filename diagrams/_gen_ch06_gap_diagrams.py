@@ -1,22 +1,8 @@
-"""Builds the Chapter 6 gap inline figures (fig5–fig13) for the Visual Guide.
-
-Chapter 6 is the longest chapter (12 H2 headings). The website inserts one
-inline figure after each H2 in document order (manifest filtered by chapter,
-sorted by index; the k-th heading gets the k-th figure). Existing figs 1–4
-cover 4 of the 12 headings; these 9 new figures close the rest.
-
-DSL, palette, signature mark all follow diagrams/STYLE.md and mirror the
-pattern in _gen_gap_diagrams.py. Every NEW figure carries the signature mark
-(via header()). Citations are corpus-confirmed via claims/Claims Ledger.md;
-the replay/snapshot figure has no confirmable corpus attribution, so it omits
-the citation line rather than inventing one.
-"""
 import json, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 INLINE = os.path.join(ROOT, "inline")
 
-# palette (STYLE.md §1)
 BLUE_S, BLUE_F = "#1e3a5f", "#93c5fd"
 GREEN_S, GREEN_F, GREEN_T = "#047857", "#a7f3d0", "#065f46"
 RED_S, RED_F, RED_T = "#dc2626", "#fee2e2", "#991b1b"
@@ -84,13 +70,11 @@ def save(name, els):
     print("wrote inline/" + name)
 
 
-# ─────────────── index 2 · fig5 — software factory needs an OS ───────────────
 def fig5_factory_os():
     e = []
     header(e, "CHAPTER 6  ·  FIGURE 2",
            "The Factory Needs an Operating System",
            "A prepared workshop is not enough. Durable execution needs an OS underneath.")
-    # left — workshop without an OS (red)
     e.append(box(44, 168, 420, 250, RED_S, "#fff5f5", sw=2))
     e.append(T("WORKSHOP WITHOUT AN OS", 44, 182, 15, RED_T, "center", 420))
     e.append(T("talented workers · no foreman's board", 44, 206, 12, RED_S, "center", 420))
@@ -100,9 +84,7 @@ def fig5_factory_os():
                "· reviewer gets fragments, not a roll-up",
                64, 302, 12.5, RED_S))
     e.append(T("more workers only multiply confusion", 44, 388, 12, GREY, "center", 420))
-    # transition
     e.append(arr(466, 293, 500, 293, ORNG_S, sw=3))
-    # right — the factory OS (green)
     e.append(box(506, 168, 420, 250, GREEN_S, "#f0fdf4", sw=2))
     e.append(T("THE FACTORY OS", 506, 182, 15, GREEN_T, "center", 420))
     prims = ["durable task identities", "queues", "checkpoints + resumability",
@@ -111,7 +93,6 @@ def fig5_factory_os():
         y = 210 + i * 40
         e.append(box(526, y, 380, 32, GREEN_S, GREEN_F, sw=1))
         e.append(T(p, 526, y + 8, 14, GREEN_T, "center", 380))
-    # banner
     e.append(box(44, 438, 882, 52, BLUE_F, "#eff6ff", sw=1))
     e.append(T("A factory is a prepared environment plus a quality system —\n"
                "plus an operating system, or extra workers only add entropy.", 64, 448, 15, BLUE_S))
@@ -119,13 +100,11 @@ def fig5_factory_os():
     save("ch06-fig5-factory-operating-system.excalidraw", e)
 
 
-# ─────────────── index 3 · fig6 — agentic systems are workflows with state ───────────────
 def fig6_workflows_with_state():
     e = []
     header(e, "CHAPTER 6  ·  FIGURE 3",
            "Stateful Workflows, Not Loose Intelligence",
            "A useful agent is a stateful workflow with probabilistic decision nodes.")
-    # workflow band
     y = 190
     node(e, 44, y, 120, 52, "plan", BLUE_S, BLUE_F, 14)
     e.append(arr(166, y + 26, 196, y + 26, NEU_S))
@@ -138,17 +117,14 @@ def fig6_workflows_with_state():
     node(e, 700, y, 130, 52, "await\napproval", AMBER_S, AMBER_F, 12, AMBER_T)
     e.append(arr(832, y + 26, 862, y + 26, NEU_S))
     node(e, 864, y, 60, 52, "resume", BLUE_S, BLUE_F, 12)
-    # dashed arrows down into the state store
     for cx in (104, 268, 437, 601, 765):
         e.append(arr(cx, y + 52, cx, 300, NEU_S, sw=1, ss="dashed"))
-    # state store
     e.append(box(44, 302, 880, 96, DARK_S, DARK_F, sw=1))
     e.append(T("STRUCTURED STATE  (not the prompt window)", 60, 314, 13, "#93c5fd"))
     e.append(T("task plan · tool runs · validation status · pending questions · "
                "approvals · artifact links", 60, 342, 13, "#e2e8f0"))
     e.append(T("Durability keeps the difference between what was said and what has happened.",
                60, 368, 12.5, "#86efac"))
-    # banner + citation
     e.append(box(44, 420, 882, 46, BLUE_F, "#eff6ff", sw=1))
     e.append(T("Workflow structure is not the opposite of agency — it is what makes agency survivable.",
                64, 435, 15, BLUE_S))
@@ -157,13 +133,11 @@ def fig6_workflows_with_state():
     save("ch06-fig6-workflows-with-state.excalidraw", e)
 
 
-# ─────────────── index 4 · fig7 — history is part of execution ───────────────
 def fig7_history_is_execution():
     e = []
     header(e, "CHAPTER 6  ·  FIGURE 4",
            "History Is Execution, Not Just Debugging",
            "Persist a structured record of what happened — not a growing transcript of what was said.")
-    # left — transcript (red)
     e.append(box(44, 176, 360, 250, RED_S, "#fff5f5", sw=2))
     e.append(T("TRANSCRIPT", 44, 190, 15, RED_T, "center", 360))
     e.append(T("“what was said”", 44, 214, 13, RED_S, "center", 360))
@@ -173,9 +147,7 @@ def fig7_history_is_execution():
         e.append(T("msg …", 84, y + 4, 11, RED_S))
     e.append(T("can't say what to retry, what was approved,\nwhat changed, or where to resume",
                64, 398, 11.5, RED_S))
-    # arrow
     e.append(arr(408, 300, 442, 300, ORNG_S, sw=3))
-    # right — structured history (green)
     e.append(box(448, 176, 478, 250, GREEN_S, "#f0fdf4", sw=2))
     e.append(T("STRUCTURED HISTORY", 448, 190, 15, GREEN_T, "center", 478))
     e.append(T("“what has happened” — an event log the runtime can act on", 448, 214, 12, GREEN_S, "center", 478))
@@ -192,20 +164,17 @@ def fig7_history_is_execution():
         e.append(T(u, x, y + 14, 13, GREEN_T, "center", 210))
     e.append(T("one record serves execution, inspection, and tomorrow's evals",
                448, 396, 11.5, GREY, "center", 478))
-    # citation
     e.append(box(44, 448, 882, 40, BLUE_F, "#eff6ff", sw=1))
     e.append(T('"We store all of the workflow history ... the visibility of what is happening." '
                "— Preeti Somal, Temporal · #167", 64, 461, 13, BLUE_S))
     save("ch06-fig7-history-is-execution.excalidraw", e)
 
 
-# ─────────────── index 5 · fig8 — replay vs snapshot (no corpus attribution) ───────────────
 def fig8_replay_vs_snapshot():
     e = []
     header(e, "CHAPTER 6  ·  FIGURE 5",
            "Replay or Snapshot",
            "Two ways to represent continuity — and the choice reveals what the team values.")
-    # left — replay (blue / audit)
     e.append(box(44, 174, 420, 292, BLUE_S, "#eff6ff", sw=2))
     e.append(T("REPLAY", 44, 190, 20, BLUE_S, "center", 420))
     e.append(T("reconstruct state from an event history", 44, 218, 12, GREY, "center", 420))
@@ -219,7 +188,6 @@ def fig8_replay_vs_snapshot():
     e.append(T("· causality & auditability are the point\n"
                "· state should emerge from recorded steps, not opaque blobs\n"
                "· exact reconstruction matters", 64, 390, 12, INK))
-    # right — snapshot (green / fast resume)
     e.append(box(486, 174, 440, 292, GREEN_S, "#f0fdf4", sw=2))
     e.append(T("SNAPSHOT", 486, 190, 20, GREEN_T, "center", 440))
     e.append(T("restore a saved checkpoint of working state", 486, 218, 12, GREY, "center", 440))
@@ -232,23 +200,19 @@ def fig8_replay_vs_snapshot():
     e.append(T("· fast continuation & elaborate live state dominate\n"
                "· pause/resume is frequent and should stay cheap\n"
                "· rebuilding everything from events is awkward", 506, 390, 12, INK))
-    # decision banner — no corpus citation (unconfirmed)
     e.append(box(44, 484, 882, 50, "#f8fafc", "#f8fafc", sw=1))
     e.append(T("Reach for replay when causality is the point; reach for snapshots when cheap resume is.\n"
                "Either way, these are distributed-systems decisions now.", 64, 494, 14, TITLE))
     save("ch06-fig8-replay-vs-snapshot.excalidraw", e)
 
 
-# ─────────────── index 7 · fig9 — the control plane rations two scarce resources ───────────────
 def fig9_two_scarce_resources():
     e = []
     header(e, "CHAPTER 6  ·  FIGURE 7",
            "The Control Plane Rations Two Scarce Resources",
            "Attention and compute — spend each where it is most valuable, not everywhere.")
-    # left — attention → checkpoint placement
     e.append(box(44, 172, 430, 296, BLUE_S, "#eff6ff", sw=2))
     e.append(T("ATTENTION  →  checkpoint placement", 44, 186, 14, BLUE_S, "center", 430))
-    # run of low-risk steps with a few gates
     xs = [64, 132, 200, 268, 336, 404]
     kinds = ["g", "g", "gate", "g", "g", "gate"]
     for x, k in zip(xs, kinds):
@@ -262,7 +226,6 @@ def fig9_two_scarce_resources():
     e.append(T("not “keep a human in every loop” —\n“where is the human most valuable?”",
                76, 346, 13, "#93c5fd"))
     e.append(T("— Eric Zakariasson, Cursor · #629", 64, 404, 11, "#475569"))
-    # right — compute → tiered model routing
     e.append(box(496, 172, 430, 296, PURP_S, "#f5f3ff", sw=2))
     e.append(T("COMPUTE  →  tiered model routing", 496, 186, 14, PURP_S, "center", 430))
     node(e, 516, 226, 110, 48, "router", PURP_S, PURP_F, 14, PURP_T)
@@ -278,24 +241,20 @@ def fig9_two_scarce_resources():
                528, 350, 12, "#86efac"))
     e.append(T("— Voss, Arize · #681  ·  Vernade, DeepMind · #692",
                496, 404, 11, "#475569", "center", 430))
-    # banner
     e.append(box(44, 484, 882, 40, BLUE_F, "#eff6ff", sw=1))
     e.append(T("Which model runs a step is a control-plane decision, not a global default chosen once.",
                64, 496, 15, BLUE_S))
     save("ch06-fig9-two-scarce-resources.excalidraw", e)
 
 
-# ─────────────── index 9 · fig10 — legacy systems become runtime components ───────────────
 def fig10_legacy_as_runtime():
     e = []
     header(e, "CHAPTER 6  ·  FIGURE 9",
            "Legacy Systems Become Runtime Components",
            "Old enterprise software does not block the agent — it becomes tools the agent calls.")
-    # center agent runtime
     e.append(box(392, 250, 180, 120, PURP_S, PURP_F, sw=2))
     e.append(T("AGENT\nRUNTIME", 392, 288, 18, PURP_T, "center", 180))
     e.append(T("the volatile\ncomponent", 392, 336, 11, PURP_S, "center", 180))
-    # surrounding legacy systems, repurposed as tools/checkpoints
     legacy = [
         (44, 180, "validation engine"),
         (250, 176, "permission system"),
@@ -306,8 +265,6 @@ def fig10_legacy_as_runtime():
     ]
     for x, y, lab in legacy:
         node(e, x, y, 180, 56, lab, NEU_S, "#f1f5f9", 13, NEU_T)
-        # arrow from runtime to tool (bidirectional-ish: agent calls it)
-    # a couple of representative call arrows
     e.append(arr(392, 300, 224, 216, GREEN_S, sw=2))
     e.append(T("calls to inspect &\ncorrect its own work", 226, 226, 10.5, GREEN_S))
     e.append(arr(482, 250, 340, 204, GREEN_S, sw=2))
@@ -315,7 +272,6 @@ def fig10_legacy_as_runtime():
     e.append(arr(430, 370, 224, 428, GREEN_S, sw=2))
     e.append(arr(534, 370, 700, 428, GREEN_S, sw=2))
     e.append(arr(482, 370, 340, 432, GREEN_S, sw=2))
-    # banner
     e.append(box(44, 474, 882, 52, BLUE_F, "#eff6ff", sw=1))
     e.append(T("The model is the volatile part; the rest of the runtime is older, stable parts —\n"
                "that is what keeps volatility from becoming operational chaos.", 64, 484, 15, BLUE_S))
@@ -323,13 +279,11 @@ def fig10_legacy_as_runtime():
     save("ch06-fig10-legacy-as-runtime.excalidraw", e)
 
 
-# ─────────────── index 10 · fig11 — observability is part of the control plane ───────────────
 def fig11_observability():
     e = []
     header(e, "CHAPTER 6  ·  FIGURE 10",
            "Observability Makes the Control Plane Real",
            "Monitoring asks “is it up?” Agent observability asks what it did and where it drifted.")
-    # left — the four questions
     e.append(box(44, 174, 250, 230, BLUE_S, "#eff6ff", sw=2))
     e.append(T("WHAT IT MUST ANSWER", 44, 188, 13, BLUE_S, "center", 250))
     qs = ["what it believed\nit was doing", "what it\nactually did",
@@ -337,21 +291,18 @@ def fig11_observability():
     for i, q in enumerate(qs):
         y = 214 + i * 46
         e.append(T("· " + q.replace("\n", " "), 60, y, 13, INK))
-    # center — the trace
     e.append(box(314, 174, 300, 230, DARK_S, DARK_F, sw=1))
     e.append(T("THE TRACE", 314, 188, 13, "#93c5fd", "center", 300))
     tr = ["plans", "tool calls", "state changes", "intermediate outputs",
           "timings", "durable-step boundaries"]
     for i, t in enumerate(tr):
         e.append(T("▸ " + t, 334, 214 + i * 28, 13, "#e2e8f0"))
-    # right — two levels
     e.append(box(634, 174, 292, 230, GREEN_S, "#f0fdf4", sw=2))
     e.append(T("TWO LEVELS AT ONCE", 634, 188, 13, GREEN_T, "center", 292))
     node(e, 654, 220, 252, 66, "deep single-trajectory\ninspection  (engineer debugs)",
          GREEN_S, GREEN_F, 12, GREEN_T)
     node(e, 654, 300, 252, 66, "roll-up supervision across\nmany tasks  (operator steers)",
          BLUE_S, BLUE_F, 12)
-    # tension strip
     e.append(box(44, 418, 882, 52, AMBER_S, AMBER_F, sw=1))
     e.append(T("Tension: richer traces raise trust — and privacy, retention, security risk.\n"
                "Design it: redaction · selective retention · risk-based views.", 60, 428, 13, AMBER_T))
@@ -361,7 +312,6 @@ def fig11_observability():
     save("ch06-fig11-observability-control-plane.excalidraw", e)
 
 
-# ─────────────── index 11 · fig12 — isolation must be enforced by the environment ───────────────
 def fig12_isolation_rungs():
     e = []
     header(e, "CHAPTER 6  ·  FIGURE 11",
@@ -387,7 +337,6 @@ def fig12_isolation_rungs():
         e.append(T(name, 44, y + 16, 16, t, "center", 230))
         e.append(box(288, y, 638, 52, NEU_S, "#f8fafc", sw=1))
         e.append(T(note, 306, y + 16, 13.5, INK))
-    # rule banner
     by = y0 + 4 * rh + 22
     e.append(box(44, by, 882, 44, BLUE_F, "#eff6ff", sw=1))
     e.append(T("Trusted edits → a worktree suffices. Untrusted, side-effecting agent code → a micro-VM.",
@@ -399,18 +348,15 @@ def fig12_isolation_rungs():
     save("ch06-fig12-isolation-rungs.excalidraw", e)
 
 
-# ─────────────── index 12 · fig13 — one missing primitive, three substitutes ───────────────
 def fig13_coordination_substitutes():
     e = []
     header(e, "CHAPTER 6  ·  FIGURE 12",
            "One Missing Primitive, Three Substitutes",
            "Runtime, orchestration, and triggers are solved. Coordination is the gap.")
-    # the missing primitive (dashed, on top)
     e.append(box(263, 166, 444, 66, RED_S, "#fff5f5", sw=2, ss="dashed"))
     e.append(T("MISSING:  COORDINATION", 263, 178, 14, RED_T, "center", 444))
     e.append(T("pick up tasks, signal done, hand off — no human stitching\n"
                "GitHub is not a coordination layer", 263, 200, 11.5, RED_S, "center", 444))
-    # three substitute cards
     cards = [
         (44, "Serial execution", "Factory", ORNG_S, ORNG_F, ORNG_T,
          "one active writer ·\ntargeted internal parallelism",
@@ -432,7 +378,6 @@ def fig13_coordination_substitutes():
         e.append(box(x + 18, y + 64, w - 36, 48, DARK_S, DARK_F, sw=1))
         e.append(T(mech, x + 28, y + 72, 11.5, "#e2e8f0"))
         e.append(T(note, x + 18, y + 124, 11.5, INK))
-    # banner
     e.append(box(44, 452, 882, 52, BLUE_F, "#eff6ff", sw=1))
     e.append(T("Three substitutes for one primitive that does not yet exist —\n"
                "the runtime machinery that turns parallel intelligence into dependable work.",
@@ -443,12 +388,12 @@ def fig13_coordination_substitutes():
 
 
 if __name__ == "__main__":
-    fig5_factory_os()               # index 2
-    fig6_workflows_with_state()     # index 3
-    fig7_history_is_execution()     # index 4
-    fig8_replay_vs_snapshot()       # index 5
-    fig9_two_scarce_resources()     # index 7
-    fig10_legacy_as_runtime()       # index 9
-    fig11_observability()           # index 10
-    fig12_isolation_rungs()         # index 11
-    fig13_coordination_substitutes()# index 12
+    fig5_factory_os()
+    fig6_workflows_with_state()
+    fig7_history_is_execution()
+    fig8_replay_vs_snapshot()
+    fig9_two_scarce_resources()
+    fig10_legacy_as_runtime()
+    fig11_observability()
+    fig12_isolation_rungs()
+    fig13_coordination_substitutes()

@@ -1,58 +1,36 @@
-// Client-side full-text search over the book's chapters + glossary.
-//
-// Both data sources are already in the JS bundle (bookChapters imports each
-// chapter's markdown via ?raw; glossary is a plain module), so the index is
-// built in memory on first use — no extra fetch, no build step, no deps.
-//
-// The pure functions here (markdownToText / buildSearchIndex / search) hold all
-// the ranking logic and are unit-tested; the page/overlay is a thin view.
 
 import type { BookChapter } from '../data/bookChapters';
 import { chapterPath } from '../data/bookChapters';
 import type { GlossaryTerm } from '../data/glossary';
 
-/** A contiguous span within a snippet that matched the query, for highlighting. */
 export type MatchRange = { start: number; end: number };
 
 export type SearchRecord = {
   kind: 'chapter' | 'glossary';
-  /** Heading for the result row (chapter title or glossary term). */
   title: string;
-  /** Chapter section heading the passage sits under (chapter records only). */
   section?: string;
-  /** Plain, searchable text of this record. */
   text: string;
-  /** Two-digit chapter number for grouping/labels (chapter records only). */
   chapterNumber?: string;
-  /** Destination when the result is chosen. */
   href: string;
 };
 
 export type SearchResult = SearchRecord & {
   score: number;
-  /** A trimmed excerpt of `text` centered on the first match. */
   snippet: string;
-  /** Match ranges within `snippet` (not `text`). */
   matches: MatchRange[];
 };
 
-/**
- * Reduce markdown to readable plain text for indexing and snippets. A small,
- * allocation-light pass — not a full parser — covering the syntax that actually
- * appears in the manuscript (headings, emphasis, links, inline code, images,
- * list/quote markers).
- */
 export function markdownToText(md: string): string {
   return md
-    .replace(/```[\s\S]*?```/g, ' ') // fenced code blocks
-    .replace(/`([^`]+)`/g, '$1') // inline code
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ') // images
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') // links → label
-    .replace(/^#{1,6}\s+/gm, '') // heading markers
-    .replace(/^\s*[-*+]\s+/gm, '') // bullet markers
-    .replace(/^\s*>\s?/gm, '') // blockquote markers
-    .replace(/(\*\*|__)(.*?)\1/g, '$2') // bold
-    .replace(/(\*|_)(.*?)\1/g, '$2') // italic
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^\s*[-*+]\s+/gm, '')
+    .replace(/^\s*>\s?/gm, '')
+    .replace(/(\*\*|__)(.*?)\1/g, '$2')
+    .replace(/(\*|_)(.*?)\1/g, '$2')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -60,11 +38,6 @@ export function markdownToText(md: string): string {
 const isHeading = (line: string) => /^#{1,6}\s+/.test(line);
 const headingText = (line: string) => line.replace(/^#{1,6}\s+/, '').trim();
 
-/**
- * Build the flat search index. Chapters are split into passages (paragraphs) so
- * a hit lands on a specific idea and carries its section heading; glossary terms
- * become one record each.
- */
 export function buildSearchIndex(
   chapters: BookChapter[],
   glossary: GlossaryTerm[],
@@ -80,7 +53,6 @@ export function buildSearchIndex(
       const firstLine = trimmed.split('\n')[0];
       if (isHeading(firstLine)) {
         const h = headingText(firstLine);
-        // The chapter's own `# Chapter N — Title` H1 is redundant with the title.
         section = /^chapter\b/i.test(h) ? undefined : h;
         const rest = trimmed.split('\n').slice(1).join('\n').trim();
         if (!rest) continue;
@@ -89,7 +61,7 @@ export function buildSearchIndex(
         continue;
       }
       const text = markdownToText(trimmed);
-      if (text.length < 12) continue; // skip stray fragments
+      if (text.length < 12) continue;
       records.push({ kind: 'chapter', title: c.title, section, text, chapterNumber: c.number, href });
     }
   }
@@ -112,7 +84,6 @@ const tokenize = (q: string): string[] =>
 
 const SNIPPET_RADIUS = 90;
 
-/** Build a snippet window around the first matched term, with match ranges. */
 function makeSnippet(text: string, terms: string[]): { snippet: string; matches: MatchRange[] } {
   const lower = text.toLowerCase();
   let first = -1;
@@ -147,11 +118,6 @@ function makeSnippet(text: string, terms: string[]): { snippet: string; matches:
   return { snippet, matches };
 }
 
-/**
- * Rank index records against a query. Scoring favors, in order: title/term hits,
- * whole-phrase hits, then per-term frequency — so a chapter titled "Evals" beats
- * an incidental body mention of the word.
- */
 export function search(index: SearchRecord[], query: string, limit = 20): SearchResult[] {
   const terms = [...new Set(tokenize(query))];
   if (terms.length === 0) return [];
@@ -172,11 +138,10 @@ export function search(index: SearchRecord[], query: string, limit = 20): Search
       else if (inTitle) matchedTerms++;
     }
     if (matchedTerms === 0) continue;
-    // Require all terms to appear somewhere (title or body) for multi-term queries.
     if (terms.length > 1 && matchedTerms < terms.length) continue;
     if (phrase.length > 2 && haystack.includes(phrase)) score += 12;
     if (phrase.length > 2 && titleHay.includes(phrase)) score += 10;
-    if (rec.kind === 'glossary') score += 1; // high-signal definitions edge ties
+    if (rec.kind === 'glossary') score += 1;
 
     const { snippet, matches } = makeSnippet(rec.text, terms);
     scored.push({ ...rec, score, snippet, matches });

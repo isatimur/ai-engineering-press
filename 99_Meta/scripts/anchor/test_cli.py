@@ -27,7 +27,6 @@ class TestExtractVideoId(unittest.TestCase):
         )
 
     def test_wikilink_target_no_slug(self):
-        # NNN-id with no trailing slug should still parse
         self.assertEqual(extract_video_id("206-kDEvo2__Ijg"), "kDEvo2__Ijg")
 
     def test_unparseable_raises(self):
@@ -70,8 +69,6 @@ class TestCli(unittest.TestCase):
 
 
     def test_cli_accepts_video_id_starting_with_dash(self):
-        """YouTube ids may begin with "-" (base64url); argparse must not read
-        that as an option flag. Regression: anchoring #980 failed without "--"."""
         result = subprocess.run(
             [sys.executable, "cli.py", "-estvid0002", "the north star",
              "--transcripts", "testdata"],
@@ -84,19 +81,12 @@ class TestCli(unittest.TestCase):
 
 
     def test_cli_markdown_emits_ledger_block(self):
-        """--markdown must emit the exact ledger format, backticks included.
-
-        Regression: hand-writing these lines inside a shell heredoc let the
-        shell interpret the backticks and swallow the video id, producing
-        anchors that pointed nowhere. The formatting lives here now.
-        """
         result = subprocess.run(
             [sys.executable, "cli.py", "--markdown", "testvid0001", "the north star",
              "--transcripts", "testdata"],
             cwd=ANCHOR_DIR, capture_output=True, text=True,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        # NB: do not .strip() — the 4-space indent is part of the ledger format.
         lines = result.stdout.rstrip("\n").splitlines()
         self.assertEqual(len(lines), 2)
         self.assertTrue(lines[0].startswith("    - **Anchor:** `testvid0001` "), lines[0])

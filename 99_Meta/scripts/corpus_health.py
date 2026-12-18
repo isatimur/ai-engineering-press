@@ -1,16 +1,4 @@
 #!/usr/bin/env python3
-"""Report corpus backfill debt: notes missing transcripts or descriptions.
-
-Per-video YouTube fetches (transcripts, descriptions) fail on CI runners —
-YouTube blocks datacenter IPs, so notes created by the nightly ingest land
-with `transcript_status: unavailable` and no description. That debt is
-invisible unless something counts it, so this does.
-
-Run locally (residential IP) to see what needs a backfill pass:
-    python3 99_Meta/scripts/corpus_health.py
-
-Exit 0 always (a report, not a gate); use --strict to exit 1 on any debt.
-"""
 from __future__ import annotations
 
 import json
@@ -20,9 +8,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
-# A note is a stub if its summary matches the ingest's template phrasing, or
-# if it still carries the generator's untouched "Why it matters" bullets. The
-# second is the structural test and catches 40 notes the phrasing misses.
 BOILER_MARKERS = (
     "...", "Key angle:", "shares a practical take",
     "A practical talk on", "Speaker info:",
@@ -31,7 +16,6 @@ BOILER_BODY = "Useful as raw material for theme synthesis"
 
 
 def is_stub(text: str) -> bool:
-    """True when the ingest's template still shows through a note."""
     m = re.search(r'^summary: "(.*)"$', text, re.M)
     if m and any(p in m.group(1) for p in BOILER_MARKERS):
         return True
@@ -39,13 +23,6 @@ def is_stub(text: str) -> bool:
 
 
 def enrichment_verdict(enriched: int, floor: int) -> tuple[bool, str]:
-    """Judge the enriched count against the recorded floor.
-
-    The ratchet only ever looks at the count, never the share: the ingest
-    adds stub notes most nights, so a share gate would fail on every corpus
-    pull request until somebody silenced it. An enriched note becoming
-    un-enriched is the thing that never happens by itself.
-    """
     if enriched < floor:
         return False, f"enriched notes fell from {floor} to {enriched}"
     if enriched > floor:
@@ -92,18 +69,6 @@ def main() -> None:
         if 'transcript_status: "unavailable"' in head:
             flagged.append(n.name)
 
-    # Summary-quality debt. The ingest script emits a template note; a note is
-    # "enriched" only once nothing of that template survives. Detecting on
-    # just one or two markers undercounts — an earlier pass used only "..."
-    # and "Key angle:" and reported three notes as done that were not.
-    #
-    # The summary markers below made the same mistake one level up. They
-    # matched 1,186 notes and missed 40 more whose summaries use a second
-    # template ("X argues that <title> is really about …") that trips none of
-    # them. Those notes still carry the generator's untouched "Why it matters"
-    # bullets, so the body marker catches them: it is the structural signal,
-    # where the summary markers are a phrasebook that a new template escapes.
-    # Measured 2026-11-18: 1,186 by summary alone, 1,226 by either.
     boilerplate = [n.name for n in notes if is_stub(n.read_text())]
     enriched = len(notes) - len(boilerplate)
 
@@ -131,22 +96,6 @@ def main() -> None:
               "  python3 99_Meta/scripts/build_shared_artifacts.py\n"
               "  # transcripts: re-run the ingest script, or Whisper for caption-less videos")
 
-    # Duplicates fail the run whether or not --strict was passed, unlike the
-    # backfill debt above. Debt is an expected CI condition: YouTube blocks the
-    # runners, so a nightly ingest lands notes with no transcript and the report
-    # just has to state it. Two notes for one talk is never expected and never
-    # self-heals — it means two ingests numbered the same video differently, so
-    # the corpus now double-counts it in every theme tally and the synthesis
-    # pack. A warning would scroll past.
-    #
-    # On 2026-11-14 the retry loop produced three such pairs (1543/1538,
-    # 1547/1542, 1558/1543) because it globs 01_Videos on whatever is checked
-    # out: with a corpus PR's notes absent from disk, those talks looked
-    # missing and were fetched again. update_ai_engineer_channel.py numbers a
-    # new note `max(playlist_index on disk) + offset`, so the second copy drew
-    # a LOWER number than the first. It cost ten caption fetches against a rate
-    # limit that takes days to recover, and nothing caught it — it surfaced as
-    # a merge conflict, by luck.
     if dupes:
         print(f"\nFAIL — {len(dupes)} video id(s) have more than one note:")
         for vid, names in sorted(dupes.items()):
@@ -160,20 +109,6 @@ def main() -> None:
               "follows from how it arose, not from a rule. Read, do not infer.")
         raise SystemExit(1)
 
-    # The enrichment ratchet.
-    #
-    # 243 of 1,469 notes carry real analysis; the rest are the ingest's
-    # template. That ratio is a scope decision nobody has taken yet (#114),
-    # and it is not what this gate is for.
-    #
-    # Gating the SHARE would be useless: the ingest adds stub notes most
-    # nights, so the share falls on its own and the gate would fail on every
-    # corpus PR until someone silenced it. Gating the COUNT is the real
-    # invariant — an enriched note must never quietly become un-enriched. A
-    # reformat, a bad merge or a re-run of the generator over existing notes
-    # would do exactly that, and nothing would otherwise notice.
-    #
-    # So: new stubs are free, lost analysis is not.
     floor_file = ROOT / "99_Meta" / "corpus-quality.json"
     if floor_file.exists():
         recorded = int(json.loads(floor_file.read_text()).get("enriched_floor", 0))

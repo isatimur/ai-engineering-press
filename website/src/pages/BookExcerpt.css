@@ -1,9 +1,3 @@
-/*
- * Excerpt pages (pages/BookExcerpt.tsx). Scoped under .excerpt.
- * Motion: each .excerpt-section is a named view timeline; its figure card,
- * figure image and quote animate against it. Without scroll-timeline support,
- * or under reduced motion, nothing animates and every section rests in view.
- */
 
 .excerpt {
   --excerpt-bg: #151413;
@@ -16,7 +10,6 @@
   font-family: var(--font-serif);
 }
 
-/* Film grain over the dark ground. */
 .excerpt::before {
   content: '';
   position: fixed;
@@ -32,7 +25,6 @@
   z-index: 1;
 }
 
-/* ---- Fixed chrome: stays visible all the way down ---- */
 
 .excerpt-bar {
   position: fixed;
@@ -111,7 +103,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---- Intro and outro ---- */
 
 .excerpt-intro {
   min-height: 100svh;
@@ -183,7 +174,6 @@
   border-radius: 3px;
 }
 
-/* ---- Sections ---- */
 
 .excerpt-section {
   position: relative;
@@ -268,11 +258,6 @@
   }
 }
 
-/*
- * A section's cover range is 320svh (220 tall + 100 viewport). The stage is
- * pinned from about 31% to 69% of it; the figure arrives just before the pin
- * and leaves just after it.
- */
 @keyframes excerpt-card {
   0% { opacity: 0; transform: scale(0.82); }
   30% { opacity: 1; transform: scale(1); }
@@ -293,7 +278,6 @@
   88%, 100% { opacity: 0; transform: translateY(-1rem); }
 }
 
-/* ---- Static layout: reduced motion ---- */
 
 .excerpt--static .excerpt-section {
   height: auto;
@@ -310,7 +294,6 @@
   min-height: 70svh;
 }
 
-/* Before hydration the hook cannot know; the media query covers first paint. */
 @media (prefers-reduced-motion: reduce) {
   .excerpt-card,
   .excerpt-img,
@@ -319,7 +302,6 @@
   }
 }
 
-/* ---- Small screens ---- */
 
 @media (max-width: 640px) {
   .excerpt-bar {

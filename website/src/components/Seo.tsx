@@ -1,38 +1,25 @@
 import { Head } from 'vite-react-ssg';
 import { SITE_ORIGIN, publicUrl } from '../data/book';
 
-/** Re-exported for back-compat; canonical home is `../data/book`. */
 export { SITE_ORIGIN };
 
 const DEFAULT_IMAGE = '/covers/from-copilot-to-colleague.png';
 
 type SeoProps = {
-  /** Full <title> text, including the " — From Copilot to Colleague" suffix. */
   title: string;
   description: string;
-  /** Absolute path beginning with "/", e.g. "/read/03-harnesses". */
   path: string;
-  /** Path or absolute URL to the OG/Twitter image. */
   image?: string;
   type?: 'book' | 'article' | 'website';
-  /** When true, emit robots noindex (for internal dashboards not meant for search). */
   noindex?: boolean;
-  /** Optional og:video block — pass when the page embeds a real, playable video (not a link to one). */
   video?: { url: string; width: number; height: number; type?: string };
-  /** Page language for <html lang>; omit for English. */
   lang?: string;
-  /** Other-language versions of this page, emitted as hreflang alternates (include this page too). */
   alternates?: { hrefLang: string; path: string }[];
 };
 
-// Assets are served on both domains; name them on the page's own domain.
 const absolute = (urlOrPath: string, origin: string): string =>
   urlOrPath.startsWith('http') ? urlOrPath : `${origin}${urlOrPath}`;
 
-/**
- * Per-page document head: title, description, canonical, Open Graph, Twitter.
- * Rendered into the static HTML at build time by vite-react-ssg's <Head>.
- */
 export const Seo = ({
   title,
   description,
@@ -66,12 +53,6 @@ export const Seo = ({
       {video && <meta property="og:video:type" content={video.type ?? 'video/mp4'} />}
       {video && <meta property="og:video:width" content={String(video.width)} />}
       {video && <meta property="og:video:height" content={String(video.height)} />}
-      {/*
-        Twitter/X requires a hosted player-iframe URL (twitter:player) for a
-        native "player" card, which this static site doesn't have — an mp4
-        direct link there renders nothing. summary_large_image (thumbnail +
-        text) is the honest, always-valid card for both video and non-video pages.
-      */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />

@@ -7,19 +7,10 @@ import { figuresThree } from './figuresThree';
 import type { FigureBook } from './bookFigures';
 import { inlineFigsForChapter, opener } from '../lib/manifest';
 
-/**
- * One excerpt page per book: a scroll-driven "taste of the book" built from
- * the book's opener chapter (pages/BookExcerpt.tsx). Each section pairs a
- * passage quoted verbatim from the chapter markdown with one of that
- * chapter's existing figures. bookExcerpts.test.ts checks every passage
- * against the chapter text, so a quote cannot drift from the book.
- */
 
-/** Where the figure zooms to in mid-scroll: a point (0–100 %) and a scale. */
 export type ExcerptFocus = { x: number; y: number; zoom: number };
 
 export type ExcerptSection = {
-  /** Copied verbatim from the chapter markdown. No markdown marks inside. */
   quote: string;
   figure: { src: string; alt: string };
   focus?: ExcerptFocus;
@@ -31,14 +22,11 @@ export type BookExcerpt = {
   bookTitle: string;
   chapterLabel: string;
   chapterTitle: string;
-  /** Where "Read the book" goes: the opener chapter, where the excerpt came from. */
   readPath: string;
-  /** Books 2 and 3 are noindex on every page, so their excerpts are too. */
   noindex: boolean;
   cover: string;
   description: string;
   accent: string;
-  /** The raw chapter markdown the quotes come from. */
   chapterText: string;
   sections: ExcerptSection[];
 };

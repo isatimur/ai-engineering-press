@@ -1,20 +1,12 @@
 import draftVideos from './draftVideos.json';
 
-/**
- * Per-chapter explainer videos (produced in `remotion/`, published cut also
- * committed to `launch-assets/`). Sparse on purpose — only chapters with a
- * rendered video get an entry; `chapterVideoFor` returns undefined for the
- * rest, and callers should skip the video block entirely rather than fake one.
- */
 export type ChapterVideo = {
   chapterSlug: string;
-  /** Site-relative path under website/public/. */
   src: string;
   poster: string;
   durationSeconds: number;
   width: number;
   height: number;
-  /** ISO date the cut was rendered/published (from the ROADMAP entry, not invented). */
   uploadDate: string;
   description: string;
 };
@@ -51,11 +43,5 @@ export const chapterVideos: ChapterVideo[] = [
 export const chapterVideoFor = (chapterSlug: string): ChapterVideo | undefined =>
   chapterVideos.find((v) => v.chapterSlug === chapterSlug);
 
-/**
- * The draft books' explainers, one list per book so slugs never collide with
- * book 1's. Same Remotion series; these add Higgsfield backdrop stills.
- * draftVideos.json is written by remotion's `npm run render:explainers:draft`,
- * from the specs in remotion/src/draft/specs/ — edit those, not the JSON.
- */
 export const bookTwoVideos: ChapterVideo[] = draftVideos.book2;
 export const bookThreeVideos: ChapterVideo[] = draftVideos.book3;

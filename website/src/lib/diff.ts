@@ -4,7 +4,6 @@ export type BlockOp = 'equal' | 'added' | 'removed' | 'changed';
 
 export type DiffBlock = {
   op: BlockOp;
-  // For equal/added/removed: `text` holds the block. For changed: both old/new.
   text?: string;
   oldText?: string;
   newText?: string;
@@ -12,18 +11,12 @@ export type DiffBlock = {
 
 export type WordPart = { value: string; added?: boolean; removed?: boolean };
 
-/** Split chapter markdown into blocks the same way ChapterArticle renders them. */
 export const toBlocks = (md: string): string[] =>
   md
     .split(/\n{2,}/)
     .map((b) => b.trim())
     .filter(Boolean);
 
-/**
- * Paragraph-level diff over two markdown documents. Adjacent remove+add pairs are
- * coalesced into a single `changed` block so the UI can show an in-place edit (and
- * optionally a word-level diff) rather than a delete followed by an insert.
- */
 export const diffMarkdown = (oldMd: string, newMd: string): DiffBlock[] => {
   const parts = diffArrays(toBlocks(oldMd), toBlocks(newMd));
   const out: DiffBlock[] = [];
@@ -37,7 +30,6 @@ export const diffMarkdown = (oldMd: string, newMd: string): DiffBlock[] => {
       continue;
     }
 
-    // removed immediately followed by added => pair them up as `changed`
     if (part.removed && next?.added) {
       const removed = part.value;
       const added = next.value;
@@ -51,7 +43,7 @@ export const diffMarkdown = (oldMd: string, newMd: string): DiffBlock[] => {
           out.push({ op: 'added', text: added[k] });
         }
       }
-      i++; // consumed `next`
+      i++;
       continue;
     }
 
@@ -62,7 +54,6 @@ export const diffMarkdown = (oldMd: string, newMd: string): DiffBlock[] => {
   return out;
 };
 
-/** Word-level diff within a single changed block, for inline highlighting. */
 export const wordDiff = (oldText: string, newText: string): WordPart[] =>
   diffWords(oldText, newText).map((p) => ({
     value: p.value,

@@ -18,7 +18,6 @@ describe('book themes', () => {
     expect(contrastRatio(ink, paper)).toBeGreaterThanOrEqual(7);
     expect(contrastRatio(accent, paper)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(inkMuted, paper)).toBeGreaterThanOrEqual(4.5);
-    // The video tile's duration chip: paper text on ink.
     expect(contrastRatio(paper, ink)).toBeGreaterThanOrEqual(4.5);
   });
 

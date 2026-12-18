@@ -6,7 +6,6 @@ import { routes } from '../routes';
 
 const collapse = (text: string) => text.replace(/\s+/g, ' ');
 
-/** Sentence ends: ". ", "? " or "! " followed by a capital letter. */
 const sentences = (passage: string) => passage.split(/(?<=[.?!])\s+(?=[A-Z])/);
 
 const publicDir = resolve(__dirname, '../../public');
@@ -30,7 +29,6 @@ describe('book excerpts', () => {
           for (const sentence of sentences(section.quote)) {
             expect(chapter, `not in chapter: "${sentence}"`).toContain(sentence);
           }
-          // The passage is also one contiguous run, not stitched sentences.
           expect(chapter).toContain(section.quote);
         }
       });

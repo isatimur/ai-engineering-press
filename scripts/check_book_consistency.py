@@ -1,19 +1,3 @@
-"""Book consistency checker.
-
-Usage (from repo root):
-    python3 scripts/check_book_consistency.py
-
-Checks:
-  a) Manuscript sync  — website/src/content/chapter-NN.md must equal the
-     published portion (everything after the first '---' line) of the matching
-     public/drafting/Chapter N.md, ignoring trailing whitespace.
-  b) Audio freshness  — website/public/audiobook/ch-NN.mp3 must be newer
-     (by git commit date, falling back to mtime) than its chapter-NN.md.
-  c) Scores freshness — website/src/data/judge-scores.json must be newer than
-     the most-recently-edited chapter file.
-
-Exits 0 if all checks PASS, 1 if any DRIFT is found.
-"""
 from __future__ import annotations
 
 import re
@@ -21,9 +5,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-# ---------------------------------------------------------------------------
-# Repo layout
-# ---------------------------------------------------------------------------
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -35,13 +16,8 @@ SCORES_FILE = REPO / "website" / "src" / "data" / "judge-scores.json"
 N_CHAPTERS = 10
 
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
 
 def _git_mtime(path: Path) -> float | None:
-    """Return the Unix timestamp of the most-recent git commit touching *path*,
-    or None if git is not available or the file has no git history."""
     try:
         out = subprocess.check_output(
             ["git", "log", "--format=%ct", "-1", "--", str(path)],
@@ -54,8 +30,6 @@ def _git_mtime(path: Path) -> float | None:
 
 
 def _mtime(path: Path) -> float:
-    """Return the best available modification time: git date preferred, then
-    filesystem mtime."""
     t = _git_mtime(path)
     if t is not None:
         return t
@@ -63,7 +37,6 @@ def _mtime(path: Path) -> float:
 
 
 def _drafting_path(n: int) -> Path | None:
-    """Find the drafting file for chapter *n* (e.g. 'Chapter 5 - ....md')."""
     pattern = re.compile(rf"^Chapter {n}\b", re.IGNORECASE)
     for p in DRAFTING_DIR.iterdir():
         if p.suffix.lower() == ".md" and pattern.match(p.name):
@@ -72,23 +45,16 @@ def _drafting_path(n: int) -> Path | None:
 
 
 def _published_portion(draft_path: Path) -> str:
-    """Return the text after the first '---' line in *draft_path*, stripped of
-    leading/trailing blank lines."""
     lines = draft_path.read_text(encoding="utf-8").split("\n")
     try:
         sep_idx = next(i for i, line in enumerate(lines) if line.strip() == "---")
     except StopIteration:
-        # No separator found — treat the whole file as the published portion.
         return draft_path.read_text(encoding="utf-8").strip()
     return "\n".join(lines[sep_idx + 1:]).lstrip("\n").rstrip()
 
 
-# ---------------------------------------------------------------------------
-# Check a: Manuscript sync
-# ---------------------------------------------------------------------------
 
 def check_manuscript_sync() -> list[str]:
-    """Return list of problem strings; empty means PASS."""
     problems: list[str] = []
     for n in range(1, N_CHAPTERS + 1):
         canon_path = CONTENT_DIR / f"chapter-{n:02d}.md"
@@ -105,7 +71,6 @@ def check_manuscript_sync() -> list[str]:
         published = _published_portion(draft_path)
 
         if canon_text != published:
-            # Count differing lines for context
             c_lines = canon_text.splitlines()
             p_lines = published.splitlines()
             n_diff = sum(
@@ -121,19 +86,14 @@ def check_manuscript_sync() -> list[str]:
     return problems
 
 
-# ---------------------------------------------------------------------------
-# Check b: Audio freshness
-# ---------------------------------------------------------------------------
 
 def check_audio_freshness() -> list[str]:
-    """Return list of problem strings; empty means PASS."""
     problems: list[str] = []
     for n in range(1, N_CHAPTERS + 1):
         canon_path = CONTENT_DIR / f"chapter-{n:02d}.md"
         audio_path = AUDIO_DIR / f"ch-{n:02d}.mp3"
 
         if not canon_path.exists():
-            # Already flagged by manuscript check; skip here.
             continue
         if not audio_path.exists():
             problems.append(
@@ -155,12 +115,8 @@ def check_audio_freshness() -> list[str]:
     return problems
 
 
-# ---------------------------------------------------------------------------
-# Check c: Scores freshness
-# ---------------------------------------------------------------------------
 
 def check_scores_freshness() -> list[str]:
-    """Return list of problem strings; empty means PASS."""
     if not SCORES_FILE.exists():
         return [f"  MISSING {SCORES_FILE.relative_to(REPO)}"]
 
@@ -184,9 +140,6 @@ def check_scores_freshness() -> list[str]:
     return stale_chapters
 
 
-# ---------------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------------
 
 def main(argv: list[str] | None = None) -> int:
     import argparse
@@ -219,7 +172,6 @@ def main(argv: list[str] | None = None) -> int:
 
     drift = False
 
-    # --- Check a ---
     print("=== a) Manuscript sync (website/src/content vs public/drafting) ===")
     problems_a = check_manuscript_sync()
     if problems_a:
@@ -232,7 +184,6 @@ def main(argv: list[str] | None = None) -> int:
 
     print()
 
-    # --- Check b ---
     print("=== b) Audio freshness (website/public/audiobook vs chapter mtime) ===")
     problems_b = check_audio_freshness()
     if problems_b:
@@ -240,9 +191,6 @@ def main(argv: list[str] | None = None) -> int:
         print("DRIFT")
         for p in problems_b:
             print(p)
-        # Operator policy (2026-08-21): the audiobook is regenerated only once
-        # chapters are final. Until then this drift is authorised, not debt.
-        # Do not re-render to force a green gate, and do not silence the gate.
         print("  NOTE: audio drift is ACCEPTED policy until chapters freeze —")
         print("  see docs/ONGOING_SYNC_AND_JUDGING.md. Do not re-render to go green.")
     else:
@@ -250,7 +198,6 @@ def main(argv: list[str] | None = None) -> int:
 
     print()
 
-    # --- Check c ---
     print("=== c) Scores freshness (judge-scores.json vs newest chapter edit) ===")
     problems_c = check_scores_freshness()
     if problems_c:

@@ -1,12 +1,3 @@
-"""ElevenLabs TTS backend with the same content-hash WAV cache as tts.py.
-
-Mirrors the tts.synthesize contract (text -> cached 44.1 kHz mono WAV Path) so
-render_chapter can drive either engine. ElevenLabs returns mp3, which we decode
-to WAV via ffmpeg to keep the assembly pipeline format-uniform.
-
-Eleven v3 defaults follow:
-https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices#prompting-eleven-v3
-"""
 from __future__ import annotations
 
 import hashlib
@@ -20,11 +11,10 @@ from audiobook_gen import ffmpeg_ops as ff
 
 API_ROOT = "https://api.elevenlabs.io/v1/text-to-speech"
 DEFAULT_MODEL = "eleven_v3"
-DEFAULT_VOICE = "L1aJrPa7pLJEyYlh3Ilq"  # Oliver — clean, British, steady
+DEFAULT_VOICE = "L1aJrPa7pLJEyYlh3Ilq"
 VOICE_LABEL = "Oliver"
 LANGUAGE_CODE = "en"
-OUTPUT_FORMAT = "mp3_44100_128"         # available on Creator tier
-# Natural (0.5): responsive to subtle v3 tags; use Robust (0.75) for tag-free steadiness.
+OUTPUT_FORMAT = "mp3_44100_128"
 DEFAULT_SETTINGS = {
     "stability": 0.5,
     "similarity_boost": 0.75,
@@ -206,8 +196,6 @@ def synthesize(
                 detail = err.read().decode("utf-8", "replace")[:500]
             except Exception:  # noqa: BLE001
                 pass
-            # 4xx other than rate-limit (429) won't fix themselves — fail fast so
-            # a bad key / exhausted quota surfaces immediately, not after backoff.
             if 400 <= err.code < 500 and err.code != 429:
                 raise RuntimeError(f"ElevenLabs {err.code}: {detail}") from err
             last_err = RuntimeError(f"ElevenLabs {err.code}: {detail}")
@@ -241,7 +229,6 @@ def synthesize_with_timestamps(
     max_retries: int = 4,
     post=None,
 ) -> tuple[Path, dict]:
-    """Return (cached WAV path, alignment dict with character timings)."""
     import base64
 
     from audiobook_gen.alignment import chars_to_words

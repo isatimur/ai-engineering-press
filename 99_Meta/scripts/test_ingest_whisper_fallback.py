@@ -1,12 +1,3 @@
-"""Can the evidence tools read a Whisper transcript, and does a bad one stay out?
-
-The anchor parser (anchor/vtt.py) takes words only from cue lines with inline
-timestamps. A Whisper VTT written as plain cue text would load as zero words,
-and every Source Anchor on that talk would fail. These cases feed fake Whisper
-segments through the real writer and the real parser. No network, no MLX.
-
-Run:  cd 99_Meta/scripts && python3 test_ingest_whisper_fallback.py
-"""
 import os
 import sys
 import tempfile

@@ -4,11 +4,8 @@ import re
 import sys
 from pathlib import Path
 
-# build_evidence.py lives at <repo>/99_Meta/scripts/anchor/ — parents[3] is the repo root.
 _REPO = Path(__file__).resolve().parents[3]
 
-# ADR-0003: the Artifact-anchor grammar has exactly one reader. Import it; a
-# second parser drifts from the first and reports a true anchor as zero.
 sys.path.insert(0, str(_REPO / "scripts"))
 from verify_artifact_anchors import parse_anchors as _parse_artifact_anchors  # noqa: E402
 
@@ -80,7 +77,6 @@ def parse_ledger(ledger_path: str) -> list[dict]:
                 "candidate_chapters": chapters,
                 "anchors": anchors,
             }
-            # Added only when present, so books 1 and 2 keep their published JSON.
             if artifact_anchors:
                 claim["artifact_anchors"] = artifact_anchors
             claims.append(claim)
@@ -88,12 +84,6 @@ def parse_ledger(ledger_path: str) -> list[dict]:
 
 
 def _artifact_anchors(number: str, body: str, has_chapters: bool) -> list[dict]:
-    """Artifact anchors of one claim, as `{kind, ref, date, excerpt}` rows.
-
-    This reads; `scripts/verify_artifact_anchors.py` judges. A block it cannot
-    read, or one that would reach no chapter, raises: a skipped anchor would
-    leave the evidence file clean and short, the false green ADR-0003 names.
-    """
     blocks, problems = _parse_artifact_anchors(body)
     if problems:
         raise ValueError(f"claims#{number}: " + "; ".join(problems))

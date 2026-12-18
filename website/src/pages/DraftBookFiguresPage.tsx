@@ -27,10 +27,6 @@ const FigureCard = ({ book, fig }: { book: DraftBook; fig: BookFigure }) => {
   );
 };
 
-/**
- * Every figure of a draft book, chapter by chapter: the book-2/3 counterpart
- * of book 1's Visual Guide. Reads the same figure spec the chapter pages use.
- */
 export const DraftBookFiguresPage = ({ book }: { book: DraftBook }) => {
   const byChapter = book.chapters
     .map((c) => ({ chapter: c, figures: book.figures.figures.filter((f) => f.chapter === c.number) }))

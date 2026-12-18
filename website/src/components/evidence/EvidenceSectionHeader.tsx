@@ -40,7 +40,6 @@ export const EvidenceSectionHeader = ({ chapterNumber, onOpenSources }: Props) =
   );
 };
 
-/** Compact red-thread strip for chapter footers and drawers. */
 export const RedThreadLinks = ({ chapterNumber }: { chapterNumber: string }) => (
   <div className="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.15em]">
     <Link

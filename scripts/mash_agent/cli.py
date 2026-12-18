@@ -48,21 +48,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 RUNS_DIR = REPO / ".mash-agent-runs"
 BOOK_MASH = Path.home() / "Dev" / "LifeOS" / "book-mash"
-# book_mash imports mash_core at package import time; both are plain source
-# checkouts, so put each on sys.path rather than requiring the poetry env.
 MASH_CORE = Path.home() / "Dev" / "LifeOS" / "mash-core"
 
 VALID_LABELS = ("strong", "moderate", "weak", "fail")
 
 
 def _ensure_deps_on_path() -> None:
-    """Put book-mash, mash-core, and book-mash's virtualenv site-packages on sys.path.
-
-    book-mash pulls pydantic / pydantic_ai at import time and those live in its
-    poetry virtualenv, not in system Python. Discovering the venv keeps this CLI
-    runnable by whatever interpreter an agent session happens to use, instead of
-    forcing every caller through `poetry run`.
-    """
     for d in (BOOK_MASH, MASH_CORE):
         if d.is_dir() and str(d) not in sys.path:
             sys.path.insert(0, str(d))
@@ -87,7 +78,6 @@ def _ensure_deps_on_path() -> None:
 
 
 def _load_book_mash():
-    """Import book-mash so segmentation and rubrics are shared, not reimplemented."""
     _ensure_deps_on_path()
     try:
         from book_mash.corpus.loader import compute_snapshot_hash, load_chapters
@@ -101,11 +91,6 @@ def _load_book_mash():
 
 
 def _rubric(dim: str) -> str:
-    """The dimension's verbatim system prompt, imported from its judge module.
-
-    Imported rather than copied so a rubric change upstream is picked up here
-    automatically; a paraphrase would silently make these scores incomparable.
-    """
     _ensure_deps_on_path()
     try:
         mod = __import__(f"book_mash.judges.{dim}", fromlist=["_SYSTEM_PROMPT"])
@@ -114,9 +99,6 @@ def _rubric(dim: str) -> str:
         raise SystemExit(f"no importable rubric for dim {dim!r}: {exc}") from exc
 
 
-# Which unit granularity each dimension scores. Mirrors book-mash's dim registry;
-# a mismatch here would emit unit ids the API panel never scored, making the two
-# incomparable for exactly the reason this tool exists to avoid.
 DIM_GRANULARITY = {
     "usefulness": "paragraph",
     "humanness": "paragraph",
@@ -126,59 +108,21 @@ DIM_GRANULARITY = {
     "redundancy": "chapter",
 }
 
-# book-mash hands every judge a `context` payload alongside the unit text
-# (measurement.py). A judge that never sees its context is answering a different
-# question than the API panel answered, so every dim below assembles the same
-# context the runner builds — reusing book-mash's own helpers rather than
-# reimplementing them:
-#
-#   usefulness           chapter_title
-#   humanness            surrounding_paragraphs      via _surrounding()
-#   claim_defensibility  complete_ledger             whole ledger when it fits,
-#                        (else relevant_ledger)      else retrieve_relevant_claims()
-#   evidence_density     claims_index                via load_claims_index()
-#   voice                voice_baseline_excerpts     via _load_voice_baseline()
-#   redundancy           earlier_chapter_summaries   via _summarize_chapter()
-#
-# All of it is local: lexical retrieval and text assembly, no API calls. The one
-# piece not reproduced is redundancy's `candidate_overlap_chapter_ids`, which the
-# runner fills from an embedding prefilter — it already degrades to [] when no
-# embedder is configured, which is the same value used here.
-# evidence_density is not a scoring dimension. Its judge module returns
-# `candidate_claims` (each claim text plus the closest ledger id, or null) and the
-# SCORE is then computed in code from grounded-claims-per-word - only four values
-# are reachable: 90 / 65 / 35 / 10. Asking an agent for a free 0-100 here is what
-# destroyed the 2026-08-28 run, where two agents averaged 91.5 and 42 on the same
-# manuscript: neither was measuring what the API judge measures, so no amount of
-# prompt wording could have pinned the construct. It had to be structural.
-#
-# So for this dim the agent EXTRACTS and the harness SCORES, using book-mash's own
-# threshold functions rather than copies of them.
 EXTRACTION_DIMS = {"evidence_density"}
 
 
 def _density_scorer():
-    """book-mash's own (label, score) functions for evidence_density.
-
-    Imported, never reimplemented: a local copy of the 300/700/1000 words-per-claim
-    thresholds would silently make these numbers incomparable with the API panel,
-    which is the one thing this tool exists to avoid.
-    """
     _ensure_deps_on_path()
     from book_mash.judges.evidence_density import _label_for_density, _score_for_density
     return _label_for_density, _score_for_density
 
 
-# Ledger size above which claim_defensibility falls back to top-K retrieval.
-# Today's ledger is 34k; the cap leaves headroom without letting a batch become
-# unreadable if the ledger doubles.
 _FULL_LEDGER_MAX_CHARS = 80_000
 
 SUPPORTED_DIMS = set(DIM_GRANULARITY)
 
 
 def _corpus_config() -> dict:
-    """The same [corpus] settings book-mash reads, from book-mash.toml."""
     import tomllib
     cfg = tomllib.loads((REPO / "book-mash.toml").read_text())
     c = dict(cfg.get("corpus", {}))
@@ -191,10 +135,6 @@ def _corpus_config() -> dict:
 
 
 def _units(dim: str) -> tuple[str, list[tuple[str, str, dict]]]:
-    """(snapshot_hash, [(unit_id, unit_text, context)]) for one dim's granularity.
-
-    Context mirrors what book-mash's runner passes each judge; see SUPPORTED_DIMS.
-    """
     load_chapters, compute_snapshot_hash = _load_book_mash()
     from book_mash.corpus.claims_index import load_claims_index
     from book_mash.corpus.claim_retrieval import retrieve_relevant_claims
@@ -221,16 +161,6 @@ def _units(dim: str) -> tuple[str, list[tuple[str, str, dict]]]:
         return getattr(v, "retrieval_text", lambda: str(v))() if hasattr(v, "retrieval_text") else str(v)
 
     if dim == "claim_defensibility":
-        # Prefer the WHOLE ledger over top-K retrieval when it fits. The judge is
-        # asked "does the ledger back this?", and "no matching entry = unsupported"
-        # is only a safe verdict if the judge saw every entry. Measured on this
-        # corpus: 520 of 534 paragraphs have more than 8 claims with nonzero lexical
-        # overlap, and for 439 of them the rank-8/rank-9 score gap is under 10%
-        # (median 3.3%) - so which 8 the judge sees is near-arbitrary, and an
-        # "unsupported" flag is partly an artefact of truncation. The full ledger is
-        # also CHEAPER: 34k chars hoisted once per batch, against ~57k for top-8
-        # repeated across 10 units. Fall back to retrieval only if a future ledger
-        # outgrows the budget.
         candidate = _fmt(claims_index)
         if len(candidate) <= _FULL_LEDGER_MAX_CHARS:
             full_ledger = candidate
@@ -271,7 +201,6 @@ def _units(dim: str) -> tuple[str, list[tuple[str, str, dict]]]:
 
 
 def _band(score: float) -> str:
-    """MASH's 4-band rubric. Kept identical to build_judge_scores._label_for."""
     if score >= 80:
         return "strong"
     if score >= 50:
@@ -380,12 +309,6 @@ null whenever you would have to stretch it."""
 
 
 def _extraction_contract(batch: list[dict], run_id: str, n: int) -> list[str]:
-    """Output contract for extraction dims: list claims, do not score anything.
-
-    The agent's job is to find the claims and say which ledger entry backs each.
-    The number comes from code afterwards, which is the whole point - a count is
-    reproducible in a way a felt 0-100 is not.
-    """
     return [
         _MATCH_STANDARD_NOTE,
         "",
@@ -427,11 +350,6 @@ def _extraction_contract(batch: list[dict], run_id: str, n: int) -> list[str]:
 
 
 def _write_batch(path: Path, n: int, total: int, batch: list[dict], run_id: str) -> None:
-    """One self-contained judging task: verbatim rubric + units + output contract.
-
-    Self-contained on purpose — an agent should need no other file, and no memory
-    of previous batches, to do this correctly.
-    """
     dims = sorted({t["dim_name"] for t in batch})
     out = [
         f"# Judging batch {n} of {total} — run `{run_id}`",
@@ -445,10 +363,6 @@ def _write_batch(path: Path, n: int, total: int, batch: list[dict], run_id: str)
         if dim == "claim_defensibility":
             out += [_OR_SOURCE_NOTE, ""]
 
-    # Hoist context that is identical across the whole batch. evidence_density
-    # carries the full claims index per unit (~36k chars each) and voice carries
-    # the same baseline excerpts; repeating either per unit makes a batch
-    # unreadably large for no added information.
     shared: dict[str, str] = {}
     ctxs = [t.get("context") or {} for t in batch]
     if ctxs:
@@ -461,8 +375,6 @@ def _write_batch(path: Path, n: int, total: int, batch: list[dict], run_id: str)
         for k, v in shared.items():
             out += [f"### {k}", ""]
             if k == "complete_ledger":
-                # The rubric says an entry-less claim is "unsupported". That verdict
-                # is only safe if the judge knows it was shown the entire ledger.
                 out += ["This is the book's ENTIRE claims ledger, not a retrieved subset. "
                         "If a claim is not backed here, it is backed nowhere.", ""]
             out += ["```text", v.strip(), "```", ""]
@@ -538,7 +450,7 @@ def _write_batch(path: Path, n: int, total: int, batch: list[dict], run_id: str)
         ]
         for k, v in (t.get("context") or {}).items():
             if k in shared:
-                continue  # rendered once above
+                continue
             out += [f"context · {k}: {v}", ""]
         out += [
             "```text",
@@ -550,11 +462,6 @@ def _write_batch(path: Path, n: int, total: int, batch: list[dict], run_id: str)
 
 
 def _normalise_span(t: str) -> str:
-    """Fold typography so a judge's copy-paste matches the paragraph it came from.
-
-    Chapters use curly quotes and em dashes; a judge retyping a span often
-    straightens them. That is not a paraphrase and must not be rejected as one.
-    """
     for a, b in (("\u201c", '"'), ("\u201d", '"'), ("\u2018", "'"), ("\u2019", "'"),
                  ("\u2014", "-"), ("\u2013", "-"), ("\u2026", "...")):
         t = t.replace(a, b)
@@ -562,11 +469,6 @@ def _normalise_span(t: str) -> str:
 
 
 def _batch_unit_texts(d: Path, n: int) -> dict[str, str]:
-    """Unit id -> paragraph text, read back from the batch markdown.
-
-    The batch file is the only artefact that records what the judge was shown, so
-    verbatim checks are made against it rather than against the corpus on disk.
-    """
     md = (d / "batches" / f"batch-{n:03d}.md").read_text()
     body = md.split("\n## Units\n", 1)[-1]
     out: dict[str, str] = {}
@@ -632,20 +534,10 @@ def cmd_ingest(args) -> int:
         if not isinstance(takeaway, str):
             errors.append(f"{where}: actionable_takeaway must be a string")
             continue
-        # The rubric asks for a takeaway at moderate and above. Warn rather than
-        # reject: an empty one costs a reporting field, a rejected batch costs the
-        # whole batch. Older runs predate the field entirely.
         row = {"unit_id": uid, "dim_name": dim, "score_0_100": float(score),
                "label": label, "reasoning": reasoning.strip(),
                "actionable_takeaway": takeaway.strip()}
 
-        # claim_defensibility's real output is the list of assertions the judge could
-        # not back, not the score: two calibration judges named the SAME phrases in the
-        # same paragraphs while landing 20 points apart. So the list is required, and
-        # each entry must be verbatim - paraphrases cannot be checked against the
-        # transcript corpus, which is the whole point of collecting them. Missing key
-        # is an error, never a silent [], or "nothing unbacked" and "judge did not
-        # answer" would be indistinguishable.
         if dim == "claim_defensibility":
             spans = r.get("unbacked_specifics")
             if spans is None:
@@ -690,13 +582,6 @@ def cmd_ingest(args) -> int:
 
 def _ingest_extraction(d: Path, manifest: dict, key: str, expected: set,
                        payload: list, args) -> int:
-    """Validate an extraction batch and derive the score in code.
-
-    Two things are checked that the API judge does not check at all: that every
-    non-null `closest_ledger_id` actually exists in the ledger, and that claim
-    texts are non-empty. A hallucinated id would otherwise inflate the grounded
-    count, which is the only input to the score.
-    """
     _ensure_deps_on_path()
     from book_mash.corpus.claims_index import load_claims_index
     label_for, score_for = _density_scorer()
@@ -830,9 +715,6 @@ def cmd_finalize(args) -> int:
         "status": "completed",
         "started_at": manifest["created_at"], "finished_at": now,
         "total_cost_usd": 0.0,
-        # Load-bearing provenance. The canonical published line is the median of
-        # three API judges; this is one agent judging once. Anything that consumes
-        # runs must be able to tell them apart without reading the run_id.
         "judge_kind": "agent",
         "canonical_panel": False,
         "judged_by": judged_by,
@@ -842,13 +724,6 @@ def cmd_finalize(args) -> int:
     }, indent=2) + "\n")
 
     import statistics
-    # Calibration divergence check. Batches are judged independently, often by
-    # different agents, and a rubric can be specific about bands while leaving the
-    # *construct* open. On 2026-08-28 an evidence_density run split cleanly at the
-    # agent boundary -- batches 1-5 averaged 91.5, batches 6-10 averaged 42 -- because
-    # each half invented a different definition of the thing being counted. The
-    # manuscript did not change at batch 6; the construct did. A mean is meaningless
-    # across that seam, so surface it loudly rather than averaging through it.
     per_batch: list[tuple[int, float]] = []
     for p_ in files:
         rows_ = json.loads(p_.read_text())["rows"]

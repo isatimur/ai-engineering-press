@@ -8,31 +8,12 @@ import chapter07 from '../content-2/chapter-07.md?raw';
 import chapter08 from '../content-2/chapter-08.md?raw';
 import type { BookChapter } from './bookChapters';
 
-// Second book ("The Model Layer" / "The Long Tail") — a sibling data file to
-// bookChapters.ts, not a merge into it. Reuses book 1's `BookChapter` shape
-// (structurally: number/slug/title/promise/status/wordCount/content) so the
-// generic reading components (MarkdownBlock, ExpandableSummary) work
-// unmodified, but keeps its own array so book 1's `chapters.length`
-// assumptions elsewhere (gen-llms.mjs's sanity check, readingStats.ts, etc.)
-// are untouched. See programs/second_book_website_wiring.md, decision 2.
-
 const countWords = (content: string) => content.trim().split(/\s+/).filter(Boolean).length;
 
-// Interim, unconfirmed public title — matches SecondBookReader's own <h1> so
-// both pages agree, but the author has not finalized a title for book 2 yet.
-// See research_passes/2026-08-28-books-collection-page.md.
 export const BOOK_TWO_TITLE = 'The Model Layer & The Long Tail';
 
-// The cover's subtitle line. It lived only in the cover pixels until now,
-// which meant nothing could check the printed words against a source. The
-// compositor in scripts/compose-cover.sh reads this, so the cover and the
-// page cannot drift apart, and a retitle is a rerun rather than a redraw.
 export const BOOK_TWO_SUBTITLE = 'Training, Inference, and the Domains Beyond Text';
 
-// The cover carries the interim title above, so it has to be regenerated if
-// the author settles on a different one. Sizes mirror book 1's set:
-// `.png` 1024x1536 for OG and print, `.webp` the same, `-600w.webp` for the
-// page itself.
 export const BOOK_TWO_COVER = '/covers/the-model-layer-and-the-long-tail.png';
 export const BOOK_TWO_COVER_600 = '/covers/the-model-layer-and-the-long-tail-600w.webp';
 
@@ -112,15 +93,11 @@ export const chaptersTwo: BookChapter[] = [
   },
 ];
 
-/** Total word count across all book-2 chapters — mirrors `totalWordCount` in `../lib/readingStats`. */
 export const chaptersTwoWordCount = chaptersTwo.reduce((sum, c) => sum + c.wordCount, 0);
 
-/** Canonical per-chapter URL, e.g. `/second-book/the-turn-to-rl`. */
 export const chapterTwoPath = (c: BookChapter): string => `/second-book/${c.slug}`;
 
-/** The `:slug` route param for a book-2 chapter. */
 export const chapterTwoParam = (c: BookChapter): string => c.slug;
 
-/** Resolve a book-2 chapter from a `:slug` route param. */
 export const chapterTwoByParam = (param: string): BookChapter | undefined =>
   chaptersTwo.find((c) => c.slug === param);

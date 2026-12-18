@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""Book 2 tiered gates fail closed (docs/designs/book-loop.md, G4 and D4).
-
-Each test fakes one gate's result and asserts the runner's verdict. The clean
-run is the control: if it fails, every other test proves nothing.
-
-    python3 scripts/test_book_loop_gates.py
-"""
 from __future__ import annotations
 
 import contextlib
@@ -256,12 +249,6 @@ AGENDA_LEDGER = """# Claims Ledger
 
 
 class EndToEnd(unittest.TestCase):
-    """The real runner and the real gate scripts, run as subprocesses in a copy.
-
-    The mocked tests above prove the judging logic. These prove the wiring:
-    argv, cwd, repo-root discovery from each script's own location, and the
-    COUNT= contract, on a tree where the failure is known in advance.
-    """
 
     REPO = Path(__file__).resolve().parents[1]
 

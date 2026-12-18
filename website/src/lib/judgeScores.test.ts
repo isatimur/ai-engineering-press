@@ -19,7 +19,7 @@ describe('judgeScores', () => {
 
   it('every covered chapter has all six dims + labels + version_id', () => {
     for (const [num, chapter] of Object.entries(judgeScores.chapters)) {
-      expect(num).toMatch(/^\d{2}$/); // zero-padded
+      expect(num).toMatch(/^\d{2}$/);
       for (const dim of DIMS) {
         expect(chapter.rollup).toHaveProperty(dim);
         expect(chapter.labels).toHaveProperty(dim);
@@ -34,19 +34,13 @@ describe('judgeScores', () => {
     const b = judgeScores.book;
     expect(typeof b.usefulness).toBe('number');
     expect(typeof b.usefulness_substantive).toBe('number');
-    // Book-wide, excluding floored connective tissue lifts the average — this is
-    // the metric's whole point and holds robustly across runs. (Per chapter it can
-    // invert: a chapter whose excluded bridges scored above its substantive paras
-    // sees substantive dip slightly below raw, so we don't assert it per chapter.)
     expect(b.usefulness_substantive!).toBeGreaterThanOrEqual(b.usefulness!);
-    // The excluded share is a sane, conservative fraction (well under half).
     expect(b.usefulness_connective).toBeGreaterThan(0);
     expect(b.usefulness_connective!).toBeLessThan(b.usefulness_total! / 2);
 
     for (const chapter of Object.values(judgeScores.chapters)) {
       const r = chapter.rollup;
       if (r.usefulness == null || r.usefulness_substantive == null) continue;
-      // True per-chapter invariant: the excluded count never exceeds the total.
       expect(r.usefulness_connective!).toBeLessThanOrEqual(r.usefulness_total!);
     }
   });

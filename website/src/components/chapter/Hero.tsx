@@ -6,9 +6,6 @@ import { RedThreadNav } from '../nav/RedThreadNav';
 import stats from '../../data/stats.json';
 import { bookReadingTime } from '../../lib/readingStats';
 
-// The 4 overview diagrams that argue what this book is in one glance:
-// the argument arc, the autoresearch machine that built it, the central
-// thesis, and the evidence base. Self-served from /public/diagrams/.
 const IMAGES = {
   spine: { src: '/diagrams/overview/spine.png',         alt: 'The Argument Spine — 10 chapters in a four-act dependency arc' },
   machine: { src: '/diagrams/overview/machine.png',     alt: 'The Autoresearch Knowledge Machine — five-layer pipeline turning a growing corpus of practitioner talks into a source-anchored book' },
@@ -35,9 +32,6 @@ export const Hero = () => {
     { id: 'corpusMap', src: IMAGES.corpusMap.src, alt: IMAGES.corpusMap.alt, imgClass: 'w-full h-full object-contain bg-[var(--color-paper)]' },
   ]);
 
-  // Frame the diagrams: drop the sepia/multiply/grayscale filters from the
-  // previous Unsplash treatment — the diagrams are already in the book's
-  // editorial palette and need to be readable, not muted.
   const slotConfigs = [
     { className: 'absolute top-[36%] right-[28%] w-[32vw] max-w-[460px] aspect-[4/3] shadow-2xl border border-[var(--color-border)] bg-[var(--color-paper)]', zIndex: 20, y: y1 },
     { className: 'absolute bottom-[12%] right-[8%]  w-[40vw] max-w-[620px] aspect-[4/3] shadow-2xl border border-[var(--color-border)] bg-[var(--color-paper)] opacity-95', zIndex: 10, y: y2 },
@@ -46,8 +40,7 @@ export const Hero = () => {
   ];
 
   const handleImageClick = (clickedSlotIndex: number) => {
-    const frontMostIndex = 3; // The slot with zIndex 30
-    if (clickedSlotIndex !== frontMostIndex) {
+    const frontMostIndex = 3;    if (clickedSlotIndex !== frontMostIndex) {
       setMappedImages(prev => {
         const newMap = [...prev];
         const temp = newMap[clickedSlotIndex];

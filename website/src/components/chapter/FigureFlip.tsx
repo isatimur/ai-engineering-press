@@ -3,14 +3,8 @@ import type { Postcard } from '../../data/figurePostcards';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import './FigureFlip.css';
 
-const RING_LENGTH = 270; // just under the ring path's 2π·44 ≈ 276
+const RING_LENGTH = 270;
 
-/**
- * A postcard riddle figure. The front is a text-free picture with one
- * question; a click (or Enter, or Space) turns the card in 3D to the back,
- * which answers it like a postcard's reverse. Under reduced motion the faces
- * crossfade instead of turning. Data: data/figurePostcards.ts.
- */
 export const FigureFlip = ({ card }: { card: Postcard }) => {
   const [turned, setTurned] = useState(false);
   const reduced = usePrefersReducedMotion();

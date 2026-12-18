@@ -3,78 +3,49 @@ import { BOOK1_MORE } from './postcards/book1';
 import { BOOK2_MORE } from './postcards/book2';
 import { BOOK3_MORE } from './postcards/book3';
 
-/**
- * Postcard riddle figures (components/chapter/FigureFlip.tsx). The front is a
- * text-free picture with one question; the back answers it like a postcard's
- * reverse: the message on the left, stamp, postmark, quote and address on the
- * right.
- *
- * Pilot: chapter 1 of each book. Every number, quote and source on a back
- * comes from that chapter's markdown, figures or Claims Ledger.
- * figurePostcards.test.ts checks each quote and each `basis` line verbatim
- * against the chapter (or the claims ledger, for quotes).
- */
 
 export type PostcardBook = 'book1' | 'book2' | 'book3';
 
-/** One row of the back's bar diagram: a filled label, then a dashed field. */
 export type PostcardBar = { label: string; text: string; hot?: boolean };
 
-/** A number on the back, with the verbatim chapter text it rests on. */
 export type PostcardFigure = {
   value: string;
   text: string;
   hot?: boolean;
-  /** Verbatim lines from the chapter markdown that carry this number. */
   basis: string[];
 };
 
 export type Postcard = {
   book: PostcardBook;
   bookNo: 1 | 2 | 3;
-  /** Two-digit chapter number, as in BookChapter.number. */
   chapter: string;
   bookTitle: string;
-  /** The question on the front. The back answers it. */
   riddle: string;
   art: {
-    /** 16:9, about 2000 px wide. */
     wide: string;
-    /** 4:5, about 1000 px wide, for screens up to 700 px. */
     tall: string;
     alt: string;
   };
   back: {
     kicker: string;
-    /** The headline: plain words, then the accent words. */
     headline: [string, string];
     bars: PostcardBar[];
     barNote: PostcardFigure;
     stats: PostcardFigure[];
     sources: string;
   };
-  /** Verbatim. Checked against the chapter markdown or the claims ledger. */
   quote: { text: string; by: string };
   stamp: {
-    /** Lines of the book title, as printed on the stamp. */
     title: string[];
-    /** The book's cover; the stamp shows a crop of its artwork. */
     cover: string;
-    /** CSS background-position and background-size for the crop. */
     position: string;
     size: string;
   };
-  /** The text around the postmark's ring. */
   postmarkRing: string;
   address: { to: string; from: string; at: string };
-  /**
-   * Colours. Books 2 and 3 take theirs from the page's CSS variables
-   * (lib/bookTheme.ts); book 1 has no accent variable, so it sets one here.
-   */
   theme?: { accent?: string; ink?: string; paper?: string; rule?: string };
 };
 
-/** "https://aiepress.com/third-book" -> "aiepress.com/third-book". */
 const at = (path: string) => publicUrl(path).replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 const TO = 'the reader who turned the card';
@@ -127,8 +98,6 @@ export const POSTCARDS: Postcard[] = [
     },
     postmarkRing: 'FROM COPILOT TO COLLEAGUE · CHAPTER ONE · THE SHIFT ·',
     address: { to: TO, from: 'From Copilot to Colleague, ch. 1', at: at('/') },
-    // The house palette (index.css): paper, ink, border. The house pink is too
-    // pale for text, so the accent is that pink deepened to pass WCAG AA.
     theme: { accent: '#A3423A', ink: '#18181A', paper: '#F2EFE9', rule: '#D8D4CC' },
   },
   {
@@ -230,12 +199,10 @@ export const POSTCARDS: Postcard[] = [
     postmarkRing: 'AIEPRESS.COM · CHAPTER ONE · THE BOTTLENECK MOVED ·',
     address: { to: TO, from: 'The Shape of the Work, ch. 1', at: at('/third-book') },
   },
-  // Chapters 2 onward, one file per book (data/postcards/).
   ...BOOK1_MORE,
   ...BOOK2_MORE,
   ...BOOK3_MORE,
 ];
 
-/** The postcard for a chapter, if it has one. */
 export const postcardFor = (book: PostcardBook, chapter: string): Postcard | undefined =>
   POSTCARDS.find((p) => p.book === book && p.chapter === chapter.padStart(2, '0'));

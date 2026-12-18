@@ -6,7 +6,6 @@ type Props = {
   className?: string;
 };
 
-/** Link from read pages to the static 3D experience (chapter zones align by index). */
 export const ExperienceLink = ({ chapterNumber, className = '' }: Props) => {
   const href = experienceUrl(chapterNumber);
 
@@ -21,7 +20,6 @@ export const ExperienceLink = ({ chapterNumber, className = '' }: Props) => {
   );
 };
 
-/** Link to the evidence graph, optionally filtered to a chapter. */
 export const GraphLink = ({ chapterNumber, className = '' }: Props) => (
   <Link
     to={graphUrl(chapterNumber)}

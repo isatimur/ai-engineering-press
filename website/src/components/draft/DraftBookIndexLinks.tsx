@@ -4,7 +4,6 @@ import type { DraftBook } from '../../data/draftBooks';
 import { loadDraftLastChapter } from '../../lib/draftProgress';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
-/** The id of the landing page's Watch row, which "Watch the explainers" jumps to. */
 export const WATCH_ANCHOR = 'watch';
 
 export type IndexAction = {
@@ -12,14 +11,9 @@ export type IndexAction = {
   label: string;
   detail?: string;
   to: string;
-  /** In-page anchors are plain links; routes go through the router. */
   anchor?: boolean;
 };
 
-/**
- * The rows, in order. Pure, so the tests can check the list without a DOM.
- * There is no Subscribe row: the site has no subscribe path yet.
- */
 export const indexActions = (book: DraftBook, lastSlug: string | null): IndexAction[] => {
   const last = lastSlug ? book.byParam(lastSlug) : undefined;
   const first = book.chapters[0];
@@ -53,11 +47,6 @@ export const indexActions = (book: DraftBook, lastSlug: string | null): IndexAct
   return rows;
 };
 
-/**
- * A draft book's landing-page actions, as a ruled list: one row each. The
- * bookmark is read after mount, so the prerendered HTML never depends on one
- * reader's storage.
- */
 export const DraftBookIndexLinks = ({ book }: { book: DraftBook }) => {
   const [lastSlug, setLastSlug] = useState<string | null>(null);
   useEffect(() => setLastSlug(loadDraftLastChapter(book.key)), [book.key]);

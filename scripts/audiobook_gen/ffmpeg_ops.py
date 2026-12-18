@@ -1,4 +1,3 @@
-"""Thin, testable wrappers around the ffmpeg CLI."""
 from __future__ import annotations
 
 import shutil
@@ -9,9 +8,6 @@ SR = "44100"
 
 
 def ensure_ffmpeg() -> None:
-    # Both binaries are needed: ffmpeg renders/masters, ffprobe measures
-    # chapter durations for the .m4b markers. Check both up front so a missing
-    # ffprobe fails BEFORE any paid TTS spend, not deep inside build_m4b.
     for binary in ("ffmpeg", "ffprobe"):
         if shutil.which(binary) is None:
             raise RuntimeError(
@@ -34,9 +30,6 @@ def silence_cmd(dst: Path, seconds: float) -> list[str]:
 
 
 def loudnorm_cmd(src: Path, dst: Path) -> list[str]:
-    # I=-19.5 LUFS centers full chapters near RMS -20 and keeps even the short
-    # credit segments (whose long tail room tone drags ungated RMS down) above
-    # the ACX -23 dB floor. TP=-3 keeps true peaks at the ACX ceiling.
     return [
         "ffmpeg", "-y", "-i", str(src),
         "-af", "loudnorm=I=-19.5:TP=-3:LRA=11",
@@ -67,10 +60,6 @@ def to_wav(src: Path, dst: Path) -> Path:
 
 
 def concat_filter(n: int) -> str:
-    """filter_complex graph that resamples every input to a common rate/layout
-    before concatenating. The concat *demuxer* does NOT resample, so feeding it
-    44.1 kHz silence and 24 kHz OpenAI-TTS chunks corrupts the stream (wrong
-    speed/pitch). The concat *filter* with a per-input aresample fixes this."""
     legs = "".join(
         f"[{i}:a]aresample={SR},aformat=channel_layouts=mono[a{i}];" for i in range(n)
     )

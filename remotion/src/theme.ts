@@ -1,8 +1,3 @@
-/**
- * Brand tokens lifted from the live site (website/src/data/book.ts +
- * Catalogue.tsx's dark theme) so the video and the book look like the same
- * object. No new palette invented for video.
- */
 export const theme = {
   paper: '#F9F7F1',
   ink: '#1F1D1B',
@@ -19,5 +14,4 @@ export const BOOK_TITLE = 'From Copilot to Colleague';
 export const BOOK_URL = 'fromcopilottocolleague.com';
 export const AUTHORS = 'Timur Isachenko';
 
-/** Frame rate for every composition in the series — keep it uniform across chapters. */
 export const FPS = 30;

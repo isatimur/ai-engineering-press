@@ -44,7 +44,6 @@ export function activeSpokenWordIndex(words: WordTiming[], t: number): number {
   return Math.max(0, Math.min(lo, words.length - 1));
 }
 
-/** Map spoken word index -> display word index (first match). */
 export function activeDisplayWordIndex(alignment: ChapterAlignment, spokenIdx: number): number | null {
   if (spokenIdx < 0) return null;
   const hit = alignment.displayMap.findIndex((s) => s === spokenIdx);

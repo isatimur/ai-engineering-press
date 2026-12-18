@@ -46,18 +46,10 @@ FAILING_BANDS = ("weak", "fail")
 
 
 def detector_fingerprint() -> str:
-    """sha256 of the vendored detector, as the config records it."""
     return hashlib.sha256((VENDOR / "flag_slop.py").read_bytes()).hexdigest()
 
 
 def gated_files(config: dict) -> list[Path]:
-    """Every file the configured surfaces match, deduplicated and sorted.
-
-    A surface naming one file is as valid as a glob: book 1's prose lives in a
-    single compiled manuscript, and `public/drafting/` is generated from it, so
-    gating both would report one defect twice and tempt an edit to the copy a
-    sync silently reverts.
-    """
     found: set[Path] = set()
     for pattern in config["surfaces"]:
         direct = REPO / pattern
@@ -69,7 +61,6 @@ def gated_files(config: dict) -> list[Path]:
 
 
 def scan(paths: list[Path]) -> tuple[list[dict], dict]:
-    """Score every path. Returns (offending paragraphs, totals)."""
     offenders: list[dict] = []
     words = hits = paragraphs = 0
     for path in paths:

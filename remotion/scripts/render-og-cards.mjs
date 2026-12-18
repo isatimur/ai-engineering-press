@@ -1,6 +1,4 @@
 #!/usr/bin/env node
-// Renders one OgCard still per chapter (og:image size, 1200x630) using the
-// chapter data in src/ogcard/chapters.ts. Run via `npm run render:og`.
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';

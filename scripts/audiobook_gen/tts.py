@@ -1,4 +1,3 @@
-"""OpenAI TTS with a content-hash cache so re-renders are near-free."""
 from __future__ import annotations
 
 import hashlib
@@ -20,7 +19,7 @@ def cache_key(text: str, voice: str, instructions: str, model: str) -> str:
 
 
 def _make_client():
-    from openai import OpenAI  # imported lazily so tests need no SDK/key
+    from openai import OpenAI
     return OpenAI()
 
 

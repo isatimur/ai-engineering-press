@@ -1,4 +1,3 @@
-"""Pre-flight cost + render-plan estimation (no API calls)."""
 from __future__ import annotations
 
 from dataclasses import dataclass

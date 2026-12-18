@@ -1,16 +1,4 @@
 #!/usr/bin/env python3
-"""Fetch transcripts for existing notes that lack them.
-
-The ingest script only processes videos with no note yet, so a video ingested
-while it was still an unaired premiere keeps `transcript_status: unavailable`
-forever — the note exists, so ingest skips it, and nothing else retries. This
-closes that gap: it walks every note, finds the ones with no transcript file,
-and fetches each one (updating the note's frontmatter status on success).
-
-Run locally — YouTube blocks datacenter IPs for per-video requests.
-
-    python3 99_Meta/scripts/backfill_transcripts.py [--limit N]
-"""
 from __future__ import annotations
 
 import argparse
@@ -64,9 +52,7 @@ def main() -> None:
             print(f"  UNAVAILABLE {vid}  {note.name[:60]}")
             continue
         ok += 1
-        # Keep the note's recorded status honest now that a transcript exists.
         text = note.read_text()
-        # The ingest script writes these unquoted; tolerate both forms.
         new = re.sub(r'^transcript_status: "?unavailable"?$',
                      f'transcript_status: "{status}"', text, count=1, flags=re.M)
         new = re.sub(r'^transcript_path: ""?$',

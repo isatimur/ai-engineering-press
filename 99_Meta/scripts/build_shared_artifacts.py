@@ -1,15 +1,4 @@
 #!/usr/bin/env python3
-"""Rebuild evidence/Shared Artifacts.md and inject Artifacts sections into notes.
-
-Reads 99_Meta/video-descriptions.jsonl, extracts every external artifact
-(GitHub repos, arXiv papers, Hugging Face artifacts, deep-link resources)
-speakers shipped alongside their talks, and:
-
-  1. regenerates the registry at evidence/Shared Artifacts.md
-  2. appends an "## Artifacts" section to any note that lacks one
-
-Both outputs are deterministic and idempotent. Stdlib-only.
-"""
 from __future__ import annotations
 
 import json
@@ -32,7 +21,6 @@ SKIP_HOSTS = {
     "buttondown.email", "substack.com", "goo.gl", "shorturl.at",
     "tinyurl.com", "eventbrite.com", "www.eventbrite.com",
 }
-# Known paper titles (extend as papers accrue; arXiv API can fill new ones).
 PAPER_TITLES = {
     "2312.08914": "CogAgent: A Visual Language Model for GUI Agents",
     "2408.06072": "CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer",
@@ -43,7 +31,6 @@ PAPER_TITLES = {
 
 
 def classify(url: str, host: str):
-    """Return (kind, canonical_url) or None. kind ∈ repo|paper|model|resource."""
     if host in SKIP_HOSTS or host.endswith(".youtube.com"):
         return None
     if host in ("github.com", "www.github.com"):
@@ -70,8 +57,8 @@ def main() -> None:
             note_by_id[m.group(2)] = n
             meta_by_id[m.group(2)] = (int(m.group(1)), n.stem)
 
-    registry = defaultdict(set)   # (kind, url) -> {(idx, stem)}
-    per_note = defaultdict(dict)  # note path -> {url: kind}
+    registry = defaultdict(set)
+    per_note = defaultdict(dict)
     for line in SRC.read_text().splitlines():
         try:
             d = json.loads(line)
@@ -88,10 +75,8 @@ def main() -> None:
             kind, canon = r
             if kind != "homepage":
                 per_note[note_by_id[vid]][canon] = kind
-            # registry keeps homepages only when >=2 talks reference them
             registry[(kind, canon)].add(meta_by_id[vid])
 
-    # --- 1. registry markdown ---
     def vref(r):
         return f"[[{r[1]}|#{r[0]}]]"
 
@@ -136,7 +121,6 @@ def main() -> None:
     out += [f"- <{u}> — " + ", ".join(vref(r) for r in rs[:4]) for u, rs in deep] + [""]
     (ROOT / "evidence" / "Shared Artifacts.md").write_text("\n".join(out))
 
-    # --- 2. per-note injection (idempotent) ---
     updated = 0
     for n, urls in per_note.items():
         s = n.read_text()

@@ -2,7 +2,6 @@ import type { DraftBook } from '../../data/draftBooks';
 import { colophonFor } from '../../data/colophon';
 import { SectionLabel } from './SectionLabel';
 
-/** The book's colophon: what it is made of, from the data files (data/colophon.ts). */
 export const BookColophon = ({ book }: { book: DraftBook }) => (
   <section aria-label="Colophon">
     <SectionLabel as="h2">Colophon</SectionLabel>

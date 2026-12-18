@@ -23,7 +23,6 @@ const uniqueSpeakers = (claim: EvidenceClaim): number => {
   return names.size;
 };
 
-/** Flatten evidence.json into citation-ready ledger rows, sorted by chapter then claim id. */
 export const buildEvidenceLedger = (): LedgerRow[] => {
   const rows: LedgerRow[] = [];
 

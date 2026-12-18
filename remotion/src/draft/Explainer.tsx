@@ -4,17 +4,13 @@ import { theme, AUTHORS } from '../theme';
 import { SceneBackground, FadeInOut, Kicker, Big, TermCard, SeriesWithProgress } from '../shared/primitives';
 import type { ExplainerSpec } from './spec';
 
-/**
- * Frame budget at FPS=30: the same ten beats and length (1,005 frames, about
- * 33.5 s) as book 1's episodes and the book 2 chapter 1 pilot.
- */
 export const SCENE_DURATIONS = {
   hook: 90,
   titleCard: 90,
   intro: 60,
   term1: 75,
   term2: 75,
-  term3: 105, // held longer: the chapter's subject
+  term3: 105,
   punch: 90,
   quote: 150,
   stats: 120,
@@ -23,7 +19,6 @@ export const SCENE_DURATIONS = {
 
 export const TOTAL_DURATION_IN_FRAMES = Object.values(SCENE_DURATIONS).reduce((sum, d) => sum + d, 0);
 
-/** "00:01:05.200" -> "1:05", the way the pilot and book 1 label anchors. */
 export const anchorLabel = (start: string) => {
   const [h, m, s] = start.split(':').map((p) => parseInt(p, 10));
   const total = h * 3600 + m * 60 + s;
@@ -52,7 +47,6 @@ const Sub = ({ children, size = 26 }: { children: string; size?: number }) => (
 const Accented = ({ lead, accent }: { lead: string; accent: string }) => (
   <Big>
     {lead}{' '}
-    {/* Keep a short turn on one line, so it never breaks as "not prompted / in." */}
     <span style={{ color: theme.accent, whiteSpace: accent.length <= 24 ? 'nowrap' : undefined }}>{accent}</span>
   </Big>
 );
@@ -208,9 +202,7 @@ const scenes = (s: ExplainerSpec) => {
   ];
 };
 
-/** A chapter explainer for book 2 or 3, built from its spec. */
 export const DraftExplainer = ({ spec }: { spec: ExplainerSpec }) => {
-  // Stable component identities, so the preview does not remount every scene each frame.
   const built = useMemo(() => scenes(spec), [spec]);
   return <SeriesWithProgress scenes={built} />;
 };

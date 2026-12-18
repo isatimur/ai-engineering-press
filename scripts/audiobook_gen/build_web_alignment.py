@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""Build web karaoke alignment JSON for a chapter (heuristic timings from MP3 duration).
-
-Usage:
-  python3 build_web_alignment.py --chapter 01 \\
-    --display-md ../../website/src/content/chapter-01.md \\
-    --mp3 ../../website/public/audiobook/ch-01.mp3 \\
-    --out ../../website/public/audiobook/ch-01.align.json
-"""
 from __future__ import annotations
 
 import argparse
@@ -77,7 +69,6 @@ def main() -> int:
     if args.book_md:
         spoken_text = spoken_chapter_text(Path(args.book_md).read_text(encoding="utf-8"), chapter_num)
     else:
-        # Fallback: approximate spoken text from display markdown
         spoken_text = strip_markdown_for_display(display_md)
         spoken_text = re.sub(r"\n{2,}", " ", spoken_text)
 

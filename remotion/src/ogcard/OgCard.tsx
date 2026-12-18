@@ -5,11 +5,8 @@ export type OgCardProps = {
   chapterNumber: string;
   title: string;
   promise: string;
-  /** Book name in the eyebrow and footer. Defaults to book 1. */
   bookTitle?: string;
-  /** Domain printed bottom right. Defaults to book 1's. */
   site?: string;
-  /** Top-bar colour. Defaults to the site accent. */
   accent?: string;
 };
 
@@ -19,12 +16,6 @@ export const ogCardDefaultProps: OgCardProps = {
   promise: 'Why the important transition is not better chat UX, but reliable delegated work.',
 };
 
-/**
- * A single still frame (1200x630, the standard og:image size) — a legible
- * social-preview card, deliberately NOT the dense whiteboard-style chapter
- * diagram (those read fine full-size but turn to noise at thumbnail scale).
- * Branding matches the live site's dark theme exactly.
- */
 export const OgCard = ({
   chapterNumber,
   title,

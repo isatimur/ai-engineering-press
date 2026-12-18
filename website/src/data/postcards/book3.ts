@@ -1,14 +1,11 @@
 import { publicUrl } from '../book';
 import type { Postcard } from '../figurePostcards';
 
-/** Book 3 postcards after chapter 1. See figurePostcards.ts for the rules. */
 
-/** "https://aiepress.com/third-book" -> "aiepress.com/third-book". */
 const at = (path: string) => publicUrl(path).replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 const TO = 'the reader who turned the card';
 
-/** The fields every Book 3 card shares with chapter 1's. */
 const base = (chapter: string, word: string, title: string) => ({
   book: 'book3' as const,
   bookNo: 3 as const,

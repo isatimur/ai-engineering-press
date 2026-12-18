@@ -10,7 +10,6 @@ const publicFile = (src: string) => join(__dirname, '../../public', src);
 describe('Russian edition of Book 1', () => {
   it.each(ruChapters.map((c) => [c.number, c] as const))('chapter %s keeps the English structure', (n, ru) => {
     const en = chapters.find((c) => c.number === n)!;
-    // Figures attach to ## sections by position, so the count must match.
     expect(count(ru.content, /^## /)).toBe(count(en.content, /^## /));
     expect(count(ru.content, /^- /)).toBe(count(en.content, /^- /));
     expect(ru.title).not.toBe(en.title);

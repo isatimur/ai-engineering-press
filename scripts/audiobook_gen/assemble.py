@@ -1,4 +1,3 @@
-"""Assemble chunk audio into a mastered per-chapter WAV and MP3."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -42,8 +41,6 @@ def render_chapter(
     out_wav: Path,
     out_mp3: Path,
 ) -> tuple[Path, Path]:
-    """synth maps one chunk of text to a cached WAV Path; it fully encapsulates
-    the TTS engine (OpenAI or ElevenLabs), voice, and cache directory."""
     work_dir = Path(work_dir)
     work_dir.mkdir(parents=True, exist_ok=True)
 

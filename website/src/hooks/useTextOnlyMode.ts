@@ -6,7 +6,6 @@ import {
   syncTextOnlyUrl,
 } from '../lib/readerMode';
 
-/** Text-only reader mode — hides the sticky visual stage for distraction-free reading. */
 export function useTextOnlyMode() {
   const [searchParams] = useSearchParams();
   const [textOnly, setTextOnly] = useState(() => isTextOnlyFromSearch(searchParams.toString()));

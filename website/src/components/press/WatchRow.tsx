@@ -1,10 +1,5 @@
 import type { WatchTile } from '../../lib/catalog';
 
-/**
- * The Watch row on the press homepage: one explainer-video poster per book.
- * Posters only. Each tile links to its chapter page, where the video plays;
- * nothing loads or plays here beyond a lazy image.
- */
 export const WatchRow = ({ tiles }: { tiles: WatchTile[] }) => (
   <ul className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
     {tiles.map((t) => (

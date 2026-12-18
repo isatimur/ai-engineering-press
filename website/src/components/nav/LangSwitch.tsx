@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 
 type Props = { en: string; ru?: string; current: 'en' | 'ru' };
 
-/** EN · RU toggle. Renders nothing when the page has no Russian version. */
 export const LangSwitch = ({ en, ru, current }: Props) => {
   if (!ru) return null;
   const item = (code: 'en' | 'ru', to: string, label: string) =>
