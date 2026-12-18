@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-15T00:30:34+00:00",
+  "generated_at": "2026-12-18T14:26:01+00:00",
   "corpus": {
-    "videos": 1492
+    "videos": 1576
   },
   "synthesis": {
     "themes": 10,
@@ -41,7 +41,7 @@
     "programs": 10,
     "tasks": 7
   },
-  "total_artefacts": 1778,
+  "total_artefacts": 1862,
   "book2": {
     "drafting_files": 8,
     "claims": {
