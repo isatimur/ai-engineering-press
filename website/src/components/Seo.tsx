@@ -20,6 +20,15 @@ type SeoProps = {
 const absolute = (urlOrPath: string, origin: string): string =>
   urlOrPath.startsWith('http') ? urlOrPath : `${origin}${urlOrPath}`;
 
+export const hreflangLinks = (
+  alternates: SeoProps['alternates'],
+): { hrefLang: string; href: string }[] => {
+  if (!alternates?.length) return [];
+  const links = alternates.map((a) => ({ hrefLang: a.hrefLang, href: publicUrl(a.path) }));
+  const fallback = links.find((l) => l.hrefLang === 'en') ?? links[0];
+  return [...links, { hrefLang: 'x-default', href: fallback.href }];
+};
+
 export const Seo = ({
   title,
   description,
@@ -41,9 +50,10 @@ export const Seo = ({
       {noindex ? <meta name="robots" content="noindex, follow" /> : null}
       {lang ? <html lang={lang} /> : null}
       <link rel="canonical" href={url} />
-      {alternates?.map((a) => (
-        <link key={a.hrefLang} rel="alternate" hrefLang={a.hrefLang} href={publicUrl(a.path)} />
+      {hreflangLinks(alternates).map((a) => (
+        <link key={a.hrefLang} rel="alternate" hrefLang={a.hrefLang} href={a.href} />
       ))}
+      <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
