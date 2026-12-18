@@ -9,7 +9,7 @@ class Anchor:
     start: str
     end: str
     quote: str
-    confidence: str  # "high" | "medium" | "low"
+    confidence: str
 
 
 def _confidence(ratio: float) -> str:

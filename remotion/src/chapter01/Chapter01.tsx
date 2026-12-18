@@ -13,12 +13,6 @@ import {
   OutroScene,
 } from './Scenes';
 
-/**
- * Chapter 1 explainer — the pilot episode of the series. Each scene's frame
- * budget lives in `durations.ts`; add a chapter by copying this folder,
- * swapping `Scenes.tsx`'s content for the new chapter's argument, and
- * registering a new `<Composition>` in `Root.tsx`.
- */
 export const Chapter01 = () => (
   <SeriesWithProgress
     scenes={[

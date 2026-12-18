@@ -4,12 +4,10 @@ import { graphUrl, readChapterUrl, experienceUrl } from '../../lib/chapterLinks'
 import { loadLastChapter } from '../../lib/readingProgress';
 
 type Props = {
-  /** When set, banner is hidden — user already has chapter context. */
   activeChapter?: string;
   surface: 'graph' | 'experience';
 };
 
-/** Continuity nudge when landing on graph/3D without an explicit chapter filter. */
 export const ChapterContextBanner = ({ activeChapter, surface }: Props) => {
   if (activeChapter) return null;
 

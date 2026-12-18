@@ -2,19 +2,12 @@ import { chapters, type BookChapter } from './bookChapters';
 import { inlineFigsForChapter, type InlineDiagram } from '../lib/manifest';
 import ruTitles from './diagram-titles-ru.json';
 
-/**
- * Russian edition of Book 1. A chapter exists here only when
- * `content/ru/chapter-NN.md` exists, so a missing translation drops out
- * instead of breaking the build. Slugs stay English, so `/read/01-the-shift`
- * and `/ru/read/01-the-shift` are the same chapter in two languages.
- */
 const files = import.meta.glob('../content/ru/chapter-*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
 }) as Record<string, string>;
 
-/** The Russian edition's title. */
 export const BOOK_RU = 'От напарника к коллеге';
 
 const PROMISE_RU: Record<string, string> = {
@@ -32,7 +25,6 @@ const PROMISE_RU: Record<string, string> = {
 
 const countWords = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
-/** "# Глава 1 — Сдвиг: от ассистента к исполнителю" → "Сдвиг: от ассистента к исполнителю". */
 const titleFrom = (md: string, fallback: string) => {
   const h1 = md.match(/^#\s+(.+)$/m)?.[1];
   return h1 ? h1.replace(/^Глава\s+\d+\s*[—–-]\s*/, '').trim() : fallback;
@@ -62,19 +54,16 @@ export const ruChapterByParam = (param: string): BookChapter | undefined =>
 export const hasRu = (c: Pick<BookChapter, 'number'>): boolean =>
   ruChapters.some((r) => r.number === c.number);
 
-/** Russian figure PNG, copied by scripts/sync-diagrams.mjs from diagrams/i18n/ru. */
 export const ruFigSrc = (sourceFile: string): string =>
   `/diagrams/ru/${sourceFile.replace(/\.excalidraw$/, '.ru.png')}`;
 
 const RU_TITLES = ruTitles as Record<string, string>;
 
-/** Inline figures of a chapter, pointed at the Russian PNGs and titles. */
 export const ruInlineFigs = (chapter: string): InlineDiagram[] =>
   inlineFigsForChapter(chapter)
     .filter((f) => f.sourceFile in RU_TITLES)
     .map((f) => ({ ...f, src: ruFigSrc(f.sourceFile), title: RU_TITLES[f.sourceFile] }));
 
-/** The chapter overview figure (diagrams/05-chapter1-… to 14-chapter10-…) in Russian. */
 export const ruOverview = (chapter: string): { src: string; title: string } | undefined => {
   const n = Number(chapter);
   const key = Object.keys(RU_TITLES).find((k) => new RegExp(`^\\d\\d-chapter${n}-`).test(k));

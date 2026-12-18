@@ -3,8 +3,6 @@ import { homeFor } from '../routes';
 import { Press } from '../pages/Press';
 import { Catalogue } from '../pages/Catalogue';
 
-// aiepress.com serves press.html at "/". The browser's router must pick the
-// same page there, or it hydrates book 1's homepage over the press markup.
 describe('homeFor', () => {
   it('renders the press homepage on aiepress.com', () => {
     expect(homeFor('aiepress.com').type).toBe(Press);

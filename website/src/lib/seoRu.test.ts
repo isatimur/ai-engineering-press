@@ -15,12 +15,6 @@ import { manifest } from './manifest';
 import { hreflangLinks } from '../components/Seo';
 import { ruChapterTitleTag } from '../pages/RuChapterDetail';
 
-/**
- * Search and answer-engine metadata added for the Russian edition, the
- * Visual Guide concepts and the chapter pages. Every value must come from
- * data the page already shows.
- */
-
 describe('hreflangLinks', () => {
   const pair = [
     { hrefLang: 'en', path: '/read/01-the-shift' },

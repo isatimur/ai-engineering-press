@@ -6,7 +6,6 @@ type Props = {
   chapterNumber: string;
 };
 
-/** Inline sidenote markers — one per sourced claim, linking into the evidence graph. */
 export const EvidenceClaimMarkers = ({ chapterNumber }: Props) => {
   const claims = claimsForChapter(chapterNumber);
   if (claims.length === 0) return null;

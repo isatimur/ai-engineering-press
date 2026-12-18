@@ -10,7 +10,6 @@ import type {
 
 type EvidenceIndex = Record<string, EvidenceClaim[]>;
 
-/** What the graph needs to know about a book's chapters. */
 export type GraphChapter = { number: string; title: string };
 
 const slugify = (value: string) =>
@@ -22,7 +21,6 @@ const slugify = (value: string) =>
 const truncate = (value: string, max: number) =>
   value.length <= max ? value : `${value.slice(0, max - 1)}…`;
 
-/** Parse "#206 — Joel Hron, Thomson Reuters" into speaker metadata. */
 export const parseSpeakerLabel = (label: string) => {
   const match = label.match(/^#(\d+)\s*—\s*(.+)$/);
   if (!match) {
@@ -37,11 +35,6 @@ export const parseSpeakerLabel = (label: string) => {
   };
 };
 
-/**
- * Build an evidence enrichment graph from a book's committed evidence index
- * (evidence.json, evidence-2.json, evidence-3.json) and its chapter list.
- * Scale by re-running build_evidence.py upstream.
- */
 export const buildEvidenceGraphFor = (
   evidence: EvidenceIndex,
   chapters: GraphChapter[],
@@ -125,7 +118,6 @@ export const buildEvidenceGraphFor = (
         speakersInClaim.add(speakerId);
       }
 
-      // Connect practitioners quoted in the same claim (co-citation).
       const speakerList = [...speakersInClaim];
       for (let i = 0; i < speakerList.length; i += 1) {
         for (let j = i + 1; j < speakerList.length; j += 1) {
@@ -153,7 +145,6 @@ export const buildEvidenceGraphFor = (
   };
 };
 
-/** Filter graph to a chapter neighborhood (chapter + connected claims, speakers, videos). */
 export const filterGraphByChapter = (
   graph: EvidenceGraphData,
   chapterNumber: string,
@@ -169,7 +160,6 @@ export const filterGraphByChapter = (
     }
   }
 
-  // Second hop: claims → videos/speakers
   for (const edge of graph.edges) {
     if (nodeIds.has(edge.source) && graph.nodes.find((n) => n.id === edge.source)?.type === 'claim') {
       nodeIds.add(edge.target);
@@ -203,10 +193,6 @@ export type EvidenceGraphApi = {
   chapterLabel: (num: string) => string;
 };
 
-/**
- * One book's graph and lookups, bound to that book's evidence and chapters.
- * Each book gets its own cache, so one book's graph never serves another.
- */
 export const createEvidenceGraphApi = (
   evidence: EvidenceIndex,
   chapters: GraphChapter[],
@@ -232,7 +218,6 @@ export const createEvidenceGraphApi = (
   };
 };
 
-/** Book 1 — the exports every existing caller uses, unchanged. */
 export const bookOneEvidenceGraph = createEvidenceGraphApi(
   evidenceData as EvidenceIndex,
   chapters,

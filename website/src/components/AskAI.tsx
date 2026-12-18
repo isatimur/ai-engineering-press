@@ -1,7 +1,6 @@
 import stats from '../data/stats.json';
 import { SITE_ORIGIN } from '../data/book';
 
-// The talk count comes from stats.json, as in geo.ts, so it moves with the corpus.
 const PROMPT =
   `What is the book "From Copilot to Colleague" (${SITE_ORIGIN}) about? ` +
   `It's a source-anchored AI engineering book distilled from ${stats.corpus.videos} AI Engineer conference talks — ` +

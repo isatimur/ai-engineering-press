@@ -5,11 +5,6 @@ import evidence2 from '../evidence-2.json';
 import scores from '../data/judge-scores.json';
 import committed from '../data/press-explainer.json';
 
-/**
- * The press explainer shows a real claim, real quotes and real scores. These
- * tests hold the committed press-explainer.json to its sources, so the page
- * cannot show a quote or a count the ledger no longer has.
- */
 
 type Anchor = { video_id: string; start: string; quote: string };
 type Claim = { claim_id: string; anchors: Anchor[] };

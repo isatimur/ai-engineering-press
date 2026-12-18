@@ -132,10 +132,6 @@ describe('booksCollectionJsonLd', () => {
     expect(list.url).toBe(`${PRESS_ORIGIN}/books`);
   });
 
-  // This asserted a hardcoded length of 2 and was titled "lists both books".
-  // Book 3 shipped, the list stayed at two, and the test went on passing —
-  // it had pinned the omission as intended behaviour. Asserting against
-  // LIBRARY instead means a fourth book cannot be silently left out.
   it('lists every book the press publishes', () => {
     expect(list.itemListElement).toHaveLength(LIBRARY.length);
     expect(list.itemListElement.map((x) => x.position)).toEqual(
@@ -151,7 +147,6 @@ describe('booksCollectionJsonLd', () => {
     expect(list.itemListElement.map((x) => x.url)).toContain(`${PRESS_ORIGIN}/third-book`);
   });
 
-  // Two sites: book 1 at its own domain, the other two under the press.
   it('names each book on the domain that serves it', () => {
     expect(list.itemListElement.map((x) => x.url)).toEqual([
       `${BOOK_ORIGIN}/`,
@@ -171,7 +166,6 @@ describe('publicUrl', () => {
     expect(publicUrl('/second-book/some-chapter')).toBe(`${PRESS_ORIGIN}/second-book/some-chapter`);
     expect(publicUrl('/')).toBe(`${BOOK_ORIGIN}/`);
     expect(publicUrl('/read/01-the-shift')).toBe(`${BOOK_ORIGIN}/read/01-the-shift`);
-    // A prefix match must be a whole segment: /bookshelf is not /books.
     expect(publicUrl('/bookshelf')).toBe(`${BOOK_ORIGIN}/bookshelf`);
   });
 });

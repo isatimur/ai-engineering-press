@@ -50,21 +50,14 @@ REPO = Path(__file__).resolve().parent.parent.parent
 PLATES = REPO / "diagrams" / "covers" / "plates"
 MANIFEST = PLATES / "grown-from.json"
 
-# Which organism each book is. The slugs match the cover filenames, so
-# scripts/build-covers.sh finds a plate by the name it already knows.
 SPECIMENS: dict[str, str] = {
     "from-copilot-to-colleague": "rosette",
     "the-model-layer-and-the-long-tail": "longtail",
     "the-shape-of-the-work": "delta",
 }
 
-# How far the plates may fall behind the corpus before CI complains. The
-# ingest adds talks most nights; a gate with no tolerance would fail on
-# every corpus pull request until somebody learned to ignore it. Same
-# reasoning, and the same number, as diagrams/_update_corpus_counts.py.
 TOLERANCE = 0.05
 
-# A naturalist's palette: earth pigments, nothing that looks like a dashboard.
 THEME_INK: dict[str, str] = {
     "Coding Agents": "#b4823c",
     "Evals & Reliability": "#788a66",
@@ -83,18 +76,6 @@ FM_THEME = re.compile(r'^\s*-\s*"(.+?)"\s*$')
 
 
 def read_corpus(repo: Path = REPO) -> list[tuple[str, int]]:
-    """Return (primary theme, duration seconds) per note, in ingest order.
-
-    Ingest order is the filename's leading index, the playlist position the
-    ingest assigned, so the spiral reads outward in the order the corpus
-    actually learned things.
-
-    The theme is the note's FIRST tag. That is deliberately not the same
-    measure as `99_Meta/Corpus Stats.md`, which counts every tag on a
-    multi-tagged note: Coding Agents is 906 notes as a primary theme and 945
-    as a tag. The plates show the primary mix, and `theme_mix` in the
-    manifest records which number was drawn so the two cannot be confused.
-    """
     out: list[tuple[str, int]] = []
     for note in sorted((repo / "01_Videos").glob("*.md")):
         theme, duration, in_themes = "", 0, False
@@ -128,11 +109,6 @@ def theme_mix(marks: list[tuple[str, int]]) -> dict[str, int]:
 
 
 def duration_band(marks: list[tuple[str, int]]) -> tuple[int, int]:
-    """The 5th and 95th percentile of talk length.
-
-    Clamping to this band stops one four-hour workshop from swallowing its
-    neighbours while still letting a long talk read as a bigger mark.
-    """
     durations = sorted(d for _, d in marks if d > 0)
     if not durations:
         return 1, 2
@@ -142,16 +118,7 @@ def duration_band(marks: list[tuple[str, int]]) -> tuple[int, int]:
 
 
 def rosette(marks: list[tuple[str, int]]) -> list[str]:
-    """Book 1: a lichen thallus, one scale per talk.
-
-    An early pass made a halftone dot field — evenly pale, hollow in the
-    middle, obviously a chart. A thallus is none of those things: it is
-    densest at its oldest point, it overlaps itself into a continuous
-    surface, and it has a ruffled margin the substrate shows through.
-    """
     n = len(marks)
-    # Sits low in the frame: the title block owns the top third, and the
-    # specimen is the thing you look down at underneath it.
     cx, cy = W / 2.0, 1588.0
     r_max = 556.0
     lo, hi = duration_band(marks)
@@ -159,9 +126,6 @@ def rosette(marks: list[tuple[str, int]]) -> list[str]:
 
     body: list[str] = []
 
-    # The substrate: a soft stone wash directly under the organism. An
-    # earlier version was offset, which read as a misprinted second copy
-    # rather than as the rock it is sitting on.
     stone = []
     for k in range(180):
         a = 2 * math.pi * k / 180
@@ -173,7 +137,6 @@ def rosette(marks: list[tuple[str, int]]) -> list[str]:
         f'filter="url(#soften)"/>'
     )
 
-    # The margin: lobed, the way a foliose lichen's edge actually grows.
     rim = []
     for k in range(480):
         a = 2 * math.pi * k / 480
@@ -185,7 +148,6 @@ def rosette(marks: list[tuple[str, int]]) -> list[str]:
         f'stroke="#6b5c43" stroke-width="1.5" stroke-opacity="0.5"/>'
     )
 
-    # Rhizines: the fine anchoring filaments at the edge of a real thallus.
     for k in range(260):
         a = 2 * math.pi * k / 260 + 0.013
         lobe = 1.0 + 0.052 * math.sin(11 * a) + 0.028 * math.sin(23 * a + 1.3)
@@ -197,9 +159,6 @@ def rosette(marks: list[tuple[str, int]]) -> list[str]:
             f'stroke="#5e5039" stroke-width="1.15" stroke-opacity="0.42"/>'
         )
 
-    # Nearest-neighbour spacing in a phyllotactic packing is about
-    # r_max/sqrt(n). Scales are drawn a little wider than that, so they close
-    # into one surface instead of scattering into separate dots.
     spacing = r_max / math.sqrt(n)
     for i, (theme, duration) in enumerate(marks):
         angle = i * GOLDEN
@@ -209,8 +168,6 @@ def rosette(marks: list[tuple[str, int]]) -> list[str]:
         weight = min(max((duration - lo) / span, 0.0), 1.0)
         size = spacing * (1.08 + 0.16 * frac) * (0.84 + 0.32 * weight)
         ink = THEME_INK.get(theme, FALLBACK_INK)
-        # The old centre is darker, the rim younger and paler — how a thallus
-        # actually ages outward.
         opacity = 0.95 - 0.26 * frac
         body.append(
             f'<g transform="translate({x:.2f},{y:.2f}) '
@@ -223,18 +180,10 @@ def rosette(marks: list[tuple[str, int]]) -> list[str]:
 
 
 def longtail(marks: list[tuple[str, int]]) -> list[str]:
-    """Book 2: a pinnate frond, one scale per talk.
-
-    An early pass packed the marks under a decaying curve and produced
-    exactly what that is — an area chart with rounded corners. A frond
-    carries the same distribution and is unmistakably alive: the leaflets'
-    own lengths are the long tail.
-    """
     n = len(marks)
     counts = theme_mix(marks)
     ordered = sorted(marks, key=lambda m: (-counts.get(m[0], 0), m[0], -m[1]))
 
-    # The rachis, a shallow arc from lower left to upper right.
     x0, y0 = 286.0, 2010.0
     x1, y1 = 1430.0, 880.0
     bend = 190.0
@@ -242,7 +191,6 @@ def longtail(marks: list[tuple[str, int]]) -> list[str]:
     span = max(hi - lo, 1)
 
     def spine(t: float) -> tuple[float, float, float]:
-        """Point on the rachis and its tangent angle, at fraction t."""
         mx, my = (x0 + x1) / 2 + bend, (y0 + y1) / 2 + bend * 0.42
         x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * mx + t**2 * x1
         y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * my + t**2 * y1
@@ -251,20 +199,8 @@ def longtail(marks: list[tuple[str, int]]) -> list[str]:
         return x, y, math.atan2(dy, dx)
 
     def vane_at(t: float) -> float:
-        """Half-width of the vane: a quick swell near the quill, long taper."""
         return 336.0 * (t + 0.06) ** 0.26 * (1.0 - t) ** 1.5
 
-    # A pinnate frond, not a feather's continuous vane. Two earlier attempts
-    # failed on the same geometry: 1,469 marks arranged along a LINE sit about
-    # 2px apart and fuse, while the same marks over the rosette's DISC get
-    # ~25px each. Drawing one barb per talk gave a solid ochre blade; filling
-    # the vane in strict columns gave combed streaks, because the marks
-    # chained between adjacent columns.
-    #
-    # Pinnae fix it by adding a level: each leaflet is a small patch holding
-    # a few dozen talks at honest 2D spacing, and the leaflets' own lengths
-    # carry the long tail. Basal leaflets are broad and crowded with Coding
-    # Agents; the tip leaflets are single rare domains.
     pinnae = 58
     weights = [vane_at((p + 0.5) / pinnae) for p in range(pinnae)]
     total_weight = sum(weights) or 1.0
@@ -281,17 +217,13 @@ def longtail(marks: list[tuple[str, int]]) -> list[str]:
         length = vane_at(t)
         half_width = length * 0.30 + 6.0
         k = min(quota[p], n - idx)
-        # The leaflet leaves the rachis swept back toward the tip.
         ang = tangent + side * (math.pi / 2) - side * (0.56 - 0.26 * t)
         ca, sa = math.cos(ang), math.sin(ang)
-        # Perpendicular to the leaflet's own axis.
         pa, pb = math.cos(ang + math.pi / 2), math.sin(ang + math.pi / 2)
 
         for m in range(k):
             theme, duration = ordered[idx]
             idx += 1
-            # Phyllotaxis again, inside the leaflet: even 2D spacing with no
-            # rows for marks to chain along.
             a = m * GOLDEN
             rad = math.sqrt((m + 0.5) / k)
             along = (0.5 + 0.5 * rad * math.cos(a)) * length
@@ -311,15 +243,12 @@ def longtail(marks: list[tuple[str, int]]) -> list[str]:
                 f'stroke="#2a2016" stroke-width="0.45" stroke-opacity="0.30"/></g>'
             )
 
-        # The leaflet's own midrib, drawn under nothing — it reads as the
-        # structure the scales are attached to.
         body.append(
             f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{px + length * ca:.1f}" '
             f'y2="{py + length * sa:.1f}" stroke="#6b5c43" stroke-width="1.3" '
             f'stroke-opacity="0.34" stroke-linecap="round"/>'
         )
 
-    # The quill last, so it sits over the barbs where they meet it.
     pts = [f"{sx:.1f},{sy:.1f}" for sx, sy, _ in (spine(s / 80) for s in range(81))]
     body.append(
         f'<polyline points="{" ".join(pts)}" fill="none" stroke="#5f5139" '
@@ -328,8 +257,17 @@ def longtail(marks: list[tuple[str, int]]) -> list[str]:
     return body
 
 
+def fan_order(themes: list[str]) -> list[str]:
+    laid: list[str] = []
+    for j, theme in enumerate(themes):
+        if j % 2:
+            laid.insert(0, theme)
+        else:
+            laid.append(theme)
+    return laid
+
+
 def delta(marks: list[tuple[str, int]]) -> list[str]:
-    """Book 3: a river delta seen from above, one grain of sediment per talk."""
     n = len(marks)
     counts = theme_mix(marks)
     themes = sorted(counts, key=lambda t: -counts[t])
@@ -354,7 +292,6 @@ def delta(marks: list[tuple[str, int]]) -> list[str]:
             grow(nx, ny, ang + spread * (0.40 - 0.03 * depth),
                  length * 0.74, width * 0.68, depth - 1, theme)
 
-    # The trunk: one narrow channel, drawn before anything branches.
     trunk_top = base_y - 196.0
     branches.append(
         f'<line x1="{cx:.1f}" y1="{base_y + 120:.0f}" x2="{cx:.1f}" '
@@ -362,12 +299,7 @@ def delta(marks: list[tuple[str, int]]) -> list[str]:
         f'stroke-opacity="0.6" stroke-linecap="round"/>'
     )
 
-    # Angle is shared evenly and only the channel's weight carries the
-    # theme's size. Allocating angle by share instead gave Coding Agents 62%
-    # of the fan, piled all its sediment on one edge and left the other bare.
-    centred: list[str] = []
-    for j, theme in enumerate(themes):
-        centred.insert(len(centred) // 2 + (j % 2), theme)
+    centred = fan_order(themes)
 
     fan = math.radians(164.0)
     for j, theme in enumerate(centred):
@@ -408,9 +340,82 @@ def delta(marks: list[tuple[str, int]]) -> list[str]:
 
 FORMS = {"rosette": rosette, "longtail": longtail, "delta": delta}
 
+PLATE_MARGIN = 24.0
+
+_PLACED_MARK = re.compile(
+    r'<g transform="translate\((-?[\d.]+),(-?[\d.]+)\)[^"]*"><ellipse([^>]*)/></g>'
+)
+_POSITIONED_MARK = re.compile(r"<ellipse[^>]*\bcx=\"-?[\d.]+\"[^>]*>")
+_LINE = re.compile(
+    r'<line x1="(-?[\d.]+)" y1="(-?[\d.]+)" x2="(-?[\d.]+)" y2="(-?[\d.]+)"'
+)
+_RADIUS = re.compile(r'\br([xy])="([\d.]+)"')
+_CENTRE = re.compile(r'\bc([xy])="(-?[\d.]+)"')
+
+
+def drawn_bounds(body: list[str]) -> tuple[float, float, float, float]:
+    xs: list[float] = []
+    ys: list[float] = []
+    for chunk in body:
+        for x, y, tag in _PLACED_MARK.findall(chunk):
+            radii = {k: float(v) for k, v in _RADIUS.findall(tag)}
+            r = max(radii.get("x", 0.0), radii.get("y", 0.0))
+            xs += [float(x) - r, float(x) + r]
+            ys += [float(y) - r, float(y) + r]
+        for tag in _POSITIONED_MARK.findall(chunk):
+            centre = {k: float(v) for k, v in _CENTRE.findall(tag)}
+            radii = {k: float(v) for k, v in _RADIUS.findall(tag)}
+            xs += [centre["x"] - radii["x"], centre["x"] + radii["x"]]
+            ys += [centre["y"] - radii["y"], centre["y"] + radii["y"]]
+        for x1, y1, x2, y2 in _LINE.findall(chunk):
+            xs += [float(x1), float(x2)]
+            ys += [float(y1), float(y2)]
+    if not xs:
+        raise SystemExit(
+            "drawn_bounds found no marks: the emitted markup changed shape, so "
+            "the containment guard is measuring nothing. Fix the patterns."
+        )
+    return min(xs), max(xs), min(ys), max(ys)
+
+
+_FIT_WRAPPER = re.compile(
+    r'^<g transform="translate\((-?[\d.]+),(-?[\d.]+)\) scale\(([\d.]+)\)">$'
+)
+
+
+def plate_bounds(body: list[str]) -> tuple[float, float, float, float]:
+    if body and (hit := _FIT_WRAPPER.match(body[0])):
+        tx, ty, scale = (float(g) for g in hit.groups())
+        x0, x1, y0, y1 = drawn_bounds(body[1:-1])
+        return (x0 * scale + tx, x1 * scale + tx,
+                y0 * scale + ty, y1 * scale + ty)
+    return drawn_bounds(body)
+
+
+def fit_to_plate(body: list[str]) -> list[str]:
+    x0, x1, y0, y1 = drawn_bounds(body)
+    span_x, span_y = x1 - x0, y1 - y0
+    room_x, room_y = W - 2 * PLATE_MARGIN, H - 2 * PLATE_MARGIN
+    scale = min(room_x / span_x if span_x else 1.0,
+                room_y / span_y if span_y else 1.0,
+                1.0)
+    if scale >= 1.0:
+        return body
+
+    cx_draw = (x0 + x1) / 2.0
+    tx = W / 2.0 - cx_draw * scale
+    ty = y1 - y1 * scale
+
+    lo_x, hi_x = x0 * scale + tx, x1 * scale + tx
+    lo_y, hi_y = y0 * scale + ty, y1 * scale + ty
+    tx += max(0.0, PLATE_MARGIN - lo_x) - max(0.0, hi_x - (W - PLATE_MARGIN))
+    ty += max(0.0, PLATE_MARGIN - lo_y) - max(0.0, hi_y - (H - PLATE_MARGIN))
+
+    return [f'<g transform="translate({tx:.3f},{ty:.3f}) scale({scale:.6f})">',
+            *body, "</g>"]
+
 
 def svg(body: list[str]) -> str:
-    """Wrap the marks in the paper the specimen is mounted on."""
     marks = chr(10).join("  " + b for b in body)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
@@ -432,13 +437,6 @@ def svg(body: list[str]) -> str:
 
 
 def rasterize(src: Path, dst: Path) -> None:
-    """Render with rsvg-convert, and only with rsvg-convert.
-
-    ImageMagick will happily accept the .svg and silently render the paper
-    gradient as solid black — measured at 65% RMSE against a correct render.
-    Whatever else changes here, the raster step must not become `magick
-    plate.svg`.
-    """
     if not shutil.which("rsvg-convert"):
         raise SystemExit("rsvg-convert is required to grow plates (brew install librsvg)")
     subprocess.run(
@@ -460,7 +458,7 @@ def grow_all() -> int:
     PLATES.mkdir(parents=True, exist_ok=True)
     for slug, form in SPECIMENS.items():
         svg_path, png_path = PLATES / f"{slug}.svg", PLATES / f"{slug}.png"
-        svg_path.write_text(svg(FORMS[form](marks)), encoding="utf-8")
+        svg_path.write_text(svg(fit_to_plate(FORMS[form](marks))), encoding="utf-8")
         rasterize(svg_path, png_path)
         print(f"grew {slug:38s} {form:9s} {png_path.stat().st_size // 1024:5d} KB")
 
@@ -486,7 +484,6 @@ def grow_all() -> int:
 
 
 def problems(manifest: dict, marks: list[tuple[str, int]]) -> list[str]:
-    """Everything wrong with the plates that growing more talks cannot fix."""
     found: list[str] = []
     for slug, form in SPECIMENS.items():
         if not (PLATES / f"{slug}.png").exists():

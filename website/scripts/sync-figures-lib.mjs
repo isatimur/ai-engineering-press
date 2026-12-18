@@ -1,10 +1,3 @@
-// website/scripts/sync-figures-lib.mjs
-// Shared figure sync for books 2 and 3. Each book keeps one figure spec,
-// <repo>/<folder>/figures.json, whose entries name PNGs under <folder>/.
-// This copies the spec to src/data/<dataName> and the PNGs to
-// public/<folder>/. With no <folder>/figures.json in this checkout (CI,
-// Vercel), it keeps the committed copies. The checks live in
-// src/data/bookFigures.test.tsx, not here, because this sync skips in CI.
 
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -15,7 +8,6 @@ async function fileHash(path) {
   return createHash('sha256').update(await readFile(path)).digest('hex');
 }
 
-// Content-based, not mtime-based, like the chapter syncs.
 async function copyIfDifferent(src, dst) {
   if (existsSync(dst)) {
     const [a, b] = await Promise.all([stat(src), stat(dst)]);
@@ -26,7 +18,6 @@ async function copyIfDifferent(src, dst) {
   return true;
 }
 
-// In a git worktree the folder may only exist in the main working tree.
 function findFolder(repoRoot, folder) {
   let dir = repoRoot;
   for (let i = 0; i < 5; i++) {

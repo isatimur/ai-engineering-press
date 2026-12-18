@@ -7,12 +7,6 @@ import explainer from '../../data/press-explainer.json';
 import stats from '../../data/stats.json';
 import { useReveal } from './useReveal';
 
-/**
- * How the chapters of a book hold together: an arc joins two chapters that
- * cite the same ledger entry, and its weight is how many entries they share.
- * Data comes from press-explainer.json, which the build derives from the
- * evidence files. Book 3 has no ledger yet, so it has no web to draw.
- */
 
 const BOOKS = {
   1: {
@@ -33,8 +27,6 @@ const BASE = 300;
 export const ChapterWeb = () => {
   const ref = useReveal<HTMLDivElement>();
   const [bookId, setBookId] = useState<BookId>(1);
-  // Hover previews a chapter; a click (or tap, or Enter) pins it, so the
-  // pointer can leave the chapter and still reach the link in the panel.
   const [hover, setHover] = useState<number | null>(null);
   const [pinned, setPinned] = useState<number | null>(null);
   const focus = hover ?? pinned;

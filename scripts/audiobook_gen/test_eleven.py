@@ -9,7 +9,7 @@ def test_cache_key_is_stable_and_provider_scoped():
     k2 = eleven.cache_key("hello", eleven.DEFAULT_VOICE, eleven.DEFAULT_MODEL, s)
     k3 = eleven.cache_key("hello", "other-voice", eleven.DEFAULT_MODEL, s)
     assert k1 == k2
-    assert k1 != k3  # voice change -> different key
+    assert k1 != k3
 
 
 def test_cache_key_includes_neighbor_context():
@@ -50,7 +50,6 @@ def test_synthesize_uses_cache_and_injected_post(tmp_path, monkeypatch):
         calls["n"] += 1
         return b"FAKEMP3BYTES"
 
-    # avoid real ffmpeg: fake the mp3->wav decode by writing a nonempty wav
     def fake_to_wav(src, dst):
         from pathlib import Path
         Path(dst).write_bytes(b"RIFFwav")
@@ -75,4 +74,4 @@ def test_synthesize_uses_cache_and_injected_post(tmp_path, monkeypatch):
 
     assert out1 == out2
     assert out1.suffix == ".wav" and out1.exists()
-    assert calls["n"] == 1  # second call served from cache, no network
+    assert calls["n"] == 1

@@ -15,7 +15,6 @@ const SURFACES: { id: ExperienceSurface; label: string; short: string }[] = [
   { id: 'experience', label: '3D Journey', short: '3D' },
 ];
 
-/** Persistent tri-experience nav — the editorial "red thread" between read, graph, and 3D. */
 export const RedThreadNav = ({ active, chapterNumber, className = '', compact = false }: Props) => {
   const resolvedChapter = chapterNumber ?? loadLastChapter() ?? undefined;
   const ch = resolvedChapter ? chapterByNumber(resolvedChapter) : undefined;

@@ -1,23 +1,4 @@
 #!/usr/bin/env python3
-"""Negative controls for diagrams/_update_corpus_counts.py.
-
-The script this tests exists because two gates reported the diagrams clean
-while one of them printed a corpus size that was 46% wrong. Freshness and
-truth are different questions, and only the first was ever asked.
-
-So these controls are mostly about the gate's ability to FAIL:
-
-  * a reordered chart fails at any tolerance;
-  * a large numeric lag fails;
-  * a small numeric lag does not, because the corpus grows nightly and a gate
-    that fires every night is a gate everyone learns to ignore;
-  * a theme the chart has no row for stops the run instead of being dropped
-    silently;
-  * the theme parser stops at the next heading — it did not, and the
-    "Frequent speakers" list below it parsed as twelve extra themes.
-
-Run: python3 scripts/test_update_corpus_counts.py
-"""
 from __future__ import annotations
 
 import json
@@ -66,7 +47,6 @@ def write_stats(directory: Path, body: str = STATS_FIXTURE) -> Path:
 
 
 def fixture_themes() -> dict[str, int]:
-    """The ten fixture themes, parsed through the real parser."""
     with tempfile.TemporaryDirectory() as tmp:
         _, themes = uc.read_stats(write_stats(Path(tmp)))
     return themes
@@ -82,8 +62,6 @@ class ThemeParsing(unittest.TestCase):
         self.assertNotIn("Laurie Voss", themes)
 
     def test_every_theme_in_the_real_stats_file_has_a_row(self):
-        # The live file is the one the gate runs against; an unmapped theme
-        # there would stop CI, so it is worth asserting here instead.
         _, themes = uc.read_stats()
         self.assertEqual(sorted(themes), sorted(uc.THEME_MAP))
 
@@ -104,8 +82,6 @@ class Verdict(unittest.TestCase):
         self.assertIn("behind", reason)
 
     def test_a_structural_problem_fails_even_with_no_numeric_lag(self):
-        # The whole point: the count can be perfect while the chart points the
-        # wrong chapter label at the wrong bar.
         ok, reason = uc.verdict([], ["row 1 points at the wrong chapter"], 1000, 1000, 0.99)
         self.assertFalse(ok)
         self.assertIn("structural", reason)
@@ -117,7 +93,6 @@ class Verdict(unittest.TestCase):
 
 
 class StructuralProblems(unittest.TestCase):
-    """What counts as the chart's shape being wrong, and what is only lag."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -131,16 +106,11 @@ class StructuralProblems(unittest.TestCase):
         self.assertEqual(uc.structural_problems(self.copy, self.themes, 0.05), [])
 
     def test_a_near_tie_swap_is_lag_not_structure(self):
-        # The live corpus has Evals & Reliability at 838 and Agent Architecture
-        # at 834. Four more talks flip their rows. That must not fail a gate
-        # that runs on every corpus PR and opens an issue every night.
         nudged = dict(self.themes)
         nudged["Agent Architecture"] = nudged["Evals & Reliability"] + 3
         self.assertEqual(uc.structural_problems(self.copy, nudged, 0.05), [])
 
     def test_a_real_rank_change_is_structural(self):
-        # The defect this gate was written for: the chart's biggest bar named
-        # a theme that had fallen to fourth.
         moved = dict(self.themes)
         moved["Org Design & Leadership"] = moved["Coding Agents"] * 3
         problems = uc.structural_problems(self.copy, moved, 0.05)
@@ -154,8 +124,6 @@ class StructuralProblems(unittest.TestCase):
         self.assertTrue(any("row 3" in p for p in problems), problems)
 
     def test_a_miscoloured_row_is_structural(self):
-        # The bug found in the shipped drawing: a green bar and a green count
-        # under a grey "Background" label.
         doc = json.loads(self.copy.read_text(encoding="utf-8"))
         uc.by_id(doc)["bar10"]["backgroundColor"] = "#a7f3d0"
         uc.write_doc(self.copy, doc)

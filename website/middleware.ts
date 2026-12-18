@@ -1,17 +1,3 @@
-/**
- * Vercel Routing Middleware: one build, two sites.
- *
- *   fromcopilottocolleague.com  book 1: its homepage, reader, guide, ledgers
- *   aiepress.com                the press homepage, /books, books 2 and 3
- *
- * vercel.json rewrites cannot do this: they run after the filesystem check,
- * and "/" always matches index.html. Middleware runs first.
- *
- * A page that arrives at the wrong domain gets a permanent redirect to the
- * right one, so every page has exactly one public URL. Preview and local
- * hosts pass through untouched. Keep the path lists in step with
- * src/data/book.ts.
- */
 
 const BOOK_HOST = 'fromcopilottocolleague.com';
 const PRESS_HOST = 'aiepress.com';
@@ -21,7 +7,6 @@ const PRESS_PATH_PREFIXES = [PRESS_HOME_PATH, '/books', '/second-book', '/third-
 const isPressPath = (path: string): boolean =>
   PRESS_PATH_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`));
 
-// Static files (scripts, covers, fonts, llms.txt) are served on both hosts.
 const isFile = (path: string): boolean => /\.[a-z0-9]+$/i.test(path);
 
 const PRESS_FILES: Record<string, string> = {

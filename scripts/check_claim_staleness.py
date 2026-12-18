@@ -1,34 +1,4 @@
 #!/usr/bin/env python3
-"""Which ledger claims rest only on older evidence while newer talks cover the topic?
-
-The book is a living document: the corpus keeps growing, and a claim anchored to
-April-era talks may since have been strengthened, complicated, narrowed - or
-outdated - by material the ledger has never seen. Nothing checked that.
-
-Method, all local and deterministic:
-  * read each ledger entry's cited source indices (`#206 — Joel Hron, ...`);
-  * date every note by when it was ADDED TO GIT, in one `git log --diff-filter=A`
-    pass. The corpus carries no publication date, and playlist index is NOT a
-    recency proxy: #621 (Matt Pocock workshop) says on tape "this is what my
-    keynote is on tomorrow", and that keynote is #1 - so a 621 precedes a 1. Git
-    dates get this right (#621 2026-05-25, #1 2026-06-04) and disagree with index
-    order on 32 of 1073 adjacent pairs;
-  * compare each claim against its OWN newest cited source, not a global cutoff,
-    so "newer" means newer than that claim's evidence rather than newer than an
-    arbitrary line;
-  * for entries citing NOTHING newer than the threshold, score every newer talk
-    against the claim by IDF-weighted overlap on title + summary;
-  * report the closest newer talks, so a human can classify the delta with
-    docs/ONGOING_SYNC_AND_JUDGING.md's own rubric:
-    strengthens | complicates | narrows | no meaningful impact.
-
-This ranks CANDIDATES for review. A high score means "same vocabulary", which is
-where an update would live - not that the claim is wrong. Topic overlap is not
-contradiction, and only reading the talk can tell them apart.
-
-    python3 scripts/check_claim_staleness.py
-    python3 scripts/check_claim_staleness.py --top 3 --min-score 10
-"""
 from __future__ import annotations
 
 import argparse
@@ -68,11 +38,6 @@ ap.add_argument("--min-score", type=float, default=6.0)
 a = ap.parse_args()
 
 def git_added() -> dict[int, str]:
-    """Playlist index -> date the note first appeared in git.
-
-    The only recency signal this corpus actually has. No note carries a
-    publication date, and index order is wrong often enough to matter.
-    """
     out = subprocess.run(
         ["git", "log", "--diff-filter=A", "--date=short", "--format=@%ad",
          "--name-only", "--", "01_Videos/"],
@@ -84,13 +49,12 @@ def git_added() -> dict[int, str]:
         elif ln.startswith("01_Videos/"):
             k = re.match(r"01_Videos/(\d+)-", ln)
             if k and date:
-                m.setdefault(int(k.group(1)), date)   # first add wins
+                m.setdefault(int(k.group(1)), date)
     return m
 
 
 ADDED = git_added()
 
-# every talk, with the date it entered the corpus
 newer = []
 for p in (REPO / "01_Videos").glob("*.md"):
     m = re.match(r"^(\d+)-", p.name)
@@ -122,7 +86,6 @@ for i in range(1, len(parts), 2):
     cited[f"claims#{parts[i]}"] = sorted({int(x) for x in re.findall(r"#(\d+) —", parts[i + 1])})
 
 def evidence_date(claim_id: str) -> str | None:
-    """When this claim's NEWEST cited source entered the corpus."""
     ds = [ADDED[i] for i in cited.get(claim_id, []) if i in ADDED]
     return max(ds) if ds else None
 

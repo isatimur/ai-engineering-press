@@ -80,41 +80,33 @@ def build(act):
     els = []
     sc, lt, tx = act["stroke"], act["light"], act["text"]
 
-    # ---- header (left column) ----
     els.append(text(f"ACT {act['roman']}  —  OF FOUR", 64, 50, 15, sc))
     els.append(text(act["name"], 62, 74, 46, sc))
-    # signature mark: blue -> green
     els.append(line(66, 142, 176, 142, "#2563eb", sw=3))
     els.append(line(182, 142, 292, 142, "#047857", sw=3))
     els.append(text(act["role"], 64, 162, 17, "#475569"))
 
-    # ---- right stamp ----
     els.append(rect(706, 60, 232, 232, sc, lt, sw=2, rnd=True))
     els.append(text(act["roman"], 706, 96, 120, sc, align="center", w=232))
     els.append(text(act["chs"], 706, 236, 16, sc, align="center", w=232))
     els.append(text(act["count"], 706, 262, 13, "#64748b", align="center", w=232))
 
-    # ---- chapter list ----
     y = 244
     for ch in act["chapters"]:
         els.append(ellipse(66, y + 4, 11, sc, sc))
         els.append(text(ch, 90, y, 16, "#1e293b", w=600))
         y += 40
 
-    # ---- throughline callout (consistent banner across all four) ----
     thru = f"→  {act['through']}"
     tw = int(len(thru) * 18 * 0.62)
     els.append(rect(58, 446, tw + 36, 44, lt, lt, sw=1, rnd=True))
     els.append(text(thru, 76, 458, 18, tx))
 
-    # ---- arc progress strip ----
     els.append(text("THE ARC", 64, 556, 13, "#64748b"))
     cx = [236, 436, 636, 836]
     yc = 590
     r = 24
-    # faint track behind
     els.append(line(cx[0], yc, cx[-1], yc, "#e2e8f0", sw=2))
-    # arrows between nodes
     for i in range(3):
         els.append(arrow(cx[i] + r + 4, yc, cx[i + 1] - r - 4, yc, "#94a3b8", sw=1.5))
     for i in range(4):

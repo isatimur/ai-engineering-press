@@ -199,5 +199,4 @@ export const ChapterDetail = () => {
   );
 };
 
-/** Concrete chapter paths for static prerendering. */
 export const chapterStaticPaths = (): string[] => chapters.map((c) => `/read/${chapterParam(c)}`);

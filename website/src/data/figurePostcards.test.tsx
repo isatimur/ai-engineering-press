@@ -7,9 +7,6 @@ import { bookTwo, bookThree } from './draftBooks';
 import { contrastRatio } from '../lib/bookTheme';
 import { FigureFlip } from '../components/chapter/FigureFlip';
 
-// A postcard's back is a claim in miniature, so nothing on it may be invented.
-// Quotes must appear verbatim in the chapter or the book's Claims Ledger; each
-// number's `basis` must appear verbatim in the chapter.
 const website = resolve(__dirname, '../..');
 const repo = resolve(website, '..');
 
@@ -19,7 +16,6 @@ const SOURCES: Record<PostcardBook, { content: string; claims: string }> = {
   book3: { content: 'src/content-3', claims: 'claims-3/Claims Ledger.md' },
 };
 
-/** Same words, ignoring case, curly-vs-straight quotes and spacing. */
 const norm = (s: string) =>
   s
     .toLowerCase()
@@ -33,10 +29,14 @@ const chapterText = (book: PostcardBook, chapter: string) =>
 const claimsText = (book: PostcardBook) => norm(readFileSync(resolve(repo, SOURCES[book].claims), 'utf8'));
 
 describe('figure postcards', () => {
-  it('has one card for chapter 1 of each book', () => {
-    expect(POSTCARDS.map((p) => `${p.book}/${p.chapter}`).sort()).toEqual(['book1/01', 'book2/01', 'book3/01']);
+  it('has at most one card per chapter, each for a chapter that exists', () => {
+    const keys = POSTCARDS.map((p) => `${p.book}/${p.chapter}`);
+    expect(new Set(keys).size).toBe(keys.length);
+    for (const key of ['book1/01', 'book2/01', 'book3/01']) expect(keys).toContain(key);
     expect(postcardFor('book3', '1')?.bookNo).toBe(3);
-    expect(postcardFor('book2', '02')).toBeUndefined();
+    for (const p of POSTCARDS) {
+      expect(existsSync(resolve(website, SOURCES[p.book].content, `chapter-${p.chapter}.md`)), `${p.book}/${p.chapter}`).toBe(true);
+    }
   });
 
   for (const card of POSTCARDS) {
@@ -81,7 +81,6 @@ describe('figure postcards', () => {
       bookThree.theme,
     ];
     for (const t of themes) {
-      // The card is near-white; the paper is the darker bound.
       expect(contrastRatio(t.accent!, t.paper!)).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(t.ink!, t.paper!)).toBeGreaterThanOrEqual(4.5);
     }

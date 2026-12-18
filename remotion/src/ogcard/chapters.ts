@@ -1,11 +1,5 @@
 import type { OgCardProps } from './OgCard';
 
-/**
- * Mirrors website/src/data/bookChapters.ts's number/title/promise fields —
- * duplicated here (rather than imported) because this is a separate npm
- * project with no dependency on the website build. Keep in sync by hand;
- * it's 10 short lines, not worth a cross-project import for.
- */
 export const OG_CARD_CHAPTERS: OgCardProps[] = [
   {
     chapterNumber: '01',

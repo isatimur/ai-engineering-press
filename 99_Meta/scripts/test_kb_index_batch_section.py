@@ -1,25 +1,4 @@
 #!/usr/bin/env python3
-"""Negative controls for the KB index's "latest batch" lines.
-
-The index carries a count and a Recent notes list for the newest batch. Both
-used to be built from `batch_notes`, the list of notes the running invocation
-had just created. Nothing else in the file works that way, and it meant:
-
-  * a rebuild passes batch_notes=[], so the count became 0 and the list went
-    away entirely;
-  * the committed artifact was therefore only correct in the minutes after a
-    live ingest that happened to create something.
-
-That is the same defect as the channel count in test_channel_overview_count:
-one label standing for two different quantities, resolved by which machine ran
-the generator last. It surfaced the first time anything rebuilt the artifacts
-on a clean tree.
-
-The fix derives the section from the corpus, using the playlist range in the
-batch name. These controls keep it derived.
-
-Run: python3 99_Meta/scripts/test_kb_index_batch_section.py
-"""
 from __future__ import annotations
 
 import sys
@@ -48,14 +27,11 @@ def record(index: int, name: str | None = None) -> ing.NoteRecord:
 
 
 class RangeNames(unittest.TestCase):
-    """The form both automated producers emit."""
 
     def setUp(self):
         self.corpus = [record(i) for i in (1640, 1645, 1648, 1700)]
 
     def test_a_rebuild_sees_what_the_live_run_saw(self):
-        # The regression: identical output whether or not this invocation
-        # created anything. Live write and later rebuild have to agree.
         live = ing._batch_section(
             self.corpus, [Path("1645-vid1645-a-talk.md")], "recent-1645-1652", INDEX
         )
@@ -68,7 +44,6 @@ class RangeNames(unittest.TestCase):
         self.assertEqual(len(entries), 3)
 
     def test_notes_outside_the_range_stay_out(self):
-        # 1645 and 1648 are inside; 1640 is below it and 1700 above.
         count, entries = ing._batch_section(self.corpus, [], "recent-1645-1652", INDEX)
         joined = "".join(entries)
         self.assertEqual(count, 2)
@@ -83,14 +58,11 @@ class RangeNames(unittest.TestCase):
         self.assertEqual(seen, sorted(seen))
 
     def test_a_batch_the_corpus_missed_entirely_reports_zero(self):
-        # Every video in the range was blocked or skipped. Zero is the truth
-        # here, and it must not be confused with the drift case below.
         count, entries = ing._batch_section(self.corpus, [], "recent-1660-1670", INDEX)
         self.assertEqual((count, entries), (0, []))
 
 
 class HandNamedBatches(unittest.TestCase):
-    """resume-test, retry-unavailable-2026-07-26: no range to parse."""
 
     def setUp(self):
         self.corpus = [record(i) for i in (10, 11)]
@@ -103,8 +75,6 @@ class HandNamedBatches(unittest.TestCase):
         self.assertIn("#10", entries[0])
 
     def test_a_rebuild_keeps_the_committed_lines(self):
-        # Nothing created and nothing to recompute: preserve rather than
-        # clobber. This is the branch that stops the drift returning.
         with tempfile.TemporaryDirectory() as tmp:
             prior = Path(tmp) / "index.md"
             prior.write_text(
@@ -126,7 +96,6 @@ class HandNamedBatches(unittest.TestCase):
 
 class TheCommittedIndex(unittest.TestCase):
     def test_it_matches_what_the_generator_now_computes(self):
-        # Catches the stale artifact directly, without a full rebuild.
         text = INDEX.read_text()
         named = ing.BATCH_RANGE_RE.search(text.split("Latest batch: ")[1].split("]]")[0])
         self.assertTrue(named, "the committed index names no range-form batch")

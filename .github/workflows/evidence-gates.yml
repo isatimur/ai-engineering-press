@@ -1,47 +1,8 @@
 name: evidence-gates
 
-# The anchor gates under 99_Meta/scripts/anchor/ check that the books only put
-# words in a named person's mouth that the person actually said.
-#
-# WHY THIS WAS NEVER IN CI, AND WHAT IT NEEDS
-#
-# Every one of these gates resolves a quote against the talk transcripts in
-# 99_Meta/transcripts/. That directory is gitignored (26 MB, .gitignore line 19)
-# and lives in the PRIVATE mirror isatimur/ai-engineer-corpus-transcripts. A
-# runner that checks out only this repo has no transcripts, so verify_ledger
-# reports "no transcript on disk" for every anchor and the whole job fails. That
-# is a hard constraint, not an oversight — I assumed the latter first and pushed
-# a job that could not pass (run 35230701374).
-#
-# So this job is dormant until a CORPUS_TOKEN secret exists with read access to
-# the mirror. Until then it is SKIPPED, not failed: a red check nobody can fix
-# is worse than no check. To enable, add a fine-grained PAT with contents:read
-# on isatimur/ai-engineer-corpus-transcripts as the CORPUS_TOKEN secret.
-#
-# Blocking vs advisory is decided by whether a check has a legitimate nonzero
-# baseline, not by how serious it sounds:
-#
-#   verify_ledger          blocking   already returns 1 on failure; one step per
-#                                     book, since it defaults to book 1's ledger
-#   check_quote_speakers   blocking   both books sit at 0 candidates
-#   check_title_quotes     blocking   both books sit at 0
-#   verify_prose_quotes    ceiling    nonzero baseline by design (drifted,
-#                                     external, self-quotation), so it fails on
-#                                     a RISE, not on a count
-#   check_credited_unmatched
-#                          blocking   a quote credited to a named person that is
-#                                     in no transcript; catches the SWAP the
-#                                     ceiling above cannot see
-#   check_dropped_quotes   advisory   a ~1-in-6 candidate detector with a
-#                                     standing adjudicated hit; blocking on it
-#                                     would fail every run forever
-#
-# The ceilings live here, not as script defaults, so raising one shows up in a
-# diff and needs a reviewer.
-
 on:
   push:
-    branches: [main]
+    branches: [main, book-loop, book-loop-merge]
     paths:
       - 'public/drafting/**'
       - 'public/drafting-2/**'
@@ -49,6 +10,10 @@ on:
       - 'claims-2/**'
       - '01_Videos/**'
       - '99_Meta/scripts/anchor/**'
+      - 'scripts/check_claims_integrity.py'
+      - 'scripts/book2_metrics.py'
+      - 'scripts/book2_baseline.json'
+      - 'scripts/book_loop/**'
       - '.github/workflows/evidence-gates.yml'
   pull_request:
     paths:
@@ -58,37 +23,29 @@ on:
       - 'claims-2/**'
       - '01_Videos/**'
       - '99_Meta/scripts/anchor/**'
+      - 'scripts/check_claims_integrity.py'
+      - 'scripts/book2_metrics.py'
+      - 'scripts/book2_baseline.json'
+      - 'scripts/book_loop/**'
   schedule:
-    - cron: '0 9 * * *'   # 09:00 UTC daily safety net
+    - cron: '0 9 * * *'
   workflow_dispatch:
 
 env:
-  # Current unmatched counts. A rise means a newly printed quote appears in no
-  # transcript. Lower these when a pass reduces them; raise only deliberately.
   BOOK1_MAX_UNMATCHED: '29'
-  BOOK2_MAX_UNMATCHED: '10'
 
 jobs:
   gates:
     runs-on: ubuntu-latest
     steps:
-      # A secret cannot be referenced from a job-level `if:` — GitHub rejects the
-      # whole workflow file if you try (run 35231664682). Reading it into env and
-      # branching on a step output is the supported way to make a job dormant.
-      #
-      # The env binding is on THIS STEP, not on the job. At job level the token
-      # would be in the environment of all fifteen steps, including every step
-      # that runs a repository Python script — a PAT for a private repo handed to
-      # code that has no use for it. Only this step reads it; the checkout below
-      # takes it through `with:`, which does not need the env var.
       - name: Is the transcript corpus reachable?
         id: guard
         env:
-          CORPUS_TOKEN: ${{ secrets.CORPUS_TOKEN }}
+          CORPUS_SSH_KEY: ${{ secrets.CORPUS_SSH_KEY }}
         run: |
-          if [ -z "${CORPUS_TOKEN}" ]; then
+          if [ -z "${CORPUS_SSH_KEY}" ]; then
             echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::CORPUS_TOKEN is not set, so the transcript corpus is"
+            echo "::notice::CORPUS_SSH_KEY is not set, so the transcript corpus is"
             echo "::notice::unreachable and every gate below would be vacuous."
             echo "::notice::Skipping. See this workflow's header to enable."
           else
@@ -98,14 +55,12 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.guard.outputs.enabled == 'true'
 
-      # The transcripts are the evidence. Without them every gate below is
-      # vacuous, so this checkout is a precondition, not a convenience.
       - name: Check out the transcript corpus
         if: steps.guard.outputs.enabled == 'true'
         uses: actions/checkout@v4
         with:
           repository: isatimur/ai-engineer-corpus-transcripts
-          token: ${{ secrets.CORPUS_TOKEN }}
+          ssh-key: ${{ secrets.CORPUS_SSH_KEY }}
           path: 99_Meta/transcripts
 
       - name: Confirm the corpus is actually present
@@ -124,38 +79,17 @@ jobs:
         with:
           python-version: '3.11'
 
-      # verify_ledger defaults to book 1's ledger and takes --ledger for book 2,
-      # so it needs one step per book. A single invocation silently covers only
-      # book 1 while reading as if it covered both.
       - name: Ledger anchors resolve — book 1 (blocking)
         if: steps.guard.outputs.enabled == 'true'
         run: python3 99_Meta/scripts/anchor/verify_ledger.py
-
-      - name: Ledger anchors resolve — book 2 (blocking)
-        if: steps.guard.outputs.enabled == 'true'
-        run: |
-          python3 99_Meta/scripts/anchor/verify_ledger.py \
-            --ledger 'claims-2/Claims Ledger.md'
 
       - name: Quote speakers — book 1 (blocking)
         if: steps.guard.outputs.enabled == 'true'
         run: python3 99_Meta/scripts/anchor/check_quote_speakers.py --strict
 
-      - name: Quote speakers — book 2 (blocking)
-        if: steps.guard.outputs.enabled == 'true'
-        run: |
-          python3 99_Meta/scripts/anchor/check_quote_speakers.py \
-            --glob 'public/drafting-2/*.md' --strict
-
       - name: Title-as-speech — book 1 (blocking)
         if: steps.guard.outputs.enabled == 'true'
         run: python3 99_Meta/scripts/anchor/check_title_quotes.py --strict
-
-      - name: Title-as-speech — book 2 (blocking)
-        if: steps.guard.outputs.enabled == 'true'
-        run: |
-          python3 99_Meta/scripts/anchor/check_title_quotes.py \
-            --glob 'public/drafting-2/*.md' --strict
 
       - name: Prose quotes verbatim — book 1 (ceiling)
         if: steps.guard.outputs.enabled == 'true'
@@ -163,36 +97,16 @@ jobs:
           python3 99_Meta/scripts/anchor/verify_prose_quotes.py \
             --max-unmatched "${BOOK1_MAX_UNMATCHED}"
 
-      - name: Prose quotes verbatim — book 2 (ceiling)
-        if: steps.guard.outputs.enabled == 'true'
-        run: |
-          python3 99_Meta/scripts/anchor/verify_prose_quotes.py \
-            --glob 'public/drafting-2/*.md' \
-            --max-unmatched "${BOOK2_MAX_UNMATCHED}"
-
-      # The ceiling above catches an ADDED unmatched quote. It cannot catch a
-      # swap: exchange one unmatched span for another and the count holds. This
-      # catches the case that actually matters — a named person credited with
-      # words that are in no transcript.
       - name: Credited but unmatched — book 1 (blocking)
         if: steps.guard.outputs.enabled == 'true'
         run: python3 99_Meta/scripts/anchor/check_credited_unmatched.py --strict
-
-      - name: Credited but unmatched — book 2 (blocking)
-        if: steps.guard.outputs.enabled == 'true'
-        run: |
-          python3 99_Meta/scripts/anchor/check_credited_unmatched.py \
-            --glob 'public/drafting-2/*.md' --strict
 
       - name: Dropped ledger quotes still in prose (advisory)
         if: steps.guard.outputs.enabled == 'true'
         continue-on-error: true
         run: |
-          for b in 1 2; do
-            echo "--- book $b ---"
-            python3 99_Meta/scripts/anchor/check_dropped_quotes_in_prose.py \
-              --since a7de746 --book "$b" || true
-          done
+          python3 99_Meta/scripts/anchor/check_dropped_quotes_in_prose.py \
+            --since a7de746 --book 1 || true
 
       - name: Open issue on scheduled-run failure
         if: ${{ failure() && github.event_name == 'schedule' }}
@@ -213,3 +127,45 @@ jobs:
             --title "evidence-gates: attribution or anchor failure (${DATE})" \
             --body "${BODY}" \
             --label "automated"
+
+  book-2-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the transcript corpus
+        env:
+          CORPUS_SSH_KEY: ${{ secrets.CORPUS_SSH_KEY }}
+        run: |
+          if [ -z "${CORPUS_SSH_KEY}" ]; then
+            echo "::error::CORPUS_SSH_KEY is not set, so Book 2's gates cannot run."
+            echo "::error::A gate that does not run is a failed gate (book-loop design, D4)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check out the transcript corpus
+        uses: actions/checkout@v4
+        with:
+          repository: isatimur/ai-engineer-corpus-transcripts
+          ssh-key: ${{ secrets.CORPUS_SSH_KEY }}
+          path: 99_Meta/transcripts
+
+      - name: Confirm the corpus is actually present
+        run: |
+          COUNT=$(find 99_Meta/transcripts/plain -name '*.txt' 2>/dev/null | wc -l)
+          echo "transcripts on disk: ${COUNT}"
+          if [ "${COUNT}" -lt 500 ]; then
+            echo "::error::Only ${COUNT} transcripts present."
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Book 2 tiered gates (invariant, count, advisory)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 scripts/check_claims_integrity.py --book 2 --gates --since origin/main

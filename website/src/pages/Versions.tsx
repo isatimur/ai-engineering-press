@@ -28,14 +28,12 @@ export const Versions = () => {
   const [newMd, setNewMd] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
-  // Reset version selection when chapter changes.
   useEffect(() => {
     const vs = versionsForChapter(chapterNum);
     setOldId(vs[vs.length - 1]?.version_id ?? '');
     setNewId(vs[0]?.version_id ?? '');
   }, [chapterNum]);
 
-  // Load both sides whenever the selection changes.
   useEffect(() => {
     let cancelled = false;
     const find = (id: string): ChapterVersion | undefined =>

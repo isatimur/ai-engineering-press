@@ -77,6 +77,5 @@ export const ConceptDetail = () => {
   );
 };
 
-/** Concrete concept paths for static prerendering. */
 export const conceptStaticPaths = (): string[] =>
   manifest.concepts.map((c) => `/visual-guide/concepts/${c.id}`);

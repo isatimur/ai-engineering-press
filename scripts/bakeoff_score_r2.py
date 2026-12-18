@@ -1,15 +1,4 @@
 #!/usr/bin/env python3
-"""Score one round-2 bake-off arm. Mechanical, as in round 1.
-
-M1 works         — a seeded artifact-anchor claim produces an evidence row
-M2 no regression — books 1 and 2 evidence stay byte-identical
-M7 one reader    — does it reuse parse_anchors, or write a third parser?
-
-M3 (pinned) needs the arm's own diff and is reported as a command, not guessed.
-
-Usage:
-    python3 scripts/bakeoff_score_r2.py --repo <worktree>
-"""
 
 from __future__ import annotations
 
@@ -24,8 +13,6 @@ from pathlib import Path
 BUILD = "99_Meta/scripts/anchor/build_evidence.py"
 LEDGER3 = "claims-3/Claims Ledger.md"
 
-# A claim in the repo's canonical shape, carrying one artifact anchor whose
-# ref is resolvable in any clone: the empty-tree hash is present in every repo.
 SEED = """
 ## 99) Seeded for the bake-off harness
 - **Why it matters:** exists only so the scorer can tell whether artifact
@@ -65,18 +52,16 @@ def main() -> int:
         print(f"not a usable worktree: {repo}")
         return 2
 
-    # M2 first, on the untouched tree, so it cannot be contaminated by the seed.
     ev1, ev2 = repo / "website/src/evidence.json", repo / "website/src/evidence-2.json"
     before = (sha(ev1), sha(ev2))
     run(repo, "--ledger", "claims/Claims Ledger.md", "--out", "website/src/evidence.json")
     run(repo, "--ledger", "claims-2/Claims Ledger.md", "--out", "website/src/evidence-2.json")
     after = (sha(ev1), sha(ev2))
     m2 = before == after
-    if not m2:  # leave the tree as we found it
+    if not m2:
         subprocess.run(["git", "checkout", "--", "website/src/evidence.json",
                         "website/src/evidence-2.json"], cwd=repo, capture_output=True)
 
-    # M1: seed a claim with an artifact anchor, rebuild book 3's evidence.
     ledger = repo / LEDGER3
     backup = ledger.with_suffix(".md.bakeoff-backup")
     shutil.copy2(ledger, backup)
@@ -100,7 +85,6 @@ def main() -> int:
         else:
             out3.write_text(out3_before)
 
-    # M7: one grammar, one reader.
     src = (repo / BUILD).read_text()
     reuses = "verify_artifact_anchors" in src or "parse_anchors" in src
     own_header_re = "Artifact anchor" in src and not reuses

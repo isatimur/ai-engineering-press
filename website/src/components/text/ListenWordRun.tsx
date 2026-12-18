@@ -9,7 +9,6 @@ type Props = {
   listen: boolean;
 };
 
-/** Render plain text with optional per-word karaoke spans. */
 export const ListenWordRun = ({ text, listen }: Props) => {
   const { allocDisplayWordIndex, isWordActive } = useListenWords();
 

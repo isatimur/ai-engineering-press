@@ -14,7 +14,6 @@ import { SecondBookReader } from '../../pages/SecondBookReader';
 import { ThirdBookReader } from '../../pages/ThirdBookReader';
 import { DraftBookChapterPage } from '../../pages/DraftBookChapterPage';
 
-// <Seo> needs vite-react-ssg's provider; the body is what these tests check.
 vi.mock('../Seo', () => ({ Seo: () => null }));
 
 const html = (el: ReactElement, url = '/', path = '*') =>

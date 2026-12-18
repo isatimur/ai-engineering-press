@@ -4,10 +4,6 @@ import { useLightbox } from '../../lib/lightbox';
 type Props = {
   fig: Pick<InlineDiagram, 'src' | 'title'>;
   label: string;
-  /**
-   * Book 1 hides inline figures at `lg` and up, because its sticky stage shows
-   * them there. Book 2 has no sticky stage, so it shows them at every width.
-   */
   alwaysVisible?: boolean;
 };
 

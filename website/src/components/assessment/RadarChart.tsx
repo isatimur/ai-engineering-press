@@ -1,6 +1,3 @@
-// Dependency-free SVG radar for the 5-dimension readiness profile.
-// Pentagon with concentric guide rings; the data polygon is filled with the
-// brand pink. Labels sit outside each vertex.
 
 export type RadarPoint = { label: string; score: number };
 
@@ -20,10 +17,8 @@ export const RadarChart = ({
 
   const cx = size / 2;
   const cy = size / 2;
-  // Leave room for labels around the chart.
   const maxR = size / 2 - 64;
 
-  // Vertex i sits at -90° + i*(360/n), so the first axis points straight up.
   const angle = (i: number) => (-Math.PI / 2) + (i * 2 * Math.PI) / n;
   const coord = (i: number, r: number) => ({
     x: cx + r * Math.cos(angle(i)),
@@ -54,7 +49,6 @@ export const RadarChart = ({
       aria-label="Readiness profile across five dimensions"
       className="mx-auto h-auto w-full max-w-[360px]"
     >
-      {/* Guide rings */}
       {RINGS.map((pct) => (
         <polygon
           key={pct}
@@ -65,7 +59,6 @@ export const RadarChart = ({
         />
       ))}
 
-      {/* Axes */}
       {points.map((_, i) => {
         const { x, y } = coord(i, maxR);
         return (
@@ -81,7 +74,6 @@ export const RadarChart = ({
         );
       })}
 
-      {/* Data polygon */}
       <polygon
         points={dataPolygon}
         fill="color-mix(in srgb, var(--color-pink) 55%, transparent)"
@@ -90,13 +82,11 @@ export const RadarChart = ({
         strokeLinejoin="round"
       />
 
-      {/* Vertices */}
       {points.map((p, i) => {
         const { x, y } = coord(i, (Math.max(0, Math.min(max, p.score)) / max) * maxR);
         return <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r={3} fill="var(--color-ink)" />;
       })}
 
-      {/* Labels + scores outside each vertex */}
       {points.map((p, i) => {
         const { x, y } = coord(i, maxR + 22);
         const a = angle(i);

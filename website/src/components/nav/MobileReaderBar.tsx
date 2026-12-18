@@ -7,7 +7,6 @@ type Props = {
   chapterNumber?: string;
 };
 
-/** Mobile bottom pill bar — text focus, 3D journey, evidence graph. */
 export const MobileReaderBar = ({ textOnly, onToggleTextOnly, chapterNumber }: Props) => {
   const experienceHref = experienceUrl(chapterNumber);
   const graphHref = graphUrl(chapterNumber);

@@ -1,13 +1,4 @@
 #!/usr/bin/env python3
-"""The claims gate must not report success when one of its checks crashes.
-
-A verifier that dies with a traceback printed its traceback, and the prose
-check's exit code was never read at all, so the summary still ended with
-"All anchors resolve." and exit 0. Each test fakes the checks' results and
-asserts on the exit code. `test_clean_run_passes` is the control for the rest.
-
-    python3 scripts/test_check_claims_integrity.py
-"""
 from __future__ import annotations
 
 import contextlib
@@ -77,8 +68,6 @@ class ClaimsIntegrityGate(unittest.TestCase):
         self.assertNotEqual(rc, 0)
 
     def test_empty_ledger_fails(self):
-        # Book 3 printed "All anchors resolve." over a ledger that recorded no
-        # claims: every verifier checked zero anchors and passed.
         with mock.patch.object(cci, "count_claims", return_value=0):
             rc, out = run_main()
         self.assertEqual(rc, 1)

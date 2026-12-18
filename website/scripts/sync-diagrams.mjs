@@ -1,7 +1,3 @@
-// website/scripts/sync-diagrams.mjs
-// Copies diagrams from ../../diagrams/ into ./public/diagrams/ under an
-// organized layout. Emits public/diagrams/manifest.json from diagram-meta.json.
-// Idempotent: copies only when source content differs from destination content.
 
 import { readFile, writeFile, mkdir, stat, copyFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -15,8 +11,6 @@ const websiteRoot = resolve(__dirname, '..');
 const publicDiagrams = join(websiteRoot, 'public', 'diagrams');
 const metaPath = join(__dirname, 'diagram-meta.json');
 
-// In a git worktree the checked-out tree may not contain diagrams/ at repoRoot
-// (the directory only exists in the main working tree). Walk up parent dirs.
 function findDiagramsRoot() {
   let dir = repoRoot;
   for (let i = 0; i < 5; i++) {
@@ -43,13 +37,6 @@ async function fileHash(path) {
   return createHash('sha256').update(buf).digest('hex');
 }
 
-// Content-based, not mtime-based: a ship-gate review (2026-08-23, see
-// ai-native-org/ledger/verdicts.md) found that mtime comparison let three
-// destination files sit with wrong bytes since 2026-07-31 (be228ee) — a
-// prior bug's mis-copy already existed on disk and "not stale by mtime"
-// meant it was never refreshed even once the manifest was fixed to point
-// at it correctly. Hashing the (typically small, PNG) file on every run
-// costs little next to being wrong silently.
 async function differs(src, dst) {
   if (!existsSync(dst)) return true;
   const [srcStat, dstStat] = await Promise.all([stat(src), stat(dst)]);
@@ -81,9 +68,6 @@ async function listPngs(dir) {
 }
 
 async function main() {
-  // CI/Vercel may not have access to ../../diagrams/ — the build sandbox is
-  // rooted at website/. In that case, skip sync and rely on the committed
-  // public/diagrams/ + src/data/diagram-manifest.json artifacts.
   if (!existsSync(diagramsRoot)) {
     log(`source diagrams/ not found at ${diagramsRoot} - skipping sync (using committed artifacts)`);
     return;
@@ -96,7 +80,6 @@ async function main() {
   let kept = 0;
   const manifest = { overview: [], openers: [], concepts: [], inline: [], maps: [], dividers: [] };
 
-  // OVERVIEW
   for (const sourceFile of Object.keys(meta.overview)) {
     const srcPng = join(diagramsRoot, sourceFile.replace('.excalidraw', '.png'));
     if (!existsSync(srcPng)) {
@@ -113,7 +96,6 @@ async function main() {
     });
   }
 
-  // OPENERS
   for (const sourceFile of Object.keys(meta.openers)) {
     const srcPng = join(diagramsRoot, sourceFile.replace('.excalidraw', '.png'));
     if (!existsSync(srcPng)) {
@@ -130,7 +112,6 @@ async function main() {
     });
   }
 
-  // CONCEPTS
   const conceptPngs = await listPngs(join(diagramsRoot, 'concepts'));
   for (const png of conceptPngs) {
     const sourceFile = png.replace('.png', '.excalidraw');
@@ -151,7 +132,6 @@ async function main() {
     });
   }
 
-  // INLINE
   const inlinePngs = await listPngs(join(diagramsRoot, 'inline'));
   for (const png of inlinePngs) {
     const sourceFile = png.replace('.png', '.excalidraw');
@@ -159,12 +139,6 @@ async function main() {
     if (!m) {
       warn(`no meta entry for inline ${sourceFile} - humanizing title`);
     }
-    // Parse "ch<NN>-fig<N>" properly rather than a fixed-length slice: a
-    // fixed slice(0, 9) truncates any two-digit figure number (fig10+) down
-    // to "fig1", which both mis-copies the PNG (fig10's content overwrites
-    // fig1's destination) and mis-indexes the manifest entry. Filenames
-    // without this exact prefix shape fall back to the meta entry or, if
-    // that's also missing, the file's own two chapter-digit characters.
     const parsed = png.match(/^ch(\d{2})-fig(\d+)/);
     const shortId = parsed ? `ch${parsed[1]}-fig${parsed[2]}` : png.slice(0, 9);
     const chapter = m?.chapter ?? parsed?.[1] ?? shortId.slice(2, 4);
@@ -179,7 +153,6 @@ async function main() {
     });
   }
 
-  // MAPS
   const mapsPngs = await listPngs(join(diagramsRoot, 'maps'));
   for (const png of mapsPngs) {
     const sourceFile = png.replace('.png', '.excalidraw');
@@ -199,7 +172,6 @@ async function main() {
     });
   }
 
-  // DIVIDERS (act-divider visuals)
   const dividerPngs = await listPngs(join(diagramsRoot, 'dividers'));
   for (const png of dividerPngs) {
     const sourceFile = png.replace('.png', '.excalidraw');
@@ -216,9 +188,6 @@ async function main() {
     });
   }
 
-  // RUSSIAN figures (diagrams/i18n/ru/<name>.ru.png → public/diagrams/ru/).
-  // The title of each figure is its largest text element, so the reader can
-  // caption it in Russian without a second meta file.
   const ruDir = join(diagramsRoot, 'i18n', 'ru');
   const ruTitles = {};
   if (existsSync(ruDir)) {
@@ -235,7 +204,6 @@ async function main() {
   }
   await writeFile(join(websiteRoot, 'src', 'data', 'diagram-titles-ru.json'), JSON.stringify(ruTitles, null, 2) + '\n');
 
-  // Sort for deterministic manifest
   manifest.openers.sort((a, b) => a.chapter.localeCompare(b.chapter));
   manifest.dividers.sort((a, b) => a.id.localeCompare(b.id));
   manifest.concepts.sort((a, b) => a.id.localeCompare(b.id));
@@ -245,8 +213,6 @@ async function main() {
   await ensureDir(publicDiagrams);
   const json = JSON.stringify(manifest, null, 2);
   await writeFile(join(publicDiagrams, 'manifest.json'), json);
-  // Also write to src/data/ so TS code can import it as a module (Vite warns
-  // against importing from public/). public/ copy stays for any runtime fetch.
   const srcManifestDir = join(websiteRoot, 'src', 'data');
   await ensureDir(srcManifestDir);
   await writeFile(join(srcManifestDir, 'diagram-manifest.json'), json);

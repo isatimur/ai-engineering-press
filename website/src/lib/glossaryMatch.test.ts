@@ -29,7 +29,6 @@ describe('splitWithGlossary', () => {
   });
 
   it('does not match inside a longer word', () => {
-    // "delegate" should not match inside "delegated"
     const parts = splitWithGlossary('The delegated authority is bounded.', GLOSSARY);
     const terms = parts.filter((p) => p.kind === 'term');
     expect(terms).toHaveLength(0);

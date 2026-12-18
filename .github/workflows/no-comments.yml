@@ -1,0 +1,34 @@
+name: no-comments
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install the TypeScript parser
+        run: npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/ts" typescript@5.8.3
+
+      - name: Prove the checker still finds comments
+        env:
+          TYPESCRIPT_PATH: ${{ runner.temp }}/ts/node_modules/typescript
+        run: python3 scripts/selftest_check_no_comments.py
+
+      - name: Fail on any comment in tracked source
+        env:
+          TYPESCRIPT_PATH: ${{ runner.temp }}/ts/node_modules/typescript
+        run: python3 scripts/check_no_comments.py

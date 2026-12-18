@@ -1,4 +1,3 @@
-// Minimal dependency-free SVG sparkline for version-over-version judge trends.
 export const Sparkline = ({
   values,
   width = 120,
@@ -17,8 +16,7 @@ export const Sparkline = ({
 
   const n = values.length;
   const min = 0;
-  const max = 100; // dims are 0–100
-  const x = (i: number) => (n <= 1 ? width / 2 : (i / (n - 1)) * (width - 4) + 2);
+  const max = 100;  const x = (i: number) => (n <= 1 ? width / 2 : (i / (n - 1)) * (width - 4) + 2);
   const y = (v: number) => height - 2 - ((v - min) / (max - min)) * (height - 4);
 
   const path = pts.map((p, k) => `${k === 0 ? 'M' : 'L'} ${x(p.i).toFixed(1)} ${y(p.v).toFixed(1)}`).join(' ');

@@ -1,13 +1,8 @@
-"""Builds the missing Chapter 7 inline gap figures for the Visual Guide.
-Hand-specified elements per diagram; shared constructors only for boilerplate.
-Palette + signature mark follow diagrams/STYLE.md. DSL copied verbatim from
-_gen_gap_diagrams.py so these render identically to ch07-fig4."""
 import json, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 INLINE = os.path.join(ROOT, "inline")
 
-# palette (STYLE.md §1)
 BLUE_S, BLUE_F = "#1e3a5f", "#93c5fd"
 GREEN_S, GREEN_F, GREEN_T = "#047857", "#a7f3d0", "#065f46"
 RED_S, RED_F, RED_T = "#dc2626", "#fee2e2", "#991b1b"
@@ -78,7 +73,6 @@ def save(name, els):
     print("wrote inline/" + name)
 
 
-# ───────── Ch7 · fig5 — four-control default-on baseline (H2 #2: Sandboxes) ─────────
 def ch07_fig5():
     e = []
     header(e, EYE, "Four Controls, On By Default",
@@ -107,7 +101,6 @@ def ch07_fig5():
     save("ch07-fig5-four-control-baseline.excalidraw", e)
 
 
-# ───────── Ch7 · fig6 — default-permission table (H2 #3: Least privilege) ─────────
 def ch07_fig6():
     e = []
     header(e, EYE, "One Row Per Agent",
@@ -139,17 +132,14 @@ def ch07_fig6():
     save("ch07-fig6-default-permission-table.excalidraw", e)
 
 
-# ───────── Ch7 · fig7 — disputed-filing reconstruction (H2 #7: Inspectability) ─────────
 def ch07_fig7():
     e = []
     header(e, EYE, "The Day a Filing Is Disputed",
            "A client disputes a position the assistant helped file. One question: what did it actually do?")
-    # trigger (left)
     e.append(box(44, 196, 156, 100, AMBER_S, AMBER_F, sw=2))
     e.append(T("Client disputes\na filed position", 44, 216, 15, AMBER_T, "center", 156))
     e.append(T("→  what did it do?", 44, 266, 12, AMBER_S, "center", 156))
     e.append(arr(200, 246, 232, 246, NEU_S))
-    # trajectory evidence card (center, dark)
     cx, cw = 236, 430
     e.append(box(cx, 176, cw, 252, DARK_S, DARK_F, sw=2))
     e.append(T("TRAJECTORY  —  reconstructed via the mediation layer", cx + 16, 188, 13, "#93c5fd"))
@@ -161,7 +151,6 @@ def ch07_fig7():
           "scope      matter #4417  only\n"
           "send       ✗ denied  ·  no client delivery")
     e.append(T(ev, cx + 18, 216, 13, "#86efac"))
-    # scope guard (right top) — read-only token stops wandering
     gx, gw = 700, 226
     e.append(box(gx, 176, gw, 100, NEU_S, "#e2e8f0", sw=2, ss="dashed"))
     e.append(T("other clients' matters", gx, 190, 12, NEU_T, "center", gw))
@@ -169,15 +158,12 @@ def ch07_fig7():
     e.append(T("✗ out of scope — never reached", gx, 242, 12, RED_S, "center", gw))
     e.append(arr(666, 214, 698, 214, RED_S))
     e.append(T("read-only\ntoken", 646, 168, 10, RED_S, "center", 52))
-    # outcome (right bottom)
     e.append(box(gx, 328, gw, 100, GREEN_S, GREEN_F, sw=2))
     e.append(T("Partner reconstructs\nthe path", gx, 346, 15, GREEN_T, "center", gw))
     e.append(T("→ stands behind the answer", gx, 392, 12, GREEN_S, "center", gw))
     e.append(arr(666, 378, 698, 378, GREEN_S))
-    # counterfactual strip under the card
     e.append(box(cx, 438, cw, 34, RED_S, "#fff5f5", sw=1))
     e.append(T("Without that trail, the honest answer would be a shrug.", cx + 16, 446, 13, RED_T))
-    # banner + citation
     by = 490
     e.append(box(44, by, 882, 48, BLUE_F, "#eff6ff", sw=1))
     e.append(T("Constrained execution plus inspectable paths — not unrestricted autonomy under perfect prevention.",
@@ -186,7 +172,6 @@ def ch07_fig7():
     save("ch07-fig7-disputed-filing-reconstruction.excalidraw", e)
 
 
-# ───────── Ch7 · fig8 — tuned autonomy, Colleague & Factory (H2 #8) ─────────
 def ch07_fig8():
     e = []
     header(e, EYE, "Autonomy Is Dialed, Not Maximized",
@@ -215,7 +200,6 @@ def ch07_fig8():
     save("ch07-fig8-tuned-autonomy.excalidraw", e)
 
 
-# ───────── Ch7 · fig9 — security is the architecture of deserved trust (H2 #9) ─────────
 def ch07_fig9():
     e = []
     header(e, EYE, "Deserved Trust Has Shape",

@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""Layout checks for the third manuscript track (book 3).
-
-Run directly: python3 scripts/test_third_book_track.py
-"""
 from __future__ import annotations
 
 import contextlib
@@ -19,10 +15,6 @@ _REPO = Path(__file__).resolve().parents[1]
 _DRAFTING = _REPO / "public" / "drafting-3"
 _LEDGER = _REPO / "claims-3" / "Claims Ledger.md"
 
-# An ordinary corpus Claim, in the shape book 1 and book 2 use. Book 3 cites
-# talks too (133 corpus talks are classified across its 12 chapters), so a
-# Claim like this one will land in claims-3. The video id is 11 characters
-# because that is what verify_ledger.py's anchor pattern requires.
 _SOURCE_ANCHOR_LEDGER = """# Claims Ledger — fixture
 
 ### C-1
@@ -46,7 +38,6 @@ def _load_integrity_module():
 
 class ThirdBookTrackTest(unittest.TestCase):
     def test_drafting_3_contains_no_stray_markdown(self):
-        """A README.md here becomes a phantom chapter book-mash will measure."""
         self.assertTrue(_DRAFTING.is_dir(), f"{_DRAFTING} does not exist")
         strays = sorted(_DRAFTING.glob("*.md"))
         chapters = [p for p in strays if p.name.startswith("Chapter ")]
@@ -73,12 +64,6 @@ class ThirdBookTrackTest(unittest.TestCase):
         self.assertEqual(books["3"]["glob"], "public/drafting-3/*.md")
 
     def test_every_book_runs_every_verifier(self):
-        """One verifier per book left the other anchor kind unchecked forever.
-
-        verify_ledger.py reads Source Anchors and is blind to Artifact anchors;
-        verify_artifact_anchors.py is the reverse. Either book may carry either
-        kind, so every book runs both.
-        """
         books = _load_integrity_module().BOOKS
         for key, cfg in books.items():
             self.assertIn("verifier", cfg, f"book {key} has no verifier")
@@ -90,13 +75,6 @@ class ThirdBookTrackTest(unittest.TestCase):
             )
 
     def test_a_source_anchor_in_book_3_is_not_a_silent_pass(self):
-        """A corpus Claim in claims-3 must be checked by something.
-
-        With one verifier per book, book 3's only verifier matched
-        `artifact anchor:` headers, so this ledger reported
-        "0 checked, 0 unverifiable, 0 failed" and exit 0 — a green tick over
-        an anchor nothing had read.
-        """
         module = _load_integrity_module()
         with tempfile.TemporaryDirectory() as tmp:
             ledger = Path(tmp) / "Claims Ledger.md"
@@ -111,13 +89,6 @@ class ThirdBookTrackTest(unittest.TestCase):
         self.assertNotEqual(rc, 0, out)
 
     def test_a_bad_artifact_anchor_in_book_3_fails_whatever_the_verifier_order(self):
-        """The Artifact verifier must run and be heard, first or last.
-
-        verify_ledger.py is blind to Artifact anchors and exits 0 on them, so
-        only verify_artifact_anchors.py can catch this one. A loop that ran
-        just the first verifier (or ran them in another order and kept only
-        the first result) would let a broken commit anchor through.
-        """
         ledger_text = (
             "# Claims Ledger — fixture\n\n### C-1\n\n"
             "**Claim:** A commit did something.\n\n"
@@ -140,15 +111,10 @@ class ThirdBookTrackTest(unittest.TestCase):
             self.assertNotEqual(rc, 0, f"order={order}\n{buf.getvalue()}")
 
     def test_book_3_stats_count_a_source_anchor(self):
-        """build_stats once read only Artifact anchors for book 3.
-
-        Book 3 cites talks, so its Source Anchors must show up in the stats.
-        A hard zero here would put "0 Source Anchors" on the site, forever.
-        """
         path = _REPO / "99_Meta" / "scripts" / "build_stats.py"
         spec = importlib.util.spec_from_file_location("build_stats_under_test", path)
         module = importlib.util.module_from_spec(spec)
-        sys.modules[spec.name] = module  # @dataclass needs the module registered
+        sys.modules[spec.name] = module
         spec.loader.exec_module(module)
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "claims-3").mkdir()
@@ -159,7 +125,6 @@ class ThirdBookTrackTest(unittest.TestCase):
                 book3 = module.build().book3
         self.assertEqual(book3["source_anchors"]["total"], 1, book3)
         self.assertEqual(book3["source_anchors"]["high"], 1, book3)
-        # `anchors` keeps its meaning (Artifact anchors only): no silent drift.
         self.assertEqual(book3["anchors"]["total"], 0, book3)
 
     def test_gitignore_covers_book_3_runs(self):

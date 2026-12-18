@@ -6,10 +6,6 @@ import { SectionLabel } from './SectionLabel';
 
 const DRAFT_BOOKS = [bookTwo, bookThree];
 
-/**
- * A neighbour's link target. Books 2 and 3 live on this site, so they route
- * in-app; book 1 lives on its own domain and needs its absolute URL.
- */
 export const neighbourTarget = (entry: LibraryEntry): { to: string; internal: boolean } => {
   const draft = DRAFT_BOOKS.find((b) => b.libraryId === entry.id);
   return draft ? { to: draft.indexPath, internal: true } : { to: entry.href, internal: false };
@@ -40,10 +36,6 @@ const Neighbour = ({ entry, dir }: { entry: LibraryEntry; dir: 'prev' | 'next' }
   );
 };
 
-/**
- * Previous and next book, in LIBRARY order, and the way back to the
- * catalogue. `escHint` says Esc works; only the landing pages bind it.
- */
 export const BookNeighbours = ({ book, escHint = false }: { book: DraftBook; escHint?: boolean }) => {
   const { prev, next } = libraryNeighbours(book.libraryId);
   return (

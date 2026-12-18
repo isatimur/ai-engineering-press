@@ -1,19 +1,4 @@
 #!/usr/bin/env python3
-"""
-Build the single source of truth for project counts.
-
-Walks the repo and counts every quantifiable artefact — videos, themes,
-diagrams, claims, anchors, chapters — then writes:
-
-  STATS.md                          (human-readable, at repo root)
-  stats.json                        (machine-readable, at repo root)
-  website/src/data/stats.json       (mirror, so the website can import)
-
-Other documentation links to STATS.md so numbers never drift.
-
-Run manually:   python 99_Meta/scripts/build_stats.py
-Or via CI:      see .github/workflows/stats-regen.yml
-"""
 
 from __future__ import annotations
 
@@ -29,15 +14,6 @@ REPO = Path(__file__).resolve().parents[2]
 
 
 def _load_artifact_anchor_parser():
-    """Borrow the verifier's own parser. One schema, one reader.
-
-    The Artifact-anchor grammar used to be re-implemented here, and the copy
-    drifted: a capitalised `**Artifact Anchor:**` counted 0 where the verifier
-    counted 1, and the ledger's `- **kind:**` house style counted 0 kinds.
-    That is the same bug the verifier itself shipped and had to fix, recreated
-    in a second file. Loaded by path, not via sys.path, so nothing in
-    scripts/ can shadow a stdlib module.
-    """
     path = REPO / "scripts" / "verify_artifact_anchors.py"
     spec = importlib.util.spec_from_file_location("verify_artifact_anchors", path)
     module = importlib.util.module_from_spec(spec)
@@ -63,7 +39,6 @@ def count_png(dir_path: str) -> int:
 
 
 def count_claims(ledger_rel_path: str = "claims/Claims Ledger.md") -> dict[str, int]:
-    """Parse a Claims Ledger for Claim entries by support level."""
     ledger = REPO / ledger_rel_path
     if not ledger.exists():
         return {"total": 0, "strong": 0, "moderate": 0, "tentative": 0}
@@ -80,13 +55,6 @@ def count_claims(ledger_rel_path: str = "claims/Claims Ledger.md") -> dict[str, 
 
 
 def count_anchors(ledger_rel_path: str = "claims/Claims Ledger.md") -> dict[str, int]:
-    """
-    Parse a Claims Ledger's anchors. Each anchor in the ledger looks like:
-
-      - **Anchor:** `video_id` start --> end · confidence: high
-
-    We count occurrences of each confidence level.
-    """
     ledger = REPO / ledger_rel_path
     if not ledger.exists():
         return {"total": 0, "high": 0, "medium": 0, "low": 0}
@@ -102,20 +70,6 @@ _ARTIFACT_KINDS = ("commit", "run", "file", "range")
 
 
 def count_artifact_anchors(ledger_rel_path: str) -> dict[str, int]:
-    """
-    Count Artifact anchors (ADR-0003) in a ledger. A ledger may hold both kinds:
-    count_anchors() reads the Source Anchors, this reads the Artifact anchors.
-    Book 3's ledger holds both, so build() calls both counters on it.
-    An Artifact anchor has no `confidence` field, so the other counter is blind
-    to it. Each anchor looks like:
-
-      **Artifact anchor:**
-      - kind: commit
-
-    Parsing is the verifier's `parse_anchors`, so this counts exactly what the
-    verifier checks: the same header spellings, the same field styles, the same
-    fenced-example rule. Returns the total and a count per kind.
-    """
     ledger = REPO / ledger_rel_path
     counts = {"total": 0, **{k: 0 for k in _ARTIFACT_KINDS}}
     if not ledger.exists():
@@ -131,12 +85,6 @@ def count_artifact_anchors(ledger_rel_path: str) -> dict[str, int]:
 
 
 def count_chapters(rel_path: str = "website/src/data/bookChapters.ts") -> dict[str, int]:
-    """Parse a bookChapters-shaped .ts file for chapter status counts.
-
-    Whole-line `//` comments are dropped first. bookChaptersThree.ts carries a
-    how-to comment holding `//     status: 'Drafting',`, and counting it gave
-    book 3 one drafting chapter in a track with no chapters at all.
-    """
     src = REPO / rel_path
     if not src.exists():
         return {"total": 0, "drafting": 0, "starter": 0, "outlined": 0}
@@ -180,13 +128,12 @@ def build() -> Stats:
     anchors = count_anchors()
     chapters = count_chapters()
     diagrams = {
-        "overview": count_png("diagrams") - 10,  # top-level minus chapter openers
-        "chapter_openers": 10,  # by design: one per chapter
+        "overview": count_png("diagrams") - 10,
+        "chapter_openers": 10,
         "concepts": count_png("diagrams/concepts"),
         "inline": count_png("diagrams/inline"),
         "maps": count_png("diagrams/maps"),
     }
-    # Sanity: top-level should equal overview + chapter_openers
     top_level = count_png("diagrams")
     if top_level != diagrams["overview"] + diagrams["chapter_openers"]:
         diagrams["overview"] = top_level - 10 if top_level >= 10 else top_level
@@ -205,11 +152,6 @@ def build() -> Stats:
         + chapters["total"]
     )
 
-    # Second book: a fully separate manuscript track (own ledger, own drafts,
-    # own website data file `bookChaptersTwo.ts` as of the website-wiring pass).
-    # Reported alongside book 1 but kept out of `total_artefacts` — the two
-    # manuscripts are separate deliverables and merging their counts would
-    # obscure both.
     book2_claims = count_claims("claims-2/Claims Ledger.md")
     book2_anchors = count_anchors("claims-2/Claims Ledger.md")
     book2_chapters = count_chapters("website/src/data/bookChaptersTwo.ts")
@@ -220,11 +162,6 @@ def build() -> Stats:
         "chapters": book2_chapters,
     }
 
-    # Third book: same shape, but its ledger holds BOTH anchor kinds. It adds
-    # Artifact anchors (ADR-0003) and still cites corpus talks (133 are
-    # classified across its chapters), so both counters read the one ledger.
-    # `anchors` stays Artifact-only (its original meaning); `source_anchors`
-    # carries the Source Anchors. Also kept out of `total_artefacts`.
     book3 = {
         "drafting_files": count_md("public/drafting-3"),
         "claims": count_claims("claims-3/Claims Ledger.md"),

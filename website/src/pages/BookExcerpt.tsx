@@ -5,17 +5,6 @@ import { excerptById, type BookExcerpt as Excerpt } from '../data/bookExcerpts';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import './BookExcerpt.css';
 
-/**
- * A scroll-driven "taste of the book": 4–6 passages from the book's opener
- * chapter, each over one of the chapter's figures. The layout and the
- * interaction follow stripe.press's microsites (a sticky stage, a figure that
- * fades and scales as you scroll, a fixed counter); the words and the figures
- * are the book's own. Data lives in data/bookExcerpts.ts.
- *
- * Motion is CSS only (BookExcerpt.css, `animation-timeline: view()`). Browsers
- * without scroll timelines show every figure at rest. An IntersectionObserver
- * drives the section counter. Under reduced motion the page is a plain stack.
- */
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -28,8 +17,6 @@ const ExcerptPage = ({ excerpt }: { excerpt: Excerpt }) => {
   useEffect(() => {
     const nodes = sectionRefs.current.filter((n): n is HTMLElement => n !== null);
     if (typeof IntersectionObserver === 'undefined' || nodes.length === 0) return;
-    // A one-pixel line across the middle of the viewport: the section that
-    // crosses it is the one being read.
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -113,7 +100,6 @@ const ExcerptPage = ({ excerpt }: { excerpt: Excerpt }) => {
           );
         })}
 
-        {/* The outro counts as the last passage, so a jump to the end reads NN / NN. */}
         <section
           className="excerpt-outro"
           data-index={total - 1}

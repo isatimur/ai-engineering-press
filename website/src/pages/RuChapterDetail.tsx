@@ -18,10 +18,6 @@ import { LangSwitch } from '../components/nav/LangSwitch';
 import { ruBookJsonLd, ruChapterJsonLd, ruBreadcrumbJsonLd } from '../lib/structuredData';
 import { ruChapterMetaDescription } from '../data/geo';
 
-/**
- * The <title> tag. Search results cut titles near 60 characters, so a long
- * chapter title drops the book suffix instead of being truncated mid-word.
- */
 export const ruChapterTitleTag = (title: string): string => {
   const full = `${title} — ${BOOK_RU}`;
   return full.length <= 65 ? full : title;
@@ -69,7 +65,6 @@ export const RuChapterDetail = () => {
 
   const blocks = chapter.content.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
   const body = blocks[0]?.startsWith('# ') ? blocks.slice(1) : blocks;
-  // Every Book 1 chapter ends with a practical checklist: its last ## section.
   let lastH2 = -1;
   body.forEach((b, i) => { if (b.startsWith('## ')) lastH2 = i; });
   const figs = ruInlineFigs(chapter.number);
@@ -167,8 +162,6 @@ export const RuReader = () => (
       description="Как ИИ переходит от подсказок к делегированной работе и что нужно, чтобы ему можно было доверять. Русский перевод."
       path="/ru/read"
       lang="ru"
-      // No hreflang here: the English twin, /read, is noindex, and hreflang
-      // must not point at a page search engines are told to drop.
     />
     <JsonLd data={ruBookJsonLd()} />
     <header className="border-b border-[var(--color-border)] px-6 lg:px-12 py-5 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-[var(--color-ink-muted)]">

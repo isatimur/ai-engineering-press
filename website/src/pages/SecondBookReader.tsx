@@ -9,15 +9,6 @@ import evidenceTwoData from '../evidence-2.json';
 import { formatReadingTime } from '../lib/readingStats';
 import { Seo } from '../components/Seo';
 
-/**
- * Book 2's landing page. The shared DraftBookLanding draws the book's colours,
- * hero, actions, films, author, colophon and neighbours; this page supplies
- * the table of contents and, below it, each chapter's prose and evidence rail
- * in one continuous read.
- * Deliberately does not reuse book 1's FullBookReader: that component is
- * wired to book-1-only infrastructure (opener/inline diagrams, the audiobook
- * player, judge scorecards). See programs/second_book_website_wiring.md.
- */
 export const SecondBookReader = () => (
   <LightboxProvider>
     <Seo

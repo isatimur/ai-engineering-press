@@ -1,25 +1,16 @@
-// AI-Native Engineering Readiness Assessment.
-// 5 dimensions × 6 statements, each rated on a 1–5 agreement scale.
-// Dimensions map to the book's maturity model and to specific chapters, so every
-// result links back to source-backed prose.
-
 export type DimensionId = 'delegation' | 'evals' | 'context' | 'governance' | 'org';
 
 export type Dimension = {
   id: DimensionId;
   label: string;
-  /** One-line description shown on the intro and dimension screens. */
   description: string;
-  /** Canonical chapter URL this dimension reads back to. */
   chapterPath: string;
-  /** Short chapter reference label, e.g. "Ch 4 — Evals Are the Control System". */
   chapterRef: string;
 };
 
 export type Question = {
   id: string;
   dimensionId: DimensionId;
-  /** A behavioral statement the respondent rates from "strongly disagree" to "strongly agree". */
   text: string;
 };
 
@@ -70,7 +61,6 @@ export const DIMENSIONS: Dimension[] = [
 ];
 
 export const QUESTIONS: Question[] = [
-  // Delegation Depth
   { id: 'delegation-1', dimensionId: 'delegation', text: 'Engineers routinely hand multi-step tasks to agents and review the result, rather than using AI only for inline autocomplete.' },
   { id: 'delegation-2', dimensionId: 'delegation', text: 'Agents complete whole units of work end-to-end in our workflow — opening pull requests, not just generating snippets a human assembles.' },
   { id: 'delegation-3', dimensionId: 'delegation', text: 'A meaningful share of what we merged this quarter was substantially executed by an agent under human direction.' },
@@ -78,7 +68,6 @@ export const QUESTIONS: Question[] = [
   { id: 'delegation-5', dimensionId: 'delegation', text: 'People outside engineering (support, product, ops) can start real work with agents, not just consume AI summaries.' },
   { id: 'delegation-6', dimensionId: 'delegation', text: 'Delegation is the norm across the whole engineering org, not a practice confined to a few enthusiasts.' },
 
-  // Eval Maturity
   { id: 'evals-1', dimensionId: 'evals', text: 'We measure AI output quality with automated evals, not just manual spot-checks.' },
   { id: 'evals-2', dimensionId: 'evals', text: 'Evals sit on the path to production — work cannot ship if it fails them.' },
   { id: 'evals-3', dimensionId: 'evals', text: 'We track outcome metrics (rework rate, unreverted-ship rate) rather than activity metrics (PRs opened, lines generated).' },
@@ -86,7 +75,6 @@ export const QUESTIONS: Question[] = [
   { id: 'evals-5', dimensionId: 'evals', text: 'Our eval suite is owned infrastructure with a maintainer, not a one-off script someone wrote once.' },
   { id: 'evals-6', dimensionId: 'evals', text: 'We can answer "is this agent getting better or worse over time?" with data, not opinion.' },
 
-  // Context Infrastructure
   { id: 'context-1', dimensionId: 'context', text: 'Agents have governed access to the right internal documents and data for their tasks.' },
   { id: 'context-2', dimensionId: 'context', text: 'We invest in retrieval quality — assembling the right working set — rather than just giving agents more raw data.' },
   { id: 'context-3', dimensionId: 'context', text: "Institutional knowledge that used to live in people's heads is written down and reachable by agents." },
@@ -94,7 +82,6 @@ export const QUESTIONS: Question[] = [
   { id: 'context-5', dimensionId: 'context', text: 'We can trace what context an agent used to reach a given output.' },
   { id: 'context-6', dimensionId: 'context', text: 'We actively monitor for context-assembly failures — the right documents retrieved in the wrong combination.' },
 
-  // Runtime Governance
   { id: 'governance-1', dimensionId: 'governance', text: 'Agents run on durable runtimes that survive restarts and handle retries, not stateless demos.' },
   { id: 'governance-2', dimensionId: 'governance', text: 'Humans re-enter at defined, consequential decision points — autonomy is a dial tuned to task stakes, not a switch.' },
   { id: 'governance-3', dimensionId: 'governance', text: 'Agents act with scoped, time-limited credentials, not standing access inherited from a human.' },
@@ -102,7 +89,6 @@ export const QUESTIONS: Question[] = [
   { id: 'governance-5', dimensionId: 'governance', text: 'We designed governance — credential scope, approval, escalation — before granting production access, not after.' },
   { id: 'governance-6', dimensionId: 'governance', text: "We could revoke or bound an agent's authority quickly if something went wrong." },
 
-  // Org Design
   { id: 'org-1', dimensionId: 'org', text: 'We treat review and eval capacity as the throughput limit of the org, and resource it accordingly.' },
   { id: 'org-2', dimensionId: 'org', text: 'Alignment happens upstream — shared plans before the agent fan-out — rather than colliding at merge.' },
   { id: 'org-3', dimensionId: 'org', text: 'Someone explicitly owns the judgment layer: which AI-generated artifacts are worth shipping.' },
@@ -116,7 +102,6 @@ export type Band = 'early' | 'developing' | 'advanced';
 export type BandInfo = {
   band: Band;
   label: string;
-  /** Per-dimension guidance shown on the results screen. */
   recommendation: Record<DimensionId, string>;
 };
 
@@ -157,10 +142,9 @@ export const BAND_INFO: Record<Band, BandInfo> = {
 };
 
 export const QUESTIONS_PER_DIMENSION = 6;
-const MIN_RAW = QUESTIONS_PER_DIMENSION * 1; // all 1s
-const MAX_RAW = QUESTIONS_PER_DIMENSION * 5; // all 5s
+const MIN_RAW = QUESTIONS_PER_DIMENSION * 1;
+const MAX_RAW = QUESTIONS_PER_DIMENSION * 5;
 
-/** Normalize a dimension's summed raw answers (6–30) to a 0–100 score. */
 export const normalizeDimension = (rawSum: number): number =>
   Math.round(((rawSum - MIN_RAW) / (MAX_RAW - MIN_RAW)) * 100);
 
@@ -181,7 +165,6 @@ export type AssessmentResult = {
   overallBand: Band;
 };
 
-/** Compute per-dimension scores and the overall from a complete (or partial) answer set. */
 export const computeResult = (answers: Answers): AssessmentResult => {
   const dimensions: DimensionResult[] = DIMENSIONS.map((dim) => {
     const qs = QUESTIONS.filter((q) => q.dimensionId === dim.id);

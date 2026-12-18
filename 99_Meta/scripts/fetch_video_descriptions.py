@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""Fetch full YouTube descriptions for corpus videos (metadata only, stdlib+yt-dlp).
-
-Writes/extends 99_Meta/video-descriptions.jsonl — one {id, title, description}
-per line. Resumable and idempotent: already-fetched ids are skipped, so the
-nightly/ingest run only fills gaps left by new videos.
-"""
 from __future__ import annotations
 
 import json
@@ -57,10 +51,6 @@ def main() -> None:
                 last_error = r.stderr.strip().splitlines()[-1][:200]
 
     print(f"[descriptions] fetched {fetched}/{len(ids)}")
-    # Fail loudly rather than leaving an invisible gap: YouTube blocks
-    # datacenter IPs for per-video requests, so this reliably returns nothing
-    # on CI runners even though the flat inventory listing succeeds. Run it
-    # from a residential connection instead.
     if ids and fetched == 0:
         print(f"[descriptions] ERROR: fetched nothing for {len(ids)} video(s). "
               f"Last yt-dlp error: {last_error or '(none captured)'}")

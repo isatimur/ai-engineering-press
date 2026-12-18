@@ -1,17 +1,3 @@
-// website/scripts/gen-catalog.mjs
-// Writes public/catalog.json: every book in LIBRARY with its chapters, their
-// URLs and status, and the explainer video for each chapter that has one.
-// Served on both domains (static files pass the middleware), linked from
-// llms.txt, and canonical at https://aiepress.com/catalog.json.
-//
-// gen-llms parses book 1's chapter file with regexes. This catalogue spans
-// three books and derived fields (status, measure), so it does not re-parse
-// TypeScript: it bundles src/lib/catalog.ts with esbuild and calls
-// buildCatalog(), the same function the press homepage uses. `?raw` markdown
-// imports load as text, as Vite would load them.
-//
-// Unlike gen-sitemap, this step fails the build on error: a catalogue that
-// silently drops a book is worse than none.
 
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -65,7 +51,6 @@ for (const book of catalog.books) {
 }
 
 writeFileSync(resolve(websiteRoot, 'public/catalog.json'), `${JSON.stringify(catalog, null, 2)}\n`);
-// aiepress.com serves this as /llms.txt (see middleware.ts).
 writeFileSync(resolve(websiteRoot, 'public/llms-press.txt'), pressLlms);
 
 const chapterCount = catalog.books.reduce((n, b) => n + b.chapters.length, 0);

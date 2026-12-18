@@ -35,39 +35,29 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 STATS = REPO / "99_Meta" / "Corpus Stats.md"
 
-# Where each theme lands in book 1, and which act that chapter belongs to.
-#
-# A row is five elements that must agree: the bar's fill and outline, the
-# theme name, the count, and the chapter label. Reordering rows without
-# carrying all five leaves a blue bar wearing a green chapter label. Each act
-# therefore owns a full palette, read off the original drawing.
-#
-# `general` was the one row whose colours already disagreed with themselves:
-# a green bar and a green count under a grey "Background" label. The legend
-# says background rows are grey, so it is grey here.
 ACTS: dict[str, dict[str, str]] = {
-    "scaffolding": {  # ch 3-7
+    "scaffolding": {
         "fill": "#60a5fa",
         "stroke": "#1e3a5f",
         "name": "#1e293b",
         "count": "#1e3a5f",
         "chapter": "#1e3a5f",
     },
-    "stress": {  # ch 8
+    "stress": {
         "fill": "#fef3c7",
         "stroke": "#b45309",
         "name": "#1e293b",
         "count": "#92400e",
         "chapter": "#b45309",
     },
-    "widening": {  # ch 9-10
+    "widening": {
         "fill": "#a7f3d0",
         "stroke": "#047857",
         "name": "#1e293b",
         "count": "#065f46",
         "chapter": "#047857",
     },
-    "background": {  # deliberately no chapter
+    "background": {
         "fill": "#cbd5e1",
         "stroke": "#64748b",
         "name": "#64748b",
@@ -97,14 +87,10 @@ THEME_MAP: dict[str, tuple[str, str]] = {
 BAR_X = 440.0
 BAR_MAX_W = 480.0
 COUNT_GAP = 12.0
-# A theme with five notes is a 2px sliver at this scale. The bar is drawn with
-# a floor so the row stays legible; the printed count beside it carries the
-# truth, so the floor cannot mislead anyone who reads the number.
 MIN_BAR_W = 4.0
 
 
 def read_stats(stats_path: Path | None = None) -> tuple[int, dict[str, int]]:
-    """Total note count and per-theme counts, from the stats file."""
     stats_file = stats_path or STATS
     text = stats_file.read_text(encoding="utf-8")
     total_match = re.search(r"^- Total notes: (\d+)$", text, re.MULTILINE)
@@ -115,8 +101,6 @@ def read_stats(stats_path: Path | None = None) -> tuple[int, dict[str, int]]:
     parts = text.split("## Theme counts", 1)
     if len(parts) != 2:
         raise SystemExit(f"no '## Theme counts' section in {stats_file}")
-    # Stop at the next heading. Without this the "Frequent speakers" list below
-    # parses as themes, because both sections are `- Name: N`.
     themes_block = re.split(r"^## ", parts[1], maxsplit=1, flags=re.MULTILINE)[0]
     themes = {
         m.group(1): int(m.group(2))
@@ -135,20 +119,11 @@ def set_field(el: dict, field: str, value, changes: list[str], label: str) -> No
     if el.get(field) != value:
         changes.append(f"{label}: {el.get(field)!r} -> {value!r}")
         el[field] = value
-    # Excalidraw keeps the unwrapped source in `originalText` and the wrapped
-    # copy in `text`. Every text element in these three files holds the two
-    # identical; writing only one of them leaves the renderer free to pick the
-    # stale half.
     if field == "text" and "originalText" in el:
         el["originalText"] = value
 
 
 def write_doc(path: Path, doc: dict) -> None:
-    """Write back in the on-disk format: 2-space indent, raw UTF-8, one newline.
-
-    `ensure_ascii=True` would escape every `·` and `—` in the file and turn a
-    six-line change into a whole-file diff.
-    """
     path.write_text(
         json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
@@ -214,7 +189,6 @@ def update_theme_map(path: Path, total: int, themes: dict[str, int]) -> list[str
 
 
 def update_corpus_mentions(path: Path, total: int, replacements: dict[str, str]) -> list[str]:
-    """Rewrite elements that quote the corpus size in prose."""
     doc = json.loads(path.read_text(encoding="utf-8"))
     els = by_id(doc)
     changes: list[str] = []
@@ -229,7 +203,6 @@ def update_corpus_mentions(path: Path, total: int, replacements: dict[str, str])
 
 
 def printed_rows(path: Path) -> list[dict]:
-    """What the chart currently shows, row by row, top to bottom."""
     els = by_id(json.loads(path.read_text(encoding="utf-8")))
     rows = []
     for i in range(1, 11):
@@ -250,20 +223,6 @@ def printed_rows(path: Path) -> list[dict]:
 
 
 def structural_problems(path: Path, themes: dict[str, int], tolerance: float) -> list[str]:
-    """Ways the chart's SHAPE disagrees with the corpus, as opposed to its lag.
-
-    Judged from the drawing and the stats file, never from a diff of what a
-    rewrite would change. The first version of this check compared change
-    labels, and so called any row swap structural — including the near-ties
-    that the nightly ingest produces on its own. Evals & Reliability and Agent
-    Architecture sit four notes apart; four more talks would have reordered
-    the chart, failed the gate on an unrelated corpus PR, and opened an issue
-    a night until someone re-rendered a picture that was not wrong.
-
-    So a swap counts as structural only once the ranking is wrong by more than
-    the tolerance. A mislabelled or miscoloured row counts at any tolerance,
-    because no amount of waiting makes it right.
-    """
     rows = printed_rows(path)
     problems: list[str] = []
 
@@ -275,7 +234,7 @@ def structural_problems(path: Path, themes: dict[str, int], tolerance: float) ->
             problems.append(f"themes in the corpus but not on the chart: {missing}")
         if extra:
             problems.append(f"themes on the chart but not in the corpus: {extra}")
-        return problems  # Row-by-row checks below assume the same ten themes.
+        return problems
 
     for i, row in enumerate(rows, start=1):
         chapter, act = THEME_MAP[row["theme"]]
@@ -308,7 +267,6 @@ def structural_problems(path: Path, themes: dict[str, int], tolerance: float) ->
 
 
 def stated_total(path: Path) -> int | None:
-    """The corpus size the theme map currently prints, or None if unreadable."""
     doc = json.loads(path.read_text(encoding="utf-8"))
     text = by_id(doc).get("corpus_n", {}).get("text", "")
     digits = text.replace(",", "").strip()
@@ -322,15 +280,6 @@ def verdict(
     total: int,
     tolerance: float,
 ) -> tuple[bool, str]:
-    """Does this drift fail the gate? Returns (ok, one-line reason).
-
-    Three rules, in order:
-      * any structural problem fails, at any tolerance — the chart is making a
-        claim the corpus does not support;
-      * an unreadable headline fails, because lag cannot be measured;
-      * otherwise a numeric lag fails only once the printed total is more than
-        `tolerance` behind the real one.
-    """
     if problems:
         return False, f"{len(problems)} structural problem(s)"
     if not changes:
@@ -386,7 +335,6 @@ def main() -> int:
     ]
 
     if args.check:
-        # Work on copies: load, mutate in memory, compare, never write.
         import shutil
         import tempfile
 

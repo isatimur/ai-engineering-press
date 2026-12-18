@@ -1,4 +1,3 @@
-"""Word-level alignment helpers for audiobook karaoke highlighting."""
 from __future__ import annotations
 
 import re
@@ -17,7 +16,6 @@ def chars_to_words(
     starts: list[float],
     ends: list[float],
 ) -> list[WordTiming]:
-    """Group character-level ElevenLabs alignment into word timings."""
     if not characters:
         return []
     words: list[WordTiming] = []
@@ -59,12 +57,10 @@ def normalize_token(word: str) -> str:
 
 
 def tokenize_display(text: str) -> list[str]:
-    """Tokenize visible prose (markdown markers already stripped by caller)."""
     return [w for w in re.findall(r"\S+", text) if w]
 
 
 def build_display_map(spoken_words: list[str], display_words: list[str]) -> list[int | None]:
-    """Greedy map: display token index -> spoken token index (or None)."""
     spoken_norm = [normalize_token(w) for w in spoken_words]
     display_norm = [normalize_token(w) for w in display_words]
     mapping: list[int | None] = []
@@ -84,7 +80,6 @@ def build_display_map(spoken_words: list[str], display_words: list[str]) -> list
 
 
 def active_word_index(words: list[WordTiming], t: float) -> int:
-    """Return the index of the word active at time t (seconds)."""
     if not words:
         return -1
     lo, hi = 0, len(words) - 1
@@ -111,7 +106,6 @@ def heuristic_word_timings(
     head_silence: float = 0.75,
     tail_silence: float = 2.0,
 ) -> list[WordTiming]:
-    """Evenly distribute words across the narrated span (fallback without API timestamps)."""
     words = re.findall(r"\S+", spoken_text)
     if not words or duration <= head_silence + tail_silence:
         return []

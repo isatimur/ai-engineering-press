@@ -13,7 +13,6 @@ import {
   OutroScene,
 } from './Scenes';
 
-/** Chapter 2 explainer — second episode of the series (see `chapter01/Chapter01.tsx` for the pattern). */
 export const Chapter02 = () => (
   <SeriesWithProgress
     scenes={[

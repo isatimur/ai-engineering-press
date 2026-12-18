@@ -68,7 +68,6 @@ export const AppLayout = ({ children }: { children: React.ReactNode }) => {
       vars['--color-border'] = '#3F3F46';
       vars['--color-pink'] = '#27272A';
     } else {
-      // sepia
       vars['--color-paper'] = '#F2EFE9';
       vars['--color-ink'] = '#18181A';
       vars['--color-ink-muted'] = '#555555';

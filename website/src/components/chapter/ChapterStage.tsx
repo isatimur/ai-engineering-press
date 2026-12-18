@@ -14,17 +14,6 @@ type Props = {
   activeIndex: number;
 };
 
-/**
- * Sticky scrollytelling panel. Each chapter's left visual is a single,
- * full-bleed image that crossfades between the chapter opener and its
- * inline figures as the reader scrolls past anchored sections in the
- * right column.
- *
- * Layout: image fills the panel (w-full h-auto, centered), with a
- * static eyebrow header at the top and an updating caption + progress
- * bar at the bottom. The whole stage sits over a dark base with an
- * ambient vignette for text contrast.
- */
 export const ChapterStage = ({ chapter, activeIndex }: Props) => {
   const op = opener(chapter.number);
   const figs = inlineFigsForChapter(chapter.number);
@@ -48,7 +37,6 @@ export const ChapterStage = ({ chapter, activeIndex }: Props) => {
 
   return (
     <div className="absolute inset-0 z-10 flex flex-col">
-      {/* Header eyebrow — chapter identity, static */}
       <div className="shrink-0 px-6 lg:px-10 pt-8 lg:pt-10 flex items-start justify-between gap-4 text-white/85 z-30">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/55">
@@ -59,7 +47,6 @@ export const ChapterStage = ({ chapter, activeIndex }: Props) => {
           </h2>
         </div>
 
-        {/* Progress steps */}
         <div className="flex items-center gap-2 pt-2 shrink-0">
           {stages.map((_, i) => (
             <motion.span
@@ -79,7 +66,6 @@ export const ChapterStage = ({ chapter, activeIndex }: Props) => {
         </div>
       </div>
 
-      {/* Image stack — fills the middle of the panel, crossfades on change */}
       <div className="relative flex-1 min-h-0 flex items-center justify-center px-6 lg:px-10 py-6">
         {stages.map((stage, i) => {
           const isActive = i === activeStage;
@@ -114,7 +100,6 @@ export const ChapterStage = ({ chapter, activeIndex }: Props) => {
         })}
       </div>
 
-      {/* Active caption — bottom, updates on stage change */}
       <div className="shrink-0 px-6 lg:px-10 pb-8 lg:pb-10 z-30">
         <AnimatePresence mode="wait">
           <motion.div

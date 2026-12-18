@@ -13,13 +13,6 @@ import { BOOK_SOURCES, readHref, watchTiles } from '../lib/catalog';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import stats from '../data/stats.json';
 
-/**
- * The press homepage. aiepress.com serves this page at "/".
- *
- * Book 1 has its own site at its own domain. This page is about the imprint:
- * what it publishes, and how every book is made. Each number comes from
- * stats.json or data/library.ts, so nothing here is typed in by hand.
- */
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 
@@ -42,7 +35,6 @@ const linkClass =
 
 export const Press = () => {
   const reducedMotion = usePrefersReducedMotion();
-  // The book under the pointer or keyboard focus. Its title lights up in the marquee.
   const [activeBook, setActiveBook] = useState<string | null>(null);
 
   return (

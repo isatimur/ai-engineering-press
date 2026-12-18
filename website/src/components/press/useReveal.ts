@@ -1,15 +1,5 @@
 import { useEffect, useRef } from 'react';
 
-/**
- * Plays a layer's entrance once it scrolls into view.
- *
- * The server HTML is the finished state, so crawlers, no-JS readers and
- * reduced-motion readers see every layer in full. After hydration the hook
- * sets data-reveal="armed" (CSS hides the parts) and switches it to "in" when
- * the layer enters the viewport (CSS plays the entrance). It touches the DOM
- * attribute directly, not React state, so the first client render matches
- * the server render.
- */
 export function useReveal<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   useEffect(() => {

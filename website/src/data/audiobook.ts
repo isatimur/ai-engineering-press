@@ -1,10 +1,5 @@
-// Web audiobook tracks — 64 kbps mono MP3s in /public/audiobook, one per chapter.
-// Ordered 1:1 with `chapters` in bookChapters.ts (shared index; `number` matches).
-// approxSeconds (from ffprobe) is only for pre-load total/time display; the exact
-// duration is read at runtime from the <audio> element's `loadedmetadata` event.
-
 export type AudiobookTrack = {
-  number: string; // '01'..'10' — matches BookChapter.number and #book-chapter-<n> ids
+  number: string;
   src: string;
   approxSeconds: number;
 };

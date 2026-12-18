@@ -1,5 +1,3 @@
-// Adapted from isatimur/bookshelf@c2a5909 (audio.ts).
-// ScrollAudioFeedback provides a low-cost mechanical/paper tick on demand.
 export class ScrollAudioFeedback {
   private audioCtx: AudioContext | null = null;
   private lastTickTime = 0;

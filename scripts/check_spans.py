@@ -1,28 +1,4 @@
 #!/usr/bin/env python3
-"""Stage 2 of claim_defensibility: are the judge's unbacked spans in the corpus at all?
-
-The judge answers one question - "the ledger does not carry this". That splits into
-two very different cases, and only a transcript search tells them apart:
-
-  * in the corpus, but not in the ledger's excerpts -> prose elaborating on a source
-    the ledger already lists. Fine. A ledger carries representative quotes.
-  * in no transcript anywhere -> the fabricated-quote class, the same shape as the
-    "an eval platform is not just a test runner" line falsely put in Hetzel's mouth.
-    A ship-blocker when the span is presented as someone's words.
-
-Uses verify_prose_quotes' own gap-tolerant subsequence matcher rather than a fresh
-grep. Exact substring matching fails on ASR stutters: the Factory transcript reads
-"serial execution with with targeted internal parallelization" and the book rightly
-prints it once. A naive search calls that a fabrication. It is the opposite - the
-book is more accurate than the source it is checked against.
-
-Spans under --min-words are reported separately as "too short", NOT as clean.
-They still need a human. In the 09-03 run the highest-severity flag of all - a
-bare speaker name, "Matt Carey", scored 35 - landed in that bucket, because the
-spans most worth checking are often the shortest.
-
-    python3 scripts/check_spans.py --run agent-54c7-...
-"""
 from __future__ import annotations
 
 import argparse
@@ -62,8 +38,6 @@ print(f"{len(corpus)} transcripts\n")
 
 absent, present, short = [], [], []
 for uid, score, span in flagged:
-    # Elided spans ("A ... B") can never match as one run of tokens; each fragment
-    # must appear, which is exactly what the elision asserts.
     frags = [x.strip() for x in re.split(r"\s*(?:\.\.\.|…)\s*", span)]
     toks = [norm(x).split() for x in frags]
     toks = [t for t in toks if len(t) >= a.min_words]

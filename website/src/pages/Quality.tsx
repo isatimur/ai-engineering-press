@@ -250,10 +250,6 @@ const Trends = () => {
     const vals = series(dim).filter((v): v is number => v != null);
     return vals.length >= 2 ? Math.round(vals[vals.length - 1] - vals[0]) : null;
   };
-  // A dim's judge rubric changing mid-window means the delta above mixes prose
-  // improvement with the ruler moving — surface that rather than let it pass
-  // as a clean trend. Absent judge_prompt_versions (older history entries)
-  // reads as "unknown", not "unchanged", so it never falsely hides a shift.
   const rubricChanged = (dim: DimName) => {
     const versions = history.map((h) => h.judge_prompt_versions?.[dim] ?? null);
     return new Set(versions).size > 1;

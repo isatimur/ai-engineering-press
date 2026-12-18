@@ -9,9 +9,9 @@ _TAGS = re.compile(r"<[^>]+>")
 
 @dataclass
 class TimedWord:
-    word: str       # verbatim token, VTT inline tags stripped
-    norm: str       # normalized form, for matching
-    timestamp: str  # "HH:MM:SS.mmm"
+    word: str
+    norm: str
+    timestamp: str
 
 
 def normalize(token: str) -> str:

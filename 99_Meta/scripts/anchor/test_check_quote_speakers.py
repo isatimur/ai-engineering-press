@@ -1,6 +1,6 @@
 import unittest
 
-from check_quote_speakers import attribution_holds, credited_names
+from check_quote_speakers import attribution_holds, credited_names, presenter_text
 
 TANG = "fuzzing in the genai era leonard tang haize labs"
 SOMAL = "scaling ai agents without breaking reliability preeti somal temporal"
@@ -31,12 +31,6 @@ class TestAttributionHolds(unittest.TestCase):
         self.assertFalse(attribution_holds("Preeti Somal says ", "", [TANG]))
 
     def test_second_speaker_in_same_sentence_passes(self):
-        """The regression this function exists for.
-
-        The book writes "Chowdhery describes X, and Leonard Tang at Haize Labs has
-        Y". Only Chowdhery matches an attribution verb, so a nearest-verb rule
-        credits her with Tang's quote. Any name in the window must count.
-        """
         lead = ("Aakanksha Chowdhery describes majority voting, "
                 "and Leonard Tang at Haize Labs has ")
         self.assertTrue(attribution_holds(lead, "", [TANG]))
@@ -45,6 +39,24 @@ class TestAttributionHolds(unittest.TestCase):
         lead = "Preeti Somal says "
         self.assertFalse(attribution_holds(lead, "", [TANG]))
         self.assertTrue(attribution_holds(lead, "", [SOMAL]))
+
+
+class TestPresenterText(unittest.TestCase):
+    NOTE = ("# Mission-Critical Evals at Scale\n\n## Summary\n"
+            "Christopher Lovejoy (a medical doctor turned AI engineer at Anterior) describes "
+            "eval infrastructure for prior-authorization decisions serving insurers that cover "
+            "fifty million lives, and much later cites Jane Roe on review staffing.\n")
+
+    def test_summary_opening_names_a_presenter_the_slug_lacks(self):
+        slug = "mission critical evals at scale " + presenter_text(self.NOTE).lower()
+        self.assertTrue(attribution_holds("Christopher Lovejoy describes ", "", [slug]))
+
+    def test_a_name_past_the_opening_does_not_count(self):
+        slug = presenter_text(self.NOTE).lower()
+        self.assertFalse(attribution_holds("Jane Roe says ", "", [slug]))
+
+    def test_note_without_summary_adds_nothing(self):
+        self.assertEqual(presenter_text("# Title\n\nbody\n"), "")
 
 
 if __name__ == "__main__":

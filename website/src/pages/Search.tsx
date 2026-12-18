@@ -5,7 +5,6 @@ import { chapters } from '../data/bookChapters';
 import { GLOSSARY } from '../data/glossary';
 import { buildSearchIndex, search, type MatchRange, type SearchResult } from '../lib/search';
 
-/** Render a snippet with its matched ranges wrapped in <mark>. */
 const Highlighted = ({ text, matches }: { text: string; matches: MatchRange[] }) => {
   if (matches.length === 0) return <>{text}</>;
   const out: ReactNode[] = [];

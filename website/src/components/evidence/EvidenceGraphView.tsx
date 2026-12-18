@@ -11,10 +11,6 @@ import { useSettings } from '../../context/SettingsContext';
 type Props = {
   chapterNumber?: string;
   compact?: boolean;
-  /**
-   * Books 2 and 3 pass their own graph and URLs. Omitted for book 1, which
-   * keeps its original lookups, red-thread links and 3D journey links.
-   */
   book?: GraphBook;
 };
 

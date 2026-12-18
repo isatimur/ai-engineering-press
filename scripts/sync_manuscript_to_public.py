@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""Sync latest compiled manuscript into canonical public/drafting and web content.
-
-Source of truth: 05_Book_Ideas/Drafting Layer/AI Engineering Book - Manuscript Draft.md
-Targets:
-  - public/drafting/Chapter N - Title.md  (canonical Manuscript)
-  - website/src/content/chapter-NN.md     (site source)
-Then regenerates website/public/read/*.md, llms.txt, llms-full.txt.
-"""
 from __future__ import annotations
 
 import re
@@ -22,12 +14,6 @@ WEBSITE_ROOT = REPO / "website"
 
 
 def extract_chapters(text: str) -> list[tuple[int, str, str]]:
-    """Return (number, title, body) for each chapter H1 in the compiled manuscript.
-
-    Title is taken from the H1 line (e.g. "Chapter 1 — The Shift: From Assistant to Delegate").
-    Body starts right after the H1.
-    """
-    # Split on chapter H1 lines like '# Chapter 1 — ...'
     chapter_pattern = re.compile(r"^# Chapter\s+(\d+)\s*[—-]\s*(.+)$", re.MULTILINE)
     matches = list(chapter_pattern.finditer(text))
     chapters = []
@@ -42,7 +28,6 @@ def extract_chapters(text: str) -> list[tuple[int, str, str]]:
 
 
 def existing_draft_paths() -> dict[int, Path]:
-    """Map chapter number to the existing public/drafting file path."""
     mapping: dict[int, Path] = {}
     for p in DRAFTING_DIR.iterdir():
         if p.suffix.lower() != ".md":
@@ -54,7 +39,6 @@ def existing_draft_paths() -> dict[int, Path]:
 
 
 def _strip_terminal_rules(text: str) -> str:
-    """Remove trailing horizontal-rule / blank lines so files end cleanly."""
     lines = text.splitlines()
     while lines and lines[-1].strip() in ("", "---", "***", "___"):
         lines.pop()
@@ -82,7 +66,6 @@ def main(dry_run: bool = False) -> int:
     changed_web = []
 
     for num, title, body in chapters:
-        # Public/drafting: keep existing filename, write clean chapter body
         public_path = draft_paths[num]
         public_content = f"# Chapter {num} — {title}\n\n{body}\n"
         if not public_path.exists() or public_path.read_text(encoding="utf-8") != public_content:
@@ -90,7 +73,6 @@ def main(dry_run: bool = False) -> int:
                 public_path.write_text(public_content, encoding="utf-8")
             changed_public.append(public_path)
 
-        # Website content
         web_path = CONTENT_DIR / f"chapter-{num:02d}.md"
         web_content = public_content.rstrip() + "\n"
         if not web_path.exists() or web_path.read_text(encoding="utf-8") != web_content:
@@ -98,7 +80,6 @@ def main(dry_run: bool = False) -> int:
                 web_path.write_text(web_content, encoding="utf-8")
             changed_web.append(web_path)
 
-    # Regenerate LLM-readable files
     if not dry_run:
         subprocess.run(["node", "website/scripts/gen-llms.mjs"], cwd=REPO, check=True)
         subprocess.run(["node", "website/scripts/gen-sitemap.mjs"], cwd=REPO, check=True)

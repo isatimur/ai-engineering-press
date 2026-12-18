@@ -1,4 +1,3 @@
-"""Opening/closing credit narration text (ACX requires both)."""
 from __future__ import annotations
 
 

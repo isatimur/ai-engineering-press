@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-26T01:56:46+00:00",
+  "generated_at": "2026-12-18T15:51:40+00:00",
   "corpus": {
-    "videos": 1482
+    "videos": 1576
   },
   "synthesis": {
     "themes": 10,
@@ -41,18 +41,18 @@
     "programs": 10,
     "tasks": 7
   },
-  "total_artefacts": 1768,
+  "total_artefacts": 1862,
   "book2": {
     "drafting_files": 8,
     "claims": {
       "total": 43,
       "strong": 19,
-      "moderate": 23,
-      "tentative": 1
+      "moderate": 24,
+      "tentative": 0
     },
     "anchors": {
-      "total": 88,
-      "high": 84,
+      "total": 89,
+      "high": 85,
       "medium": 4,
       "low": 0
     },

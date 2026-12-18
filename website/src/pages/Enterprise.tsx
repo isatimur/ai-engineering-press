@@ -51,7 +51,6 @@ export const Enterprise = () => {
       />
       <Header />
 
-      {/* Hero */}
       <section className="mx-auto max-w-3xl px-6 py-20 lg:px-12">
         <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-ink-muted)]">
           For organizations going AI-native
@@ -82,7 +81,6 @@ export const Enterprise = () => {
         </div>
       </section>
 
-      {/* Personas */}
       <section className="border-t border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-ink)_3%,transparent)]">
         <div className="mx-auto max-w-5xl px-6 py-16 lg:px-12">
           <h2 className="mb-10 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-ink-muted)]">
@@ -111,7 +109,6 @@ export const Enterprise = () => {
         </div>
       </section>
 
-      {/* Social proof */}
       <section className="border-t border-[var(--color-border)]">
         <div className="mx-auto max-w-3xl px-6 py-16 lg:px-12">
           <blockquote className="mb-12 border-l-2 border-[var(--color-ink)] pl-6 font-serif text-2xl italic leading-snug">
@@ -145,7 +142,6 @@ export const Enterprise = () => {
             </div>
           </div>
 
-          {/* Workshop + assessment CTAs */}
           <div className="mt-12 flex flex-wrap gap-4">
             <a
               href="/assess"

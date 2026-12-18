@@ -1,11 +1,5 @@
 import { bookDefinitionEntries } from '../data/geo';
 
-/**
- * The extractable "what is this book" block — plain semantic markup (h2/dl),
- * server-rendered by vite-react-ssg, so both humans skimming the homepage and
- * AI answer engines crawling the static HTML get the exact same quotable
- * definition that also ships as FAQPage JSON-LD (`whatIsThisBookJsonLd`).
- */
 export const DefinitionBlock = () => {
   const entries = bookDefinitionEntries();
 

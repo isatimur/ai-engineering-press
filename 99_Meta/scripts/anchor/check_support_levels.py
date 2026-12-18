@@ -1,24 +1,4 @@
 #!/usr/bin/env python3
-"""Report whether a ledger's support levels match the evidence behind them.
-
-"Support level" is the field a reader actually trusts. It is also the field that
-silently goes stale: sources get dropped during an audit, and nobody revisits the
-word "strong" sitting three lines above them. Book 1's claims#27 was rated strong
-on four sources, two of which evidenced nothing.
-
-The ledger has never written its rubric down. This does not invent one — it
-measures what each book's own practice has been, so a drift between them is
-visible:
-
-    book 1   'strong' entries: median 3 sources,  8 of 51 below 3
-    book 2   'strong' entries: median 2 sources, 13 of 21 below 3
-
-Those are two different standards wearing the same word. Which is correct is an
-editorial decision, not a script's, so this prints and never fails.
-
-    python3 99_Meta/scripts/anchor/check_support_levels.py
-    python3 99_Meta/scripts/anchor/check_support_levels.py --ledger claims-2
-"""
 from __future__ import annotations
 
 import argparse
@@ -49,6 +29,9 @@ def entries(path: Path) -> list[tuple[int, str, int, int]]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ledger", default="claims")
+    ap.add_argument("--count", action="store_true",
+                    help="print COUNT=<'strong' entries on fewer than 3 sources> "
+                         "as the last line, for the tiered gate runner")
     args = ap.parse_args()
 
     path = REPO / args.ledger
@@ -78,6 +61,8 @@ def main() -> int:
 
     print("\nA count is not a rubric. Read the entry before re-rating it — one "
           "on-point\nsource can outweigh three adjacent ones.")
+    if args.count:
+        print(f"COUNT={len(thin)}")
     return 0
 
 

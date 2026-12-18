@@ -5,8 +5,6 @@ import pytest
 from audiobook_gen import qa
 from audiobook_gen.qa import parse_astats, check_acx, AudioMetrics, write_report, measure
 
-# Real astats output emits a per-channel block (with its OWN numbers) BEFORE the
-# Overall block. Parsing must read Overall, not the first match it sees.
 SAMPLE_ASTATS = """
 [Parsed_astats_0 @ 0x] Channel: 1
 [Parsed_astats_0 @ 0x] RMS level dB: -11.1
@@ -27,8 +25,6 @@ def test_parse_astats_extracts_overall_not_per_channel():
 
 
 def test_parse_astats_handles_inf_noise_floor():
-    # Digital-silence room tone drives astats' noise floor to -inf; that must
-    # parse (as float -inf) and pass the ACX noise check, not crash.
     stderr = (
         "[astats] Overall\n"
         "[astats] RMS level dB: -19.8\n"

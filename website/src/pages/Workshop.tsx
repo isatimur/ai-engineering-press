@@ -1,8 +1,6 @@
 import { Seo } from '../components/Seo';
 import { DIMENSIONS } from '../data/assessment';
 
-// Per-dimension discussion prompts for the facilitated session. Keyed by dimension id
-// so they stay in lockstep with the assessment's five dimensions.
 const PROMPTS: Record<string, string[]> = {
   delegation: [
     'Name one workflow where we still assume work moves at human speed. What would it take to close it?',
@@ -79,7 +77,6 @@ export const Workshop = () => {
           </a>
         </div>
 
-        {/* Warm-up */}
         <div className="border-t border-[var(--color-border)] py-8">
           <h2 className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-ink-muted)]">
             00 · Warm-up (10 min)
@@ -91,7 +88,6 @@ export const Workshop = () => {
           </p>
         </div>
 
-        {/* Framework intro */}
         <div className="border-t border-[var(--color-border)] py-8">
           <h2 className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-ink-muted)]">
             01 · The five dimensions (10 min)
@@ -115,7 +111,6 @@ export const Workshop = () => {
           </ol>
         </div>
 
-        {/* Per-dimension discussion */}
         <div className="border-t border-[var(--color-border)] py-8">
           <h2 className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-ink-muted)]">
             02 · Dimension by dimension (~10 min each)
@@ -152,7 +147,6 @@ export const Workshop = () => {
           </div>
         </div>
 
-        {/* Close */}
         <div className="border-t border-[var(--color-border)] py-8">
           <h2 className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-ink-muted)]">
             03 · The one decision (15 min)

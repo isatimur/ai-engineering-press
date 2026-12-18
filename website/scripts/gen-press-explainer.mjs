@@ -1,10 +1,3 @@
-// website/scripts/gen-press-explainer.mjs
-// Writes src/data/press-explainer.json from the evidence files. See
-// press-explainer-lib.mjs for what it holds and why it exists.
-//
-// Unlike gen-sitemap, this step fails the build when the sample claim
-// disappears: a press page that explains the method with a missing example
-// should not ship quietly.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';

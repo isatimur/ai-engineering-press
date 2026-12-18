@@ -1,11 +1,3 @@
-// Checks every book 2/3 explainer spec against its sources, before a render:
-// - the quote's claim sits in that chapter's evidence, and one of its anchors
-//   starts at `at` and contains the quote's words in order (fillers may drop);
-// - every other line is listed with whether it appears verbatim in the
-//   chapter text, so a reviewer sees which lines were trimmed.
-// Fails (exit 1) only on quote problems.
-//
-//   node scripts/check-explainer-specs.mjs [spec files...]
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve, basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -23,7 +15,6 @@ const words = (s) =>
     .split(' ')
     .filter(Boolean);
 
-/** True when `needle`'s words appear in `hay` in order, gaps allowed (removed fillers). */
 const inOrder = (needle, hay) => {
   const h = words(hay);
   let i = 0;

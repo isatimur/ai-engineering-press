@@ -12,13 +12,8 @@ import { DraftBookFiguresPage } from '../pages/DraftBookFiguresPage';
 import { getEvidenceGraph } from '../lib/evidenceGraph';
 import { chapters as bookOneChapters } from './bookChapters';
 
-// <Seo> writes <head> tags through vite-react-ssg's Helmet, which needs the
-// SSG provider. The page body is what this file checks, so stub it.
 vi.mock('../components/Seo', () => ({ Seo: () => null }));
 
-// Every figure must point at a real PNG, sit under a real section, and show
-// only what its claims support. These checks run against the committed files,
-// because scripts/sync-figures-lib.mjs skips in CI.
 const website = resolve(__dirname, '../..');
 
 const BOOKS: { book: DraftBook; folder: string; content: string }[] = [
@@ -41,7 +36,6 @@ const render = (book: DraftBook, url: string, path: string, element: ReactElemen
     </MemoryRouter>,
   );
 
-/** Images served from this site (the evidence rail also shows YouTube thumbnails). */
 const localImages = (html: string) => [...html.matchAll(/<img[^>]*\ssrc="(\/[^"]*)"/g)].map((m) => m[1]);
 const hrefs = (html: string) => [...html.matchAll(/\shref="([^"]+)"/g)].map((m) => m[1]);
 
@@ -82,7 +76,6 @@ describe.each(BOOKS)('$folder figure spec', ({ book, folder, content }) => {
   it('files every claim id under the figure chapter', () => {
     for (const f of figures) {
       expect(f.claimIds.length, f.id).toBeGreaterThan(0);
-      // Evidence keys chapters "1".."N"; figures use "01".."NN".
       const ids = (book.evidence[String(parseInt(f.chapter, 10))] ?? []).map((c) => c.claim_id);
       for (const id of f.claimIds) expect(ids, `${f.id} cites ${id}`).toContain(id);
     }
@@ -97,7 +90,6 @@ describe.each(BOOKS)('$folder figure spec', ({ book, folder, content }) => {
       const labels = new Set(
         claims.flatMap((c) => [
           ...c.anchors.map((a) => a.label),
-          // Artifact anchors (ADR-0003) cite a commit or CI run, e.g. "commit 2de004f".
           ...((c as { artifact_anchors?: { kind: string; ref: string }[] }).artifact_anchors ?? []).map(
             (a) => `${a.kind} ${a.ref}`,
           ),
@@ -114,8 +106,6 @@ describe.each(BOOKS)('$folder pages', ({ book, folder }) => {
   it('shows every figure of each chapter, only from this book, and no book 1 links', () => {
     for (const ch of book.chapters) {
       const html = render(book, book.chapterPath(ch), `${book.indexPath}/:slug`, <DraftBookChapterPage book={book} />);
-      // A chapter's postcard art (data/figurePostcards.ts) sits in /postcards/,
-      // but must still be this book's own.
       const all = localImages(html);
       for (const src of all.filter((s) => s.startsWith('/postcards/'))) {
         expect(src, `${ch.slug}: ${src}`).toMatch(new RegExp(`^/postcards/${book.key}-`));
@@ -133,7 +123,6 @@ describe.each(BOOKS)('$folder pages', ({ book, folder }) => {
   it('renders the graph page from this book alone', () => {
     const html = render(book, `${book.indexPath}/graph`, `${book.indexPath}/graph`, <DraftBookGraphPage book={book} />);
     const stats = book.graph.api.getGraph().stats;
-    // React separates adjacent text nodes with <!-- --> in server HTML.
     expect(html.replace(/<!-- -->/g, '')).toContain(`${stats.claims} claims`);
     const ids = new Set(Object.values(book.evidence).flat().map((c) => c.claim_id));
     expect(stats.claims).toBe(ids.size);

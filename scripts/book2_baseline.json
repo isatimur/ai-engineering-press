@@ -1,0 +1,21 @@
+{
+  "measured": "2026-12-07T00:54:13Z",
+  "commit": "19447c5c9078e36ea9f6dab1cdca080e49f1e857",
+  "ceilings": {
+    "prose quotes verbatim": 0,
+    "agenda quotes": 0,
+    "label quotes": 0,
+    "questioner quotes": 1,
+    "time-bound evidence": 0,
+    "truncated negation": 2
+  },
+  "exempt_sections": {
+    "Chapter 2 — Inference Economics.md": ["Inference is the discipline, not the afterthought"],
+    "Chapter 3 — Building Frontier Models.md": ["The frontier is a discipline, not a club"],
+    "Chapter 4 — Beyond Text.md": ["The model layer is one discipline"],
+    "Chapter 5 — Robotics and the Physical World.md": ["What robotics makes the playbook unlearn"],
+    "Chapter 6 — Regulated and High-Stakes Domains.md": ["The stake is the standard"],
+    "Chapter 7 — Creative, Education, and Games.md": ["One lane, many domains"],
+    "Chapter 8 — What the Edges Teach.md": ["What the edges teach", "Practical checklist"]
+  }
+}

@@ -1,4 +1,3 @@
-"""Measure audio against ACX technical thresholds."""
 from __future__ import annotations
 
 import re
@@ -18,8 +17,6 @@ class AudioMetrics:
     noise_db: float
 
 
-# astats reports pristine/digital-silence segments (our room tone) as -inf, and
-# occasionally nan — so the number grammar must accept those, not just decimals.
 _NUM = r"(-?(?:\d+(?:\.\d+)?|inf|nan))"
 
 
@@ -31,9 +28,6 @@ def _grab(pattern: str, text: str) -> float:
 
 
 def _overall_section(stderr: str) -> str:
-    """astats prints a per-channel block FIRST, then an 'Overall' block. We want
-    the Overall numbers, so slice from the last 'Overall' marker onward — a plain
-    first-match search would read the per-channel values instead."""
     idx = stderr.rfind("Overall")
     return stderr[idx:] if idx != -1 else stderr
 
@@ -65,8 +59,6 @@ def astats_cmd(src: Path) -> list[str]:
 def measure(src: Path) -> AudioMetrics:
     proc = subprocess.run(astats_cmd(src), capture_output=True, text=True)
     if proc.returncode != 0:
-        # A failed ffmpeg run has no astats output; surface the real error
-        # instead of a misleading "could not parse" ValueError downstream.
         raise RuntimeError(f"ffmpeg astats failed for {src}:\n{proc.stderr[-2000:]}")
     return parse_astats(proc.stderr)
 

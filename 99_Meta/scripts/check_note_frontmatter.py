@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""Validate 01_Videos note frontmatter and required sections.
-
-Guards the note-enrichment pass: rewriting `summary:` by hand (or by agent)
-can break YAML quoting, and a rewrite can accidentally drop a section. Runs
-stdlib-only, so it works in CI alongside the other 99_Meta scripts.
-
-Exit 1 on any structural problem.
-"""
 from __future__ import annotations
 
 import re
@@ -15,9 +7,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REQUIRED_KEYS = ("video_id", "playlist_index", "title", "url", "summary")
 REQUIRED_SECTIONS = ("## Summary", "## Metadata")
-# Two note formats coexist: the ingest default (`## Why it matters`) and the
-# richer enriched form (`## Book angles` + transcript sections). Either
-# satisfies the "note states its relevance" requirement.
 RELEVANCE_SECTIONS = ("## Why it matters", "## Book angles")
 
 
@@ -41,9 +30,6 @@ def main() -> None:
             if not re.search(rf"^{key}:", fm, re.M):
                 problems.append(f"{n.name}: frontmatter missing `{key}`")
 
-        # `summary:` must be one double-quoted scalar on a single line. Inner
-        # quotes are fine when backslash-escaped (valid YAML double-quoted
-        # style, which the ingest script emits via safe_yaml).
         m = re.search(r'^summary: (.*)$', fm, re.M)
         if m:
             val = m.group(1).strip()

@@ -1,7 +1,3 @@
-"""Unit tests for check_truncated_negation — pure functions, no I/O.
-
-Run:  cd 99_Meta/scripts/anchor && python3 -m unittest test_check_truncated_negation -v
-"""
 import unittest
 
 from check_truncated_negation import NEGATIONS, negations_in
@@ -17,25 +13,20 @@ class TestNegationDetection(unittest.TestCase):
         self.assertEqual(negations_in(norm_words("This is not a new problem.")), ["not"])
 
     def test_finds_contraction(self):
-        # "doesn't" normalizes to "doesnt"; the set has to carry that form.
         self.assertEqual(negations_in(norm_words("code doesn't audit agents")), ["doesnt"])
 
     def test_finds_absence(self):
-        # The 2026-11-13 case: the negation was the noun "absence", not "not".
         self.assertEqual(negations_in(norm_words("The absence of a human in the")), ["absence"])
 
     def test_clean_text_has_none(self):
         self.assertEqual(negations_in(norm_words("We have been sandboxing for decades")), [])
 
     def test_substring_does_not_false_positive(self):
-        # "nothing" is a negation, "notion" and "another" are not, though both
-        # contain "not". Matching is per-token, so this must hold.
         self.assertEqual(negations_in(norm_words("another notion entirely")), [])
         self.assertEqual(negations_in(norm_words("nothing here")), ["nothing"])
 
 
 class TestTheCaseThisGateExistsFor(unittest.TestCase):
-    """The real 2026-11-13 inversion, reduced to the two conditions."""
 
     QUOTE = "a human in the process equals very poor results."
     BEFORE = "The absence of"
@@ -54,8 +45,6 @@ class TestTheCaseThisGateExistsFor(unittest.TestCase):
 
 class TestNegationSet(unittest.TestCase):
     def test_entries_are_normalized(self):
-        # An entry with punctuation could never match, since the input is
-        # normalized before lookup. This keeps the set honest.
         for term in NEGATIONS:
             self.assertEqual(term, normalize(term), f"{term!r} is not in normalized form")
 

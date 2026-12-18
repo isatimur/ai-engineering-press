@@ -34,7 +34,6 @@ class TestLocateQuote(unittest.TestCase):
         self.assertEqual(a.video_id, "vid00000001")
 
     def test_quote_is_verbatim_from_vtt_not_the_search_phrase(self):
-        # search phrase lower/unpunctuated; quote keeps the VTT's verbatim token
         a = locate_quote(self.stream, "north star has", "vid00000001")
         self.assertEqual(a.quote, "north star has")
         self.assertEqual(a.confidence, "high")
