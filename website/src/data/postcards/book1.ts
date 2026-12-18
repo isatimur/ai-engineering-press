@@ -1,15 +1,12 @@
 import { publicUrl } from '../book';
 import type { Postcard } from '../figurePostcards';
 
-/** Book 1 postcards after chapter 1. See figurePostcards.ts for the rules. */
 
-/** "https://fromcopilottocolleague.com/" -> "fromcopilottocolleague.com". */
 const at = (path: string) => publicUrl(path).replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 const TO = 'the reader who turned the card';
 const BOOK_TITLE = 'From Copilot to Colleague';
 
-// The same stamp and palette as the chapter 1 card (figurePostcards.ts).
 const STAMP: Postcard['stamp'] = {
   title: ['From Copilot', 'to Colleague'],
   cover: '/covers/from-copilot-to-colleague-600w.webp',

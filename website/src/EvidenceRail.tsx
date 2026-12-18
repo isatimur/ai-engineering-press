@@ -10,7 +10,6 @@ export type EvidenceClaim = {
   text: string;
   support_level: string;
   anchors: Parameters<typeof AnchorCard>[0]['anchor'][];
-  /** ADR-0003. Book 3 only. */
   artifact_anchors?: ArtifactAnchor[];
 };
 
@@ -18,17 +17,7 @@ export type EvidenceIndex = Record<string, EvidenceClaim[]>;
 
 type EvidenceRailProps = {
   chapterNumber: string;
-  /**
-   * Evidence index to read from — defaults to book 1's evidence.json so
-   * every existing caller (book 1's ChapterDetail/FullBookReader) is
-   * unaffected. Book 2 passes evidence-2.json explicitly.
-   */
   evidenceData?: EvidenceIndex;
-  /**
-   * "Open in graph" links into /read/graph, which only knows book 1's
-   * chapters. Book 2 has no evidence-graph page yet, so callers that pass
-   * a custom evidenceData should also pass showGraphLink={false}.
-   */
   showGraphLink?: boolean;
 };
 

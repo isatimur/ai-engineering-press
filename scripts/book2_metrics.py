@@ -1,18 +1,4 @@
 #!/usr/bin/env python3
-"""Turn Book 2 into numbers: sections, Claims, and the ratchet metrics.
-
-One module, so the gate runner, the book loop's ratchet, and the status script
-cannot disagree about what "anchored" or "meets D2" means. The rules are the
-ones in docs/designs/book-loop.md (D1, D2, "Sections").
-
-The ledger parse is deliberately NOT build_evidence.parse_ledger: that function
-drops every Claim with no anchors and reads a missing Support level as
-`moderate`. Both would let a chapter count as Finished against D1 rule 2. Only
-the line-level regexes are shared, so an anchor counts here exactly when
-evidence-2.json would publish it.
-
-    python3 scripts/book2_metrics.py --report /tmp/prose.json
-"""
 from __future__ import annotations
 
 import argparse
@@ -28,7 +14,7 @@ from build_evidence import _ANCHOR, _QUOTE, _claim_blocks  # noqa: E402
 
 LEDGER = "claims-2/Claims Ledger.md"
 CHAPTER_GLOB = "public/drafting-2/*.md"
-WORD_BAND = (1500, 4000)   # D1 rule 5; the one place the band lives
+WORD_BAND = (1500, 4000)
 
 _HEADING = re.compile(r"^(#{2,3})\s+(.+?)\s*#*\s*$")
 _FENCE = re.compile(r"^\s*(```|~~~)")
@@ -42,8 +28,8 @@ _VERIFY_FAIL = re.compile(r"^\s+L(\d+)\s")
 class Section:
     heading: str
     level: int
-    start: int          # 1-based line of the heading
-    end: int            # 1-based last line of the section
+    start: int
+    end: int
     body: str
 
 
@@ -53,15 +39,12 @@ class Claim:
     text: str
     support_level: str | None
     candidates: set[int]
-    anchors: list[tuple[str, str, int]] = field(default_factory=list)  # vid, quote, line
+    anchors: list[tuple[str, str, int]] = field(default_factory=list)
 
 
 def split_sections(text: str) -> list[Section]:
-    """H2 and H3 headings outside code fences each open a section that runs to
-    the next H2 or H3. Text before the first heading belongs to no section. A
-    section with an empty body is skipped."""
     lines = text.split("\n")
-    heads: list[tuple[int, int, str]] = []   # index, level, heading
+    heads: list[tuple[int, int, str]] = []
     in_fence = False
     for i, ln in enumerate(lines):
         if _FENCE.match(ln):
@@ -96,9 +79,7 @@ def _candidates(body: str) -> set[int]:
 
 
 def parse_claims(ledger_path: str | Path) -> list[Claim]:
-    """Every Claim block, with or without anchors."""
     text = Path(ledger_path).read_text(encoding="utf-8")
-    # _claim_blocks yields bodies; recover each body's first line number.
     offsets = {m.group(1): text.count("\n", 0, m.end()) + 1
                for m in re.finditer(r"^##\s+(\d+)\)", text, re.MULTILINE)}
     claims: list[Claim] = []
@@ -120,7 +101,6 @@ def parse_claims(ledger_path: str | Path) -> list[Claim]:
 
 
 def verify_failures(verify_output: str) -> set[int]:
-    """Ledger line numbers of anchors that verify_ledger.py could not resolve."""
     return {int(m.group(1)) for ln in verify_output.splitlines()
             if (m := _VERIFY_FAIL.match(ln))}
 
@@ -137,12 +117,6 @@ def chapter_number(name: str) -> int | None:
 
 
 def load_exempt(baseline_path: str | Path) -> dict[str, list[str]]:
-    """`exempt_sections` from a baseline file: {chapter file: [heading, …]}.
-
-    Framing and synthesis sections argue from the chapter, not from a talk.
-    Counting them as bare would push the loop to stuff a quote into each one.
-    Only a human commit edits the list.
-    """
     p = Path(baseline_path)
     if not p.exists():
         return {}
@@ -152,10 +126,6 @@ def load_exempt(baseline_path: str | Path) -> dict[str, list[str]]:
 def measure(root: str | Path, prose_report: list[dict],
             failing_lines: set[int] | None = None,
             exempt: dict[str, list[str]] | None = None) -> dict:
-    """The ratchet numbers and the per-section anchored flags for one tree.
-
-    An exempt section is never bare. It still appears in `sections`, flagged.
-    """
     root = Path(root)
     failing_lines = failing_lines or set()
     exempt = exempt or {}
@@ -186,8 +156,6 @@ def measure(root: str | Path, prose_report: list[dict],
             "unmatched": sum(1 for r in spans if not r["matched"]),
             "sections": sections,
             "bare": sum(1 for s in sections if not s["anchored"] and not s["exempt"]),
-            # An exempt heading that matches no section is a typo or a renamed
-            # heading; report it rather than silently exempting nothing.
             "unknown_exempt": sorted(skip - {s["heading"] for s in sections}),
         }
 
@@ -202,8 +170,6 @@ def measure(root: str | Path, prose_report: list[dict],
 
 
 def compare(before: dict, after: dict) -> tuple[bool, list[str]]:
-    """The ratchet: no number may move the wrong way. The deficit's own success
-    condition is checked by the loop, not here."""
     reasons: list[str] = []
     for key in ("unmatched_quotes", "bare_sections"):
         if after[key] > before[key]:

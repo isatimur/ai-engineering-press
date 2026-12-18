@@ -36,19 +36,6 @@ const NotFound = ({ book }: { book: DraftBook }) => (
 
 const headerButton = 'uppercase tracking-widest hover:text-[var(--color-ink)] transition-colors';
 
-/**
- * One chapter of a draft book (2 or 3). Both books share this page and differ
- * only in their DraftBook record (data/draftBooks.ts), so every reader feature
- * is built once:
- * - the opener figure above the text, and inline figures after their sections
- * - Focus text (text-only mode, shared with book 1's preference)
- * - a contents drawer (this chapter's sections, every chapter, graph, figures)
- * - a sources drawer with this chapter's evidence graph
- * - Share (system share sheet, or copy link)
- * - a per-book "last chapter" bookmark for the book's landing page
- * - the chapter's explainer video, where one has been rendered
- * Still none of: audiobook, judge scorecard (none exist yet).
- */
 export const DraftBookChapterPage = ({ book }: { book: DraftBook }) => {
   const { slug } = useParams();
   const chapter = slug ? book.byParam(slug) : undefined;

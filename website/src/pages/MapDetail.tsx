@@ -66,6 +66,5 @@ export const MapDetail = () => {
   );
 };
 
-/** Concrete map paths for static prerendering. */
 export const mapStaticPaths = (): string[] =>
   manifest.maps.map((m) => `/visual-guide/maps/${m.id}`);

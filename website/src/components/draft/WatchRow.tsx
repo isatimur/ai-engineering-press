@@ -4,15 +4,9 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { WATCH_ANCHOR } from './DraftBookIndexLinks';
 import { SectionLabel } from './SectionLabel';
 
-/** 34 → "0:34". */
 export const formatDuration = (seconds: number): string =>
   `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, '0')}`;
 
-/**
- * The book's explainer films as a row of poster tiles. Each tile opens its
- * chapter, where the film plays above the text. Renders nothing when no film
- * exists yet.
- */
 export const WatchRow = ({ book }: { book: DraftBook }) => {
   const reduced = usePrefersReducedMotion();
   const tiles = book.videos.flatMap((v) => {

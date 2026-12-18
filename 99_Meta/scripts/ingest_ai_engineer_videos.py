@@ -22,8 +22,6 @@ VIDEO_DIR = ROOT / "01_Videos"
 THEME_DIR = ROOT / "02_Themes"
 META_DIR = ROOT / "99_Meta"
 BOOK_IDEAS_DIR = ROOT / "05_Book_Ideas"
-# "First Serious Synthesis Pack.md" is deliberately absent here. It belongs to
-# build_book_synthesis.py alone; see the note on rebuild_corpus_artifacts.
 CORPUS_STATS_PATH = META_DIR / "Corpus Stats.md"
 VIDEO_INVENTORY_PATH = META_DIR / "Video Inventory.md"
 INVENTORY_DEFAULT = "/tmp/ai-engineer-videos.jsonl"
@@ -107,18 +105,9 @@ def run(cmd: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
 
 
 class TranscriptFetchBlocked(RuntimeError):
-    """yt-dlp could not fetch captions for a reason that will pass.
-
-    Raised instead of returning "unavailable" so the caller does NOT write a
-    note. The ingest decides what is missing by globbing 01_Videos/*.md, so a
-    note written during a rate-limit marks the talk permanently ingested with
-    no transcript and nothing ever retries it. On 2026-10-10 that turned 16 of
-    18 talks into transcript-less notes while YouTube returned HTTP 429 —
-    captions existed for every one of them.
-    """
+    pass
 
 
-# Signatures that mean "try again later", not "this talk has no captions".
 _TRANSIENT = (
     "http error 429",
     "too many requests",
@@ -136,9 +125,6 @@ def _is_transient(stderr: str) -> bool:
     return any(sig in low for sig in _TRANSIENT)
 
 
-# The ONLY evidence that a talk has no captions: yt-dlp saying so in words.
-# Anything else — a 429, a format error, a timeout, an empty success — is a
-# failure to fetch, not proof of absence, and must stay retryable.
 _NO_SUBTITLES = (
     "has no subtitles",
     "there are no subtitles",
@@ -147,22 +133,6 @@ _NO_SUBTITLES = (
 )
 
 
-# KNOWN LIMIT: this has never fired, and as written it cannot.
-#
-# yt-dlp announces an absent caption track with
-#     [info] There are no subtitles for the requested languages
-# on STDOUT (YoutubeDL._write_subtitles, via to_screen) and then exits 0. The
-# only caller below reads stderr, and only when the exit code is non-zero, so
-# a genuinely captionless talk reaches the "exit 0, wrote no file" branch and
-# stays retryable forever. Verified 2026-11-14: 1455 notes in 01_Videos, zero
-# with transcript_status "unavailable".
-#
-# The failure is in the safe direction — no talk is ever falsely marked
-# captionless — and it costs nothing today, because no id in the current
-# backlog has hit that branch once in the retry log. It does mean the missing
-# list has a floor: the first talk that truly has no captions will sit in it
-# for good. Left alone on purpose. Making "unavailable" easier to earn is how
-# 16 of 18 talks were lost on 2026-10-10.
 def _says_no_subtitles(stderr: str) -> bool:
     low = (stderr or "").lower()
     return any(sig in low for sig in _NO_SUBTITLES)
@@ -172,21 +142,6 @@ def fetch_transcript(video: Video) -> tuple[str, Path | None, Path | None]:
     raw_base = TRANSCRIPT_DIR / "raw" / video.id
     existing_vtt = list(raw_base.parent.glob(f"{video.id}*.vtt"))
     if not existing_vtt:
-        # Toolchain. yt-dlp has deprecated YouTube extraction without a
-        # JavaScript runtime. Without one it still works, by falling back to a
-        # different client — the old stack here reached captions through
-        # android-vr — but that path is on its way out. deno is the only
-        # runtime enabled by default. A fetch that has one prints
-        #     [youtube] [jsc:deno] Solving JS challenges using deno
-        # and a fetch without one prints "No supported JavaScript runtime
-        # could be found". Checked 2026-11-14 with yt-dlp 2026.10.26 and
-        # deno 2.9.8.
-        # deno 1.41 was on PATH and was NOT detected, so "deno is installed"
-        # is not the test — the jsc line is.
-        #
-        # This is about extraction, not throttling. The same probe on the
-        # upgraded stack still answered HTTP 429 on the caption endpoint.
-        # Whether the old stack made the rate limiting worse is untested.
         cmd = [
             shutil.which("yt-dlp") or "yt-dlp",
             "--skip-download",
@@ -195,21 +150,8 @@ def fetch_transcript(video: Video) -> tuple[str, Path | None, Path | None]:
             "en,en-orig",
             "--sub-format",
             "vtt",
-            # Pacing. Without these the loop fires yt-dlp back to back and
-            # YouTube starts answering 429 within a handful of videos — on
-            # 2026-10-13 three talks downloaded fine by hand, then the same
-            # three returned 429 the moment the unpaced loop asked for them.
-            # A corpus ingest is a bulk read of someone else's service; it
-            # should be slow on purpose.
             "--sleep-requests", os.environ.get("INGEST_SLEEP_REQUESTS", "2"),
             "--sleep-subtitles", os.environ.get("INGEST_SLEEP_SUBTITLES", "3"),
-            # Fail FAST, do not grind. These were 5 / 3 / exp=5:120 on
-            # 2026-10-13, which let a single unfetchable video burn ~30 minutes
-            # of exponential backoff before the batch moved on: a 10-video run
-            # wrote nothing in an hour while the same command succeeded by hand
-            # in 10 seconds. A skipped video costs nothing — it writes no note
-            # and stays queued — so waiting is the expensive option, not the
-            # safe one.
             "--retries", "2",
             "--extractor-retries", "1",
             "--retry-sleep", "exp=3:20",
@@ -217,8 +159,6 @@ def fetch_transcript(video: Video) -> tuple[str, Path | None, Path | None]:
             str(raw_base) + ".%(ext)s",
             video.url,
         ]
-        # Bounded retry around the whole fetch: yt-dlp's own retries cover one
-        # request, this covers a window where the account is briefly throttled.
         attempts = int(os.environ.get("INGEST_ATTEMPTS", "2"))
         for attempt in range(1, attempts + 1):
             proc = run(cmd, cwd=ROOT)
@@ -230,25 +170,11 @@ def fetch_transcript(video: Video) -> tuple[str, Path | None, Path | None]:
                       f"(attempt {attempt}/{attempts})")
                 time.sleep(wait)
         if proc.returncode != 0:
-            # Allow-list, not deny-list. The first version of this guard asked
-            # "does the error look transient?" and wrote the permanent verdict
-            # for everything else. That is backwards, and it kept leaking: on
-            # 2026-10-30 waI44NP1abk was written as captionless by an error
-            # outside the transient list, while the talk has both en and
-            # en-orig auto-captions.
-            #
-            # "unavailable" marks a talk ingested forever and nothing retries
-            # it, so it must be earned. Only yt-dlp saying in words that there
-            # are no subtitles counts. Every other failure is retryable, which
-            # costs one more attempt later and loses nothing.
             if _says_no_subtitles(proc.stderr):
                 return "unavailable", None, None
             tail = (proc.stderr or "").strip().splitlines()
             blocked = (f"{video.id}: captions not retrievable right now"
                        + (f" ({tail[-1][:160]})" if tail else ""))
-            # Captions rate-limited: transcribe the audio instead, if this run
-            # allows it. transcribe_audio raises TranscriptFetchBlocked on any
-            # failure, so a talk still gets no note unless it gets a transcript.
             if _is_transient(proc.stderr) and os.environ.get("INGEST_AUDIO_FALLBACK") == "1":
                 print(f"[ingest] {video.id}: captions rate-limited; transcribing audio")
                 transcribe_audio(video, raw_base.parent / f"{video.id}.en.vtt", blocked)
@@ -262,17 +188,6 @@ def fetch_transcript(video: Video) -> tuple[str, Path | None, Path | None]:
             preferred = candidate
             break
     if not preferred:
-        # The second way to reach "unavailable", and it was the unguarded one.
-        # yt-dlp can exit 0 and still leave no file — a subtitle fetch that
-        # quietly produced nothing. An absent file is not evidence that the
-        # talk has no captions, and "unavailable" is a permanent verdict that
-        # marks the talk ingested forever.
-        #
-        # It cost two talks on 2026-10-30 (B0fjR3yaZFU, 5Bn0xro2ol8): both were
-        # written as captionless in a batch where 37 others succeeded, and both
-        # downloaded fine by hand minutes later.
-        #
-        # Only yt-dlp saying so counts as absence. No file means try again.
         raise TranscriptFetchBlocked(
             f"{video.id}: yt-dlp reported success but wrote no .en/.en-orig "
             f"subtitle file. Treating as retryable, not as 'no captions'. "
@@ -291,20 +206,9 @@ def fetch_transcript(video: Video) -> tuple[str, Path | None, Path | None]:
     return transcript_status, preferred, plain_path
 
 
-# --- audio fallback: Whisper on the talk's audio ----------------------------
-#
-# Since 2026-12 YouTube answers HTTP 429 on the caption endpoint for this
-# laptop most of the time, while audio downloads fine (a 17 MB talk in 2 s on
-# 2026-12-14). Whisper large-v3-turbo under MLX transcribes 7-11x faster than
-# real time on Apple silicon, and spells names the auto-captions miss: on the
-# Khan Academy talk (3E7VAZaTG9M) it wrote "Khan Academy" 16 times where the
-# captions had it right once and "KH Academy" 7 times.
-#
-# Off unless INGEST_AUDIO_FALLBACK=1, which only the laptop loop sets: CI has
-# no MLX, and an audio fetch there would only add load to a blocked runner.
 WHISPER_MODEL = os.environ.get("INGEST_WHISPER_MODEL", "mlx-community/whisper-large-v3-turbo")
 WHISPER_MARK = "NOTE transcript_source: whisper"
-MIN_WHISPER_WORDS = 300   # a real talk is thousands; fewer means silence or a bad decode
+MIN_WHISPER_WORDS = 300
 
 
 def _vtt_ts(seconds: float) -> str:
@@ -314,13 +218,6 @@ def _vtt_ts(seconds: float) -> str:
 
 
 def whisper_vtt(segments: list[dict], model: str) -> str:
-    """Whisper segments as a VTT the anchor tools can read.
-
-    anchor/vtt.py takes words ONLY from cue lines that carry inline
-    <HH:MM:SS.mmm> timestamps, the shape YouTube's auto-captions use. A plain
-    text cue yields zero words, and every Source Anchor on the talk would fail
-    to resolve. So every word gets its own inline timestamp.
-    """
     out = ["WEBVTT", "", f"{WHISPER_MARK} ({model}, local, from the talk's audio)", ""]
     for seg in segments:
         words = [w for w in seg.get("words") or [] if w.get("word", "").strip()]
@@ -333,12 +230,10 @@ def whisper_vtt(segments: list[dict], model: str) -> str:
 
 
 def looks_like_a_talk(segments: list[dict]) -> bool:
-    """Reject silence and Whisper's repetition loops before they become evidence."""
     words = [w["word"].strip().lower() for s in segments for w in s.get("words") or []]
     if len(words) < MIN_WHISPER_WORDS:
         return False
     texts = [s.get("text", "").strip().lower() for s in segments if s.get("text", "").strip()]
-    # A decoding loop repeats one segment many times in a row.
     run = longest = 1
     for a, b in zip(texts, texts[1:]):
         run = run + 1 if a == b else 1
@@ -347,16 +242,11 @@ def looks_like_a_talk(segments: list[dict]) -> bool:
 
 
 def transcribe_audio(video: Video, vtt_path: Path, blocked: str) -> Path:
-    """Download the talk's audio to a temp dir, transcribe it, write vtt_path.
-
-    Raises TranscriptFetchBlocked on every failure, so the caller writes no
-    note and the talk stays queued. The audio itself is never kept.
-    """
     def fail(why: str) -> TranscriptFetchBlocked:
         return TranscriptFetchBlocked(f"{blocked}; audio fallback failed: {why}. "
                                       "No note written; re-run this batch later.")
     try:
-        import mlx_whisper  # Apple silicon only; imported here so CI never needs it
+        import mlx_whisper
     except ImportError:
         raise fail("mlx_whisper is not installed") from None
     with tempfile.TemporaryDirectory() as tmp:
@@ -372,7 +262,7 @@ def transcribe_audio(video: Video, vtt_path: Path, blocked: str) -> Path:
             result = mlx_whisper.transcribe(str(audio[0]), path_or_hf_repo=WHISPER_MODEL,
                                             language="en", word_timestamps=True,
                                             condition_on_previous_text=False)
-        except Exception as exc:  # a decode error must not write a note
+        except Exception as exc:
             raise fail(f"transcription error: {exc}") from None
     segments = result.get("segments") or []
     if not looks_like_a_talk(segments):
@@ -388,7 +278,7 @@ def vtt_to_text(vtt: str) -> str:
         line = raw_line.strip()
         if not line or line == "WEBVTT" or line.startswith("Kind:") or line.startswith("Language:"):
             continue
-        if line.startswith("NOTE"):   # VTT comment, e.g. the Whisper provenance line
+        if line.startswith("NOTE"):
             continue
         if "-->" in line:
             continue
@@ -486,26 +376,12 @@ _NOTE_NUMBER = re.compile(r"^(\d+)-")
 
 
 def next_note_number(video_dir: Path) -> int:
-    """One past the highest note number on disk, read from the file names."""
     numbers = [int(m.group(1)) for p in video_dir.glob("*.md")
                if (m := _NOTE_NUMBER.match(p.name))]
     return max(numbers, default=0) + 1
 
 
 def number_at_write_time(video: Video, video_dir: Path) -> Video:
-    """Give a note the next free number, decided when it is written.
-
-    update_ai_engineer_channel.py numbers EVERY missing talk up front,
-    max + 1 .. max + n, before anything is fetched. Under a caption rate limit
-    most of those fetches are skipped and leave no note, so the one talk that
-    gets through kept a number far past the end: from 2026-12-08 to 12-14 the
-    laptop loop wrote 1751, 1824, 1896, 1968 … 2341, a gap of about 73 per
-    talk. main already carried 52 such gaps when this was found.
-
-    Only a number PAST the next free one moves. A full bulk run, where every
-    fetch succeeds in order, keeps the numbers it was given. Committed notes
-    never move: the ledger and the chapters cite them by number.
-    """
     nxt = next_note_number(video_dir)
     if video.playlist_index is not None and video.playlist_index > nxt:
         return replace(video, playlist_index=nxt)
@@ -728,25 +604,6 @@ def _batch_section(
     batch_name: str,
     index_path: Path,
 ) -> tuple[int, list[str]]:
-    """What the index says about the latest batch, computed from the corpus.
-
-    `batch_notes` is what THIS invocation created, so it is empty on every
-    rebuild: the index then reported 0 and dropped its Recent notes list, and
-    the committed artifact was only ever right in the minutes after a live
-    ingest that happened to create something. Same shape as the channel count
-    above, which read 1,514 on the laptop and 1,469 on a runner.
-
-    The batch's own file under 99_Meta/batches/ is gitignored, so it is
-    laptop-only and cannot be the source either — that is the /tmp inventory
-    trap wearing a different hat.
-
-    A `recent-1645-1652` name does encode the playlist range, and the corpus
-    can answer that on any machine. Both automated producers emit that form
-    (`update_ai_engineer_channel.batch_name_for` and `retry_ingest`), so the
-    reproducible path covers every batch the loop makes. It is preferred even
-    when this run did create notes, because a live write and a later rebuild
-    have to agree or the drift comes straight back.
-    """
 
     def entry(record: NoteRecord) -> str:
         return f"- [[{record.note_name}|#{record.playlist_index} — {record.title}]]"
@@ -760,14 +617,11 @@ def _batch_section(
         )
         return len(inside), [entry(r) for r in inside]
 
-    # A hand-passed name with no range (resume-test, retry-unavailable-…).
     stems = {p.stem for p in batch_notes}
     created = [r for r in all_records if r.note_name in stems]
     if created:
         return len(created), [entry(r) for r in created]
 
-    # Nothing created and nothing to recompute: keep what the committed index
-    # claims rather than overwriting it with this run's emptiness.
     if index_path.exists():
         text = index_path.read_text()
         prior = INDEX_BATCH_COUNT_RE.search(text)
@@ -899,13 +753,6 @@ CHANNEL_TOTAL_RE = re.compile(r"^- Total videos in current inventory: (\d+)$", r
 
 
 def _channel_video_count(overview_path: Path, all_records: list[NoteRecord]) -> int:
-    """How many videos the channel holds, as best we can honestly tell.
-
-    Prefer the inventory snapshot. Failing that, keep whatever the committed
-    overview already claims — a number written by a machine that did have the
-    snapshot. Only fall back to the note count on a first run, when there is
-    no prior value to preserve and under-reporting beats inventing one.
-    """
     inventory = Path(INVENTORY_DEFAULT)
     if inventory.exists():
         return len(load_inventory(inventory))
@@ -920,21 +767,6 @@ def update_channel_overview(all_records: list[NoteRecord], latest_batch_name: st
     path = META_DIR / "Channel Overview.md"
     status_counts = transcript_status_summary(all_records)
     status_line = ", ".join(f"{k}: {v}" for k, v in status_counts.items()) or "none yet"
-    # How many videos the CHANNEL holds, which is not how many notes we have
-    # — the gap between them is the ingest backlog. The snapshot that carries
-    # it lives in /tmp, so it is present on the laptop that ran the watcher
-    # and absent everywhere else.
-    #
-    # This used to fall back to len(all_records), the note count, which is a
-    # different quantity wearing the same label. The committed artifact then
-    # said 1,514 when regenerated on the laptop and 1,469 on a runner, so
-    # whoever rebuilt it last was "right" and the file could never be
-    # reproducibly correct. test_synthesis_pack_single_owner caught it the
-    # first time anything ran it on a clean checkout.
-    #
-    # Without the snapshot the honest answer is "I do not know", and the
-    # honest action is to leave the number alone rather than quietly swap in
-    # a different measurement.
     total_videos = _channel_video_count(path, all_records)
     lines = [
         "# Channel Overview",
@@ -983,17 +815,6 @@ def update_channel_overview(all_records: list[NoteRecord], latest_batch_name: st
 
 
 def rebuild_corpus_artifacts(batch_notes: list[Path], batch_name: str) -> list[NoteRecord]:
-    # Every file written below has exactly one writer: this function. The one
-    # that used to be here and no longer is, "First Serious Synthesis Pack.md",
-    # had two. build_book_synthesis.py writes it too, with different content, so
-    # the file flipped between the two shapes depending on which script ran last
-    # and showed a 154-line diff on an unchanged corpus. The two were not equal
-    # in quality either: this script's version was the early survey that still
-    # weighed three candidate angles, while build_book_synthesis.py writes the
-    # settled thesis. Every ingest quietly reverted the decision.
-    #
-    # Before adding a writer here, check that no other script already owns the
-    # file.
     all_records = load_existing_notes()
     theme_to_notes = build_theme_map_from_records(all_records)
     write_theme_notes(theme_to_notes)
@@ -1026,12 +847,6 @@ def main() -> None:
         try:
             transcript_status, _raw_path, plain_path = fetch_transcript(video)
         except TranscriptFetchBlocked as exc:
-            # Skip this video, keep the batch going. Writing no note is the
-            # whole point: the ingest finds missing talks by globbing
-            # 01_Videos/*.md, so an un-noted talk stays queued for the next run.
-            # Aborting the batch instead would let one unfetchable video block
-            # every talk behind it — on 2026-10-13 exactly one of 206 was
-            # returning 429 while the rest downloaded fine.
             skipped.append((video.id, str(exc)))
             print(f"[ingest] SKIP {video.id}: {exc}")
             continue
@@ -1040,9 +855,6 @@ def main() -> None:
         notes.append(note_path)
         written.append(video)
 
-    # Only the talks that got a note. Passing `videos` here zipped the first
-    # ATTEMPTED talk with the first WRITTEN note, so after any skip the batch
-    # file named the wrong talk for each note.
     batch_file = write_batch_file(written, notes, batch_name)
     all_records = rebuild_corpus_artifacts(notes, batch_name)
 

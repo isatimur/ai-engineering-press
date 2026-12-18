@@ -72,12 +72,6 @@ const ChapterOpener = ({ chapter }: { chapter: string }) => {
   );
 };
 
-/**
- * One chapter's scrollytelling unit. Owns its own activeIndex state and
- * a scroll observer that watches the H2 headings in the right column.
- * activeIndex: -1 means "no H2 passed yet" (show opener); 0+ means
- * "passed H2 #(activeIndex+1)" (show that inline figure).
- */
 const ChapterReaderItem = ({
   chapter,
   index,
@@ -96,16 +90,11 @@ const ChapterReaderItem = ({
     if (!el) return;
 
     const computeActive = () => {
-      // Anchors are zero-height markers placed in ChapterArticle right
-      // before each section heading that owns an inline figure. Their
-      // data-figure-anchor attribute is the 1-based figure index.
       const anchors = Array.from(
         el.querySelectorAll<HTMLElement>('[data-figure-anchor]'),
       );
       if (anchors.length === 0) return;
 
-      // Activation line at 35% of viewport height — anchors above this
-      // line are considered "passed." We take the last one passed.
       const line = window.innerHeight * 0.35;
       let lastPassedFigIndex = -1;
       for (const anchor of anchors) {
@@ -147,7 +136,6 @@ const ChapterReaderItem = ({
           textOnly ? 'reader-text-only-layout' : 'min-h-screen'
         }`}
       >
-        {/* Left: sticky visual stage — hidden in text-only mode */}
         {!textOnly && (
           <div className="lg:w-[42%] xl:w-[45%] relative lg:sticky lg:top-0 h-[46vh] lg:h-screen overflow-hidden border-[var(--color-border)] lg:border-r bg-[#1f1f20] z-0 order-1">
             <DynamicVisuals
@@ -155,17 +143,14 @@ const ChapterReaderItem = ({
               type={index % 3 === 0 ? 'gradient' : index % 3 === 1 ? 'geometric' : 'particles'}
             />
 
-            {/* Crossfading figure stack with own header / caption / progress */}
             <ChapterStage chapter={chapter} activeIndex={activeIndex} />
 
-            {/* Chapter number watermark */}
             <h3 className="absolute z-0 text-white font-mono text-[11vw] lg:text-[10vw] font-bold tracking-tighter mix-blend-overlay rotate-90 right-0 origin-bottom-right translate-y-[50%] mr-10 opacity-10 pointer-events-none">
               CH{chapter.number}
             </h3>
           </div>
         )}
 
-        {/* Right: text column with H2 anchor points */}
         <div
           className={`relative flex flex-col z-10 order-2 ${
             textOnly ? 'w-full max-w-3xl mx-auto reader-text-only-column' : 'w-full lg:w-[58%] xl:w-[55%]'

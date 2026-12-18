@@ -14,10 +14,6 @@ export const ChapterArticle = ({ chapter }: { chapter: BookChapter }) => {
     .split(/\n{2,}/)
     .map((b) => b.trim())
     .filter(Boolean);
-  // The chapter title is already the chapter's <h1> in the sticky stage header,
-  // the opener diagram, and the metadata line above. Drop the manuscript's
-  // leading "# Chapter N — …" so it isn't repeated as a giant heading in the
-  // reading column (which rendered it awkwardly after the claims list).
   const blocks =
     rawBlocks[0]?.startsWith('# ') && !rawBlocks[0].startsWith('## ')
       ? rawBlocks.slice(1)
@@ -26,20 +22,10 @@ export const ChapterArticle = ({ chapter }: { chapter: BookChapter }) => {
   const figs = inlineFigsForChapter(chapter.number);
   let headingFigureIndex = 0;
 
-  // The practical checklist is a distinct utility section, not flowing prose —
-  // give it a bordered callout instead of blending into the reading column.
-  // It's designed to be the chapter's last section (heading through end of
-  // content), so a single split point is enough; no need to detect a "next
-  // heading" close boundary.
   const practicalIndex = blocks.findIndex((b) => b.trim() === '## Practical checklist');
   const proseBlocks = practicalIndex === -1 ? blocks : blocks.slice(0, practicalIndex);
   const practicalBlocks = practicalIndex === -1 ? [] : blocks.slice(practicalIndex);
 
-  // allowFigure is false for the practical checklist: it's a text-only utility
-  // block, and diagram figures are matched to headings purely by occurrence
-  // order (see inlineFigsForChapter), so a chapter whose figure count happens
-  // to equal its prior heading count would otherwise dump a full illustration
-  // inside the callout the moment this trailing heading is added.
   const renderBlock = (block: string, key: string, allowFigure: boolean) => {
     const isHeading = block.startsWith('## ');
     const figIndex = headingFigureIndex;

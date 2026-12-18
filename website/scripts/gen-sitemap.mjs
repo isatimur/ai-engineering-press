@@ -1,8 +1,3 @@
-// website/scripts/gen-sitemap.mjs
-// Generates public/sitemap.xml from bookChapters + the diagram manifest, with
-// <lastmod> taken from git history of the underlying source file. Mirrors the
-// "never fail the build" contract of gen-data.mjs: any git/parse failure falls
-// back to a build-time timestamp so the sitemap is always written.
 
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -11,9 +6,6 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const websiteRoot = resolve(__dirname, '..');
-// One build, two sites (see middleware.ts). Book 1's pages go in sitemap.xml
-// on its own domain; the press pages go in sitemap-press.xml, which
-// aiepress.com serves as its /sitemap.xml. Keep in step with src/data/book.ts.
 const BOOK_ORIGIN = 'https://fromcopilottocolleague.com';
 const PRESS_ORIGIN = 'https://aiepress.com';
 const PRESS_PATH_PREFIXES = ['/press', '/books', '/second-book', '/third-book'];
@@ -23,7 +15,6 @@ const log = (...a) => console.log('[gen-sitemap]', ...a);
 
 const fallbackDate = new Date().toISOString();
 
-/** Last commit date (ISO) for a file, or a build-time fallback. */
 const gitDate = (relPath) => {
   try {
     const r = spawnSync('git', ['log', '-1', '--format=%cI', '--', relPath], {
@@ -37,7 +28,6 @@ const gitDate = (relPath) => {
   }
 };
 
-// Parse {number, slug} pairs from bookChapters.ts (frozen format).
 const parseChapters = (file) => {
   const src = readFileSync(resolve(websiteRoot, file), 'utf8');
   return [...src.matchAll(/number: '(\d+)',\s*slug: '([^']+)'/g)].map((m) => ({
@@ -48,15 +38,8 @@ const parseChapters = (file) => {
 
 const chapters = parseChapters('src/data/bookChapters.ts');
 
-// Book 2 was built, routed and linked from /books, but never listed here, so
-// every /second-book/* page was invisible to crawlers. Same parse, same
-// frozen format — bookChaptersTwo.ts deliberately reuses book 1's shape.
 const chaptersTwo = parseChapters('src/data/bookChaptersTwo.ts');
 
-// Book 3: same helper, same frozen format. The track is empty today, so only
-// /third-book itself is listed; each chapter joins the sitemap the moment it is
-// registered in bookChaptersThree.ts. Do not skip this step: it is how book 2
-// stayed invisible to crawlers.
 const chaptersThree = parseChapters('src/data/bookChaptersThree.ts');
 
 const manifest = JSON.parse(readFileSync(resolve(websiteRoot, 'src/data/diagram-manifest.json'), 'utf8'));
@@ -82,9 +65,6 @@ push('/enterprise', repoDate, '0.9', 'monthly');
 push('/assess', repoDate, '0.9', 'monthly');
 push('/workshop', repoDate, '0.8', 'monthly');
 push('/visual-guide', repoDate, '0.8', 'weekly');
-// /read is noindexed (duplicates the individually-indexed /read/NN-slug chapter
-// pages almost word-for-word); omit it from the sitemap to avoid a
-// submitted-but-noindexed warning in Search Console.
 push('/read/graph', gitDate('src/evidence.json'), '0.7', 'weekly');
 push('/evidence', gitDate('src/data/stats.json'), '0.8', 'weekly');
 push('/whitepapers/ai-native-org', gitDate('public/whitepapers/ai-native-org.html'), '0.8', 'monthly');
@@ -100,14 +80,11 @@ for (const file of ledgerFiles) {
 for (const c of chapters) {
   push(`/read/${c.number}-${c.slug}`, gitDate(`src/content/chapter-${c.number}.md`), '0.9', 'weekly');
 }
-// Russian edition: a chapter is listed once its translation exists.
 push('/ru/read', repoDate, '0.7', 'weekly');
 for (const c of chapters) {
   const ru = `src/content/ru/chapter-${c.number}.md`;
   if (existsSync(resolve(websiteRoot, ru))) push(`/ru/read/${c.number}-${c.slug}`, gitDate(ru), '0.8', 'weekly');
 }
-// One excerpt page per book (src/data/bookExcerpts.ts), dated by the file
-// that picks its passages.
 const excerptDate = gitDate('src/data/bookExcerpts.ts');
 push('/excerpt', excerptDate, '0.8', 'weekly');
 push('/second-book', repoDate, '0.9', 'weekly');

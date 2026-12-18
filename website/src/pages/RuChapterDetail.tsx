@@ -58,7 +58,6 @@ export const RuChapterDetail = () => {
 
   const blocks = chapter.content.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
   const body = blocks[0]?.startsWith('# ') ? blocks.slice(1) : blocks;
-  // Every Book 1 chapter ends with a practical checklist: its last ## section.
   let lastH2 = -1;
   body.forEach((b, i) => { if (b.startsWith('## ')) lastH2 = i; });
   const figs = ruInlineFigs(chapter.number);

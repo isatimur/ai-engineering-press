@@ -1,4 +1,3 @@
-"""Package mastered audio into a marketplace zip and a chapterized .m4b."""
 from __future__ import annotations
 
 import subprocess

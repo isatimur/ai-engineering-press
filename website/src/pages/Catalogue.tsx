@@ -32,7 +32,6 @@ export const Catalogue = () => {
     setTimeout(() => navigate('/read'), 2400);
   };
 
-  // Corpus size is live from stats.json so the meta description cannot rot.
 
   const corpusVideos = stats?.corpus?.videos ?? 1047;
 
@@ -47,10 +46,6 @@ export const Catalogue = () => {
       ref={containerRef}
       className="min-h-screen bg-[#1F1D1B] text-[#F9F7F1] font-serif relative overflow-hidden"
     >
-      {/*
-        This is book 1's own homepage, at its own domain. The press's front
-        door is /press, which aiepress.com serves at "/".
-      */}
       <Seo
         title={`${BOOK.title} — ${BOOK.subtitle}`}
         description={`A source-anchored book on AI engineering, written in the open from a ${corpusVideos.toLocaleString('en-US')}-talk corpus. Every claim links to a timestamped moment in a conference talk.`}
@@ -212,7 +207,6 @@ export const Catalogue = () => {
           </div>
         </section>
 
-        {/* The book's own story comes first; the way across to the press last. */}
         <PressShelf />
       </main>
 

@@ -81,7 +81,6 @@ const Block = ({ b, mode }: { b: DiffBlock; mode: Mode }) => {
         </div>
       );
     }
-    // unified: word-level inline edit
     return wrap(<WordLevel oldText={b.oldText ?? ''} newText={b.newText ?? ''} />);
   }
   return wrap(<MarkdownBlock block={b.text ?? ''} />);

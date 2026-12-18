@@ -54,7 +54,6 @@ import statistics
 from datetime import datetime, timezone
 from pathlib import Path
 
-# 99_Meta/scripts/ -> parents[2] is the consumer repo root.
 _REPO = Path(__file__).resolve().parents[2]
 _RUNS_DIR = _REPO / ".book-mash-runs"
 
@@ -67,17 +66,12 @@ DIMS = (
     "redundancy",
 )
 
-# Minimum models that must have a valid (non-null) score for a unit/dim to emit
-# a panel score. With fewer, we emit an error-labelled entry (score null).
 MIN_PANEL_VOTES = 2
 
-# Two models disagreeing by more than this on a unit is the "judge disagreement"
-# signal printed in the summary.
 DISAGREEMENT_THRESHOLD = 20.0
 
 
 def _label_for(score: float | None) -> str:
-    """book-mash 4-band rubric — matches build_judge_scores._label_for exactly."""
     if score is None:
         return "error"
     if score >= 80:
@@ -90,23 +84,16 @@ def _label_for(score: float | None) -> str:
 
 
 def _chapter_slug(unit_id: str) -> str | None:
-    """The chapter slug a unit belongs to, regardless of unit granularity.
-
-    paragraph:<slug>#L..   section:<slug>#..   chapter:<slug>  all -> <slug>.
-    """
     if ":" not in unit_id:
         return None
     body = unit_id.split(":", 1)[1]
-    # strip a trailing #anchor (paragraph line-range or section anchor)
     return body.split("#", 1)[0] or None
 
 
 def _is_native(entry: dict) -> bool:
-    """True for a real single-model judgment (not a rollup/derived aggregate)."""
     return not entry.get("derived", False) and entry.get("model") != "rollup"
 
 
-# ── Load + index ────────────────────────────────────────────────────────────
 
 def load_run(run_dir: Path) -> dict:
     scores_path = run_dir / "scores.json"
@@ -122,7 +109,6 @@ def native_entries(run: dict) -> list[dict]:
 
 
 def model_label(run: dict) -> str:
-    """A short model id for this run (from its first native entry, else run_id)."""
     for s in run.get("scores", []):
         if _is_native(s) and s.get("model"):
             return s["model"]
@@ -130,9 +116,6 @@ def model_label(run: dict) -> str:
 
 
 def _is_panel_run(run: dict) -> bool:
-    """True if this run is itself a merged panel output (has a `panel` block or
-    panel-median scores). Such runs must never be fed back into a merge — doing
-    so medians a median and double-weights whichever seats survived."""
     if run.get("panel"):
         return True
     return any(
@@ -142,14 +125,6 @@ def _is_panel_run(run: dict) -> bool:
 
 
 def auto_detect_runs(runs_dir: Path, want: int) -> list[Path]:
-    """The `want` most-recent single-model completed run dirs sharing a single
-    (the newest run's) corpus_snapshot_hash. Returns dirs newest-first.
-
-    Ordering is by the run's `finished_at` timestamp, NOT directory name:
-    lexical ordering sorts `panel-*` dirs above every `2026-…` run ('p' > '2'),
-    which both mis-picked the newest run and let a panel be re-merged into a
-    panel. Panel-output dirs are excluded outright.
-    """
     candidates: list[tuple[str, str, Path, dict]] = []
     if not runs_dir.exists():
         return []
@@ -162,30 +137,20 @@ def auto_detect_runs(runs_dir: Path, want: int) -> list[Path]:
             continue
         if run.get("status") != "completed" or _is_panel_run(run):
             continue
-        # sort key: finished_at, then dir name as a stable tiebreak
         candidates.append((run.get("finished_at") or "", p.name, p, run))
     if not candidates:
         return []
-    candidates.sort(key=lambda t: (t[0], t[1]), reverse=True)  # newest-first
+    candidates.sort(key=lambda t: (t[0], t[1]), reverse=True)
     target_hash = candidates[0][3].get("corpus_snapshot_hash", "")
     same = [p for (_f, _n, p, r) in candidates if r.get("corpus_snapshot_hash", "") == target_hash]
     return same[:want]
 
 
-# ── Core merge ──────────────────────────────────────────────────────────────
 
 def merge_panel(runs: list[dict]) -> dict:
-    """Build the merged scores[] list + a (unit_id, dim) -> stats index.
-
-    Returns {"scores": [...native merged entries...], "stats": {...}} where
-    stats maps (unit_id, dim_name) -> {
-        per_model: {model: score|None}, valid: [scores], median: float|None,
-        spread: float|None, slug: str|None, granularity: str}.
-    """
     n = len(runs)
     model_labels = [model_label(r) for r in runs]
 
-    # collect: (unit_id, dim) -> {model_index: entry}
     collected: dict[tuple[str, str], dict[int, dict]] = {}
     for idx, run in enumerate(runs):
         for e in native_entries(run):
@@ -214,8 +179,6 @@ def merge_panel(runs: list[dict]) -> dict:
         members = "+".join(_short_model(m) for m in model_labels)
         if len(valid) >= MIN_PANEL_VOTES:
             median = float(statistics.median(valid))
-            # Representative reasoning: pick the entry whose score is closest to
-            # the median (the "median model"), kept short.
             rep = min(valid_entries, key=lambda t: abs(t[0] - median))[1]
             reasoning = _short_reasoning(rep.get("reasoning", ""), median, valid)
             evidence = _union_evidence(e for _s, e in valid_entries)
@@ -258,12 +221,10 @@ def merge_panel(runs: list[dict]) -> dict:
 
 
 def _short_model(model: str) -> str:
-    """openrouter:deepseek/deepseek-chat -> deepseek-chat (compact panel id)."""
     return model.split("/")[-1].split(":")[-1]
 
 
 def _short_reasoning(reasoning: str, median: float, valid: list[float]) -> str:
-    """Median model's reasoning, prefixed with the panel provenance, truncated."""
     spread = (max(valid) - min(valid)) if len(valid) >= 2 else 0.0
     prefix = f"panel-median {median:.0f} (n={len(valid)}, spread {spread:.0f}): "
     body = (reasoning or "").strip().replace("\n", " ")
@@ -282,16 +243,8 @@ def _union_evidence(entries) -> list[str]:
     return seen
 
 
-# ── Rollups ─────────────────────────────────────────────────────────────────
 
 def build_rollups(merged_scores: list[dict]) -> dict:
-    """Recompute book + per-chapter rollups as the SIMPLE MEAN of merged native
-    unit scores per (chapter, dim) — see the module docstring for why simple
-    mean (no per-unit char weights exist in scores.json). For each dimension a
-    chapter's value is the mean of that dim's non-null merged unit scores that
-    fall in the chapter; the book value is the mean over chapters that have a
-    value. n_paragraphs counts the chapter's merged paragraph-granular units."""
-    # chapter slug -> dim -> [scores];  plus paragraph-unit counts per chapter
     per_chapter: dict[str, dict[str, list[float]]] = {}
     para_units: dict[str, set[str]] = {}
 
@@ -299,11 +252,6 @@ def build_rollups(merged_scores: list[dict]) -> dict:
         slug = _chapter_slug(e["unit_id"])
         if slug is None:
             continue
-        # Count paragraph-granular units regardless of score, BEFORE the
-        # null-score skip below: a paragraph that fell to a panel-error
-        # (< MIN_PANEL_VOTES valid votes -> null score) is still a real
-        # paragraph in the chapter and must count toward n_paragraphs, or the
-        # published scorecard undercounts the chapter's paragraphs.
         if e["unit_id"].startswith("paragraph:"):
             para_units.setdefault(slug, set()).add(e["unit_id"])
         sc = e.get("score_0_100")
@@ -322,7 +270,6 @@ def build_rollups(merged_scores: list[dict]) -> dict:
             chap["n_paragraphs"] = len(para_units[slug])
         rollups[f"chapter:{slug}"] = chap
 
-    # Book = mean over chapters that have a value for the dim.
     book: dict[str, float] = {}
     for d in DIMS:
         vals = [
@@ -337,17 +284,12 @@ def build_rollups(merged_scores: list[dict]) -> dict:
 
 
 def _book_from_native(entries: list[dict]) -> dict:
-    """Per-model book rollup using the same simple-mean method as the panel:
-    chapter mean of native unit scores per dim, then mean over chapters. Used
-    only for the side-by-side spread display (not written to output)."""
     rollups = build_rollups(entries)
     return rollups.get("book", {})
 
 
-# ── Assemble synthetic run ──────────────────────────────────────────────────
 
 def assemble_output(runs: list[dict], merged: dict, out_id: str) -> tuple[dict, dict]:
-    """Return (scores_json, run_json) for the synthetic panel run."""
     model_labels = merged["model_labels"]
     hashes = {r.get("corpus_snapshot_hash") for r in runs}
     if len(hashes) > 1:
@@ -397,11 +339,8 @@ def assemble_output(runs: list[dict], merged: dict, out_id: str) -> tuple[dict, 
     return scores_json, run_json
 
 
-# ── Summary ─────────────────────────────────────────────────────────────────
 
 def summarize(runs: list[dict], merged: dict, scores_json: dict) -> str:
-    """Side-by-side per-model book scores, the panel median, and the per-dim
-    count of units where models disagreed by > DISAGREEMENT_THRESHOLD."""
     model_labels = merged["model_labels"]
     short = [_short_model(m) for m in model_labels]
     lines: list[str] = []
@@ -410,10 +349,6 @@ def summarize(runs: list[dict], merged: dict, scores_json: dict) -> str:
     lines.append(f"total_cost_usd {scores_json['total_cost_usd']}")
     lines.append("")
 
-    # Per-model book rollups computed with the SAME simple-mean method as the
-    # panel (from each run's own native scores), so the columns are apples-to-
-    # apples with the PANEL column and reveal the true spread the panel collapsed
-    # — even if an input run carried a stale rollups.book forward.
     per_model_book = [
         _book_from_native(native_entries(r)) for r in runs
     ]
@@ -422,7 +357,6 @@ def summarize(runs: list[dict], merged: dict, scores_json: dict) -> str:
     lines.append(header)
     lines.append("-" * len(header))
 
-    # disagreement counts per dim from stats spread
     disagree: dict[str, int] = {d: 0 for d in DIMS}
     for (_uid, dim), st in merged["stats"].items():
         if st["spread"] is not None and st["spread"] > DISAGREEMENT_THRESHOLD:
@@ -450,7 +384,6 @@ def summarize(runs: list[dict], merged: dict, scores_json: dict) -> str:
     return "\n".join(lines)
 
 
-# ── CLI ─────────────────────────────────────────────────────────────────────
 
 def run(run_ids: list[str] | None, out_id: str, n_auto: int, runs_dir: Path,
         write: bool = True) -> dict:

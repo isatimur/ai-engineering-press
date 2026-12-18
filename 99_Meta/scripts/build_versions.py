@@ -1,31 +1,15 @@
-"""Extract git-derived chapter versions into a committed manifest + content store.
-
-Produces:
-  - website/src/data/versions.json        (light manifest, bundled)
-  - website/src/data/versions/NN/git-<sha>.md  (per-version prose, lazy-loaded)
-
-Each chapter's git history (revisions of website/src/content/chapter-NN.md) becomes
-a version list, newest first, capped at MAX_VERSIONS (latest N + the first commit).
-Status is derived from the commit subject. The schema carries a `source` field so
-explicit snapshots (source="snapshot") can be added later with no schema change.
-
-Skip-and-fallback: if git is unavailable, the repo is a shallow clone, or history is
-too thin, the script leaves the committed artifacts untouched so the prebuild chain
-never fails in CI (Vercel shallow-clones).
-"""
 import argparse
 import json
 import re
 import subprocess
 from pathlib import Path
 
-# 99_Meta/scripts/ -> parents[2] is the repo root.
 _REPO = Path(__file__).resolve().parents[2]
 _CONTENT = _REPO / "website" / "src" / "content"
 _OUT_JSON = _REPO / "website" / "src" / "data" / "versions.json"
 _OUT_DIR = _REPO / "website" / "src" / "data" / "versions"
 
-MAX_VERSIONS = 5  # latest N; the first-ever commit is always also retained
+MAX_VERSIONS = 5
 CHAPTERS = [f"{n:02d}" for n in range(1, 11)]
 
 _STATUS = re.compile(r"\b(Starter|Outlined|Drafting)\b")
@@ -45,13 +29,6 @@ _REDACTIONS = _REPO / "99_Meta" / "redactions.json"
 
 
 def _load_redactions() -> tuple[list[tuple[str, str]], list[str]]:
-    """Substitutions applied to text reconstructed from git history.
-
-    Removing a name from the working tree does not remove it from history, and
-    this script rebuilds chapter snapshots and commit subjects by reading old
-    commits. Without this, a name withdrawn at a person's request reappears in
-    every snapshot generated for a commit that predates the removal — including,
-    with some irony, the subject line of the commit that removed it."""
     if not _REDACTIONS.exists():
         return [], []
     data = json.loads(_REDACTIONS.read_text(encoding="utf-8"))
@@ -63,10 +40,6 @@ _SUBS, _FORBIDDEN = _load_redactions()
 
 
 def _redact(text: str, where: str) -> str:
-    """Apply withdrawals, then FAIL rather than emit a forbidden token.
-
-    Fail-closed on purpose: a build that stops is a nuisance, a build that
-    quietly republishes a withdrawn name is a broken promise to a person."""
     if not text:
         return text
     for find, replace in _SUBS:
@@ -91,7 +64,6 @@ def _is_usable_repo() -> bool:
 
 
 def _word_count(text: str) -> int:
-    # Match countWords in bookChapters.ts: trim, split on whitespace, drop empties.
     return len([w for w in text.split() if w])
 
 
@@ -100,7 +72,6 @@ def _derive_status(subject: str, fallback: str) -> str:
     if not m:
         return fallback
     word = m.group(1)
-    # "Starter → Drafting" / "Outlined → Drafting": take the destination status.
     if "→" in subject or "->" in subject:
         tail = re.split(r"→|->", subject)[-1]
         tm = _STATUS.search(tail)
@@ -130,7 +101,6 @@ def build_chapter(number: str) -> dict | None:
     if not revs:
         return None
 
-    # Retain latest MAX_VERSIONS plus the first commit (oldest) for full-arc diffs.
     keep = revs[:MAX_VERSIONS]
     if revs[-1] not in keep:
         keep.append(revs[-1])
@@ -145,7 +115,6 @@ def build_chapter(number: str) -> dict | None:
             continue
         content = _redact(content, f"{number}/git-{r['short']}.md")
         content_file = out_dir / f"git-{r['short']}.md"
-        # content at a sha is immutable; only write if missing (idempotent)
         if not content_file.exists():
             content_file.write_text(content, encoding="utf-8")
         versions.append({
@@ -155,8 +124,6 @@ def build_chapter(number: str) -> dict | None:
             "date": r["date"],
             "status": _derive_status(r["subject"], "Drafting"),
             "wordCount": _word_count(content),
-            # Commit subjects are surfaced as version labels on the site, so
-            # they need the same redaction as the prose.
             "message": _redact(r["subject"], f"commit subject {r['short']}"),
             "corpus_snapshot_hash": None,
             "content_ref": f"{number}/git-{r['short']}.md",

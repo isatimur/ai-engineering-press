@@ -1,16 +1,6 @@
 import { BOOK, PRESS_ORIGIN } from '../data/book';
 import { LIBRARY } from '../data/library';
 
-/**
- * The press's other books, at the foot of book 1's homepage.
- *
- * Book 1 has its own site; the press and its full shelf live at aiepress.com.
- * This section is the way across: the other two books, and the imprint.
- *
- * Everything comes from `data/library.ts`, which the press homepage and
- * `/books` also read, so no surface can disagree about what a book is called
- * or how far along it is. The links are absolute because they leave this site.
- */
 export const PressShelf = () => {
   const others = LIBRARY.filter((book) => book.id !== BOOK.id);
   return (
@@ -35,8 +25,6 @@ export const PressShelf = () => {
               href={book.href}
               className="group flex h-full flex-col items-center text-center focus:outline-none focus-visible:ring-1 focus-visible:ring-white/60"
             >
-              {/* Width and height are on the element so the row cannot reflow
-                  when the images arrive, as on /books. */}
               <img
                 src={book.cover}
                 width={112}

@@ -1,15 +1,5 @@
 name: book-consistency
 
-# Enforces the load-bearing invariant behind the audiobook/scores drift we hit:
-# the website manuscript (website/src/content/chapter-*.md) must stay in sync
-# with the canonical drafting copy (public/drafting/Chapter N.md, published
-# portion after the '---'). If they diverge, the site renders different text
-# than the audio and judge scores were built from.
-#
-# Only the SYNC invariant is gated (--sync-only). Audio/scores freshness lag
-# naturally while prose is being edited, so those stay advisory (run the full
-# `python3 scripts/check_book_consistency.py` locally to see them).
-
 on:
   push:
     branches: [main]
@@ -23,7 +13,7 @@ on:
       - 'public/drafting/**'
       - 'scripts/check_book_consistency.py'
   schedule:
-    - cron: '0 9 * * *'   # 09:00 UTC daily safety net
+    - cron: '0 9 * * *'
   workflow_dispatch:
 
 jobs:

@@ -12,8 +12,6 @@ type Props = {
   onToggleTextOnly?: () => void;
 };
 
-// Chapter whose section is currently nearest the top of the viewport — so pressing
-// play with nothing loaded starts the chapter you're actually reading.
 const nearestChapterIndex = (): number => {
   if (typeof document === 'undefined') return 0;
   const idx = chapters.findIndex((ch) => {

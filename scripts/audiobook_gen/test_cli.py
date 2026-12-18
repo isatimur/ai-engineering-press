@@ -7,7 +7,7 @@ from audiobook_gen.__main__ import build_parser, run_dry, slug
 def test_parser_defaults():
     args = build_parser().parse_args([])
     assert args.engine == "openai"
-    assert args.voice is None  # resolved per-engine in make_synth
+    assert args.voice is None
     assert args.dry_run is False
     assert args.out == "dist/audiobook"
     assert args.source is None
@@ -43,8 +43,6 @@ def test_run_dry_returns_plan(tmp_path):
 
 
 def test_source_dir_concatenates_chapters_in_order(tmp_path):
-    """--source-dir reads chapter-NN.md files in numeric order."""
-    # Write three fake chapter files out of alphabetical order
     (tmp_path / "chapter-03.md").write_text(
         "# Chapter 3 — Gamma\n\n" + "Spoke words fill paragraphs now. " * 30 + "\n",
         encoding="utf-8",
@@ -67,7 +65,6 @@ def test_source_dir_concatenates_chapters_in_order(tmp_path):
 
 
 def test_default_source_resolves_to_canonical_and_parses_ten_chapters():
-    """With no --source or --source-dir, the canonical website/src/content is used."""
     args = build_parser().parse_args([])
     plan = run_dry(args)
     assert plan.chapters == 10

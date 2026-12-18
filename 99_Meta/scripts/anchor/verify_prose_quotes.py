@@ -1,34 +1,4 @@
 #!/usr/bin/env python3
-"""Check that quoted spans in chapter prose appear verbatim in some transcript.
-
-The ledger's anchors are verified by verify_ledger.py. Chapter prose is the
-other surface that makes the same promise: text inside quote marks claims a
-speaker said exactly that. Nothing checked it. This is the failure mode the
-project's own launch copy describes — "a paraphrase that had drifted into quote
-marks during editing".
-
-Method: pull quoted spans of >=4 words from each chapter, then search every
-local plain transcript for a normalised match. A span that matches nowhere is
-either drifted, a quote from outside the corpus (a book, a paper), or the
-book quoting itself — all of which need a human look, which is why misses are
-reported rather than failed on.
-
-LIMITS — read before treating output as a defect list. This flags CANDIDATES,
-never verdicts, because a chapter may legitimately differ from a transcript:
-
-  * The transcript is ASR output, not ground truth. Ch8 quotes "voice-to-voice
-    response chain" where the transcript reads "voicetooice uh response chain".
-    The book is *more* accurate than the source it is checked against.
-  * Books rightly drop disfluencies and ASR stutters ("running type type
-    checking to get get basically") — handled by subsequence matching.
-  * Not every quoted span is a speaker quote. Chapters use quote marks for the
-    author's own rhetorical questions and for invented illustrative dialogue.
-
-MUST RUN LOCALLY (transcripts are gitignored).
-
-    python3 99_Meta/scripts/anchor/verify_prose_quotes.py
-    python3 99_Meta/scripts/anchor/verify_prose_quotes.py --glob 'public/drafting-2/*.md'
-"""
 from __future__ import annotations
 
 import argparse
@@ -41,15 +11,6 @@ _PLAIN = _REPO / "99_Meta" / "transcripts" / "plain"
 
 
 def subseq_match(quote_tokens: list[str], body_tokens: list[str], max_gap: int = 3) -> bool:
-    """True if the quote's words appear in order, tolerating small insertions.
-
-    Books legitimately clean ASR artefacts from quotes: the transcript may read
-    "running type type checking to get get basically mark its own homework"
-    while the chapter prints it once. Exact substring matching calls that a
-    mismatch; it is not one. Requiring the words in order with a bounded gap
-    still catches genuine drift (reordered, substituted or invented wording)
-    while allowing stutters and filler to be dropped.
-    """
     if not quote_tokens:
         return False
     first = quote_tokens[0]
@@ -85,13 +46,6 @@ _TITLE_LABEL = re.compile(r"\btitles?\b|\bsubtitle\b|\btitled\b")
 
 
 def quoted_spans(text: str, min_words: int) -> list[tuple[str, int, int]]:
-    """(quote, line, offset) for every quoted span worth checking.
-
-    Marks pair by position first, and only then are short spans dropped. Doing
-    it the other way round (a {20,} length floor inside the regex) skips a short
-    quote such as "root node" and pairs its CLOSING mark with the next span's
-    opening mark, so the author's own words in between get checked as a quote.
-    """
     out = []
     for m in re.finditer(r'[“"]([^”"]{1,300})[”"]', text):
         q = m.group(1)
@@ -102,7 +56,6 @@ def quoted_spans(text: str, min_words: int) -> list[tuple[str, int, int]]:
 
 
 def load_titles(videos: Path) -> list[list[str]]:
-    """Talk titles as normalised tokens, from 001-<videoid>-<slug>.md names."""
     out = []
     for p in videos.glob("*.md"):
         m = re.match(r"^\d+-[A-Za-z0-9_-]{11}-(.+)$", p.stem)
@@ -112,13 +65,6 @@ def load_titles(videos: Path) -> list[list[str]]:
 
 
 def labelled_title(text: str, offset: int, quote: str, titles: list[list[str]]) -> bool:
-    """A quoted span that IS a talk's title and that the prose labels as one.
-
-    Both are required. The label alone would let invented words through; the
-    title match alone would excuse a title printed as speech, which
-    check_title_quotes.py exists to catch. Same 90-character label window as
-    that script, so the two cannot disagree about what "labelled" means.
-    """
     if not _TITLE_LABEL.search(text[max(0, offset - 90):offset].lower()):
         return False
     toks = norm(quote).split()
@@ -164,22 +110,14 @@ def main() -> int:
     report: list[dict] = []
     for f in sorted(_REPO.glob(args.glob)):
         text = f.read_text()
-        # A quoted span must not cross a paragraph or heading boundary: an
-        # unmatched opening quote would otherwise swallow the next heading and
-        # report a span nobody wrote (seen twice in book 2's chapters).
         for q, line, offset in quoted_spans(text, args.min_words):
-            # A talk title, labelled as one, is a citation, not speech. It is
-            # neither a miss nor evidence, so it stays out of the report too.
             if labelled_title(text, offset, q, titles):
                 titled.append((f.name, q))
                 continue
-            # Elided quotes ("A ... B") can never match verbatim as one span.
-            # Split on the ellipsis and require every fragment of >=4 words to
-            # appear in the SAME transcript — that is what the elision claims.
             frags = [x.strip() for x in re.split(r"\s*(?:\.\.\.|…)\s*", q)]
             frags = [x for x in frags if len(x.split()) >= 4]
             if not frags:
-                skipped.append((f.name, q))   # too short / all elision
+                skipped.append((f.name, q))
                 continue
             nfr = [norm(x) for x in frags]
             ids = sorted(k for k, body in corpus.items() if all(fr in body for fr in nfr))

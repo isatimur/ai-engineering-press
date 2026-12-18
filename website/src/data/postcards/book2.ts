@@ -1,9 +1,7 @@
 import { publicUrl } from '../book';
 import type { Postcard } from '../figurePostcards';
 
-/** Book 2 postcards after chapter 1. See figurePostcards.ts for the rules. */
 
-/** "https://aiepress.com/second-book" -> "aiepress.com/second-book". */
 const at = (path: string) => publicUrl(path).replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 const TO = 'the reader who turned the card';

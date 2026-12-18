@@ -1,8 +1,3 @@
-/**
- * A section's label: a full-width rule with `[ LABEL ]` under it, in mono.
- * One component, so every new section on a book page opens the same way.
- * Pass `as="h2"` when the label is the section's only heading.
- */
 export const SectionLabel = ({
   children,
   id,

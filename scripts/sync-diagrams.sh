@@ -1,25 +1,26 @@
 #!/usr/bin/env bash
-# Re-render any .excalidraw whose source is newer than its rendered PNG,
-# then sync the result to website/public/diagrams/ using the manifest's
-# renamed format (e.g. ch04-fig2-unit-of-evaluation.png -> ch04-fig2.png).
-#
-# Usage:
-#   scripts/sync-diagrams.sh             # render+sync stale only
-#   scripts/sync-diagrams.sh --force     # re-render and sync everything
-#   scripts/sync-diagrams.sh --check     # report what would change, no writes
-#
-# Requires: jq, uv (used by the excalidraw renderer)
 
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MANIFEST="$REPO/website/src/data/diagram-manifest.json"
 
+USAGE='Re-render any .excalidraw whose source is newer than its rendered PNG,
+then sync the result to website/public/diagrams/ using the manifest renamed
+format (e.g. ch04-fig2-unit-of-evaluation.png -> ch04-fig2.png).
+
+Usage:
+  scripts/sync-diagrams.sh            render and sync stale figures only
+  scripts/sync-diagrams.sh --force    re-render and sync everything
+  scripts/sync-diagrams.sh --check    report what would change, no writes
+
+Requires: jq, uv (used by the excalidraw renderer)'
+
 MODE="sync"
 case "${1:-}" in
   --force) MODE="force" ;;
   --check) MODE="check" ;;
-  -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
+  -h|--help) echo "$USAGE"; exit 0 ;;
   "") ;;
   *) echo "unknown flag: $1" >&2; exit 2 ;;
 esac
@@ -41,30 +42,17 @@ src_dir_for_section() {
 
 rendered=0; synced=0; up_to_date=0; missing=0
 
-# Pick the stat flavour ONCE, here, and die loudly if neither works.
-#
-# This used to be a bare `stat -f %m`, which is BSD. GNU coreutils reads -f
-# as *file system*, so on Linux every call errored — and because is_newer is
-# used inside an `elif`, where errexit does not apply, the failure was
-# swallowed and read as "not newer". The daily CI run printed
-# "0 stale, 0 missing-source" for months while checking nothing. The
-# detection lives out here so `set -e` can actually kill the script.
 if stat -c %Y "$MANIFEST" >/dev/null 2>&1; then
-  stat_mtime() { stat -c %Y "$1"; }        # GNU
+  stat_mtime() { stat -c %Y "$1"; }
 elif stat -f %m "$MANIFEST" >/dev/null 2>&1; then
-  stat_mtime() { stat -f %m "$1"; }        # BSD / macOS
+  stat_mtime() { stat -f %m "$1"; }
 else
   echo "neither 'stat -c %Y' (GNU) nor 'stat -f %m' (BSD) works here;" >&2
   echo "refusing to run rather than report everything as up to date." >&2
   exit 3
 fi
 
-# NOTE: mtimes are only meaningful on a working copy. A fresh clone or a CI
-# checkout writes every file at roughly the same moment, so this comparison
-# says nothing there. CI uses scripts/check_diagram_sync.py instead, which
-# compares git commit times and file hashes.
 is_newer() {
-  # is_newer A B  -> exit 0 if A's mtime > B's mtime
   local a_t b_t
   a_t=$(stat_mtime "$1")
   b_t=$(stat_mtime "$2")

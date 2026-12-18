@@ -1,8 +1,4 @@
 #!/usr/bin/env node
-// Renders one OgCard still per chapter of the draft books (2 and 3), straight
-// into the website's public folder. The chapter number, title and promise are
-// read from the website's own chapter data, so a retitle is a rerun.
-// Run via `npm run render:og:draft`.
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -18,15 +14,11 @@ const BOOKS = [
 ];
 const SITE = 'aiepress.com';
 
-// A quoted TS string literal: '...', "..." or `...`, with backslash escapes.
 const STR = String.raw`('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|` + '`(?:[^`\\\\]|\\\\.)*`)';
 const unquote = (lit) => lit.slice(1, -1).replace(/\\(.)/g, '$1');
 
-/** Number, title and promise of every chapter in one of the website's chapter-data files. */
 export const readChapters = (source) => {
   const re = new RegExp(String.raw`number:\s*'(\d{2})'[\s\S]*?title:\s*` + STR + String.raw`[\s\S]*?promise:\s*` + STR, 'g');
-  // A doc comment may show an example entry ("Chapter title"); the real entry
-  // for that number comes later in the file, so the last match per number wins.
   const byNumber = new Map();
   for (const m of source.matchAll(re)) {
     byNumber.set(m[1], { chapterNumber: m[1], title: unquote(m[2]), promise: unquote(m[3]) });

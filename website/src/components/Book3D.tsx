@@ -1,21 +1,10 @@
 import { useRef, useState, type CSSProperties } from 'react';
 import type { LibraryEntry } from '../data/library';
 
-/**
- * One book on the press shelf, as a 3D object you can open.
- *
- * Pure CSS 3D, like book 1's spine hero: a front cover hinged on the spine,
- * a page block, a cloth spine and a back board. Hover or focus swings the
- * cover open onto a title page; a click opens the book. On touch screens the
- * first tap opens the cover and the second follows the link, so a reader can
- * see inside before leaving the page.
- *
- * With reduced motion the cover still opens, but without the swing.
- */
 
-const W = 200; // cover width, px
-const H = 300; // cover height, px
-const D = 34; // thickness, px
+const W = 200;
+const H = 300;
+const D = 34;
 
 const face = (style: CSSProperties): CSSProperties => ({
   position: 'absolute',
@@ -23,22 +12,16 @@ const face = (style: CSSProperties): CSSProperties => ({
   ...style,
 });
 
-// Cream paper with fine page lines, for the page block's edges.
 const PAGE_EDGE =
   'repeating-linear-gradient(90deg, #efe8da 0px, #efe8da 1px, #d9d0bf 2px, #efe8da 3px)';
 const PAGE_EDGE_TOP =
   'repeating-linear-gradient(0deg, #efe8da 0px, #efe8da 1px, #d9d0bf 2px, #efe8da 3px)';
 
-/**
- * `href` overrides where a click goes. The shelf opens the book's landing
- * page; a landing page's own cover opens chapter one instead.
- */
 export const Book3D = ({ book, href = book.href }: { book: LibraryEntry; href?: string }) => {
   const [open, setOpen] = useState(false);
   const lastPointer = useRef<string>('mouse');
 
   const onClick = (e: React.MouseEvent) => {
-    // First tap on a touch screen opens the cover; the second follows the link.
     if (lastPointer.current !== 'mouse' && !open) {
       e.preventDefault();
       setOpen(true);
@@ -73,7 +56,6 @@ export const Book3D = ({ book, href = book.href }: { book: LibraryEntry; href?: 
             : 'rotateX(4deg) rotateY(28deg)',
         }}
       >
-        {/* Back board */}
         <div
           style={face({
             inset: 0,
@@ -83,7 +65,6 @@ export const Book3D = ({ book, href = book.href }: { book: LibraryEntry; href?: 
           })}
         />
 
-        {/* Page block: fore-edge, top and bottom */}
         <div
           style={face({
             top: 3,
@@ -115,7 +96,6 @@ export const Book3D = ({ book, href = book.href }: { book: LibraryEntry; href?: 
           })}
         />
 
-        {/* Spine */}
         <div
           style={face({
             top: 0,
@@ -139,7 +119,6 @@ export const Book3D = ({ book, href = book.href }: { book: LibraryEntry; href?: 
           </span>
         </div>
 
-        {/* Title page, under the cover */}
         <div
           style={face({
             inset: '3px 3px 3px 0',
@@ -166,7 +145,6 @@ export const Book3D = ({ book, href = book.href }: { book: LibraryEntry; href?: 
           </div>
         </div>
 
-        {/* Front cover, hinged on the spine */}
         <div
           className="book3d-cover absolute inset-0"
           style={{
@@ -191,7 +169,6 @@ export const Book3D = ({ book, href = book.href }: { book: LibraryEntry; href?: 
               borderRadius: '1px 3px 3px 1px',
             })}
           />
-          {/* Light across the cover, and the hinge crease */}
           <div
             style={face({
               inset: 0,
@@ -200,7 +177,6 @@ export const Book3D = ({ book, href = book.href }: { book: LibraryEntry; href?: 
               pointerEvents: 'none',
             })}
           />
-          {/* Inside of the cover: the endpaper */}
           <div
             style={face({
               inset: 0,
@@ -213,7 +189,6 @@ export const Book3D = ({ book, href = book.href }: { book: LibraryEntry; href?: 
         </div>
       </div>
 
-      {/* Shadow on the shelf */}
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 -translate-x-1/2"

@@ -1,6 +1,5 @@
 import type { ExplainerSpec } from '../spec';
 
-// From website/src/content-2/chapter-08.md; quote is claims#31's second anchor.
 export const spec: ExplainerSpec = {
   id: 'Book2Chapter08',
   bookTitle: 'The Model Layer & The Long Tail',

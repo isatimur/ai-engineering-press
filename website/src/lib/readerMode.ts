@@ -1,6 +1,5 @@
 export const TEXT_ONLY_KEY = 'book:reader:text-only';
 
-/** Whether text-only mode is enabled from a URL search string. */
 export function isTextOnlyFromSearch(search: string): boolean {
   const mode = new URLSearchParams(search).get('mode');
   if (mode === 'text') return true;
@@ -22,7 +21,6 @@ export function saveTextOnlyPreference(on: boolean): void {
   } catch {}
 }
 
-/** Keep `?mode=text` in sync with the reader toggle without a full navigation. */
 export function syncTextOnlyUrl(on: boolean, replace = true): void {
   if (typeof window === 'undefined') return;
   const url = new URL(window.location.href);

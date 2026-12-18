@@ -8,7 +8,6 @@ def test_ffmetadata_has_chapter_blocks_with_cumulative_times():
     assert meta.startswith(";FFMETADATA1")
     assert "[CHAPTER]" in meta
     assert "TIMEBASE=1/1000" in meta
-    # first chapter 0..1000, second 1000..3000
     assert "START=0" in meta and "END=1000" in meta
     assert "START=1000" in meta and "END=3000" in meta
     assert "title=Chapter 1" in meta and "title=Chapter 2" in meta

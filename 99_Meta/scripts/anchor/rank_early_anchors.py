@@ -1,30 +1,4 @@
 #!/usr/bin/env python3
-"""Rank ledger anchors by how early in the talk they sit. A triage tool.
-
-This is NOT a defect detector and it does not vote. It answers one question:
-where should a human read first?
-
-The 2026-09-09 re-run of a lost audit batch found seven mis-filed sources, and
-six of them were anchored in the first ninety seconds of a talk. That is not a
-coincidence about those talks — it is a fact about how the ledger was built.
-Harvesting an anchor from the opening of a transcript lands on the part where
-speakers say what they are ABOUT to argue, before they argue it. Agenda lines,
-topic labels and pain-point hooks all live there.
-
-Measured against the batch-3 defects on the pre-fix ledger:
-
-    < 60s   26 of 245 anchors (11%)   4 of 7 defects
-    < 90s   36 of 245 anchors (15%)   6 of 7 defects
-    <120s   45 of 245 anchors (18%)   6 of 7 defects
-
-So ninety seconds buys roughly four times the defect density per entry read.
-
-An early anchor is not wrong. Plenty of speakers state their thesis in the first
-minute and mean it, and the ledger deliberately uses some of those. Read them.
-
-    python3 99_Meta/scripts/anchor/rank_early_anchors.py
-    python3 99_Meta/scripts/anchor/rank_early_anchors.py --ledger claims-2 --cutoff 90
-"""
 from __future__ import annotations
 
 import argparse

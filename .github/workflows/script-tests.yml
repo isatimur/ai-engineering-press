@@ -1,26 +1,5 @@
 name: script-tests
 
-# Runs the negative controls that sit next to the repo's gate scripts.
-#
-# These existed before this workflow did, and never ran anywhere. That is the
-# reason the same class of bug shipped twice:
-#
-#   * diagrams-check reported "0 stale, 0 missing-source" for months while
-#     erroring on every file (BSD `stat` on a GNU runner).
-#   * stats-regen published 1455 videos against a 1458-note corpus by rebasing
-#     a stale computation onto a tree that had moved.
-#
-# Both were caught by tests written after the fact. A control that no trigger
-# ever fires is a comment. This gives them one.
-#
-# Discovery is by glob, not a hand-maintained list, because a registry only
-# someone remembers to update is the failure mode above wearing a hat.
-
-# The path list covers the DATA these tests read, not only the code. The book-3
-# suite runs the artifact verifier against the real claims-3 ledger and checks
-# public/drafting-3/ for strays, and the verifier resolves `run` anchors against
-# research_passes/. On 'scripts/**' alone, a PR that edited the ledger or added
-# a stray README there triggered nothing.
 on:
   push:
     branches: [main]
@@ -34,11 +13,8 @@ on:
       - 'research_passes/**'
       - '.github/workflows/script-tests.yml'
       - 'ruff.toml'
-      # Live in diagrams/, but their negative controls are in scripts/.
       - 'diagrams/_update_corpus_counts.py'
       - 'diagrams/covers/_grow_specimen.py'
-      # The enrichment ratchet reads this floor; a PR that edits it is
-      # exactly the PR whose controls should run.
       - '99_Meta/corpus-quality.json'
   pull_request:
     paths:
@@ -55,15 +31,13 @@ on:
       - 'diagrams/covers/_grow_specimen.py'
       - '99_Meta/corpus-quality.json'
   schedule:
-    - cron: '0 9 * * *'   # 09:00 UTC daily safety net
+    - cron: '0 9 * * *'
   workflow_dispatch:
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      # The commit_regenerated controls build real repos and read history, and
-      # check_diagram_sync compares commit ancestry. Both need full history.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -72,24 +46,15 @@ jobs:
         with:
           python-version: '3.13'
 
-      # The tests shell out to git and commit; without an identity, every
-      # fixture commit fails and the suite errors for the wrong reason.
       - name: Give git an identity for the fixtures
         run: |
           git config --global user.name "script-tests"
           git config --global user.email "script-tests@example.invalid"
           git config --global init.defaultBranch main
 
-      # A lint config nothing runs is a comment. `ruff.toml` pins the rule set
-      # explicitly, so this step fails on a real finding rather than on ruff
-      # changing its defaults under us.
       - name: Lint the gate scripts and the corpus tooling
         run: |
           pip install --quiet 'ruff==0.5.7'
-          # diagrams/ is named file by file, not as a directory: the older
-          # _gen_*.py drawing scripts in there carry 38 pre-existing findings,
-          # and widening the glob would mean either fixing all of them in an
-          # unrelated PR or turning the step red on day one.
           ruff check scripts/ 99_Meta/scripts/ \
             diagrams/_update_corpus_counts.py \
             diagrams/covers/_grow_specimen.py
@@ -97,26 +62,11 @@ jobs:
       - name: Run every scripts/test_*.py
         run: |
           set -euo pipefail
-          # Deliberately not `mapfile`: this step should be runnable verbatim
-          # on a developer's machine, and macOS still ships bash 3.2.
-          #
-          # 99_Meta/scripts is in the glob because five control files have
-          # lived there since before this workflow existed and no trigger has
-          # ever run one of them — the exact failure this job was created to
-          # fix, one directory over. They all passed when wired up on
-          # 2026-11-18; nothing was broken, which is luck rather than cover.
-          #
-          # The same hole was one level deeper: -maxdepth 1 never reached the
-          # seven controls in 99_Meta/scripts/anchor/, the anchor gates' own
-          # tests. They read only anchor/testdata, so they run without the
-          # corpus. All seven passed when wired up on 2026-12-06.
           TESTS=()
           while IFS= read -r t; do
             TESTS+=("$t")
           done < <(find scripts 99_Meta/scripts 99_Meta/scripts/anchor -maxdepth 1 -name 'test_*.py' | sort)
 
-          # A glob that matches nothing would otherwise make this job a green
-          # tick that ran no assertions.
           if [ "${#TESTS[@]}" -eq 0 ]; then
             echo "::error::No scripts/test_*.py found — refusing to pass vacuously."
             exit 1
@@ -138,6 +88,4 @@ jobs:
             echo "::endgroup::"
           done
 
-          # Run them all before reporting, so one failure does not hide the
-          # state of the rest.
           exit "$failed"

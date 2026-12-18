@@ -5,11 +5,6 @@ import explainer from '../../data/press-explainer.json';
 import stats from '../../data/stats.json';
 import { useReveal } from './useReveal';
 
-/**
- * "How a book is made, layer by layer": one real claim from Book 1, followed
- * from the corpus to the reader. Every value comes from press-explainer.json
- * (generated from the evidence and judge files) or stats.json.
- */
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 const { sample, panel } = explainer;
@@ -58,7 +53,6 @@ const Mono = ({ children, className = '' }: { children: ReactNode; className?: s
   <p className={`font-mono text-[9px] uppercase tracking-[0.18em] text-white/40 ${className}`}>{children}</p>
 );
 
-/** 1,482 talks as one SVG pattern, not 1,482 elements. The sample talk glows. */
 const CorpusField = () => {
   const cols = 57;
   const total = stats.corpus.videos;
@@ -92,7 +86,6 @@ const CorpusField = () => {
   );
 };
 
-/** A transcript window: the anchored line in full, its neighbours as bars. */
 const TranscriptStrip = () => (
   <Card className="relative overflow-hidden">
     <Mono className="mb-4">
@@ -119,7 +112,6 @@ const TranscriptStrip = () => (
   </Card>
 );
 
-/** Four anchors from four talks draw into one ledger entry. */
 const ClaimMerge = () => (
   <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_48px_minmax(0,1.1fr)] sm:items-stretch sm:gap-0">
     <ul className="flex flex-col gap-2 sm:justify-between">
@@ -133,7 +125,6 @@ const ClaimMerge = () => (
         </li>
       ))}
     </ul>
-    {/* Close to the column's real 48 × ~170 px shape, so the dash animation stays whole. */}
     <svg viewBox="0 0 48 170" preserveAspectRatio="none" className="hidden h-full w-full sm:block">
       {sample.anchors.map((a, k) => {
         const y = ((k + 0.5) / sample.anchors.length) * 170;
@@ -161,7 +152,6 @@ const ClaimMerge = () => (
   </div>
 );
 
-/** The claim lights the chapters that cite it. */
 const ChapterSpines = () => {
   const n = chapters.length;
   return (
@@ -169,7 +159,6 @@ const ChapterSpines = () => {
       <div className="mx-auto w-fit max-w-full truncate rounded-full border border-[#D9A55B]/50 px-4 py-1.5 font-mono text-[10px] text-[#D9A55B]">
         claim {sample.number}
       </div>
-      {/* A uniform viewBox, so the dash animation measures the path as drawn. */}
       <svg viewBox="0 0 460 56" className="h-auto w-full">
         {sample.chapters.map((c, k) => {
           const cx = ((c - 0.5) / n) * 460;
@@ -230,7 +219,6 @@ const CheckList = () => (
   </Card>
 );
 
-/** Three judges feed one median; the book-level scores grow in. */
 const PanelBars = () => (
   <Card>
     <div className="mb-6 flex flex-wrap items-center gap-2">
@@ -263,7 +251,6 @@ const PanelBars = () => (
   </Card>
 );
 
-/** In the book, the claim opens its source at the second. */
 const ReaderJump = () => (
   <Card>
     <p className="font-serif text-lg leading-snug text-white/85">

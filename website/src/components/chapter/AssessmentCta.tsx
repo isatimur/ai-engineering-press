@@ -1,9 +1,5 @@
 import { Link } from 'react-router-dom';
 
-// Conversion prompt shown at the end of the AI-native-org chapter, bridging the
-// reader into the readiness assessment. Rendered as a component (not in the
-// chapter markdown) so the source-anchored prose, llms.txt, and read exports
-// stay free of marketing copy.
 export const AssessmentCta = () => (
   <aside className="max-w-3xl mx-auto px-6 pt-16">
     <div className="border border-[var(--color-ink)] p-8 bg-[color-mix(in_srgb,var(--color-pink)_18%,transparent)]">

@@ -1,12 +1,4 @@
 #!/usr/bin/env node
-// Renders the book 2/3 chapter explainers (src/draft/specs/*.ts) into the
-// website, then writes website/src/data/draftVideos.json, which the site reads
-// to show each video on its chapter page. Only chapters with a rendered mp4 get
-// an entry. Existing mp4s are kept unless --force; pass ids to render a subset.
-// Run via `npm run render:explainers:draft [-- Book3Chapter04 ...] [--force]`.
-//
-// On a Mac, set REMOTION_BROWSER_EXECUTABLE to Chrome and expect about 6
-// minutes per video: Remotion's defaults (swangle, concurrency > 1) fail here.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -23,7 +15,6 @@ const args = process.argv.slice(2);
 const force = args.includes('--force');
 const only = args.filter((a) => !a.startsWith('--'));
 
-/** chapter number -> slug, from the website's chapter data (last match wins over doc-comment examples). */
 const slugs = (book) => {
   const src = readFileSync(join(WEB, 'src', 'data', BOOKS[book]), 'utf8');
   return new Map([...src.matchAll(/number:\s*'(\d{2})',\s*slug:\s*'([^']+)'/g)].map((m) => [m[1], m[2]]));
@@ -74,7 +65,6 @@ for (const file of readdirSync(SPECS).filter((f) => /^book[23]-\d\d\.ts$/.test(f
     durationSeconds: ffprobeSeconds(mp4),
     width: 1920,
     height: 1080,
-    // Keep the first publish date of an unchanged cut.
     uploadDate: kept && !force ? kept.uploadDate : UPLOAD_DATE,
     description: `A ${ffprobeSeconds(mp4)}-second explainer of "${spec.chapterTitle}": ${thesis} Includes ${who}'s quote, source-anchored to the claims ledger.`,
   });

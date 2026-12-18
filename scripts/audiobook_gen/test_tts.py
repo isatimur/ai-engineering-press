@@ -41,4 +41,4 @@ def test_synthesize_writes_file_and_caches(tmp_path):
 
     out2 = synthesize("hello world", DEFAULT_VOICE, tmp_path, client=client)
     assert out2 == out1
-    assert client.calls["calls"] == 1  # cache hit, no second API call
+    assert client.calls["calls"] == 1

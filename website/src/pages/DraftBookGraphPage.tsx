@@ -7,11 +7,6 @@ const EvidenceGraphView = lazy(() =>
   import('../components/evidence/EvidenceGraphView').then((m) => ({ default: m.EvidenceGraphView })),
 );
 
-/**
- * A draft book's evidence graph: its claims, the practitioners who back them
- * and the talks they come from, optionally filtered to one chapter
- * (`?chapter=NN`). The book-2/3 counterpart of book 1's /read/graph.
- */
 export const DraftBookGraphPage = ({ book }: { book: DraftBook }) => {
   const [params] = useSearchParams();
   const active = params.get('chapter') ?? undefined;

@@ -1,4 +1,3 @@
-"""Turn book markdown into speech-friendly per-chapter prose."""
 from __future__ import annotations
 
 import re
@@ -23,7 +22,6 @@ def _strip_code_fences(md: str) -> str:
 
 
 def _strip_draft_sections(md: str) -> str:
-    # Remove a '## Draft note' / '## Draft status note' block up to the next heading.
     pattern = re.compile(
         r"^##\s+Draft(?:\s+status)?\s+note\b.*?(?=^#{1,2}\s|\Z)",
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
@@ -32,20 +30,19 @@ def _strip_draft_sections(md: str) -> str:
 
 
 def _clean_title(raw: str) -> str:
-    # "Chapter 1 Draft v1 — The Shift" -> "Chapter 1 — The Shift"
     return re.sub(r"\s+Draft\s+v\d+\b", "", raw).strip()
 
 
 def _to_spoken(body: str) -> str:
     text = body
-    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)          # images
-    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)        # links -> label
-    text = re.sub(r"^\s*\|.*$", " ", text, flags=re.MULTILINE)  # table rows
-    text = re.sub(r"\[\^[^\]]*\]", " ", text)                   # footnote refs
-    text = re.sub(r"^#{1,6}\s+", "", text, flags=re.MULTILINE)  # subheadings -> prose
-    text = re.sub(r"^\s*>\s?", "", text, flags=re.MULTILINE)    # blockquotes
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"^\s*\|.*$", " ", text, flags=re.MULTILINE)
+    text = re.sub(r"\[\^[^\]]*\]", " ", text)
+    text = re.sub(r"^#{1,6}\s+", "", text, flags=re.MULTILINE)
+    text = re.sub(r"^\s*>\s?", "", text, flags=re.MULTILINE)
     text = text.replace("**", "").replace("__", "").replace("`", "")
-    text = re.sub(r"(?<!\w)[*_](\S)", r"\1", text)              # leftover emphasis
+    text = re.sub(r"(?<!\w)[*_](\S)", r"\1", text)
     for src, dst in SYMBOL_EXPANSIONS:
         text = text.replace(src, dst)
     text = re.sub(r"[ \t]+", " ", text)
@@ -65,6 +62,6 @@ def normalize_markdown(md: str, min_words: int = 50) -> list[Chapter]:
         body = md[start:end]
         spoken = _to_spoken(body)
         if len(spoken.split()) < min_words:
-            continue  # drop thin draft-wrapper headings
+            continue
         chapters.append(Chapter(title=_clean_title(m.group(1)), text=spoken))
     return chapters

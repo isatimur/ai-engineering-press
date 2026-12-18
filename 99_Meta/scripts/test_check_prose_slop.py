@@ -1,20 +1,4 @@
 #!/usr/bin/env python3
-"""Negative controls for check_prose_slop.py.
-
-GATES.md ends on the rule these exist to serve: a gate that cannot fail is
-worse than no gate, because it looks like verification. Four gates in this repo
-have shipped unable to fail — a dormant secret, a `jq` parse, a BSD `stat`, a
-hardcoded success. So the first thing proved here is that this one fails, on
-slop, on a moved detector, and on an empty file list.
-
-The second thing proved is what it must NOT fail on: a markdown table, whose
-empty cells are written as em dashes. The vendored detector reads tables as
-out of scope; before that fix, ROADMAP.md banded `fail` on a single
-4,927-word pseudo-paragraph and the gate's first act would have been to block
-a table.
-
-Run: python3 99_Meta/scripts/test_check_prose_slop.py
-"""
 from __future__ import annotations
 
 import json
@@ -54,7 +38,6 @@ TABLE = (
 
 
 class GateOnAFixture(unittest.TestCase):
-    """Each test builds a one-file repo and points the gate at it."""
 
     def gate(self, body: str, *, ceiling: int = 0, sha: str | None = None,
              surfaces: list[str] | None = None):
@@ -87,9 +70,6 @@ class GateOnAFixture(unittest.TestCase):
         self.assertEqual(report["offenders"], [])
 
     def test_a_markdown_table_is_not_prose(self):
-        # Empty cells are em dashes. Scoring them as prose made a tracking
-        # table read as em-dash theatrics, and a long table band `fail` on
-        # length alone. Neither is a defect in the document.
         code, report = self.gate(TABLE)
         self.assertEqual(code, 0, report["problems"])
         self.assertEqual(report["totals"]["paragraphs"], 0)
@@ -101,9 +81,6 @@ class GateOnAFixture(unittest.TestCase):
         self.assertEqual(at, 0, report["problems"])
 
     def test_a_moved_detector_fails_before_the_bands_are_trusted(self):
-        # A refresh that changes the rules moves every band. The ceiling was
-        # measured against one detector; say so, rather than silently
-        # re-measuring against another.
         code, report = self.gate(CLEAN, sha="0" * 64)
         self.assertEqual(code, 1)
         self.assertTrue(any("vendored detector" in p for p in report["problems"]),
@@ -122,9 +99,6 @@ class TheLiveRepo(unittest.TestCase):
         self.assertEqual(code, 0, report["problems"])
 
     def test_the_gate_actually_reads_the_books(self):
-        # A surfaces list that quietly stops matching is the vacuous-pass bug
-        # one step up: the gate still scans files, just not the ones that
-        # matter. Pin that all three book sources are in scope.
         files = {str(p.relative_to(cps.REPO))
                  for p in cps.gated_files(json.loads(
                      cps.CONFIG.read_text(encoding="utf-8")))}

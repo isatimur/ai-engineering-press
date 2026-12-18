@@ -1,6 +1,3 @@
-// Adapted from isatimur/bookshelf@d972bab DemoChapter.tsx ActionMenu.
-// Provides paragraph-level highlighting (persisted to localStorage) and
-// a dictionary lookup for short selections via api.dictionaryapi.dev.
 import { useEffect, useState, type RefObject } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { hashText } from '../lib/hashText';
@@ -31,7 +28,6 @@ export const ActionMenu = ({ containerRef }: { containerRef: RefObject<HTMLDivEl
     }
   });
 
-  // Capture selection on mouseup, anchored inside the container
   useEffect(() => {
     const handleMouseUp = () => {
       setTimeout(() => {
@@ -68,7 +64,6 @@ export const ActionMenu = ({ containerRef }: { containerRef: RefObject<HTMLDivEl
     return () => document.removeEventListener('mouseup', handleMouseUp);
   }, [containerRef]);
 
-  // Dictionary lookup for short, single-line selections
   useEffect(() => {
     if (selection && selection.text.length < 40 && !selection.text.includes('\n')) {
       setLoading(true);
@@ -97,7 +92,6 @@ export const ActionMenu = ({ containerRef }: { containerRef: RefObject<HTMLDivEl
     }
   }, [selection?.text]);
 
-  // Apply current highlight colors to paragraphs + persist
   useEffect(() => {
     if (!containerRef.current) return;
     const paras = Array.from(containerRef.current.querySelectorAll('p'));
@@ -151,7 +145,6 @@ export const ActionMenu = ({ containerRef }: { containerRef: RefObject<HTMLDivEl
       >
         <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-[#1b1e1a]" />
 
-        {/* Highlight tools */}
         <div className="flex gap-2 items-center justify-between border-b border-white/10 pb-3">
           <span className="text-[10px] uppercase font-mono tracking-widest text-white/50">Highlight</span>
           <div className="flex gap-1.5">
@@ -167,7 +160,6 @@ export const ActionMenu = ({ containerRef }: { containerRef: RefObject<HTMLDivEl
           </div>
         </div>
 
-        {/* Dictionary */}
         {(loading || definition) && (
           <div>
             <div className="font-mono text-[10px] uppercase tracking-widest text-[#b49b6b] mb-2">

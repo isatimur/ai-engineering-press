@@ -6,15 +6,9 @@ import type { EventLedger } from './eventLedgers';
 import { listEventLedgers, ledgerStats } from './eventLedgers';
 import { LIBRARY } from '../data/library';
 
-/**
- * schema.org JSON-LD builders. Every field traces to real book/chapter data —
- * no invented metadata. Returned as plain objects; the <JsonLd> component
- * serializes them into the document head at build time.
- */
 
 const author = () => BOOK.authors.map((name) => ({ '@type': 'Person', name }));
 
-/** The Book node — emitted on the landing page. Lists chapters as parts. */
 export const bookJsonLd = () => ({
   '@context': 'https://schema.org',
   '@type': 'Book',
@@ -44,11 +38,6 @@ export const bookJsonLd = () => ({
   })),
 });
 
-/**
- * FAQPage node — the "what is this book" extractable definition block.
- * Answer text is shared with the visible `DefinitionBlock` component via
- * `../data/geo`, so nothing here is invented independently of the page copy.
- */
 export const whatIsThisBookJsonLd = () => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -59,7 +48,6 @@ export const whatIsThisBookJsonLd = () => ({
   })),
 });
 
-/** Article node for "The Method" — the reproducible research machine behind the manuscript. */
 export const aboutTheMethodJsonLd = () => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -76,7 +64,6 @@ export const aboutTheMethodJsonLd = () => ({
   },
 });
 
-/** A Chapter node — emitted on each /read/:slug page, linked back to the Book. */
 export const chapterJsonLd = (chapter: BookChapter, index: number) => ({
   '@context': 'https://schema.org',
   '@type': 'Chapter',
@@ -93,7 +80,6 @@ export const chapterJsonLd = (chapter: BookChapter, index: number) => ({
   },
 });
 
-/** CollectionPage for /ledgers index. */
 export const ledgersIndexJsonLd = () => {
   const ledgers = listEventLedgers();
   return {
@@ -116,7 +102,6 @@ export const ledgersIndexJsonLd = () => {
   };
 };
 
-/** Individual event ledger page — Article with citation anchors. */
 export const eventLedgerJsonLd = (ledger: EventLedger) => {
   const stats = ledgerStats(ledger);
   return {
@@ -141,7 +126,6 @@ export const eventLedgerJsonLd = (ledger: EventLedger) => {
   };
 };
 
-/** VideoObject node for a chapter's explainer video — emitted alongside the Chapter node. */
 export const chapterVideoJsonLd = (chapter: BookChapter, video: ChapterVideo) => ({
   '@context': 'https://schema.org',
   '@type': 'VideoObject',
@@ -160,14 +144,6 @@ export const chapterVideoJsonLd = (chapter: BookChapter, video: ChapterVideo) =>
   },
 });
 
-/**
- * ItemList of everything the press publishes.
- *
- * This listed two books and described itself as linking "both" of them, which
- * stopped being true the day book 3 shipped — a hand-maintained list that
- * nobody remembered to extend. It is built from LIBRARY now, so a fourth book
- * appears here by existing rather than by being remembered.
- */
 export const booksCollectionJsonLd = () => ({
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -181,11 +157,6 @@ export const booksCollectionJsonLd = () => ({
   })),
 });
 
-/**
- * The imprint itself, for the homepage. The page used to declare a single
- * Book as its subject; with three on the shelf its subject is the publisher,
- * and the featured book is named through the collection above.
- */
 export const pressJsonLd = () => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -197,7 +168,6 @@ export const pressJsonLd = () => ({
   publishingPrinciples: `${SITE_ORIGIN}/quality`,
 });
 
-/** Breadcrumb trail: Home → The Book → Chapter N. */
 export const breadcrumbJsonLd = (chapter: BookChapter) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',

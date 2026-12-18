@@ -1,10 +1,5 @@
 import { useLightbox } from '../../lib/lightbox';
 
-/**
- * A chapter's opener figure for books 2 and 3: the chapter's argument in one
- * picture, above the text, click to zoom. The book-2/3 twin of book 1's
- * EvidenceExhibit in pages/ChapterDetail.tsx. Needs a LightboxProvider above it.
- */
 export const BookOpenerFigure = ({
   src,
   title,

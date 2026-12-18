@@ -1,16 +1,4 @@
 #!/usr/bin/env python3
-"""Resolve a judged unit_id back to its paragraph text and ranked ledger claims.
-
-Used to hand-check every paragraph a judge flags as unsupported or overstated.
-A flag is only a defect if the ledger really lacks backing, so each one gets
-read against the ledger before it goes in a research pass.
-
-Asserts the run's snapshot matches the corpus on disk. Resolving a unit ID
-against a different snapshot than the run that produced it reads unrelated
-text and manufactures findings - that mistake has been made here before.
-
-    python3 scripts/show_unit.py --run agent-54c7-... --unit 'paragraph:chapter-4-...#L40-L40'
-"""
 import argparse
 import json
 import sys
@@ -31,10 +19,6 @@ ap.add_argument("--unit", required=True, action="append")
 ap.add_argument("--claims", type=int, default=5)
 a = ap.parse_args()
 
-# Must go through _corpus_config(), which absolutises chapters_glob the same way
-# book_mash.config does. compute_snapshot_hash folds file_path into the digest, so
-# a relative glob over the SAME text yields a different snapshot hash than an
-# absolute one - and every unit id would then resolve against nothing.
 c = _corpus_config()
 chapters = load_chapters(c["chapters_glob"], c.get("skip_sections", []))
 snap = compute_snapshot_hash(chapters)

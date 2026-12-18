@@ -3,7 +3,7 @@ import { AUDIOBOOK, PLAYBACK_SPEEDS, type AudiobookTrack } from '../data/audiobo
 
 export type AudiobookContextType = {
   tracks: AudiobookTrack[];
-  currentIndex: number; // -1 when nothing is loaded yet
+  currentIndex: number;
   isPlaying: boolean;
   currentTime: number;
   duration: number;
@@ -27,7 +27,6 @@ export const AudiobookProvider = ({ children }: { children: React.ReactNode }) =
   const [duration, setDuration] = useState(0);
   const [speed, setSpeedState] = useState(1);
 
-  // Refs so the (mount-once) audio event handlers always see fresh values.
   const indexRef = useRef(currentIndex);
   indexRef.current = currentIndex;
   const speedRef = useRef(speed);
@@ -40,11 +39,11 @@ export const AudiobookProvider = ({ children }: { children: React.ReactNode }) =
     if (!audio.currentSrc.endsWith(track.src)) {
       audio.src = track.src;
       setCurrentTime(0);
-      setDuration(track.approxSeconds); // optimistic until loadedmetadata corrects it
+      setDuration(track.approxSeconds);
     }
     audio.playbackRate = speedRef.current;
     setCurrentIndex(index);
-    void audio.play().catch(() => {/* ignore autoplay-gesture rejections */});
+    void audio.play().catch(() => {});
     if (typeof document !== 'undefined') {
       document
         .getElementById(`book-chapter-${track.number}`)
@@ -52,7 +51,6 @@ export const AudiobookProvider = ({ children }: { children: React.ReactNode }) =
     }
   }, []);
 
-  // Create the audio element on the client only — never during SSG/SSR.
   useEffect(() => {
     const audio = new Audio();
     audio.preload = 'metadata';

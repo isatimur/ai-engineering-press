@@ -15,7 +15,6 @@ export type BookChapter = {
   number: string;
   slug: string;
   title: string;
-  /** Shortened <title> tag override for search snippets, when `title` alone would exceed ~60 chars with the site suffix. The on-page H1, nav, and JSON-LD always use `title` verbatim. */
   seoTitle?: string;
   promise: string;
   status: ChapterStatus;
@@ -124,19 +123,11 @@ export const chapters: BookChapter[] = [
   },
 ];
 
-/** Canonical per-chapter URL, e.g. `/read/01-the-shift`. */
 export const chapterPath = (c: BookChapter): string => `/read/${c.number}-${c.slug}`;
 
-/**
- * Branded social-preview card for a chapter — legible at thumbnail size
- * (unlike the dense whiteboard-style opener diagrams). Rendered via
- * `remotion/scripts/render-og-cards.mjs`; see `remotion/src/ogcard/`.
- */
 export const ogCardPath = (c: BookChapter): string => `/og/chapter-${c.number}.png`;
 
-/** The `:slug` route param for a chapter, e.g. `01-the-shift`. */
 export const chapterParam = (c: BookChapter): string => `${c.number}-${c.slug}`;
 
-/** Resolve a chapter from a `:slug` route param. */
 export const chapterByParam = (param: string): BookChapter | undefined =>
   chapters.find((c) => chapterParam(c) === param);

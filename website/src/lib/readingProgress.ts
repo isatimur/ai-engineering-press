@@ -27,7 +27,6 @@ export function loadSettings<T>(defaults: T): T {
   } catch { return defaults; }
 }
 
-/** Persist the last chapter the reader was in (zero-padded, e.g. "03"). */
 export function saveLastChapter(chapterNumber: string): void {
   try {
     localStorage.setItem(LAST_CHAPTER_KEY, chapterNumber.padStart(2, '0'));
@@ -43,7 +42,6 @@ export function loadLastChapter(): string | null {
   }
 }
 
-/** Scroll to the given 0–1 progress ratio using the scrolling element. */
 export function scrollToProgress(progress: number): void {
   const el = document.scrollingElement;
   if (!el) return;

@@ -1,33 +1,4 @@
 #!/usr/bin/env python3
-"""Find anchored quotes that may have lost a negation at their left edge.
-
-On 2026-11-13 a currency verdict cited a talk as
-
-    "a human in the process equals very poor results."
-
-The tape says *"**The absence of** a human in the process equals very poor
-results."* The anchor started mid-sentence, three words too late, and the
-citation ended up arguing against the point it was supporting.
-
-No existing gate catches that. `verify_ledger.py` proves the words are on the
-tape; it cannot prove they still mean what the ledger uses them for. An
-inversion is a *correct* anchor pointing at a *wrong* reading.
-
-This looks for the mechanical signature of that mistake:
-
-  1. the quote itself contains no negation, and
-  2. a negation word sits in the few words immediately before it.
-
-Both together mean the quote may be the tail of a negated sentence. That is a
-prompt to read the tape, not a verdict — plenty of hits will be innocent, e.g.
-a previous sentence that happened to end in "not". A gate that only fires on
-certainty would not have fired on the case above either.
-
-Exit 1 only with --strict, so it can report today and gate later.
-
-    python3 99_Meta/scripts/anchor/check_truncated_negation.py
-    python3 99_Meta/scripts/anchor/check_truncated_negation.py --ledger claims-2
-"""
 from __future__ import annotations
 
 import argparse
@@ -44,7 +15,6 @@ _ANCHOR = re.compile(
     r"\*\*Anchor:\*\*\s*`([A-Za-z0-9_-]{11})`\s*([0-9:.]+)\s*→\s*([0-9:.]+)")
 _QUOTE = re.compile(r'\*\*Quote:\*\*\s*"(.+?)"\s*$')
 
-# Normalized, so "don't" arrives as "dont" and "isn't" as "isnt".
 NEGATIONS = {
     "no", "not", "never", "none", "nobody", "nothing", "neither", "nor",
     "without", "absence", "absent", "lack", "lacking", "fails", "fail",
@@ -52,7 +22,7 @@ NEGATIONS = {
     "werent", "wont", "wouldnt", "shouldnt", "couldnt", "hasnt", "havent",
     "hadnt", "rarely", "hardly", "barely", "unless",
 }
-LOOKBACK = 6  # words before the quote to inspect
+LOOKBACK = 6
 
 
 def negations_in(tokens: list[str]) -> list[str]:
@@ -72,7 +42,7 @@ def main() -> int:
 
     lines = (REPO / a.ledger / "Claims Ledger.md").read_text().split("\n")
 
-    pairs: list[tuple[int, str, str, str]] = []  # line, video, start, quote
+    pairs: list[tuple[int, str, str, str]] = []
     pending: tuple[str, str] | None = None
     for i, ln in enumerate(lines):
         if m := _ANCHOR.search(ln):
@@ -87,7 +57,7 @@ def main() -> int:
     for lineno, vid, start, quote in pairs:
         quote_norm = [n for n in (normalize(w) for w in quote.split()) if n]
         if negations_in(quote_norm):
-            continue  # the quote carries its own negation; nothing was cut
+            continue
         vtt = Path(a.transcripts) / f"{vid}.en.vtt"
         if not vtt.exists():
             unreadable += 1

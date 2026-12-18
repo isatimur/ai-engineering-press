@@ -26,7 +26,6 @@ export const RemotionRoot = () => (
       width={1920}
       height={1080}
     />
-    {/* Books 2 and 3: one composition per spec, all from the same template. */}
     {draftSpecs.map((spec) => (
       <Composition
         key={spec.id}

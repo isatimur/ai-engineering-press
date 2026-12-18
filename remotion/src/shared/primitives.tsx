@@ -2,10 +2,6 @@ import type { ComponentType, ReactNode } from 'react';
 import { AbsoluteFill, Img, interpolate, Series, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { theme } from '../theme';
 
-/**
- * A still plate behind the text: dimmed, with a slow push-in, under a dark
- * vignette so the type always wins. Book 1's episodes pass no backdrop.
- */
 const Backdrop = ({ src }: { src: string }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
@@ -23,7 +19,6 @@ const Backdrop = ({ src }: { src: string }) => {
   );
 };
 
-/** Full-bleed dark background matching the site's Catalogue page, optionally over a still `backdrop` (a path under public/). */
 export const SceneBackground = ({ children, backdrop }: { children: ReactNode; backdrop?: string }) => (
   <AbsoluteFill
     style={{
@@ -38,10 +33,6 @@ export const SceneBackground = ({ children, backdrop }: { children: ReactNode; b
   </AbsoluteFill>
 );
 
-/**
- * Fades content in over `inFrames`, holds, then fades out over `outFrames`
- * before the sequence ends — relative to the local (sequence-scoped) frame.
- */
 export const FadeInOut = ({
   children,
   durationInFrames,
@@ -74,7 +65,6 @@ export const FadeInOut = ({
   );
 };
 
-/** Small mono/uppercase label — matches the site's "font-mono uppercase tracking" kicker style. */
 export const Kicker = ({ children }: { children: ReactNode }) => (
   <p
     style={{
@@ -90,7 +80,6 @@ export const Kicker = ({ children }: { children: ReactNode }) => (
   </p>
 );
 
-/** Large italic serif line — the default headline weight for hook/title/argument beats. */
 export const Big = ({ children }: { children: ReactNode }) => (
   <h1
     style={{
@@ -108,12 +97,6 @@ export const Big = ({ children }: { children: ReactNode }) => (
   </h1>
 );
 
-/**
- * A step in an N-step sequence (e.g. Assistant/Copilot/Delegate, or a
- * 3-line argument) — a dot rail showing position, a big label, and a
- * one-line definition below it. `emphasized` is for the step that's the
- * chapter's actual subject (larger, accent-colored).
- */
 export const TermCard = ({
   index,
   total,
@@ -176,14 +159,12 @@ export const TermCard = ({
   </SceneBackground>
 );
 
-/** Reads out the fps-relative progress of the whole video, 0..1 — used for a persistent progress rail. */
 export const useProgress = () => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   return frame / durationInFrames;
 };
 
-/** Thin progress rail pinned to the bottom edge — a quiet "how much is left" cue, shared by every chapter. */
 export const ProgressRail = () => {
   const progress = useProgress();
   return (
@@ -203,11 +184,6 @@ export const ProgressRail = () => {
 
 export type SceneSpec = { durationInFrames: number; Component: ComponentType };
 
-/**
- * Assembles a chapter's scenes into a `<Series>` with the shared progress
- * rail overlaid — the one piece of wiring every `ChapterNN.tsx` needs, kept
- * here so it can't drift between chapters.
- */
 export const SeriesWithProgress = ({ scenes }: { scenes: SceneSpec[] }) => (
   <>
     <Series>

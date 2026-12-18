@@ -1,4 +1,3 @@
-"""Split chapter prose into TTS-sized chunks on sentence boundaries."""
 from __future__ import annotations
 
 import re

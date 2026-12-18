@@ -1,29 +1,4 @@
 #!/usr/bin/env python3
-"""One command for every quote-fidelity check, across both books.
-
-Four separate invocations existed (ledger + prose, times two books). A check
-that needs four commands and a memory of their flags is a check that stops
-getting run, so this is the single entry point.
-
-    python3 scripts/check_claims_integrity.py            # all four
-    python3 scripts/check_claims_integrity.py --book 1   # just book 1
-    python3 scripts/check_claims_integrity.py --strict   # prose misses fail too
-
-MUST RUN LOCALLY: transcripts are gitignored, so in CI every check would pass
-vacuously against an empty directory. See docs/ONGOING_SYNC_AND_JUDGING.md.
-
-Exit 2 if any check CRASHES (traceback or unexpected exit code): a check that
-did not run is not a pass. Crash outranks everything below.
-Exit 1 if any ANCHOR fails to resolve — that is a hard defect. Prose misses are
-reported but do not fail by default: a chapter legitimately differs from an ASR
-transcript (the book prints "GPT-4" where the transcript has "GPD 4"), so prose
-output is a reading list, not a gate. --strict overrides that.
-
-Book 2 also has tiered gates (invariant, count, advisory):
-
-    python3 scripts/check_claims_integrity.py --book 2 --gates
-    python3 scripts/check_claims_integrity.py --book 2 --measure --write-baseline /tmp/b.json
-"""
 from __future__ import annotations
 
 import argparse
@@ -49,14 +24,6 @@ BOOKS = {
           "verifier": list(ALL_VERIFIERS)},
 }
 
-# EVERY book runs EVERY verifier. Each one reads one anchor kind and is blind
-# to the other: verify_ledger.py matches `**Anchor:**` + `**Quote:**`,
-# verify_artifact_anchors.py matches `artifact anchor:`. A verifier that cannot
-# parse an anchor reports "0 pairs, PASS" — so giving a book one verifier left
-# the other kind checked by NOTHING, with a green tick. Book 3 cites talks as
-# well as repository incidents (ADR-0003), and books 1 and 2 may carry an
-# Artifact anchor, so neither direction of that hole may stay open.
-# Value: (script path, working directory, builder of CLI args from the ledger path).
 VERIFIERS = {
     "verify_ledger.py": (
         _ANCHOR_DIR / "verify_ledger.py", _ANCHOR_DIR,
@@ -81,12 +48,6 @@ _CLAIM_RE = re.compile(r"^## \d+\)", re.M)
 
 
 def count_claims(ledger: Path) -> int:
-    """How many Claims a ledger records (headings `## N)`, as build_evidence.py reads them).
-
-    Book 3's ledger once said "No Claims are recorded yet" while all twelve
-    chapters were drafted. Every verifier checked zero anchors and passed, so
-    the summary read "All anchors resolve." over nothing.
-    """
     return len(_CLAIM_RE.findall(ledger.read_text(encoding="utf-8")))
 
 
@@ -94,12 +55,6 @@ _UNVERIFIABLE_RE = re.compile(r"(\d+)\s+unverifiable")
 
 
 def count_unverifiable(out: str) -> int:
-    """How many anchors the artifact verifier could not check at all.
-
-    ADR-0003 forbids `unverifiable` from reading as a pass. The verifier exits
-    0 on it, so without this the summary printed "All anchors resolve." over
-    evidence nobody had read.
-    """
     m = _UNVERIFIABLE_RE.search(out)
     return int(m.group(1)) if m else 0
 
@@ -114,31 +69,14 @@ def run_verifier(name: str, ledger: str) -> tuple[int, str]:
 
 
 def crashed(rc: int, out: str, *, ok_codes: tuple[int, ...]) -> bool:
-    """True when a check died instead of reporting a verdict.
-
-    A crash and a real failure both exit 1 under Python, so the traceback is
-    the tell. Any exit code outside `ok_codes` also counts: the verifiers use 1
-    for "anchor does not resolve" and 2 for environment errors; the prose check
-    runs with no ceiling, so for it only 0 is a verdict.
-    """
     return "Traceback (most recent call last)" in out or rc not in ok_codes
 
 
-# ---------------------------------------------------------------------------
-# Book 2 tiered gates (docs/designs/book-loop.md, "Stage 0").
-#
-# The code owns each gate's argv and tier; scripts/book2_baseline.json holds
-# only the ceilings of the count gates. D4: a gate that does not run is a
-# failed gate, in every tier — a crash, an empty input, a missing COUNT= line,
-# or a count gate with no ceiling all fail.
-# ---------------------------------------------------------------------------
 _A = "99_Meta/scripts/anchor/"
 _G2 = "public/drafting-2/*.md"
 _L2 = "claims-2/Claims Ledger.md"
 BASELINE = _REPO / "scripts" / "book2_baseline.json"
 
-# (name, script, argv, tier, input). "{R}" is the report dir, "{SINCE}" the
-# revision the dropped-quotes gate compares against.
 BOOK2_GATES: list[tuple[str, str, list[str], str, str]] = [
     ("ledger anchors", _A + "verify_ledger.py", ["--ledger", _L2, "--quiet"], "invariant", "ledger"),
     ("artifact anchors", "scripts/verify_artifact_anchors.py", ["--ledger", _L2, "--repo", "."],
@@ -167,7 +105,6 @@ _COUNT_RE = re.compile(r"^COUNT=(\d+)$")
 
 
 def parse_count(out: str) -> int | None:
-    """The gate's COUNT=<n>, which must be its last non-empty line."""
     lines = [ln.strip() for ln in out.splitlines() if ln.strip()]
     m = _COUNT_RE.match(lines[-1]) if lines else None
     return int(m.group(1)) if m else None
@@ -188,12 +125,9 @@ def input_present(kind: str) -> bool:
 
 def judge_gate(tier: str, rc: int, out: str, ceiling: int | None, *,
                measure: bool, artifact: bool = False) -> tuple[str, int | None]:
-    """Return (status, count). Status is `pass` or the reason it failed."""
     if tier == "invariant":
         if crashed(rc, out, ok_codes=(0, 1)):
             return "crash", None
-        # --measure reports a red invariant but does not fail on it: the author
-        # must see it on day 0, and it says nothing about the count ceilings.
         verdict = "unverifiable" if (artifact and count_unverifiable(out)) else (
             "pass" if rc == 0 else "fail")
         if measure and verdict != "pass":
@@ -282,7 +216,6 @@ def gates_main(args: argparse.Namespace) -> int:
             ceilings = {n: r["count"] for n, r in res["gates"].items() if r["tier"] == "count"}
             draft = {"measured": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                      "commit": commit, "ceilings": ceilings}
-            # The exempt list is a human decision, not a measurement: carry it over.
             import book2_metrics
             exempt = book2_metrics.load_exempt(BASELINE)
             if exempt:

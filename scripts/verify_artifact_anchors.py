@@ -60,23 +60,11 @@ from pathlib import Path
 KINDS = ("commit", "run", "file", "range")
 FIELDS = ("kind", "ref", "date", "excerpt")
 
-# `**Artifact anchor:**`, `Artifact Anchor:`, `**Artifact Anchor**:` — all one
-# header. The colon is required: without it `## Artifact anchors` in prose
-# would open an empty block and raise a false failure.
 HEADER_RE = re.compile(
     r"^\s*(?:[-*]\s+)?\*{0,2}artifact\s+anchor\s*\*{0,2}\s*:\*{0,2}\s*$", re.I)
-# The ledger writes bold keys with the colon inside the bold, as in
-# `**Supporting sources:**`. So `- kind:`, `- **kind:**` and `- **kind**:` are
-# all the same field. Group 1 is the opening `**`; the closing `**` is consumed
-# only when the key opened with one, so an excerpt that starts with `**` keeps
-# its asterisks. Group 2 is the key, group 3 the value.
 FIELD_RE = re.compile(
     r"^\s*(?:[-*]\s+)?(\*\*)?(kind|ref|date|excerpt)(?(1)\*{0,2})\s*:(?(1)\*{0,2})\s*(.*?)\s*$",
     re.I)
-# The backstop. Any line that declares a real kind but sits outside every
-# parsed block is a failure, whatever went wrong with the header above it.
-# It is deliberately looser than FIELD_RE: emphasis and code ticks are stripped
-# before matching, because a false orphan is loud and a missed one is silent.
 KIND_LINE_RE = re.compile(r"^\s*-?\s*kind\s*:\s*(commit|run|file|range)\s*$", re.I)
 EMPHASIS = str.maketrans("", "", "*`_")
 
@@ -89,17 +77,10 @@ SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
 RUN_ID_RE = re.compile(r"^\d+$")
 
 CAPTURE_DIR = "research_passes"
-MIN_EXCERPT_CHARS = 4  # `+` or `}` matches every diff and certifies nothing.
+MIN_EXCERPT_CHARS = 4
 
-# Length alone was the wrong instrument. At three characters `---`, `+++` and
-# `@@` all passed, and each one appears in every diff ever produced, so an
-# anchor could certify any commit at all. Two rules replace the guesswork:
-# an excerpt must carry real content, and it must not BE the scaffolding.
-MIN_EXCERPT_ALNUM = 2  # `----`, `++++`, `====` carry no content.
+MIN_EXCERPT_ALNUM = 2
 
-# Matched after strip + casefold + whitespace collapse, and only as the WHOLE
-# excerpt. `diff --git a/scripts/foo.py b/scripts/foo.py` names a file and
-# discriminates; a bare `diff --git` names nothing and is in every diff.
 UNIVERSAL_EXCERPTS = frozenset({
     "diff --git",
     "index",
@@ -113,10 +94,6 @@ UNIVERSAL_EXCERPTS = frozenset({
 
 
 def excerpt_problem(excerpt: str) -> str | None:
-    """Why this excerpt cannot certify anything, or None if it can.
-
-    Returns the reason so the caller can name it in the failure.
-    """
     if len(excerpt) < MIN_EXCERPT_CHARS:
         return (f"excerpt {excerpt!r} is blank or too short "
                 f"(need {MIN_EXCERPT_CHARS} characters or more)")
@@ -129,11 +106,11 @@ def excerpt_problem(excerpt: str) -> str | None:
     return None
 
 PASS, FAIL, UNVERIFIABLE = "pass", "fail", "unverifiable"
-Outcome = tuple[str, str]  # (PASS | FAIL | UNVERIFIABLE, message)
+Outcome = tuple[str, str]
 
 
 class GitEnvironmentError(RuntimeError):
-    """`--repo` does not point at a usable git checkout. Never unverifiable."""
+    pass
 
 
 def run_git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
@@ -142,7 +119,6 @@ def run_git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
 
 
 def assert_git_environment(repo: Path) -> None:
-    """Fail loudly once, so no later git error can masquerade as expired evidence."""
     if not repo.is_dir():
         raise GitEnvironmentError(f"{repo} is not a directory")
     inside = run_git(repo, "rev-parse", "--is-inside-work-tree")
@@ -156,7 +132,6 @@ def assert_git_environment(repo: Path) -> None:
 
 
 def strip_quotes(value: str) -> str:
-    """Unquote, then strip. A quoted blank must not survive as a space."""
     value = value.strip()
     if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
         value = value[1:-1]
@@ -167,14 +142,6 @@ FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 
 
 def fenced_line_numbers(lines: list[str]) -> tuple[set[int], int | None]:
-    """Indexes of lines inside a fenced code block, fence lines included.
-
-    A fence opens with 3+ backticks or tildes, with an optional info string.
-    It closes on the same character, at least as long, with nothing after it.
-    A block that never closes runs to the end of the file, as in CommonMark.
-    The second value is the index of the opening line of a fence that never
-    closed, or None. The caller must report it: the lines after it are unseen.
-    """
     fenced: set[int] = set()
     open_char = ""
     open_len = 0
@@ -194,7 +161,6 @@ def fenced_line_numbers(lines: list[str]) -> tuple[set[int], int | None]:
 
 
 def _scan(lines: list[str], fenced: set[int]) -> tuple[list[dict[str, str]], set[int]]:
-    """Every anchor block in `lines`, plus the line indexes the blocks consumed."""
     anchors: list[dict[str, str]] = []
     consumed: set[int] = set()
     i = 0
@@ -210,7 +176,7 @@ def _scan(lines: list[str], fenced: set[int]) -> tuple[list[dict[str, str]], set
             m = FIELD_RE.match(lines[i])
             if not m:
                 if not lines[i].strip() and len(fields) == 1:
-                    i += 1  # tolerate blank lines between header and fields
+                    i += 1
                     continue
                 break
             key = m.group(2).lower()
@@ -226,19 +192,10 @@ def _scan(lines: list[str], fenced: set[int]) -> tuple[list[dict[str, str]], set
 
 
 def anchor_block_lines(text: str) -> set[int]:
-    """Line indexes a pasted anchor block occupies, fences included.
-
-    `parse_anchors` skips fenced blocks because a fenced anchor in a ledger is
-    an example. A capture file is the other way round: its "Ready-to-paste
-    anchors" sections ARE fenced, and a pasted block holds the run id and the
-    excerpt by construction. So this scans with fences ignored, and `check_run`
-    subtracts these lines before it searches. Same parser, no second grammar.
-    """
     return _scan(text.splitlines(), set())[1]
 
 
 def parse_anchors(text: str) -> tuple[list[dict[str, str]], list[str]]:
-    """Every anchor block, plus a failure for every `kind` line outside one."""
     lines = text.splitlines()
     fenced, unclosed = fenced_line_numbers(lines)
     anchors, consumed = _scan(lines, fenced)
@@ -267,10 +224,6 @@ def end_of_day_utc(date: str) -> int:
 
 
 def last_commit_on_or_before(repo: Path, date: str) -> str | None:
-    """First commit walking back from HEAD whose committer date is <= end of `date`.
-
-    `None` means the history holds no commit that old — never that git broke.
-    """
     cutoff = end_of_day_utc(date)
     out = run_git(repo, "log", "--format=%H %ct", "HEAD")
     if out.returncode != 0:
@@ -304,7 +257,6 @@ def is_iso_date(value: str) -> bool:
 
 
 def ref_problem(a: dict[str, str]) -> str | None:
-    """Reject a `ref` that cannot be an anchor, before any resolution runs."""
     ref = a["ref"]
     kind = a["kind"]
     if kind == "commit":
@@ -356,12 +308,6 @@ def check_file(repo: Path, a: dict[str, str]) -> Outcome:
 
 
 def resolve_endpoint(repo: Path, end: str) -> tuple[str | None, Outcome | None]:
-    """(commit, None) on success, else (None, outcome-to-report).
-
-    A missing endpoint is unverifiable only when the history is incomplete.
-    ADR-0003 permits unverifiable for a range on that condition alone, so the
-    date branch honours `is_shallow` exactly as the SHA branch does.
-    """
     if is_iso_date(end):
         commit = last_commit_on_or_before(repo, end)
         if commit is not None:
@@ -391,21 +337,10 @@ def check_range(repo: Path, a: dict[str, str]) -> Outcome:
 
 
 def check_run(repo: Path, a: dict[str, str]) -> Outcome:
-    """Capture files only. An expired live log is empty, so it is never read.
-
-    This repo names captures `YYYY-MM-DD-slug.md`, so the run id lives in the
-    text, not in the file name. One file must hold the id AND the excerpt.
-
-    A pasted `**Artifact anchor:**` block holds both by construction, and
-    captures carry one in their "Ready-to-paste anchors" sections. So every
-    anchor block is subtracted from the capture before it is searched: an
-    anchor can never certify itself. What is left is the real evidence.
-    """
     capture_dir = repo / CAPTURE_DIR
     if not capture_dir.is_dir():
         return FAIL, (f"{label(a)}: {CAPTURE_DIR}/ is missing from {repo} — "
                       f"wrong --repo or an incomplete checkout, not expired evidence")
-    # Digit boundaries, so run 4374090918 is not satisfied by run 43740909184.
     run_id_re = re.compile(rf"(?<!\d){re.escape(a['ref'])}(?!\d)")
     naming_the_run = 0
     for path in sorted(capture_dir.rglob("*")):
@@ -451,11 +386,6 @@ def check_anchor(repo: Path, a: dict[str, str]) -> Outcome:
 
 
 def verify(ledger_path: Path, repo: Path) -> tuple[int, int, list[str]]:
-    """Return `(checked, unverifiable, failures)`; the three never overlap.
-
-    Raises `GitEnvironmentError` when `repo` is not a usable checkout. That is
-    deliberate: an environment error must never be reported as expired evidence.
-    """
     repo = Path(repo)
     assert_git_environment(repo)
     checked = unverifiable = 0

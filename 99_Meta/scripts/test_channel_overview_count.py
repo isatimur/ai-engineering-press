@@ -1,23 +1,4 @@
 #!/usr/bin/env python3
-"""Negative controls for the Channel Overview's video count.
-
-"Total videos in current inventory" is how many videos the CHANNEL holds.
-That is not the number of notes we have ingested — the gap between them is
-the backlog in #67, so conflating them hides exactly the thing the line is
-for.
-
-The snapshot carrying the real number lives at /tmp/ai-engineer-videos.jsonl,
-so it is present on the laptop that ran the watcher and absent on every CI
-runner. The generator used to fall back to the note count, which meant the
-committed artifact said 1,514 when rebuilt on the laptop and 1,469 when
-rebuilt on a runner: whoever rebuilt it last was "right", and the file could
-never be reproducibly correct.
-
-test_synthesis_pack_single_owner caught it the first time anything ran it on
-a clean checkout. These controls keep it caught.
-
-Run: python3 99_Meta/scripts/test_channel_overview_count.py
-"""
 from __future__ import annotations
 
 import sys
@@ -48,8 +29,6 @@ class ChannelCount(unittest.TestCase):
         self.notes = sorted((ROOT / "01_Videos").glob("*.md"))
 
     def test_the_count_is_not_the_note_count(self):
-        # If these ever coincide the test below proves nothing, so say so
-        # rather than passing vacuously.
         self.assertNotEqual(
             committed_count(), len(self.notes),
             "channel total equals the note count; the backlog is zero or the "
@@ -62,13 +41,11 @@ class ChannelCount(unittest.TestCase):
         self.assertEqual(got, committed_count())
 
     def test_a_runner_does_not_substitute_the_note_count(self):
-        # The actual regression: a different quantity under the same label.
         ing.INVENTORY_DEFAULT = ABSENT
         got = ing._channel_video_count(OVERVIEW, [None] * len(self.notes))
         self.assertNotEqual(got, len(self.notes))
 
     def test_a_genuine_first_run_falls_back_to_the_notes(self):
-        # No snapshot and no prior overview: under-report rather than invent.
         ing.INVENTORY_DEFAULT = ABSENT
         with tempfile.TemporaryDirectory() as tmp:
             got = ing._channel_video_count(Path(tmp) / "nope.md", [None] * 7)

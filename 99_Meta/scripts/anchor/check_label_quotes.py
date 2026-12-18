@@ -1,33 +1,4 @@
 #!/usr/bin/env python3
-"""Verify the quoted phrases that live in a ledger entry's PROSE, not its anchors.
-
-`verify_ledger.py` checks `**Quote:**` lines. It has never looked at the source
-labels above them, and those labels quote the tape too:
-
-    - [[473-of-SV35YqvY-...|#473 — Leo Pekelis]] — the motivating challenge is
-      "the reliability of executing numerous chained" financial workflows
-
-That phrase is nowhere in that transcript. It was found by reading, not by any
-check, and there are 88 more inline quoted phrases across the two ledgers with
-nothing verifying them. A quotation mark is a promise regardless of which line
-it sits on.
-
-Each source label names exactly one video, so the phrase has a definite place to
-be. Failures here are real: either the phrase is not on the tape, or it is a
-paraphrase wearing quotation marks.
-
-ELLIPSES ARE SPLIT, NOT DROPPED. "a … b" is two promises and both are checked,
-because a quote joined across an ellipsis need not appear contiguously.
-
-TALK TITLES IN QUOTES ARE NOT CLAIMS ABOUT SPEECH. The ledger legitimately cites
-a title — 'the workshop title, "AI Music Generation, From Prompt to Production,"
-carries the promise'. Five of the first eight hits were exactly that, so a phrase
-matching its own note slug is skipped. Titles have their own check
-(check_title_quotes.py) for the case where prose passes one off as speech.
-
-    python3 99_Meta/scripts/anchor/check_label_quotes.py
-    python3 99_Meta/scripts/anchor/check_label_quotes.py --ledger claims-2 --strict
-"""
 from __future__ import annotations
 
 import argparse
@@ -43,11 +14,8 @@ REPO = Path(__file__).resolve().parents[3]
 RAW = REPO / "99_Meta" / "transcripts" / "raw"
 PLAIN = REPO / "99_Meta" / "transcripts" / "plain"
 
-# A source label: "  - [[<slug-with-video-id>|#N — Name]] — prose"
 LABEL = re.compile(r"^  - \[\[([^\]|]+)")
 VIDEO = re.compile(r"[A-Za-z0-9_-]{11}")
-# Straight or curly quotes, long enough to be a real phrase rather than a term
-# of art like "RAG" or a scare-quoted single word.
 INLINE = re.compile(r'[""]([^""]{12,}?)[""]|"([^"]{12,}?)"')
 MIN_WORDS = 4
 
@@ -63,8 +31,6 @@ def norm(text: str) -> str:
 
 
 def video_of(slug: str) -> str | None:
-    """Pull the 11-char id out of a note slug like '473-of-SV35YqvY-title'."""
-    # Slugs are '<index>-<video_id>-<title>'; take the field after the index.
     parts = slug.split("-")
     for i in range(1, len(parts)):
         cand = "-".join(parts[i:i + 2])[:11]
@@ -120,13 +86,11 @@ def main() -> int:
         slug = m.group(1)
         for a, b in INLINE.findall(ln):
             raw = a or b
-            # An ellipsis joins two separate promises; check each.
             for piece in re.split(r"\s*(?:…|\.\.\.)\s*", raw):
                 piece = piece.strip().strip(",;:")
                 if len(piece.split()) < MIN_WORDS:
                     skipped += 1
                     continue
-                # A quoted talk title is a citation, not a claim about speech.
                 if slugify(piece) and slugify(piece) in slugify(slug):
                     titles += 1
                     continue

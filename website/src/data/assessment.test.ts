@@ -106,7 +106,6 @@ describe('computeResult', () => {
     const others = r.dimensions.filter((d) => d.dimension.id !== 'delegation');
     expect(delegation.score).toBe(100);
     for (const o of others) expect(o.score).toBe(0);
-    // overall = (100 + 0*4) / 5 = 20
     expect(r.overall).toBe(20);
   });
 });

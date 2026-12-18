@@ -1,55 +1,5 @@
 name: evidence-gates
 
-# The anchor gates under 99_Meta/scripts/anchor/ check that the books only put
-# words in a named person's mouth that the person actually said.
-#
-# WHY THIS WAS NEVER IN CI, AND WHAT IT NEEDS
-#
-# Every one of these gates resolves a quote against the talk transcripts in
-# 99_Meta/transcripts/. That directory is gitignored (26 MB, .gitignore line 19)
-# and lives in the PRIVATE mirror isatimur/ai-engineer-corpus-transcripts. A
-# runner that checks out only this repo has no transcripts, so verify_ledger
-# reports "no transcript on disk" for every anchor and the whole job fails. That
-# is a hard constraint, not an oversight — I assumed the latter first and pushed
-# a job that could not pass (run 35230701374).
-#
-# So this job is dormant until a CORPUS_SSH_KEY secret exists with read access to
-# the mirror. Until then it is SKIPPED, not failed: a red check nobody can fix
-# is worse than no check.
-#
-# The secret is the private half of a READ-ONLY deploy key on
-# isatimur/ai-engineer-corpus-transcripts (title "evidence-gates CI", added
-# 2026-12-14), not a personal token: it can read that one repo and nothing else,
-# and it does not expire with a person's account. To rotate, add a new deploy
-# key there and replace the secret here.
-#
-# Blocking vs advisory is decided by whether a check has a legitimate nonzero
-# baseline, not by how serious it sounds:
-#
-#   verify_ledger          blocking   already returns 1 on failure; one step per
-#                                     book, since it defaults to book 1's ledger
-#   check_quote_speakers   blocking   both books sit at 0 candidates
-#   check_title_quotes     blocking   both books sit at 0
-#   verify_prose_quotes    ceiling    nonzero baseline by design (drifted,
-#                                     external, self-quotation), so it fails on
-#                                     a RISE, not on a count
-#   check_credited_unmatched
-#                          blocking   a quote credited to a named person that is
-#                                     in no transcript; catches the SWAP the
-#                                     ceiling above cannot see
-#   check_dropped_quotes   advisory   a ~1-in-6 candidate detector with a
-#                                     standing adjudicated hit; blocking on it
-#                                     would fail every run forever
-#
-# The ceilings live here, not as script defaults, so raising one shows up in a
-# diff and needs a reviewer.
-#
-# BOOK 2 is different. It runs as one job, `book-2-gates`, through the tiered
-# runner (scripts/check_claims_integrity.py --book 2 --gates); its ceilings live
-# in scripts/book2_baseline.json. That job is NOT dormant without CORPUS_SSH_KEY:
-# a gate that does not run is a failed gate (docs/designs/book-loop.md, D4), and
-# the book loop merges only on a green `book-2-gates` check on the exact commit.
-
 on:
   push:
     branches: [main, book-loop, book-loop-merge]
@@ -78,28 +28,16 @@ on:
       - 'scripts/book2_baseline.json'
       - 'scripts/book_loop/**'
   schedule:
-    - cron: '0 9 * * *'   # 09:00 UTC daily safety net
+    - cron: '0 9 * * *'
   workflow_dispatch:
 
 env:
-  # Current unmatched counts. A rise means a newly printed quote appears in no
-  # transcript. Lower these when a pass reduces them; raise only deliberately.
   BOOK1_MAX_UNMATCHED: '29'
-  # Book 2's ceilings live in scripts/book2_baseline.json.
 
 jobs:
   gates:
     runs-on: ubuntu-latest
     steps:
-      # A secret cannot be referenced from a job-level `if:` — GitHub rejects the
-      # whole workflow file if you try (run 35231664682). Reading it into env and
-      # branching on a step output is the supported way to make a job dormant.
-      #
-      # The env binding is on THIS STEP, not on the job. At job level the token
-      # would be in the environment of all fifteen steps, including every step
-      # that runs a repository Python script — a PAT for a private repo handed to
-      # code that has no use for it. Only this step reads it; the checkout below
-      # takes it through `with:`, which does not need the env var.
       - name: Is the transcript corpus reachable?
         id: guard
         env:
@@ -117,8 +55,6 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.guard.outputs.enabled == 'true'
 
-      # The transcripts are the evidence. Without them every gate below is
-      # vacuous, so this checkout is a precondition, not a convenience.
       - name: Check out the transcript corpus
         if: steps.guard.outputs.enabled == 'true'
         uses: actions/checkout@v4
@@ -143,9 +79,6 @@ jobs:
         with:
           python-version: '3.11'
 
-      # verify_ledger defaults to book 1's ledger and takes --ledger for book 2,
-      # so it needs one step per book. A single invocation silently covers only
-      # book 1 while reading as if it covered both.
       - name: Ledger anchors resolve — book 1 (blocking)
         if: steps.guard.outputs.enabled == 'true'
         run: python3 99_Meta/scripts/anchor/verify_ledger.py
@@ -164,10 +97,6 @@ jobs:
           python3 99_Meta/scripts/anchor/verify_prose_quotes.py \
             --max-unmatched "${BOOK1_MAX_UNMATCHED}"
 
-      # The ceiling above catches an ADDED unmatched quote. It cannot catch a
-      # swap: exchange one unmatched span for another and the count holds. This
-      # catches the case that actually matters — a named person credited with
-      # words that are in no transcript.
       - name: Credited but unmatched — book 1 (blocking)
         if: steps.guard.outputs.enabled == 'true'
         run: python3 99_Meta/scripts/anchor/check_credited_unmatched.py --strict
@@ -176,7 +105,6 @@ jobs:
         if: steps.guard.outputs.enabled == 'true'
         continue-on-error: true
         run: |
-          # Book 2 runs this as an advisory tier in book-2-gates.
           python3 99_Meta/scripts/anchor/check_dropped_quotes_in_prose.py \
             --since a7de746 --book 1 || true
 
@@ -200,8 +128,6 @@ jobs:
             --body "${BODY}" \
             --label "automated"
 
-  # Book 2: one tiered runner, the same command the laptop and the book loop run.
-  # Not dormant without CORPUS_SSH_KEY — see the header.
   book-2-gates:
     runs-on: ubuntu-latest
     steps:
@@ -215,7 +141,6 @@ jobs:
             exit 1
           fi
 
-      # Full history: the dropped-quotes gate compares against origin/main.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0

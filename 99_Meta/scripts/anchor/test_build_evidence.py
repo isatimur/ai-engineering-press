@@ -24,7 +24,7 @@ class TestParseLedger(unittest.TestCase):
 
     def test_anchor_fields(self):
         anchors = self.claims[0]["anchors"]
-        self.assertEqual(len(anchors), 1)  # "not available" source is dropped
+        self.assertEqual(len(anchors), 1)
         a = anchors[0]
         self.assertEqual(a["video_id"], "kDEvo2__Ijg")
         self.assertEqual(a["start"], "00:11:46.320")
@@ -54,7 +54,6 @@ MIXED = str(Path(__file__).parent / "testdata" / "Claims Ledger Artifact.md")
 
 
 class TestArtifactAnchors(unittest.TestCase):
-    """Book 3's ledger holds Artifact anchors (ADR-0003). They must reach the index."""
 
     def setUp(self):
         self.claims = {c["claim_id"]: c for c in parse_ledger(MIXED)}
@@ -94,12 +93,10 @@ class TestArtifactAnchors(unittest.TestCase):
         self.assertEqual(len(index["2"][0]["artifact_anchors"]), 2)
 
     def test_source_only_entry_shape_is_unchanged(self):
-        # Books 1 and 2 are published: no new key may appear in their JSON.
         entry = build_index(parse_ledger(LEDGER))["1"][0]
         self.assertNotIn("artifact_anchors", entry)
 
     def test_artifact_claim_without_candidate_chapters_is_an_error(self):
-        # Such a claim would reach no chapter and vanish without a trace.
         import tempfile
 
         text = (

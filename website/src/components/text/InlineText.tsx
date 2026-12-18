@@ -38,9 +38,6 @@ export const InlineText = ({ text, listen = false }: Props) => {
           );
         }
         const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        // Scheme allowlist: only http(s), site-internal, and fragment hrefs may
-        // become anchors; anything else (javascript:, data:, …) falls through
-        // and renders as plain text.
         if (linkMatch && /^(https?:\/\/|\/|#)/.test(linkMatch[2])) {
           const [, label, href] = linkMatch;
           const external = /^https?:\/\//.test(href);
@@ -59,10 +56,6 @@ export const InlineText = ({ text, listen = false }: Props) => {
           if (s.kind === 'text') {
             return <ListenWordRun key={`${index}-${i}`} text={s.value} listen={listen} />;
           }
-          // Keep the glossary affordance in Listen mode too: the button wraps a
-          // ListenWordRun so the term still gets its dotted underline AND per-word
-          // karaoke spans. (ListenWordRun renders plain text when listen=false, so
-          // non-listen rendering is unchanged.)
           return (
             <button
               key={`${index}-${i}`}

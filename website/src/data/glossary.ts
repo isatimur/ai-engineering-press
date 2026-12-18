@@ -7,7 +7,6 @@ export type GlossaryTerm = {
 };
 
 export const GLOSSARY: GlossaryTerm[] = [
-  // ── Lab vocabulary (CONTEXT.md) ─────────────────────────────────────
   {
     id: 'the-lab',
     display: ['The Lab'],
@@ -39,7 +38,6 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition: 'A precise pointer from a Claim into a source video — video id + timestamp — marking the moment that grounds the Claim. Replaces a bare whole-video reference.',
   },
 
-  // ── Concept diagram terms (one per /diagrams/concepts/) ─────────────
   {
     id: 'agentic-product-design',
     display: ['Agentic product design'],
@@ -167,7 +165,6 @@ export const GLOSSARY: GlossaryTerm[] = [
     chapterRef: '08',
   },
 
-  // ── Chapter-level concepts without a dedicated concept diagram ──────
   {
     id: 'assistant-vs-delegate',
     display: ['delegate', 'assistant vs delegate'],

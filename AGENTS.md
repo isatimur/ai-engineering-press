@@ -32,16 +32,35 @@ the book *From Copilot to Colleague*. The only runnable application is the
 The Python scripts under `99_Meta/scripts/` (e.g. evidence/stats regeneration) are
 stdlib-only and require no pip install.
 
+## No comments in code
+
+Write no comments in code: no comment lines, no end-of-line comments, no
+commented-out code, no docstrings. This holds for Python, TypeScript,
+JavaScript, shell, CSS, and the workflow files in `.github/`.
+
+- Name functions, variables and constants for what they mean.
+- Put the reason for a change in the commit message or the PR body. Put a
+  reason that must outlive the commit in `docs/`, for example
+  `docs/design-notes/` or `docs/GATES.md`.
+- Keep only what a tool reads: shebangs, encoding lines, lint and type
+  directives (`# noqa`, `# type: ignore`, `// eslint-disable-…`,
+  `// @ts-expect-error`), and a module docstring the script prints as its
+  `--help` text.
+- `99_Meta/vendor/` holds verbatim copies of upstream files. Do not edit them.
+- In review, every added comment is a finding.
+- `scripts/check_no_comments.py` enforces the rule in CI (`no-comments.yml`).
+  Run it before you push. It skips `99_Meta/vendor/` and the built bundle in
+  `website/public/experience/assets/`.
+
 ## Gates
 
 [`docs/GATES.md`](docs/GATES.md) lists every standing check, what it catches,
 and where it actually runs.
 
-Read it before trusting a green tick. As of 2026-11-14 the eleven anchor-gate
-steps in `evidence-gates.yml` are **dormant** — they need a `CORPUS_TOKEN`
-secret that does not exist, so they skip and the job reports success. Six more
-checks are invoked by no workflow and no runner at all. Run the ones that
-matter to your change locally.
+Read it before trusting a green tick. Since 2026-12-14 the anchor-gate steps in
+`evidence-gates.yml` read the transcript mirror through the `CORPUS_SSH_KEY`
+deploy key, so they run in CI. Some checks are invoked by no workflow; run the
+ones that matter to your change locally.
 
 ## Session hygiene (all agents)
 
