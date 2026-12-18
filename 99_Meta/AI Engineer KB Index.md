@@ -7,8 +7,8 @@
 - [[../06_Output_Playbooks/00_README|Output Playbooks]]
 
 ## Ingestion
-- [[batches/recent-1767-1767|Latest batch: recent-1767-1767]]
-- Total video notes in corpus: 1502
+- [[batches/recent-1771-1771|Latest batch: recent-1771-1771]]
+- Total video notes in corpus: 1506
 - Video notes created in this batch: 0
 
 ## Themes

@@ -2,12 +2,12 @@
 
 ## Corpus coverage
 
-- Total tagged videos: 952
+- Total tagged videos: 956
 
 ## Cross-video synthesis
 
-- This theme appears across 952 talks, suggesting it is a durable pillar rather than a one-off trend.
-- Most common adjacent themes: Agent Architecture (783), Evals & Reliability (731), MCP & Tooling (125).
+- This theme appears across 956 talks, suggesting it is a durable pillar rather than a one-off trend.
+- Most common adjacent themes: Agent Architecture (787), Evals & Reliability (733), MCP & Tooling (127).
 - Representative talks: #1 It Ain't Broke: Why Software Fundamentals Matter More Than Ever — Matt Pocock, AI Hero @mattpocockuk; #4 Building Generative Image & Video models at Scale - Sander Dieleman (Veo and Nano Banana); #5 How AI is changing Software Engineering: A Conversation with Gergely Orosz, @The Pragmatic Engineer.
 
 ## Seed videos
@@ -964,6 +964,10 @@
 - [[1696-8y9S9nh60zQ-afk-engineering-part-2-gemini-managed-agents-philipp-schmid-google-deepmind|#1696 — AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind]]
 - [[1697-jff02Et8VvA-multiplayer-software-factories-patrick-debois-tessl|#1697 — Multiplayer Software Factories — Patrick Debois, Tessl]]
 - [[1698-8DEN90VhnRo-warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin|#1698 — Warning: This Pull Request Contains Graphic Content — Stephen Chin & Cassandra Chin]]
+- [[1699-bQp756z71R0-our-agents-shipped-6-000-prs-now-they-build-features-alex-lebedev-posthog|#1699 — Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog]]
+- [[1700-5jxA7FRxFso-build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aws|#1700 — Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS]]
+- [[1701-d9EXwn1Eshs-hands-on-gitar-an-ai-code-verification-agent-for-your-ci-taylor-luttrell-williams-sonar|#1701 — Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar]]
+- [[1702-ENfIOhcxbWg-build-a-personal-agent-with-exa-search-jakub-hojsan-exa|#1702 — Build a Personal Agent with Exa Search — Jakub Hojsan, Exa]]
 
 ## Notes
 

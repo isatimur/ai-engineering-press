@@ -2,12 +2,12 @@
 
 ## Corpus coverage
 
-- Total tagged videos: 189
+- Total tagged videos: 191
 
 ## Cross-video synthesis
 
-- This theme appears across 189 talks, suggesting it is a durable pillar rather than a one-off trend.
-- Most common adjacent themes: Coding Agents (125), Agent Architecture (118), Evals & Reliability (28).
+- This theme appears across 191 talks, suggesting it is a durable pillar rather than a one-off trend.
+- Most common adjacent themes: Coding Agents (127), Agent Architecture (120), Evals & Reliability (28).
 - Representative talks: #11 Code Mode: Let the Code do the Talking - Sunil Pai, Cloudflare; #12 The Future of MCP — David Soria Parra, Anthropic; #21 One Registry to Rule them All - Sonny Merla, Mauro Luchetti, & Mattia Redaelli, Quantyca.
 
 ## Seed videos
@@ -201,6 +201,8 @@
 - [[1631-EaOit1mmR9g-how-financial-planners-with-zero-coding-experience-built-their-own-agents-matt-ragone-rang|#1631 — How Financial Planners With Zero Coding Experience Built Their Own Agents - Matt Ragone, Range]]
 - [[1649-YV1x6gCdgQA-teach-your-ai-agent-to-build-products-everyone-can-use-jemima-abu-cais|#1649 — Teach Your AI Agent to Build Products Everyone Can Use - Jemima Abu, CAIS]]
 - [[1697-jff02Et8VvA-multiplayer-software-factories-patrick-debois-tessl|#1697 — Multiplayer Software Factories — Patrick Debois, Tessl]]
+- [[1700-5jxA7FRxFso-build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aws|#1700 — Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS]]
+- [[1702-ENfIOhcxbWg-build-a-personal-agent-with-exa-search-jakub-hojsan-exa|#1702 — Build a Personal Agent with Exa Search — Jakub Hojsan, Exa]]
 
 ## Notes
 

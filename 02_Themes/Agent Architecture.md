@@ -2,12 +2,12 @@
 
 ## Corpus coverage
 
-- Total tagged videos: 868
+- Total tagged videos: 872
 
 ## Cross-video synthesis
 
-- This theme appears across 868 talks, suggesting it is a durable pillar rather than a one-off trend.
-- Most common adjacent themes: Coding Agents (783), Evals & Reliability (710), MCP & Tooling (118).
+- This theme appears across 872 talks, suggesting it is a durable pillar rather than a one-off trend.
+- Most common adjacent themes: Coding Agents (787), Evals & Reliability (712), MCP & Tooling (120).
 - Representative talks: #19 Paperclip: Open Source Human Control Plane for AI Labor — Dotta Bippa; #20 What Do Models Still Suck At? - Peter Gostev, Arena.ai, BullshitBench; #22 AgentCraft: Putting the Orc in Orchestration — Ido Salomon.
 
 ## Seed videos
@@ -880,6 +880,10 @@
 - [[1696-8y9S9nh60zQ-afk-engineering-part-2-gemini-managed-agents-philipp-schmid-google-deepmind|#1696 — AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind]]
 - [[1697-jff02Et8VvA-multiplayer-software-factories-patrick-debois-tessl|#1697 — Multiplayer Software Factories — Patrick Debois, Tessl]]
 - [[1698-8DEN90VhnRo-warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin|#1698 — Warning: This Pull Request Contains Graphic Content — Stephen Chin & Cassandra Chin]]
+- [[1699-bQp756z71R0-our-agents-shipped-6-000-prs-now-they-build-features-alex-lebedev-posthog|#1699 — Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog]]
+- [[1700-5jxA7FRxFso-build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aws|#1700 — Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS]]
+- [[1701-d9EXwn1Eshs-hands-on-gitar-an-ai-code-verification-agent-for-your-ci-taylor-luttrell-williams-sonar|#1701 — Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar]]
+- [[1702-ENfIOhcxbWg-build-a-personal-agent-with-exa-search-jakub-hojsan-exa|#1702 — Build a Personal Agent with Exa Search — Jakub Hojsan, Exa]]
 
 ## Notes
 

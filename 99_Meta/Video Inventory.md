@@ -1,6 +1,6 @@
 # Video Inventory
 
-Total videos: 1502
+Total videos: 1506
 
 1. [It Ain't Broke: Why Software Fundamentals Matter More Than Ever — Matt Pocock, AI Hero @mattpocockuk](https://www.youtube.com/watch?v=v4F1gFy-hqg) — `v4F1gFy-hqg` — 18:26
 2. [The End of Apps — Kitze, Sizzy.co](https://www.youtube.com/watch?v=4fntwuOoedA) — `4fntwuOoedA` — 20:18
@@ -1504,3 +1504,7 @@ Total videos: 1502
 1696. [AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind](https://www.youtube.com/watch?v=8y9S9nh60zQ) — `8y9S9nh60zQ` — 40:02
 1697. [Multiplayer Software Factories — Patrick Debois, Tessl](https://www.youtube.com/watch?v=jff02Et8VvA) — `jff02Et8VvA` — 32:19
 1698. [Warning: This Pull Request Contains Graphic Content — Stephen Chin & Cassandra Chin](https://www.youtube.com/watch?v=8DEN90VhnRo) — `8DEN90VhnRo` — 25:32
+1699. [Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog](https://www.youtube.com/watch?v=bQp756z71R0) — `bQp756z71R0` — 58:26
+1700. [Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS](https://www.youtube.com/watch?v=5jxA7FRxFso) — `5jxA7FRxFso` — 37:19
+1701. [Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar](https://www.youtube.com/watch?v=d9EXwn1Eshs) — `d9EXwn1Eshs` — 44:22
+1702. [Build a Personal Agent with Exa Search — Jakub Hojsan, Exa](https://www.youtube.com/watch?v=ENfIOhcxbWg) — `ENfIOhcxbWg` — 1:01:45

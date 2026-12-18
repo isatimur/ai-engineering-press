@@ -2,12 +2,12 @@
 
 ## Corpus coverage
 
-- Total tagged videos: 887
+- Total tagged videos: 889
 
 ## Cross-video synthesis
 
-- This theme appears across 887 talks, suggesting it is a durable pillar rather than a one-off trend.
-- Most common adjacent themes: Coding Agents (731), Agent Architecture (710), Models & Inference (36).
+- This theme appears across 889 talks, suggesting it is a durable pillar rather than a one-off trend.
+- Most common adjacent themes: Coding Agents (733), Agent Architecture (712), Models & Inference (36).
 - Representative talks: #16 Harness Engineering: How to Build Software When Humans Steer, Agents Execute — Ryan Lopopolo, OpenAI; #20 What Do Models Still Suck At? - Peter Gostev, Arena.ai, BullshitBench; #23 Judge the Judge: Building LLM Evaluators That Actually Work with GEPA — Mahmoud Mabrouk, Agenta AI.
 
 ## Seed videos
@@ -899,6 +899,8 @@
 - [[1695-G5HSZdJKzCQ-do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognition|#1695 — Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition]]
 - [[1696-8y9S9nh60zQ-afk-engineering-part-2-gemini-managed-agents-philipp-schmid-google-deepmind|#1696 — AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind]]
 - [[1698-8DEN90VhnRo-warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin|#1698 — Warning: This Pull Request Contains Graphic Content — Stephen Chin & Cassandra Chin]]
+- [[1699-bQp756z71R0-our-agents-shipped-6-000-prs-now-they-build-features-alex-lebedev-posthog|#1699 — Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog]]
+- [[1701-d9EXwn1Eshs-hands-on-gitar-an-ai-code-verification-agent-for-your-ci-taylor-luttrell-williams-sonar|#1701 — Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar]]
 
 ## Notes
 
