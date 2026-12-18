@@ -150,7 +150,7 @@
 - [[1046-4loPnxvWWhg-your-fine-tuned-model-is-tech-debt-a-50x-roi-house-of-cards-dan-bjornn-lease-end|#1046 — Your Fine-Tuned Model Is Tech Debt: A 50x ROI House of Cards — Dan Bjornn, Lease End]]
 - [[1316-XczFLWEntiE-ai-apps-in-a-flash-ship-to-gpus-without-docker-dean-qui-anola-runpod|#1316 — AI Apps in a Flash: Ship to GPUs Without Docker — Dean Quiñanola, Runpod]]
 - [[1393-Wk2bUUGFC_o-why-ai-startups-will-disappear-without-compute-markets-evan-conrad-san-francisco-compute|#1393 — Why AI Startups Will Disappear Without Compute Markets — Evan Conrad, San Francisco Compute]]
-- [[1735-cWrYEBlWpcY-stop-shipping-llm-settings-that-only-win-on-paper-rohan-pandey-balaji-varadarajan-digitalo|#1735 — Stop Shipping LLM Settings That Only Win on Paper - Rohan Pandey & Balaji Varadarajan, DigitalOcean]]
+- [[1726-cWrYEBlWpcY-stop-shipping-llm-settings-that-only-win-on-paper-rohan-pandey-balaji-varadarajan-digitalo|#1726 — Stop Shipping LLM Settings That Only Win on Paper - Rohan Pandey & Balaji Varadarajan, DigitalOcean]]
 
 ## Notes
 

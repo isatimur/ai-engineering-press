@@ -1,13 +1,13 @@
 {
-  "notes": 1552,
-  "grown_on": "2026-12-07",
+  "notes": 1576,
+  "grown_on": "2026-12-18",
   "forms": {
     "from-copilot-to-colleague": "rosette",
     "the-model-layer-and-the-long-tail": "longtail",
     "the-shape-of-the-work": "delta"
   },
   "theme_mix": {
-    "Coding Agents": 959,
+    "Coding Agents": 983,
     "Org Design & Leadership": 150,
     "Models & Inference": 101,
     "RAG & Retrieval": 100,

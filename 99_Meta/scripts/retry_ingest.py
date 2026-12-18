@@ -32,6 +32,9 @@ PACING = {  # slower than the ingest defaults (2 / 3 / 2) on purpose
     "INGEST_SLEEP_REQUESTS": "8",
     "INGEST_SLEEP_SUBTITLES": "15",
     "INGEST_ATTEMPTS": "3",
+    # On a caption 429, transcribe the audio with local Whisper instead of
+    # skipping the talk. Laptop only: see transcribe_audio in the ingest.
+    "INGEST_AUDIO_FALLBACK": "1",
 }
 
 

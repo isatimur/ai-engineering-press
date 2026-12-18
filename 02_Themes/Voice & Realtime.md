@@ -68,8 +68,8 @@
 - [[1348-SHvwutPSeZg-judge-a-transaction-by-the-company-it-keeps-somya-rai-md-sharique-exl|#1348 — Judge a Transaction by the Company It Keeps — Somya Rai & MD Sharique, EXL]]
 - [[1389-_dTF3NpPzGo-why-ai-writing-still-reads-like-slop-louis-fran-ois-bouchard-towards-ai|#1389 — Why AI Writing Still Reads Like Slop — Louis-François Bouchard, Towards AI]]
 - [[1396-UB6hoWyh3B0-a-bank-trained-its-own-foundation-model-to-catch-fraud-freddy-lecue-wells-fargo|#1396 — A Bank Trained Its Own Foundation Model to Catch Fraud — Freddy Lecue, Wells Fargo]]
-- [[1688-Enn9dVrRXAo-stop-doing-agent-archaeology-on-your-team-s-code-richard-feldman-delta|#1688 — Stop Doing Agent Archaeology on Your Team's Code - Richard Feldman, Delta]]
-- [[1804-K5_ST-kMrvY-stop-paying-llm-prices-for-yes-or-no-answers-chinmay-goyal-glean|#1804 — Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean]]
+- [[1705-Enn9dVrRXAo-stop-doing-agent-archaeology-on-your-team-s-code-richard-feldman-delta|#1705 — Stop Doing Agent Archaeology on Your Team's Code - Richard Feldman, Delta]]
+- [[1752-K5_ST-kMrvY-stop-paying-llm-prices-for-yes-or-no-answers-chinmay-goyal-glean|#1752 — Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean]]
 
 ## Notes
 

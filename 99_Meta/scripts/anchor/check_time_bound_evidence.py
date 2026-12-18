@@ -80,6 +80,8 @@ _SPEECH_ACT = (r"\b(talk|speak|tell|show|present|discuss|declar\w+|share|walk)\b
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--ledger", default="claims", help="ledger dir (claims | claims-2)")
+ap.add_argument("--count", action="store_true",
+                help="print COUNT=<n> as the last line, for the tiered gate runner")
 ap.add_argument("--strict", action="store_true",
                 help="exit 1 if unmarked time-bound evidence exists")
 ap.add_argument("--max-age-days", type=int, default=None, metavar="N",
@@ -203,4 +205,7 @@ if marked:
 
 print("\nA flag is evidence with a shelf life, not a defect. Check whether the "
       "newer corpus\nhas overtaken it; if so mark it in place, never by deleting.")
+# COUNT is exactly the set --strict fails on.
+if a.count:
+    print(f"COUNT={len(unmarked) + len(expired) + len(undated)}")
 sys.exit(1 if (a.strict and (unmarked or expired or undated)) else 0)
