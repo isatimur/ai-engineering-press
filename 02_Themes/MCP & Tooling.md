@@ -2,12 +2,12 @@
 
 ## Corpus coverage
 
-- Total tagged videos: 191
+- Total tagged videos: 195
 
 ## Cross-video synthesis
 
-- This theme appears across 191 talks, suggesting it is a durable pillar rather than a one-off trend.
-- Most common adjacent themes: Coding Agents (127), Agent Architecture (120), Evals & Reliability (28).
+- This theme appears across 195 talks, suggesting it is a durable pillar rather than a one-off trend.
+- Most common adjacent themes: Coding Agents (131), Agent Architecture (124), Evals & Reliability (28).
 - Representative talks: #11 Code Mode: Let the Code do the Talking - Sunil Pai, Cloudflare; #12 The Future of MCP — David Soria Parra, Anthropic; #21 One Registry to Rule them All - Sonny Merla, Mauro Luchetti, & Mattia Redaelli, Quantyca.
 
 ## Seed videos
@@ -203,6 +203,10 @@
 - [[1697-jff02Et8VvA-multiplayer-software-factories-patrick-debois-tessl|#1697 — Multiplayer Software Factories — Patrick Debois, Tessl]]
 - [[1700-5jxA7FRxFso-build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aws|#1700 — Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS]]
 - [[1702-ENfIOhcxbWg-build-a-personal-agent-with-exa-search-jakub-hojsan-exa|#1702 — Build a Personal Agent with Exa Search — Jakub Hojsan, Exa]]
+- [[1713-ktbAVYsAxpk-the-agents-were-fine-everything-around-them-broke-joey-wang-harvey|#1713 — The Agents Were Fine. Everything Around Them Broke. - Joey Wang, Harvey]]
+- [[1755-438fSpJ-FjE-ontologies-as-guardrails-for-agents-frank-coyle-uc-berkeley|#1755 — Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley]]
+- [[1763-cjiIvQqN5eI-proactive-agent-engineering-sydney-runkle-langchain|#1763 — Proactive Agent Engineering — Sydney Runkle, LangChain]]
+- [[1764-5cLSqc4i3WY-what-will-you-build-when-ai-is-10x-faster-natalie-serrino-gimlet-labs|#1764 — What Will You Build When AI Is 10x Faster? — Natalie Serrino, Gimlet Labs]]
 
 ## Notes
 

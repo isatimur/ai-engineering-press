@@ -17,9 +17,9 @@ This vault is a working research substrate for turning the AI Engineer channel i
 This is not meant to be a passive archive. The intended workflow is: gather the channel corpus, preserve source provenance, extract the durable AI engineering knowledge, connect related ideas, and rework the material into something useful for learning, reference, and production work.
 
 ## Current ingestion status
-- Latest completed batch: `recent-1771-1771`
-- Corpus notes created so far: `1506`
-- Transcript status mix: `auto_en: 5, auto_en_orig: 1487, whisper: 13, whisper_base_en: 1`
+- Latest completed batch: `recent-1703-1772`
+- Corpus notes created so far: `1576`
+- Transcript status mix: `auto_en: 5, auto_en_orig: 1557, whisper: 13, whisper_base_en: 1`
 - Notes created: `01_Videos/`
 - Theme seeds created: `02_Themes/`
 - Transcript cache created: `99_Meta/transcripts/`
