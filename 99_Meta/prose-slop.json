@@ -1,7 +1,7 @@
 {
   "weak_or_fail_ceiling": 0,
-  "recorded_on": "2026-12-07",
-  "detector_sha256": "b83e5737cd2340de2f4eafab33a427e250cf5cc0c491e1b2fbb1f12bf8a5b4d2",
+  "recorded_on": "2026-12-18",
+  "detector_sha256": "2a3f835d9a372d862a325d13f8af420f849ab3a292f630affce4baac59befe2d",
   "surfaces": [
     "05_Book_Ideas/Drafting Layer/AI Engineering Book - Manuscript Draft.md",
     "public/drafting-2/*.md",

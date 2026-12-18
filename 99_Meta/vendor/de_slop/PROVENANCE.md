@@ -7,9 +7,9 @@ re-vendor, or the next refresh silently reverts the change.
 |---|---|
 | Upstream | https://github.com/isatimur/de-slop |
 | File | `scripts/flag_slop.py` |
-| Version | 0.7.0 |
-| Commit | `05bd7dafe6e5ed232a87de38b42c4cb7738bd6f0` |
-| sha256 | `b83e5737cd2340de2f4eafab33a427e250cf5cc0c491e1b2fbb1f12bf8a5b4d2` |
+| Version | 0.7.3, plus the unreleased curly-quote fix |
+| Commit | `2cb3e73338cdec816a2342669f10b34cfed2fd2a` |
+| sha256 | `2a3f835d9a372d862a325d13f8af420f849ab3a292f630affce4baac59befe2d` |
 
 `99_Meta/prose-slop.json` carries the same sha256, and
 `check_prose_slop.py` compares the two on every run. A refresh that changes
@@ -37,9 +37,11 @@ review, not a dependency bump.
 
 ## State of this copy
 
-Commit `05bd7da` is the head of upstream **PR #23, which is open and not yet
-merged**. It is vendored ahead of the merge on purpose: `main` at v0.7.0 reads
-a markdown table's empty cells (`—`) as em-dash theatrics and bands ROADMAP.md
-`fail` on one 4,927-word pseudo-paragraph. Gating on that version would mean
-the gate's first act is to fail on a table. Re-vendor from `main` once #23
-lands; the file should not change.
+Re-vendored 2026-12-18 from upstream `main` at `2cb3e73`. The copy before it
+was `05bd7da`, the head of upstream PR #23, taken ahead of the merge so the
+gate would not fail on a markdown table. #23 has landed (v0.7.1), and `main`
+has since added curly-quote handling: the detector reads ‘ ’ “ ” as straight
+marks, and a quoted word no longer hides a less-like/more-like reframe.
+
+Bands before and after the refresh are identical on the gated prose: 49 files,
+1,362 paragraphs, 312 surface tells, 0 weak or fail.

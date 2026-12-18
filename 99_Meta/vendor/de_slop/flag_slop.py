@@ -29,7 +29,7 @@ import json
 import re
 import sys
 
-__version__ = "0.7.0"
+__version__ = "0.7.3"
 
 # (type, human-readable pattern, compiled regex) — case-insensitive.
 # Adding a rule? Give it a weight in _WEIGHTS and a corpus sample in tests/.
@@ -98,7 +98,7 @@ _RULES = [
     ("calltoaction", "throat-clearing call to action",
      re.compile(r"\b(let'?s dive (in|right in)|dive right in|buckle up|"
                 r"stay tuned|without further ado|let'?s get started)\b"
-                r"|(?:^|(?<=[.!?]\s))read on\b", re.I)),
+                r"|(?:^|(?<=[.!?]))\s*read on\b", re.I)),
     # --- harvested from stop-slop (MIT, Hardik Pandya); see slop-catalogue.md ---
     # These extend the taxonomy with tells stop-slop catalogued. Patterns are kept
     # narrow + idiom-anchored so honest technical prose stays silent (the project's
@@ -194,7 +194,7 @@ _RULES = [
                 r"(quality|performance|security|flexibility|speed|control|accuracy"
                 r"|reliability)(?=[.,;:!?)]|\s+(and|or)\b|$)", re.I)),
     ("reframe", "less-like / more-like reframe",
-     re.compile(r"\bless (like|about) [^.,;:!?\"]{1,40}? (and )?more (like|as|about)\b",
+     re.compile(r"\bless (like|about) [^.,;:!?]{1,40}? (and )?more (like|as|about)\b",
                 re.I)),
     ("ingtail", "trailing significance participle",
      re.compile(r",\s+(highlighting|underscoring|underlining|emphasizing|reflecting"
@@ -306,6 +306,11 @@ def _rules_for(profile):
     return _RULES
 
 
+# One character for one, so line numbers and lengths never shift. The same
+# four marks as normalise() in docs/slop.js.
+_TYPESET = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"'})
+
+
 def weights_for(profile="default"):
     """Severity weights for a profile (default + any profile extras)."""
     w = dict(_WEIGHTS)
@@ -320,7 +325,12 @@ def flag(text, profile="default"):
     `profile` selects the rule set: "default" is the fidelity-first detector;
     "stop-slop" adds the aggressive opt-in rules (all adverbs, Wh- openers, any
     em-dash). The default keeps the eval's low-false-positive contract.
+
+    Curly quotes and apostrophes are read as straight ones, so typeset text
+    ("It’s worth noting") flags the same as typed text. Spans show the
+    straight form.
     """
+    text = text.translate(_TYPESET)
     hits = []
     for i, line in enumerate(text.splitlines(), 1):
         for typ, label, rx in _rules_for(profile):
@@ -523,8 +533,10 @@ def _selftest():
     read_on_ok = (
         not [h for h in flag("a portfolio manager's read on a sector")
              if h["type"] == "calltoaction"]
-        and [h for h in flag("Read on to find out why.")
-             if h["type"] == "calltoaction"]
+        and all([h for h in flag(t) if h["type"] == "calltoaction"]
+                for t in ("Read on to find out why.",
+                          "The queue is the bottleneck.  Read on to find out why.",
+                          "  Read on to find out why."))
     )
     ok = (not missing and not clean_line_hits and degree_ok
           and empower_silent_ok and table_scope_ok and bool(read_on_ok)
