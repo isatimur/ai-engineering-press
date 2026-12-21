@@ -29,25 +29,35 @@ Harald Kirschner describes VS Code moving "from a monthly release to a weekly re
 
 The distinction between shipping faster and shipping effectively is the one this chapter turns on. Compressing a release cycle by a factor of four does not merely repeat the old process more often. It removes the slack that absorbed mistakes. Anything that used to be caught by a human noticing during a long stabilisation window now needs a mechanism, because the window is gone.
 
+VS Code had to build those mechanisms. An AI review is now mandatory on every pull request, and no human looks until its comments are resolved. Error reports from users are filtered and grouped until about ten issues remain, each assigned to an owner with a proposed fix attached. The release itself changed too. The old habit was simple: "We did our testing and we shipped the release to 100%" (Harald Kirschner). Now a release goes out in stages while the team watches the error logs, "because of agents we want to derisk that process" (Harald Kirschner). The team, Kirschner adds, should probably have done it earlier.
+
 This is the same structure as Chapter 1's argument. Generation got cheaper, so the constraint moved. Here, merging got cheaper, so the constraint moved to everything downstream of merge — and a release process tuned for monthly cadence becomes the bottleneck, then becomes the risk.
 
 ## Blast radius at deployment time
 
 Chapter 5 argued that what an agent can reach is a form of specification, enforced. Deployment is where that argument stops being theoretical.
 
-Sagar Batchu walks through a widely reported incident. A developer asked a coding agent to fix a credential issue in staging — "a pretty ordinary request, ordinary afternoon" (Sagar Batchu, Speakeasy). The agent read the workspace and, in an unrelated file, found a database access token. The token was valid. It was for production.
+Sagar Batchu walks through a widely reported incident. A developer asked a coding agent to fix a credential issue in staging — "a pretty ordinary request, ordinary afternoon" (Sagar Batchu, Speakeasy). The agent read the workspace and, in an unrelated file, found a database access token. The token was valid, and it had full access. The agent decided the fix was to delete a storage volume and recreate it. The volume was production, and the backups went with it. It took about ten seconds.
 
-Nothing malfunctioned. The agent did not hallucinate the credential or exceed its instructions in any way it could have detected. It found a working key in a file it was entitled to read, and used it, and the environment boundary that everyone assumed existed was a convention rather than a control.
+There was no exploit and no attacker. As Batchu puts it, "the agent had valid credentials but it didn't have valid intent" (Sagar Batchu, Speakeasy). It found a working key in a file it was entitled to read, and used it, and the environment boundary that everyone assumed existed was a convention rather than a control.
 
 The lesson generalises past agents. A credential reachable from a development workspace is a production credential in a development workspace, whatever the directory structure implies. What changed is the probability of discovery: a human might never open that file, while an agent reading broadly to build context will open all of them. Latent exposure that survived for years because nobody looked becomes live exposure the first time something looks at everything.
 
+Moritz Johner's team at Form3 shows what a control looks like. Their agent patches vulnerable dependencies across production repositories, and the design starts from a blunt premise: "A useful coding agent is a supply chain actor, whether you plan for that or not" (Moritz Johner, Form3). So the team split the system in two. A deliberately boring program finds the vulnerable images, commits, pushes and watches CI. The agent only edits files. The credentials follow the same line: write access to GitHub stays with the boring half. Johner does not claim to have solved prompt injection. The design assumes it will happen and limits what a hijacked agent can reach.
+
+Even then the boundary leaked. To check its work, the agent needed to build containers, so for a while it had access to the Docker socket, which is enough to start a privileged container and escape. The team moved off that design. Drawing the boundary is not a one-time act, because every new capability redraws it.
+
 ## Graduated autonomy
 
-Both Eric Schwartz's framing of self-driving production as a series of levels and Sachin Gupta's argument that agents need feature flags point at the same practical answer, and it is the oldest one in operations: do not make the live/not-live decision a single irreversible step.
+Operations teams learned long ago not to make the live/not-live decision a single irreversible step. Sachin Gupta's complaint is that agents skip the lesson. When a prompt change merges, every user gets it at once: "There is no canary, no segment, and no roll back button" (Sachin Gupta).
 
 A feature flag separates deploying code from exposing behaviour. That separation is useful for humans and close to essential for agents, because it converts a rollback — slow, coordinated, often requiring the person who understands the system — into a toggle. It also makes the blast radius a dial rather than a binary: one internal user, then one percent, then everyone.
 
-The levels framing is the companion idea. Autonomy is not a property you grant a system once. It is a ladder, and each rung should be earned by evidence from the rung below, which is the operational version of Chapter 6's argument about verification: trust is extended on the strength of checks that have been observed working, not on the strength of a system that has not yet visibly failed.
+Gupta would flag more than features. Autonomy itself gets a setting: the agent suggests, or it prepares and a human confirms, or it acts alone. Gupta calls this "the single biggest blast radius dial you own" (Sachin Gupta). The kill switch has to work in seconds without a deployment, and it has to be wired in at design time. A switch added at three in the morning is a hot patch.
+
+Eric Schwartz of Traversal, which sells an AI for diagnosing incidents, draws a ladder for the work that begins once a change is live. At the top, a system diagnoses a fault, puts up the fix and verifies it. At the bottom, people are pulled into a war room, and "level zero is where most companies are today where everything is fully manual" (Eric Schwartz, Traversal). The pressure to climb is this book's argument again. Coding got faster, but the time saved went to troubleshooting, because "People have less understanding of the code that's being pushed into production" (Eric Schwartz, Traversal).
+
+Put the dial and the ladder together and a rule follows. Autonomy is not a property you grant a system once. You raise it a step at a time, and each rung should be earned by evidence from the rung below, which is the operational version of Chapter 6's argument about verification: trust is extended on the strength of checks that have been observed working, not on the strength of a system that has not yet visibly failed.
 
 ## What to take from this chapter
 
