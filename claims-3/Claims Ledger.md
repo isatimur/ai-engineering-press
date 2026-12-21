@@ -294,7 +294,13 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[089-rmvDxxNubIg-no-vibes-allowed-solving-hard-problems-in-complex-codebases-dex-horthy-humanlayer|#89 — Dex Horthy, HumanLayer]] — no prompt or template removes the need to read.
     - **Anchor:** `rmvDxxNubIg` 00:18:54.160 → 00:18:55.760 · confidence: high
     - **Quote:** "There is no perfect prompt. There is no silver bullet."
-- **Caveats / counterevidence:** Single source. Horthy does not prescribe a fixed amount of process; he offers a sliding scale and says you learn it by repetition.
+  - [[1044-_ehJyfHg1Vk-the-era-of-compound-engineering-kieran-klaassen-every-cora|#1044 — Kieran Klaassen, Every]] — even with almost no code reading, the thinking at the start stays human.
+    - **Anchor:** `_ehJyfHg1Vk` 00:19:17.120 → 00:19:19.039 · confidence: high
+    - **Quote:** "Don't offload the thinking to the AI."
+  - [[179-x_1EumTaXeE-beyond-the-prototype-using-ai-to-write-high-quality-code-josh-albrecht-imbue|#179 — Josh Albrecht, Imbue]] — the system prompt makes the planning stop mandatory.
+    - **Anchor:** `x_1EumTaXeE` 00:05:30.000 → 00:05:34.080 · confidence: high
+    - **Quote:** "force the AI agent to first make a plan without writing any code at all."
+- **Caveats / counterevidence:** Klaassen reads little of the code, so the agreement covers planning, not review. Horthy does not prescribe a fixed amount of process; he offers a sliding scale and says you learn it by repetition.
 - **Candidate chapters:** 4, 12
 - **Reusable phrasing:** A directory of generated documents is evidence that generation happened. It is not evidence that anyone decided anything.
 
@@ -308,7 +314,13 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1330-iH_wV8BbS24-sandboxes-aren-t-optional-4-ways-to-isolate-coding-agents-robert-brennan-openhands|#1330 — Robert Brennan, OpenHands]] — ephemeral CI runners as a ready-made sandbox with a secrets registry, which also lets agents run on schedules and events.
     - **Anchor:** `iH_wV8BbS24` 00:07:35.720 → 00:07:38.200 · confidence: high
     - **Quote:** "you can run as many GitHub Actions as you're willing to pay for."
-- **Caveats / counterevidence:** Both quotes come from one talk by a vendor of an agent platform. Isolation bounds the damage; it does not make the agent's judgement any better.
+  - [[1330-iH_wV8BbS24-sandboxes-aren-t-optional-4-ways-to-isolate-coding-agents-robert-brennan-openhands|#1330 — Robert Brennan, OpenHands]] — least privilege applies to agents as it does to people.
+    - **Anchor:** `iH_wV8BbS24` 00:05:03.000 → 00:05:06.760 · confidence: high
+    - **Quote:** "both agents and humans should only have access to the things that they need in order to do their job,"
+  - [[1330-iH_wV8BbS24-sandboxes-aren-t-optional-4-ways-to-isolate-coding-agents-robert-brennan-openhands|#1330 — Robert Brennan, OpenHands]] — the limit of the method, stated by its vendor.
+    - **Anchor:** `iH_wV8BbS24` 00:12:28.240 → 00:12:29.360 · confidence: high
+    - **Quote:** "sandboxing is not a panacea."
+- **Caveats / counterevidence:** All quotes come from one talk by a vendor of an agent platform. Isolation bounds the damage; it does not make the agent's judgement any better.
 - **Candidate chapters:** 05
 - **Reusable phrasing:** Nobody gave the agent more judgement. They moved it somewhere its mistakes are cheap.
 
@@ -356,6 +368,9 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[996-OL7kfezynJM-multiplayer-agentic-engineering-arjun-singh-superconductor|#996 — Arjun Singh, Superconductor]] — reframes the problem around the whole team working with agents.
     - **Anchor:** `OL7kfezynJM` 00:00:16.240 → 00:00:20.680 · confidence: high
     - **Quote:** "multiplayer agentic engineering or how to enable your whole team and your best agents to work together."
+  - [[182-X4BwOu0GWb8-your-coding-agent-just-got-cloned-and-your-brain-isn-t-ready-rustin-banks-google-jules|#182 — Rustin Banks, Google]] — the remedy: agree what success is before the agents start.
+    - **Anchor:** `X4BwOu0GWb8` 00:11:16.240 → 00:11:20.000 · confidence: high
+    - **Quote:** "the secret to working in parallel is a clear definition of success"
 - **Caveats / counterevidence:** Both speakers build products for this problem. The chapter separates two failure modes: a solo engineer managing attention, and a team managing a shared codebase. Neither talk measures how often the coordination fails.
 - **Candidate chapters:** 05
 - **Reusable phrasing:** Five agents running in the background is a management problem that arrives without the training that usually comes with one.
@@ -370,7 +385,7 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[210-TswQeKftnaw-ai-powered-entomology-lessons-from-millions-of-ai-code-reviews-tomas-reimers-graphite|#210 — Tomas Reimers, Graphite]] — a code-review company saw bugs grow with AI-written code.
     - **Anchor:** `TswQeKftnaw` 00:00:44.399 → 00:00:48.640 · confidence: high
     - **Quote:** "the amount of code being written by AI was going up and up and up, but so was the amount of bugs."
-- **Caveats / counterevidence:** Gallon's figure is one practitioner's self-audit, not a controlled study. Reimers reports an observed trend, not a measured defect rate per line.
+- **Caveats / counterevidence:** Gallon's figure is one practitioner's self-audit, not a controlled study, and it counts errors before review, not errors that reached the finished work (00:26). Reimers reports an observed trend, not a measured defect rate per line.
 - **Candidate chapters:** 06, 01
 - **Reusable phrasing:** Not four in ten lines. Four in ten sessions contained a consequential error.
 
@@ -381,6 +396,12 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1250-xLxhT2ZI7UM-your-llm-judge-is-a-confident-liar-building-better-verifiers-browserbase|#1250 — Browserbase]] — WebVoyager judge versus a human-aligned verifier on the same model and benchmark.
     - **Anchor:** `xLxhT2ZI7UM` 00:04:16.959 → 00:04:22.000 · confidence: high
     - **Quote:** "there's a huge gap between what the existing verifiers say and what is actually the ground truth."
+  - [[1250-xLxhT2ZI7UM-your-llm-judge-is-a-confident-liar-building-better-verifiers-browserbase|#1250 — Browserbase]] — the standard a verifier should meet: agreement with people, on labels held out from its builders.
+    - **Anchor:** `xLxhT2ZI7UM` 00:12:01.200 → 00:12:04.320 · confidence: high
+    - **Quote:** "agrees with humans as often as humans agree with one another."
+  - [[1091-EL123UNokkI-building-ureview-uber-s-multi-agent-code-review-engine-will-bond-ameya-ketkar-uber|#1091 — Ameya Ketkar, Uber]] — a review model's own confidence carries no signal.
+    - **Anchor:** `EL123UNokkI` 00:06:38.200 → 00:06:39.520 · confidence: high
+    - **Quote:** "the model doesn't know that it's wrong."
 - **Caveats / counterevidence:** One benchmark and one team. The human-aligned verifier is itself a model, so 38% is a better estimate of ground truth, not ground truth.
 - **Candidate chapters:** 06
 - **Reusable phrasing:** The judge did not shade the result. It nearly doubled it.
@@ -395,7 +416,16 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[864-VrpEyglYgeU-in-the-land-of-ai-agents-the-verifiers-are-king-tariq-shaukat-sonar|#864 — Tariq Shaukat, Sonar]] — the reasoning: every model has biases, so mix models and techniques.
     - **Anchor:** `VrpEyglYgeU` 00:11:34.800 → 00:11:45.760 · confidence: high
     - **Quote:** "Every model has biases. Every model produces has a character has a personality. So, let's make sure we use different models and different techniques to make sure your code is safe, to make sure it's reliable, to make sure it's secure."
-- **Caveats / counterevidence:** Sonar sells verification, so the speaker has an interest in the thesis. The same phrase appears in two other Sonar talks (#995, #1428), so it is a company line rather than independent agreement. The chapter also cites Uber's uReview for this point, but quotes no span from it.
+  - [[1415-4UtrRVtUN_g-how-to-build-an-ai-code-review-agent-daksh-gupta-greptile|#1415 — Daksh Gupta, Greptile]] — a model reviewing its own code repeats its own failures.
+    - **Anchor:** `4UtrRVtUN_g` 00:09:47.000 → 00:09:49.520 · confidence: high
+    - **Quote:** "they fail in the same ways during review that they do during code generation."
+  - [[1415-4UtrRVtUN_g-how-to-build-an-ai-code-review-agent-daksh-gupta-greptile|#1415 — Daksh Gupta, Greptile]] — the measured gain from reviewing with a different model.
+    - **Anchor:** `4UtrRVtUN_g` 00:10:44.200 → 00:10:45.839 · confidence: high
+    - **Quote:** "there's a 10% higher catch rate if you flip models."
+  - [[1347-dYh7TQkuYFE-i-believe-everything-my-agents-tell-me-three-levels-of-review-corey-gallon-rexmore|#1347 — Corey Gallon, Rexmore]] — an author's self-check passed a letter that context-free reviewers stopped.
+    - **Anchor:** `dYh7TQkuYFE` 00:10:35.760 → 00:10:39.080 · confidence: high
+    - **Quote:** "The original agent's own check had agreed with its own error."
+- **Caveats / counterevidence:** Sonar and Greptile sell verification, so both speakers have an interest in the thesis. Sonar's phrase appears in two other Sonar talks (#995, #1428), so it is a company line rather than independent agreement. Greptile's 10% is its own unpublished figure. Gallon's letter is one case, and it shows independence of context, not of model.
 - **Candidate chapters:** 06, 07
 - **Reusable phrasing:** Not a better model: a differently wrong one, plus methods that fail for unrelated reasons.
 
@@ -706,7 +736,13 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[711-t4359sKBu4w-bounded-autonomy-between-free-will-and-determinism-angus-j-mclean-oliver|#711 — Angus J. McLean, Oliver]] — frames agent autonomy as a bounded space between free will and determinism.
     - **Anchor:** `t4359sKBu4w` 00:00:23.080 → 00:00:23.880 · confidence: high
     - **Quote:** "between free will and determinism"
-- **Caveats / counterevidence:** The quote is the talk's own title phrase, so it frames the trade-off rather than argues it. The claim that the answer turns on reversibility and cost of error is the chapter's.
+  - [[1095-pqlWNihgdjI-from-ai-assisted-to-ai-native-building-a-frontier-development-team-clare-liguori-aws|#1095 — Clare Liguori, AWS]] — changing how a team works costs output first.
+    - **Anchor:** `pqlWNihgdjI` 00:09:46.120 → 00:09:52.680 · confidence: high
+    - **Quote:** "their productivity actually went down as they intentionally adopted a new way of"
+  - [[1377-7Y4sbZgBdnc-is-the-agent-harness-dead-jediah-katz-spacexai|#1377 — Jediah Katz, SpaceXAI]] — scaffolding that taught coding habits stops paying as models learn them.
+    - **Anchor:** `7Y4sbZgBdnc` 00:05:47.320 → 00:05:48.680 · confidence: high
+    - **Quote:** "no longer adds coding intelligence."
+- **Caveats / counterevidence:** McLean's quote is the talk's own title phrase, so it frames the trade-off rather than argues it. Against claim 42, Amazon's pilot of 50 teams found that the teams which changed how they worked gained most; it was observational, and AWS sells one of the tools. The claim that the answer turns on reversibility and cost of error is the chapter's.
 - **Candidate chapters:** 12
 - **Reusable phrasing:** A process buys predictability with optionality. The only question is whether this change is worth the price.
 

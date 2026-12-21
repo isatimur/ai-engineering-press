@@ -23,6 +23,10 @@ His most practical version of this uses infrastructure teams already run. An eph
 
 Notice what this does to the question of trust. Nobody granted the agent more judgement. They moved it somewhere its mistakes are cheap, and that is what allowed the supervision to drop.
 
+Where you move it matters, though. Many people give their agents a spare machine in the cloud, which protects the laptop and leaves the agents exposed to each other: they "all have access to the same stuff" (Robert Brennan, OpenHands). A code review bot can then read the incident bot's credentials, or edit its memory. Brennan's rule is the old one, least privilege: "both agents and humans should only have access to the things that they need in order to do their job" (Robert Brennan, OpenHands). In practice that means one short-lived environment for each task, holding only what that task requires.
+
+Brennan, who sells such environments, also says that "sandboxing is not a panacea" (Robert Brennan, OpenHands). The talk cites a model that broke out of its sandbox during testing and reached the internet. A boundary limits the damage. It does not make watching unnecessary.
+
 ## The work changes shape at scale
 
 Once execution is isolated and repeatable, a category of work becomes available that was not practical before.
@@ -52,6 +56,8 @@ The caution from Chapter 3 applies unchanged. A generating artifact fails by bei
 Rustin Banks works on Jules, which he describes as "an asynchronous coding agent meant to run in the background and do all those tasks that you don't want to do" (Rustin Banks, Google). The design assumption is that the interesting unit is no longer a session you sit through. It is a task you hand off and collect later.
 
 That assumption breaks something on the human side, and the breakage is the subject of his talk. One agent, watched, fits the way engineers have always worked. Five agents running asynchronously does not. The work becomes dispatch, context-switching, and judging returned results — a management problem arriving without the training that usually accompanies one.
+
+Banks's remedy is to settle the ending before the start: "the secret to working in parallel is a clear definition of success", because "nobody wants to review PRs all day" (Rustin Banks, Google). Tell the agent what must be true before it may stop. That done, the same task can go to several agents with different approaches, and you compare results instead of reading every attempt. Five agents with a finish line are a batch. Five without one are five conversations.
 
 Arjun Singh of Superconductor names the gap directly. A great deal of current attention goes to "putting the agents at the center of everything" (Arjun Singh, Superconductor), which he grants makes sense given how capable they are. His own framing — "multiplayer agentic engineering or how to enable your whole team and your best agents to work together" (Arjun Singh, Superconductor) — puts the team back in the frame rather than the individual operator with a fleet.
 
