@@ -530,7 +530,7 @@ Example of the form (inside a fence, so the verifier skips it):
 - **Reusable phrasing:** Each change is fine. The system is not. Generation at volume against code nobody can hold in view produces drift by default.
 
 ## 32) Legacy code repels the people who must change it, and cheap generation makes a rewrite look easier than it is
-- **Why it matters:** Generation speed solves the easy half of a rewrite. The hard half, the undocumented knowledge in the old system, stays untouched, while the whole project looks tractable. So the question before a refactor stays open.
+- **Why it matters:** Generation speed solves the easy half of a rewrite. The hard half, the undocumented knowledge in the old system, stays untouched, while the whole project looks tractable.
 - **Support level:** moderate
 - **Supporting sources:**
   - [[991-7vn4WpqNpck-benchmarking-coding-agents-on-new-vs-legacy-codebases-denys-linkov-wisedocs|#991 — Denys Linkov, Wisedocs]] — across more than ten legacy repos, nobody wants to touch the code.
@@ -539,7 +539,13 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[991-7vn4WpqNpck-benchmarking-coding-agents-on-new-vs-legacy-codebases-denys-linkov-wisedocs|#991 — Denys Linkov, Wisedocs]] — he frames a six-month refactor around whether it is the right move.
     - **Anchor:** `7vn4WpqNpck` 00:00:52.080 → 00:00:52.880 · confidence: high
     - **Quote:** "Is this the right move to do?"
-- **Caveats / counterevidence:** The talk reports one team's refactor. The claim that rewrites fail on lost knowledge is the chapter's synthesis, not Linkov's finding.
+  - [[991-7vn4WpqNpck-benchmarking-coding-agents-on-new-vs-legacy-codebases-denys-linkov-wisedocs|#991 — Denys Linkov, Wisedocs]] — a current model given the whole refactor declared success after building only scaffolding.
+    - **Anchor:** `7vn4WpqNpck` 00:11:59.200 → 00:12:01.880 · confidence: high
+    - **Quote:** "it only wrote 2,000 lines of code, which was a little bit fishy."
+  - [[991-7vn4WpqNpck-benchmarking-coding-agents-on-new-vs-legacy-codebases-denys-linkov-wisedocs|#991 — Denys Linkov, Wisedocs]] — the verdict: the refactor was worth doing, and shipping got faster.
+    - **Anchor:** `7vn4WpqNpck` 00:13:59.560 → 00:14:02.560 · confidence: high
+    - **Quote:** "now we can ship features that would take multiple months in under a week."
+- **Caveats / counterevidence:** The talk reports one team's refactor, and it succeeded. Linkov also gives the case for waiting: refactoring later "is getting exponentially easier as the days go by" (12:55). The claim that rewrites fail on lost knowledge is the chapter's synthesis, not Linkov's finding.
 - **Candidate chapters:** 9
 - **Reusable phrasing:** Cheap generation makes the easy half of a rewrite fast. The hard half is the knowledge nobody wrote down.
 
@@ -553,7 +559,13 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1276-k2ClBT4aqAg-we-mapped-115-microservices-for-our-coding-agents-kamalakannan-nandagopal-postman|#1276 — Kamalakannan Nandagopal, Postman]] — data flow mapped through the whole stack.
     - **Anchor:** `k2ClBT4aqAg` 00:05:10.880 → 00:05:14.160 · confidence: high
     - **Quote:** "all the way down across the stack, including databases and caches,"
-- **Caveats / counterevidence:** Somebody has to build the generator and keep it working. A map says what the system does, not which behaviours are load-bearing.
+  - [[1276-k2ClBT4aqAg-we-mapped-115-microservices-for-our-coding-agents-kamalakannan-nandagopal-postman|#1276 — Kamalakannan Nandagopal, Postman]] — every entry must trace to code or production telemetry.
+    - **Anchor:** `k2ClBT4aqAg` 00:05:36.960 → 00:05:42.520 · confidence: high
+    - **Quote:** "every single data point that landed on the context graph always had to be grounded down in a hard truth,"
+  - [[1276-k2ClBT4aqAg-we-mapped-115-microservices-for-our-coding-agents-kamalakannan-nandagopal-postman|#1276 — Kamalakannan Nandagopal, Postman]] — what a stale map costs.
+    - **Anchor:** `k2ClBT4aqAg` 00:13:18.480 → 00:13:20.800 · confidence: high
+    - **Quote:** "it immediately leads to a loss of trust by the developer,"
+- **Caveats / counterevidence:** A generated map goes stale between runs: Postman's lost to plain code search on one impact-assessment test for that reason. Postman sells the map as a product. Somebody has to build the generator and keep it working. A map says what the system does, not which behaviours are load-bearing.
 - **Candidate chapters:** 9
 - **Reusable phrasing:** A hand-written description decays silently. A generated map is wrong only until the next run.
 
@@ -567,6 +579,9 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1386-DouK81O8R3o-one-day-1-000-in-tokens-an-ai-war-room-for-legacy-code-ford-prior-geico|#1386 — Ford Prior, GEICO]] — one driver operates the tools for the assembled experts.
     - **Anchor:** `DouK81O8R3o` 00:04:47.960 → 00:04:51.200 · confidence: high
     - **Quote:** "a driver to wield these expensive AI tools,"
+  - [[1386-DouK81O8R3o-one-day-1-000-in-tokens-an-ai-war-room-for-legacy-code-ford-prior-geico|#1386 — Ford Prior, GEICO]] — the agents' questions surfaced gaps the experts had not considered.
+    - **Anchor:** `DouK81O8R3o` 00:13:43.960 → 00:13:45.760 · confidence: high
+    - **Quote:** "that's actually a great question that we've never thought about"
 - **Caveats / counterevidence:** One team's format. The claim that the experts' attention is the scarce resource is the chapter's reading of the design. Lost intent has a deadline: nothing generated recovers it once the people leave.
 - **Candidate chapters:** 9, 1
 - **Reusable phrasing:** The map tells you what the system does. Only people can tell you which parts a customer depends on.
@@ -604,7 +619,16 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1432-LQW_Wvqhp04-why-humans-can-t-keep-up-with-ai-written-code-tariq-shaukat-sonar|#1432 — Tariq Shaukat, Sonar]] — the usual governance answer, humans in the loop, does not scale.
     - **Anchor:** `LQW_Wvqhp04` 00:05:30.974 → 00:05:32.014 · confidence: high
     - **Quote:** "human in the loop doesn't scale."
-- **Caveats / counterevidence:** One speaker, whose company sells automated review. Automated review is necessary but not sufficient: it covers correctness, not coherence or the team's shared understanding.
+  - [[1432-LQW_Wvqhp04-why-humans-can-t-keep-up-with-ai-written-code-tariq-shaukat-sonar|#1432 — Tariq Shaukat, Sonar]] — cognitive surrender: people usually agree with the AI even when it is wrong.
+    - **Anchor:** `LQW_Wvqhp04` 00:06:30.655 → 00:06:33.415 · confidence: high
+    - **Quote:** "And four out of five times they agree with it when the AI is wrong."
+  - [[1195-LlgiOCmFG_w-fixing-the-pr-bottleneck-matt-pocock-aihero|#1195 — Matt Pocock, AIHero]] — a reviewer agent that only comments adds to the human's load.
+    - **Anchor:** `LlgiOCmFG_w` 00:15:37.840 → 00:15:40.120 · confidence: high
+    - **Quote:** "it's providing more work for the human reviewer."
+  - [[1428-AnsXWH2_EBU-how-anthropic-merges-30-000-code-changes-a-day-manish-kapur-sonar-addy-osmani-anthropic|#1428 — Addy Osmani, Anthropic]] — at 30,000 changes a day, people check evidence instead of reading every change.
+    - **Anchor:** `AnsXWH2_EBU` 00:07:52.455 → 00:07:55.135 · confidence: high
+    - **Quote:** "people are responsible for checking on the agent's evidence."
+- **Caveats / counterevidence:** Only Shaukat states the claim outright, and that company sells automated review. The talk does not name the agreement study. Horthy (#923) disagrees in part: with planning up front, reading every line stays feasible. Automated review is necessary but not sufficient: it covers correctness, not coherence or the team's shared understanding.
 - **Candidate chapters:** 10, 6, 12
 - **Reusable phrasing:** A human in the loop for a few seconds per change is the same attention spread thinner and relabelled as control.
 
@@ -642,7 +666,16 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[923-Ib5GBkD555M-harness-engineering-is-not-enough-why-software-factories-fail-dex-horthy-humanlayer|#923 — Dex Horthy, HumanLayer]] — codebases decay faster than ever.
     - **Anchor:** `Ib5GBkD555M` 00:01:37.360 → 00:01:40.400 · confidence: high
     - **Quote:** "code bases are falling apart faster than they ever have before."
-- **Caveats / counterevidence:** One speaker, reporting anecdotes, not a count of incidents. The link from each failure to a mechanism in Chapters 8 and 9 is the book's explanation, not Horthy's.
+  - [[923-Ib5GBkD555M-harness-engineering-is-not-enough-why-software-factories-fail-dex-horthy-humanlayer|#923 — Dex Horthy, HumanLayer]] — the limit is in the models, so harness work cannot remove it.
+    - **Anchor:** `Ib5GBkD555M` 00:08:56.080 → 00:09:00.720 · confidence: high
+    - **Quote:** "they can't maintain and improve codebase quality over time, not without a decent amount of human steering."
+  - [[923-Ib5GBkD555M-harness-engineering-is-not-enough-why-software-factories-fail-dex-horthy-humanlayer|#923 — Dex Horthy, HumanLayer]] — why training misses it: the cost of bad design arrives too late to score.
+    - **Anchor:** `Ib5GBkD555M` 00:13:24.639 → 00:13:28.560 · confidence: high
+    - **Quote:** "the cost function of bad architecture is measured in months and years"
+  - [[1205-vGCJ7diEtrw-what-it-actually-takes-to-build-a-software-factory-tereza-t-kov-factory|#1205 — Tereza Tížková, Factory]] — a factory vendor agrees that results depend on the state of the codebase.
+    - **Anchor:** `vGCJ7diEtrw` 00:17:28.720 → 00:17:32.080 · confidence: high
+    - **Quote:** "you either succeed big or you can fail big the same way"
+- **Caveats / counterevidence:** Horthy reports anecdotes, not a count of incidents, and says on stage that the training argument cannot be proven without a maintainability benchmark. The link from each failure to a mechanism in Chapters 8 and 9 is the book's explanation, not Horthy's.
 - **Candidate chapters:** 11, 8, 9
 - **Reusable phrasing:** Excellent machinery with unexamined intent produces more of the wrong thing, faster.
 
@@ -659,6 +692,9 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1206-HvboD89DyQ8-no-that-s-not-a-software-factory-ryan-cooke-workos|#1206 — Ryan Cooke, WorkOS]] — output is hard to tie to outcomes.
     - **Anchor:** `HvboD89DyQ8` 00:02:04.760 → 00:02:11.120 · confidence: high
     - **Quote:** "It's very hard to distinguish whether the output is actually driving outcomes."
+  - [[1206-HvboD89DyQ8-no-that-s-not-a-software-factory-ryan-cooke-workos|#1206 — Ryan Cooke, WorkOS]] — after a first factory did no better than engineers with agents on their laptops.
+    - **Anchor:** `HvboD89DyQ8` 00:03:55.840 → 00:03:58.440 · confidence: high
+    - **Quote:** "It's not sufficient that the factory is producing code."
 - **Caveats / counterevidence:** Measuring outcomes has a cost: the speaker says it needs dedicated full-time teams. The talk argues the point; it does not report outcome data.
 - **Candidate chapters:** 11, 10
 - **Reusable phrasing:** Throughput moves whether or not anything improves. Instrument the number that embarrasses you.
