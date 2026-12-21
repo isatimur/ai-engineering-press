@@ -9,7 +9,7 @@ This is the chapter the rest of the book leans on. The claim is narrow and unfas
 
 Corey Gallon gives this chapter its baseline, and he gives it with a number rather than an impression. He put over 107 billion tokens through agents in a year, then went back through his own sessions to see where they went wrong. "In about four in 10 sessions, an agent got something wrong that mattered" (Corey Gallon, Rexmore).
 
-Not four in ten lines. Four in ten sessions contained a consequential error. That rate is the thing every other argument in this chapter has to be sized against. It is low enough that an unreviewed agent looks competent most of the time, and high enough that an unreviewed agent is certain to ship something bad this month.
+Not four in ten lines. Four in ten sessions contained a consequential error. The figure counts errors made, before any review: "It isn't how often those errors made it into work outputs" (Corey Gallon, Rexmore). That rate is the thing every other argument in this chapter has to be sized against. It is low enough that an unreviewed agent looks competent most of the time, and high enough that an unreviewed agent is certain to ship something bad this month.
 
 Tomas Reimers of Graphite describes the aggregate version from the vantage of a company that reviews code for a living. Their product started about a year ago, and what they noticed was simple: "the amount of code being written by AI was going up and up and up, but so was the amount of bugs" (Tomas Reimers, Graphite).
 
@@ -27,15 +27,29 @@ And note the direction of the error. The judge was not randomly noisy; it was sy
 
 This is the mechanism to carry forward. A verifier is a model with opinions, and when it shares the lineage, the training, or merely the framing of the thing it judges, its opinions correlate. Correlated errors do not cancel. They confirm.
 
+The better verifier had to earn its number. Its builders made it look at screenshots of what happened, not at the agent's account of what happened. They compared its verdicts with human labels, and kept two thirds of those labels out of their own sight until the work was finished. In the end it "agrees with humans as often as humans agree with one another" (Browserbase). That is a modest sentence, and it is the right standard. A judge nobody has compared with people is an opinion with a decimal point.
+
 ## Independence has to be engineered
 
 Tariq Shaukat of Sonar states the design principle that follows, and it is the clearest articulation of this chapter's thesis in the corpus. What they have seen work is "zero trust multi-layered verification" — and the reasoning is explicit: "Every model has biases. Every model produces has a character has a personality. So, let's make sure we use different models and different techniques to make sure your code is safe, to make sure it's reliable, to make sure it's secure" (Tariq Shaukat, Sonar).
 
 Different models and different techniques. Not a better model: a *differently* wrong one, plus methods that fail for unrelated reasons. A type checker and a language model do not share blind spots, because they do not share a mechanism. Two frontier models prompted similarly very well might.
 
+Daksh Gupta's company, Greptile, reviews pull requests for thousands of others, and it has put a number on this. When one model both writes and reviews the code, it misses its own kind of mistake, because "they fail in the same ways during review that they do during code generation" (Daksh Gupta, Greptile). Give the review to a different vendor's model and "there's a 10% higher catch rate" (Daksh Gupta, Greptile). It is a vendor's own figure, and it is a small one. That is useful to know. Swapping the model buys some independence, and it does not buy all of it.
+
 Shaukat also frames the upstream half of this as preemptive verification — reducing how much there is to verify in the first place, which is where Chapters 2 through 4 earn their place. A specification that was argued over produces less for the verifier to catch.
 
-Uber's uReview is the same philosophy at industrial scale, built for thousands of engineers across hundreds of services (Will Bond & Ameya Ketkar, Uber). At that size the economics are unforgiving in a specific way: a reviewer that cries wolf gets ignored, and an ignored reviewer is worse than no reviewer, because it occupies the slot where a real check would have gone.
+Uber's uReview is the same philosophy at industrial scale, built for thousands of engineers across hundreds of services (Will Bond & Ameya Ketkar, Uber). At that size the economics are unforgiving in a specific way: a reviewer that cries wolf gets ignored, and an ignored reviewer is worse than no reviewer, because it occupies the slot where a real check would have gone. The reviewer cannot be asked how sure it is, either: "the model doesn't know that it's wrong" (Ameya Ketkar, Uber). So Uber asks the engineers, by tracking whether a comment leads to a change. About two thirds do. The measure of the reviewer comes from outside the reviewer.
+
+## What a cold reader sees
+
+The rest of Gallon's evidence is a story about a letter. A company in the portfolio was in a billing dispute, and an agent drafted a demand letter on the premise that the vendor's contract had expired. The agent then checked its own claims against the contract and the invoices, and reported them verified.
+
+Next came reviewers with none of the drafting agent's history. Each got the letter, the contract, the invoices and a role with a reason to find fault: the company's litigator, the vendor's counsel, and an auditor who trusts no number. The auditor found the sums correct to the cent. Both lawyers found the same clause in the fine print. The contract had renewed itself for three years, less than three weeks earlier. The letter would have walked the company out of a contract still in force.
+
+The drafting agent had read that contract. While revising, it had even deleted a line that had the renewal right. Gallon's summary fits this whole chapter: "The original agent's own check had agreed with its own error" (Corey Gallon, Rexmore).
+
+Look at what made the difference. Gallon's talk credits no better model. The reviewers had less information than the author, and that was the point: no drafts, no history, and no conclusion to agree with. Context is what makes an agent useful while it writes, and it is what blinds it when it checks.
 
 ## Why your own gates are the most dangerous
 

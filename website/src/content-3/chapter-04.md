@@ -41,7 +41,9 @@ Horthy asks what code review is for and answers: mental alignment. Correctness m
 
 This is the same concern Chapter 1 reached through Geoffrey Litt, arriving from the other direction. Litt argued that understanding is what you carry between loops. Horthy's point is that at three times the output, the diff stops being a viable place to acquire it, and the plan becomes the artifact a technical lead can actually hold in their head.
 
-Kieran Klaassen of Every describes the extreme version of this working: a single engineer running a product, with the leverage coming from compounded knowledge and loops that get faster as they accumulate (Kieran Klaassen, Every). That only holds while somebody still understands the system well enough to direct it.
+Kieran Klaassen of Every describes the extreme version of this working: a single engineer running a product, with the leverage coming from compounded knowledge and loops that get faster as they accumulate (Kieran Klaassen, Every). Klaassen's opening line is "I haven't written a single line of code this year", followed by the admission that most of it may have gone unread (Kieran Klaassen, Every).
+
+That sounds like the opposite of Horthy, and on reading code it is. On planning, the two agree. Klaassen keeps the human at both ends of the loop, deciding what to build at the start and judging the result at the finish, and blocks off undistracted time for the first. The instruction for that stage is "Don't offload the thinking to the AI" (Kieran Klaassen, Every). Half the working time goes into the feature. The other half goes into teaching the system what it got wrong, and what gets written down is the reasoning: "It's important to document the thinking, not the code" (Kieran Klaassen, Every). One product with one owner can run this way. It holds while somebody still understands the system well enough to direct it.
 
 ## The thing no plan can do
 
@@ -49,7 +51,7 @@ Horthy's warning is the one to keep from this chapter: "AI cannot replace thinki
 
 He is specific about where this goes wrong, and it is not laziness. It is tooling that produces impressive volume. "Watch out for tools that just spew out a bunch of markdown files just to make you feel good" (Dex Horthy, HumanLayer). A directory of generated documents is evidence that generation happened. It is not evidence that anyone decided anything, and it is more convincing than silence. His conclusion — "There is no perfect prompt. There is no silver bullet" (Dex Horthy, HumanLayer) — closes the escape route where a sufficiently good template removes the need to read.
 
-So the process has a load-bearing human step, and it is reading the plan before it runs.
+So the process has a load-bearing human step, and it is reading the plan before it runs. That step needs a place to happen. Josh Albrecht's team at Imbue makes one by changing the agent's system prompt, to "force the AI agent to first make a plan without writing any code at all" (Josh Albrecht, Imbue), and changing it back only once the plan exists. You can simply ask for a plan, but that is the weaker form. A pause the agent cannot skip is better than one it was asked to take.
 
 ## How much of this a change deserves
 
