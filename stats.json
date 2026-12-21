@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T22:10:04+00:00",
+  "generated_at": "2026-12-21T23:45:14+00:00",
   "corpus": {
     "videos": 1576
   },
@@ -45,14 +45,14 @@
   "book2": {
     "drafting_files": 8,
     "claims": {
-      "total": 43,
+      "total": 45,
       "strong": 19,
-      "moderate": 24,
+      "moderate": 26,
       "tentative": 0
     },
     "anchors": {
-      "total": 89,
-      "high": 85,
+      "total": 93,
+      "high": 89,
       "medium": 4,
       "low": 0
     },
@@ -66,9 +66,9 @@
   "book3": {
     "drafting_files": 12,
     "claims": {
-      "total": 42,
+      "total": 44,
       "strong": 9,
-      "moderate": 32,
+      "moderate": 33,
       "tentative": 0
     },
     "anchors": {
@@ -79,8 +79,8 @@
       "range": 0
     },
     "source_anchors": {
-      "total": 86,
-      "high": 82,
+      "total": 121,
+      "high": 117,
       "medium": 3,
       "low": 1
     },
