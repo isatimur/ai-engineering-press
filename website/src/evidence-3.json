@@ -242,6 +242,15 @@
           "confidence": "high",
           "label": "#1386 — Ford Prior, GEICO",
           "quote": "a driver to wield these expensive AI tools,"
+        },
+        {
+          "video_id": "DouK81O8R3o",
+          "start": "00:13:43.960",
+          "end": "00:13:45.760",
+          "start_seconds": 823,
+          "confidence": "high",
+          "label": "#1386 — Ford Prior, GEICO",
+          "quote": "that's actually a great question that we've never thought about"
         }
       ]
     },
@@ -346,6 +355,24 @@
           "confidence": "high",
           "label": "#89 — Dex Horthy, HumanLayer",
           "quote": "There is no perfect prompt. There is no silver bullet."
+        },
+        {
+          "video_id": "_ehJyfHg1Vk",
+          "start": "00:19:17.120",
+          "end": "00:19:19.039",
+          "start_seconds": 1157,
+          "confidence": "high",
+          "label": "#1044 — Kieran Klaassen, Every",
+          "quote": "Don't offload the thinking to the AI."
+        },
+        {
+          "video_id": "x_1EumTaXeE",
+          "start": "00:05:30.000",
+          "end": "00:05:34.080",
+          "start_seconds": 330,
+          "confidence": "high",
+          "label": "#179 — Josh Albrecht, Imbue",
+          "quote": "force the AI agent to first make a plan without writing any code at all."
         }
       ]
     },
@@ -362,6 +389,33 @@
           "confidence": "high",
           "label": "#1432 — Tariq Shaukat, Sonar",
           "quote": "human in the loop doesn't scale."
+        },
+        {
+          "video_id": "LQW_Wvqhp04",
+          "start": "00:06:30.655",
+          "end": "00:06:33.415",
+          "start_seconds": 390,
+          "confidence": "high",
+          "label": "#1432 — Tariq Shaukat, Sonar",
+          "quote": "And four out of five times they agree with it when the AI is wrong."
+        },
+        {
+          "video_id": "LlgiOCmFG_w",
+          "start": "00:15:37.840",
+          "end": "00:15:40.120",
+          "start_seconds": 937,
+          "confidence": "high",
+          "label": "#1195 — Matt Pocock, AIHero",
+          "quote": "it's providing more work for the human reviewer."
+        },
+        {
+          "video_id": "AnsXWH2_EBU",
+          "start": "00:07:52.455",
+          "end": "00:07:55.135",
+          "start_seconds": 472,
+          "confidence": "high",
+          "label": "#1428 — Addy Osmani, Anthropic",
+          "quote": "people are responsible for checking on the agent's evidence."
         }
       ]
     },
@@ -412,6 +466,24 @@
           "confidence": "high",
           "label": "#711 — Angus J. McLean, Oliver",
           "quote": "between free will and determinism"
+        },
+        {
+          "video_id": "pqlWNihgdjI",
+          "start": "00:09:46.120",
+          "end": "00:09:52.680",
+          "start_seconds": 586,
+          "confidence": "high",
+          "label": "#1095 — Clare Liguori, AWS",
+          "quote": "their productivity actually went down as they intentionally adopted a new way of"
+        },
+        {
+          "video_id": "7Y4sbZgBdnc",
+          "start": "00:05:47.320",
+          "end": "00:05:48.680",
+          "start_seconds": 347,
+          "confidence": "high",
+          "label": "#1377 — Jediah Katz, SpaceXAI",
+          "quote": "no longer adds coding intelligence."
         }
       ]
     },
@@ -731,6 +803,24 @@
           "confidence": "high",
           "label": "#991 — Denys Linkov, Wisedocs",
           "quote": "Is this the right move to do?"
+        },
+        {
+          "video_id": "7vn4WpqNpck",
+          "start": "00:11:59.200",
+          "end": "00:12:01.880",
+          "start_seconds": 719,
+          "confidence": "high",
+          "label": "#991 — Denys Linkov, Wisedocs",
+          "quote": "it only wrote 2,000 lines of code, which was a little bit fishy."
+        },
+        {
+          "video_id": "7vn4WpqNpck",
+          "start": "00:13:59.560",
+          "end": "00:14:02.560",
+          "start_seconds": 839,
+          "confidence": "high",
+          "label": "#991 — Denys Linkov, Wisedocs",
+          "quote": "now we can ship features that would take multiple months in under a week."
         }
       ]
     },
@@ -756,6 +846,24 @@
           "confidence": "high",
           "label": "#1276 — Kamalakannan Nandagopal, Postman",
           "quote": "all the way down across the stack, including databases and caches,"
+        },
+        {
+          "video_id": "k2ClBT4aqAg",
+          "start": "00:05:36.960",
+          "end": "00:05:42.520",
+          "start_seconds": 336,
+          "confidence": "high",
+          "label": "#1276 — Kamalakannan Nandagopal, Postman",
+          "quote": "every single data point that landed on the context graph always had to be grounded down in a hard truth,"
+        },
+        {
+          "video_id": "k2ClBT4aqAg",
+          "start": "00:13:18.480",
+          "end": "00:13:20.800",
+          "start_seconds": 798,
+          "confidence": "high",
+          "label": "#1276 — Kamalakannan Nandagopal, Postman",
+          "quote": "it immediately leads to a loss of trust by the developer,"
         }
       ]
     },
@@ -781,6 +889,15 @@
           "confidence": "high",
           "label": "#1386 — Ford Prior, GEICO",
           "quote": "a driver to wield these expensive AI tools,"
+        },
+        {
+          "video_id": "DouK81O8R3o",
+          "start": "00:13:43.960",
+          "end": "00:13:45.760",
+          "start_seconds": 823,
+          "confidence": "high",
+          "label": "#1386 — Ford Prior, GEICO",
+          "quote": "that's actually a great question that we've never thought about"
         }
       ]
     },
@@ -824,6 +941,33 @@
           "confidence": "high",
           "label": "#923 — Dex Horthy, HumanLayer",
           "quote": "code bases are falling apart faster than they ever have before."
+        },
+        {
+          "video_id": "Ib5GBkD555M",
+          "start": "00:08:56.080",
+          "end": "00:09:00.720",
+          "start_seconds": 536,
+          "confidence": "high",
+          "label": "#923 — Dex Horthy, HumanLayer",
+          "quote": "they can't maintain and improve codebase quality over time, not without a decent amount of human steering."
+        },
+        {
+          "video_id": "Ib5GBkD555M",
+          "start": "00:13:24.639",
+          "end": "00:13:28.560",
+          "start_seconds": 804,
+          "confidence": "high",
+          "label": "#923 — Dex Horthy, HumanLayer",
+          "quote": "the cost function of bad architecture is measured in months and years"
+        },
+        {
+          "video_id": "vGCJ7diEtrw",
+          "start": "00:17:28.720",
+          "end": "00:17:32.080",
+          "start_seconds": 1048,
+          "confidence": "high",
+          "label": "#1205 — Tereza Tížková, Factory",
+          "quote": "you either succeed big or you can fail big the same way"
         }
       ]
     }
@@ -917,6 +1061,24 @@
           "confidence": "high",
           "label": "#89 — Dex Horthy, HumanLayer",
           "quote": "There is no perfect prompt. There is no silver bullet."
+        },
+        {
+          "video_id": "_ehJyfHg1Vk",
+          "start": "00:19:17.120",
+          "end": "00:19:19.039",
+          "start_seconds": 1157,
+          "confidence": "high",
+          "label": "#1044 — Kieran Klaassen, Every",
+          "quote": "Don't offload the thinking to the AI."
+        },
+        {
+          "video_id": "x_1EumTaXeE",
+          "start": "00:05:30.000",
+          "end": "00:05:34.080",
+          "start_seconds": 330,
+          "confidence": "high",
+          "label": "#179 — Josh Albrecht, Imbue",
+          "quote": "force the AI agent to first make a plan without writing any code at all."
         }
       ]
     }
@@ -969,6 +1131,24 @@
           "confidence": "high",
           "label": "#1330 — Robert Brennan, OpenHands",
           "quote": "you can run as many GitHub Actions as you're willing to pay for."
+        },
+        {
+          "video_id": "iH_wV8BbS24",
+          "start": "00:05:03.000",
+          "end": "00:05:06.760",
+          "start_seconds": 303,
+          "confidence": "high",
+          "label": "#1330 — Robert Brennan, OpenHands",
+          "quote": "both agents and humans should only have access to the things that they need in order to do their job,"
+        },
+        {
+          "video_id": "iH_wV8BbS24",
+          "start": "00:12:28.240",
+          "end": "00:12:29.360",
+          "start_seconds": 748,
+          "confidence": "high",
+          "label": "#1330 — Robert Brennan, OpenHands",
+          "quote": "sandboxing is not a panacea."
         }
       ]
     },
@@ -1062,6 +1242,15 @@
           "confidence": "high",
           "label": "#996 — Arjun Singh, Superconductor",
           "quote": "multiplayer agentic engineering or how to enable your whole team and your best agents to work together."
+        },
+        {
+          "video_id": "X4BwOu0GWb8",
+          "start": "00:11:16.240",
+          "end": "00:11:20.000",
+          "start_seconds": 676,
+          "confidence": "high",
+          "label": "#182 — Rustin Banks, Google",
+          "quote": "the secret to working in parallel is a clear definition of success"
         }
       ]
     },
@@ -1078,6 +1267,24 @@
           "confidence": "high",
           "label": "#1514 — Sagar Batchu, Speakeasy",
           "quote": "a pretty ordinary request, ordinary afternoon."
+        },
+        {
+          "video_id": "JxNCuXkSWyQ",
+          "start": "00:02:44.932",
+          "end": "00:02:48.252",
+          "start_seconds": 164,
+          "confidence": "high",
+          "label": "#1514 — Sagar Batchu, Speakeasy",
+          "quote": "the agent had valid credentials but it didn't have valid intent."
+        },
+        {
+          "video_id": "LqLoYksJ6do",
+          "start": "00:03:12.880",
+          "end": "00:03:16.640",
+          "start_seconds": 192,
+          "confidence": "high",
+          "label": "#899 — Moritz Johner, Form3",
+          "quote": "A useful coding agent is a supply chain actor, whether you plan for that or not."
         }
       ]
     },
@@ -1221,6 +1428,33 @@
           "confidence": "high",
           "label": "#1432 — Tariq Shaukat, Sonar",
           "quote": "human in the loop doesn't scale."
+        },
+        {
+          "video_id": "LQW_Wvqhp04",
+          "start": "00:06:30.655",
+          "end": "00:06:33.415",
+          "start_seconds": 390,
+          "confidence": "high",
+          "label": "#1432 — Tariq Shaukat, Sonar",
+          "quote": "And four out of five times they agree with it when the AI is wrong."
+        },
+        {
+          "video_id": "LlgiOCmFG_w",
+          "start": "00:15:37.840",
+          "end": "00:15:40.120",
+          "start_seconds": 937,
+          "confidence": "high",
+          "label": "#1195 — Matt Pocock, AIHero",
+          "quote": "it's providing more work for the human reviewer."
+        },
+        {
+          "video_id": "AnsXWH2_EBU",
+          "start": "00:07:52.455",
+          "end": "00:07:55.135",
+          "start_seconds": 472,
+          "confidence": "high",
+          "label": "#1428 — Addy Osmani, Anthropic",
+          "quote": "people are responsible for checking on the agent's evidence."
         }
       ]
     },
@@ -1255,6 +1489,40 @@
           "confidence": "high",
           "label": "#1206 — Ryan Cooke, WorkOS",
           "quote": "It's very hard to distinguish whether the output is actually driving outcomes."
+        },
+        {
+          "video_id": "HvboD89DyQ8",
+          "start": "00:03:55.840",
+          "end": "00:03:58.440",
+          "start_seconds": 235,
+          "confidence": "high",
+          "label": "#1206 — Ryan Cooke, WorkOS",
+          "quote": "It's not sufficient that the factory is producing code."
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#43",
+      "text": "An approval is a gate only if the approver is independent of the author and able to refuse",
+      "support_level": "weak",
+      "anchors": [
+        {
+          "video_id": "7b9tov5Uc5s",
+          "start": "00:06:37.280",
+          "end": "00:06:40.960",
+          "start_seconds": 397,
+          "confidence": "high",
+          "label": "#1356 — Gautam Korlam, Sonar",
+          "quote": "a lot of folks are just rubber stamping them because they cannot keep up with the high rate of PR."
+        },
+        {
+          "video_id": "7b9tov5Uc5s",
+          "start": "00:16:00.399",
+          "end": "00:16:03.680",
+          "start_seconds": 960,
+          "confidence": "high",
+          "label": "#1356 — Gautam Korlam, Sonar",
+          "quote": "the change was approved and tested by someone who did not write it."
         }
       ]
     }
@@ -1298,6 +1566,24 @@
           "confidence": "high",
           "label": "#1250 — Browserbase",
           "quote": "there's a huge gap between what the existing verifiers say and what is actually the ground truth."
+        },
+        {
+          "video_id": "xLxhT2ZI7UM",
+          "start": "00:12:01.200",
+          "end": "00:12:04.320",
+          "start_seconds": 721,
+          "confidence": "high",
+          "label": "#1250 — Browserbase",
+          "quote": "agrees with humans as often as humans agree with one another."
+        },
+        {
+          "video_id": "EL123UNokkI",
+          "start": "00:06:38.200",
+          "end": "00:06:39.520",
+          "start_seconds": 398,
+          "confidence": "high",
+          "label": "#1091 — Ameya Ketkar, Uber",
+          "quote": "the model doesn't know that it's wrong."
         }
       ]
     },
@@ -1323,6 +1609,33 @@
           "confidence": "high",
           "label": "#864 — Tariq Shaukat, Sonar",
           "quote": "Every model has biases. Every model produces has a character has a personality. So, let's make sure we use different models and different techniques to make sure your code is safe, to make sure it's reliable, to make sure it's secure."
+        },
+        {
+          "video_id": "4UtrRVtUN_g",
+          "start": "00:09:47.000",
+          "end": "00:09:49.520",
+          "start_seconds": 587,
+          "confidence": "high",
+          "label": "#1415 — Daksh Gupta, Greptile",
+          "quote": "they fail in the same ways during review that they do during code generation."
+        },
+        {
+          "video_id": "4UtrRVtUN_g",
+          "start": "00:10:44.200",
+          "end": "00:10:45.839",
+          "start_seconds": 644,
+          "confidence": "high",
+          "label": "#1415 — Daksh Gupta, Greptile",
+          "quote": "there's a 10% higher catch rate if you flip models."
+        },
+        {
+          "video_id": "dYh7TQkuYFE",
+          "start": "00:10:35.760",
+          "end": "00:10:39.080",
+          "start_seconds": 635,
+          "confidence": "high",
+          "label": "#1347 — Corey Gallon, Rexmore",
+          "quote": "The original agent's own check had agreed with its own error."
         }
       ]
     },
@@ -1339,6 +1652,33 @@
           "confidence": "high",
           "label": "#1432 — Tariq Shaukat, Sonar",
           "quote": "human in the loop doesn't scale."
+        },
+        {
+          "video_id": "LQW_Wvqhp04",
+          "start": "00:06:30.655",
+          "end": "00:06:33.415",
+          "start_seconds": 390,
+          "confidence": "high",
+          "label": "#1432 — Tariq Shaukat, Sonar",
+          "quote": "And four out of five times they agree with it when the AI is wrong."
+        },
+        {
+          "video_id": "LlgiOCmFG_w",
+          "start": "00:15:37.840",
+          "end": "00:15:40.120",
+          "start_seconds": 937,
+          "confidence": "high",
+          "label": "#1195 — Matt Pocock, AIHero",
+          "quote": "it's providing more work for the human reviewer."
+        },
+        {
+          "video_id": "AnsXWH2_EBU",
+          "start": "00:07:52.455",
+          "end": "00:07:55.135",
+          "start_seconds": 472,
+          "confidence": "high",
+          "label": "#1428 — Addy Osmani, Anthropic",
+          "quote": "people are responsible for checking on the agent's evidence."
         }
       ]
     }
@@ -1366,6 +1706,33 @@
           "confidence": "high",
           "label": "#864 — Tariq Shaukat, Sonar",
           "quote": "Every model has biases. Every model produces has a character has a personality. So, let's make sure we use different models and different techniques to make sure your code is safe, to make sure it's reliable, to make sure it's secure."
+        },
+        {
+          "video_id": "4UtrRVtUN_g",
+          "start": "00:09:47.000",
+          "end": "00:09:49.520",
+          "start_seconds": 587,
+          "confidence": "high",
+          "label": "#1415 — Daksh Gupta, Greptile",
+          "quote": "they fail in the same ways during review that they do during code generation."
+        },
+        {
+          "video_id": "4UtrRVtUN_g",
+          "start": "00:10:44.200",
+          "end": "00:10:45.839",
+          "start_seconds": 644,
+          "confidence": "high",
+          "label": "#1415 — Daksh Gupta, Greptile",
+          "quote": "there's a 10% higher catch rate if you flip models."
+        },
+        {
+          "video_id": "dYh7TQkuYFE",
+          "start": "00:10:35.760",
+          "end": "00:10:39.080",
+          "start_seconds": 635,
+          "confidence": "high",
+          "label": "#1347 — Corey Gallon, Rexmore",
+          "quote": "The original agent's own check had agreed with its own error."
         }
       ]
     },
@@ -1425,6 +1792,24 @@
           "confidence": "high",
           "label": "#334 — Nathan Sobo, Zed",
           "quote": "as soon as an LLM enters the picture, that's all out the window,"
+        },
+        {
+          "video_id": "WXy8Yy9xGss",
+          "start": "00:12:44.880",
+          "end": "00:12:53.680",
+          "start_seconds": 764,
+          "confidence": "high",
+          "label": "#334 — Nathan Sobo, Zed",
+          "quote": "we have to embrace this more statistical approach where we're running it 100 times 200 times and asserting a threshold of pass versus fail"
+        },
+        {
+          "video_id": "WXy8Yy9xGss",
+          "start": "00:06:08.400",
+          "end": "00:06:13.680",
+          "start_seconds": 368,
+          "confidence": "high",
+          "label": "#334 — Nathan Sobo, Zed",
+          "quote": "we want 100% of these 200 examples to pass or this test should like literally fail the build."
         }
       ]
     },
@@ -1441,6 +1826,40 @@
           "confidence": "high",
           "label": "#1356 — Gautam Korlam, Sonar",
           "quote": "new bottlenecks we're seeing in software factories"
+        },
+        {
+          "video_id": "7b9tov5Uc5s",
+          "start": "00:01:44.159",
+          "end": "00:01:47.520",
+          "start_seconds": 104,
+          "confidence": "high",
+          "label": "#1356 — Gautam Korlam, Sonar",
+          "quote": "we would see red main all the time because changes would conflict with each other"
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#43",
+      "text": "An approval is a gate only if the approver is independent of the author and able to refuse",
+      "support_level": "weak",
+      "anchors": [
+        {
+          "video_id": "7b9tov5Uc5s",
+          "start": "00:06:37.280",
+          "end": "00:06:40.960",
+          "start_seconds": 397,
+          "confidence": "high",
+          "label": "#1356 — Gautam Korlam, Sonar",
+          "quote": "a lot of folks are just rubber stamping them because they cannot keep up with the high rate of PR."
+        },
+        {
+          "video_id": "7b9tov5Uc5s",
+          "start": "00:16:00.399",
+          "end": "00:16:03.680",
+          "start_seconds": 960,
+          "confidence": "high",
+          "label": "#1356 — Gautam Korlam, Sonar",
+          "quote": "the change was approved and tested by someone who did not write it."
         }
       ]
     }
@@ -1494,6 +1913,15 @@
           "confidence": "high",
           "label": "#1227 — Harald Kirschner, VS Code",
           "quote": "the things we learned, the systems that made this work, not just to ship faster, but actually to ship more effectively."
+        },
+        {
+          "video_id": "I2LL_wd89-A",
+          "start": "00:15:38.240",
+          "end": "00:15:40.240",
+          "start_seconds": 938,
+          "confidence": "high",
+          "label": "#1227 — Harald Kirschner, VS Code",
+          "quote": "because of agents we want to derisk that process."
         }
       ]
     },
@@ -1510,6 +1938,24 @@
           "confidence": "high",
           "label": "#1514 — Sagar Batchu, Speakeasy",
           "quote": "a pretty ordinary request, ordinary afternoon."
+        },
+        {
+          "video_id": "JxNCuXkSWyQ",
+          "start": "00:02:44.932",
+          "end": "00:02:48.252",
+          "start_seconds": 164,
+          "confidence": "high",
+          "label": "#1514 — Sagar Batchu, Speakeasy",
+          "quote": "the agent had valid credentials but it didn't have valid intent."
+        },
+        {
+          "video_id": "LqLoYksJ6do",
+          "start": "00:03:12.880",
+          "end": "00:03:16.640",
+          "start_seconds": 192,
+          "confidence": "high",
+          "label": "#899 — Moritz Johner, Form3",
+          "quote": "A useful coding agent is a supply chain actor, whether you plan for that or not."
         }
       ]
     },
@@ -1553,6 +1999,67 @@
           "confidence": "high",
           "label": "#923 — Dex Horthy, HumanLayer",
           "quote": "code bases are falling apart faster than they ever have before."
+        },
+        {
+          "video_id": "Ib5GBkD555M",
+          "start": "00:08:56.080",
+          "end": "00:09:00.720",
+          "start_seconds": 536,
+          "confidence": "high",
+          "label": "#923 — Dex Horthy, HumanLayer",
+          "quote": "they can't maintain and improve codebase quality over time, not without a decent amount of human steering."
+        },
+        {
+          "video_id": "Ib5GBkD555M",
+          "start": "00:13:24.639",
+          "end": "00:13:28.560",
+          "start_seconds": 804,
+          "confidence": "high",
+          "label": "#923 — Dex Horthy, HumanLayer",
+          "quote": "the cost function of bad architecture is measured in months and years"
+        },
+        {
+          "video_id": "vGCJ7diEtrw",
+          "start": "00:17:28.720",
+          "end": "00:17:32.080",
+          "start_seconds": 1048,
+          "confidence": "high",
+          "label": "#1205 — Tereza Tížková, Factory",
+          "quote": "you either succeed big or you can fail big the same way"
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#44",
+      "text": "Autonomy should be raised in steps, with a switch that takes it back",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "zU4EagB311U",
+          "start": "00:01:27.520",
+          "end": "00:01:32.560",
+          "start_seconds": 87,
+          "confidence": "high",
+          "label": "#874 — Sachin Gupta",
+          "quote": "There is no canary, no segment, and no roll back"
+        },
+        {
+          "video_id": "zU4EagB311U",
+          "start": "00:09:12.160",
+          "end": "00:09:14.640",
+          "start_seconds": 552,
+          "confidence": "high",
+          "label": "#874 — Sachin Gupta",
+          "quote": "the single biggest blast radius dial you own."
+        },
+        {
+          "video_id": "y-OVWZD4j6U",
+          "start": "00:07:18.720",
+          "end": "00:07:22.720",
+          "start_seconds": 438,
+          "confidence": "high",
+          "label": "#1224 — Eric Schwartz, Traversal",
+          "quote": "level zero is where most companies are today where everything is fully manual."
         }
       ]
     }
@@ -1691,6 +2198,33 @@
           "confidence": "high",
           "label": "#923 — Dex Horthy, HumanLayer",
           "quote": "code bases are falling apart faster than they ever have before."
+        },
+        {
+          "video_id": "Ib5GBkD555M",
+          "start": "00:08:56.080",
+          "end": "00:09:00.720",
+          "start_seconds": 536,
+          "confidence": "high",
+          "label": "#923 — Dex Horthy, HumanLayer",
+          "quote": "they can't maintain and improve codebase quality over time, not without a decent amount of human steering."
+        },
+        {
+          "video_id": "Ib5GBkD555M",
+          "start": "00:13:24.639",
+          "end": "00:13:28.560",
+          "start_seconds": 804,
+          "confidence": "high",
+          "label": "#923 — Dex Horthy, HumanLayer",
+          "quote": "the cost function of bad architecture is measured in months and years"
+        },
+        {
+          "video_id": "vGCJ7diEtrw",
+          "start": "00:17:28.720",
+          "end": "00:17:32.080",
+          "start_seconds": 1048,
+          "confidence": "high",
+          "label": "#1205 — Tereza Tížková, Factory",
+          "quote": "you either succeed big or you can fail big the same way"
         }
       ]
     },
@@ -1725,6 +2259,15 @@
           "confidence": "high",
           "label": "#1206 — Ryan Cooke, WorkOS",
           "quote": "It's very hard to distinguish whether the output is actually driving outcomes."
+        },
+        {
+          "video_id": "HvboD89DyQ8",
+          "start": "00:03:55.840",
+          "end": "00:03:58.440",
+          "start_seconds": 235,
+          "confidence": "high",
+          "label": "#1206 — Ryan Cooke, WorkOS",
+          "quote": "It's not sufficient that the factory is producing code."
         }
       ]
     }

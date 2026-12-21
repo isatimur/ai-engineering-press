@@ -208,6 +208,31 @@
           "quote": "number one most painful thing about AI engineering today? And evaluation topped"
         }
       ]
+    },
+    {
+      "claim_id": "claims#44",
+      "text": "A generic benchmark cannot tell you whether training worked for your task",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "pj_hKFhnJCw",
+          "start": "00:04:46.759",
+          "end": "00:04:49.400",
+          "start_seconds": 286,
+          "confidence": "high",
+          "label": "#506 — Emmanuel Turlay",
+          "quote": "they do not tell you how they perform for your particular task"
+        },
+        {
+          "video_id": "IIL2tE4n1Q0",
+          "start": "00:00:59.359",
+          "end": "00:01:02.160",
+          "start_seconds": 59,
+          "confidence": "high",
+          "label": "#558 — Alex Volkov, Weights & Biases",
+          "quote": "you shouldn't try an llm judge without a bit of human in the loop"
+        }
+      ]
     }
   ],
   "3": [
@@ -732,6 +757,31 @@
           "confidence": "high",
           "label": "#211 — Sahil Yadav & Hariharan Ganesan, Telemetrak",
           "quote": "there's been one question that has been asked all along all this time can we trust AI some of these systems are used in mission critical applications but the question really is can we trust the inferences of the these AI systems"
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#45",
+      "text": "Realtime voice has a latency budget set by human conversation, and wasted compute spends it",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "P_RI1kCkRbo",
+          "start": "00:06:15.960",
+          "end": "00:06:22.760",
+          "start_seconds": 375,
+          "confidence": "high",
+          "label": "#662 — Neil Zeghidour, Gradium AI",
+          "quote": "in a human conversation, you need the entire stack of understanding, producing an answer, and pronouncing it to be around 200 milliseconds."
+        },
+        {
+          "video_id": "rD23-VZZHOo",
+          "start": "00:09:27.279",
+          "end": "00:09:28.800",
+          "start_seconds": 567,
+          "confidence": "high",
+          "label": "#147 — Neil Dwyer, Gabber",
+          "quote": "we could actually just fine-tune the silence away."
         }
       ]
     }
