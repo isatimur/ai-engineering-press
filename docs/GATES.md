@@ -58,6 +58,7 @@ run" again.** The guard step prints a notice when it skips.
 | `commit_regenerated.sh` | a regen job republishing a stale derived value | stats-regen.yml · evidence-regen.yml |
 | `check_prose_slop.py` | a published paragraph that reads as AI slop | prose-gate.yml · script-tests.yml |
 | `check_no_comments.py` | a comment or docstring in tracked source (Python, TS/JS, shell, YAML, CSS) | no-comments.yml |
+| `test_site_copies_match_drafts.py` | a Book 2 or Book 3 chapter edited without re-syncing its site copy, which lets website tests pass on old text | script-tests.yml |
 | `scripts/test_*.py`, `99_Meta/scripts/test_*.py`, `99_Meta/scripts/anchor/test_*.py` | the controls above, actually executed | script-tests.yml |
 
 `scripts/check_claims_integrity.py` describes itself as "one command for every

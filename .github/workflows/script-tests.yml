@@ -16,6 +16,8 @@ on:
       - 'diagrams/_update_corpus_counts.py'
       - 'diagrams/covers/_grow_specimen.py'
       - '99_Meta/corpus-quality.json'
+      - 'website/src/content-2/**'
+      - 'website/src/content-3/**'
   pull_request:
     paths:
       - 'scripts/**'
@@ -30,6 +32,8 @@ on:
       - 'diagrams/_update_corpus_counts.py'
       - 'diagrams/covers/_grow_specimen.py'
       - '99_Meta/corpus-quality.json'
+      - 'website/src/content-2/**'
+      - 'website/src/content-3/**'
   schedule:
     - cron: '0 9 * * *'
   workflow_dispatch:

@@ -31,7 +31,7 @@ export const spec: ExplainerSpec = {
     kicker: 'Text was legible to the agent by default; physical data is not',
     items: [
       ['21%', 'accuracy for data agents until a data harness is added'],
-      ['$300', 'open-source robot, designed to be hacked'],
+      ['$300', 'Reachy Mini, a robot designed to be hacked'],
     ],
     line: 'Cheap bodies and small models are two halves of the same push to move robotics out of the lab.',
   },

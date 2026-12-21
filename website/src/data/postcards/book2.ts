@@ -94,7 +94,7 @@ export const BOOK2_MORE: Postcard[] = [
           value: '50,000',
           text: 'models uploaded to Hugging Face a month — more than one a minute',
           basis: [
-            'more than 50,000 AI models have been uploaded to Hugging Face per month',
+            'more than 50,000 AI models have been uploaded" to Hugging Face every month',
             'that is more than one AI model a minute',
           ],
         },
@@ -102,14 +102,14 @@ export const BOOK2_MORE: Postcard[] = [
           value: '2022',
           text: 'when most models in use today were trained — the leap waits on a budget (Patel)',
           hot: true,
-          basis: ["The models that we're using today are largely the same as the models that were trained in 2022."],
+          basis: ["models that we're using today are largely the same as the models that were trained in 2022."],
         },
       ],
       sources:
         'Sources: chapter 3 — Simon Willison · #439 — Eugene Cheah, Featherless.ai · #476 — Dylan Patel, SemiAnalysis',
     },
     quote: {
-      text: 'You do not need a billion dollars to compete with the big labs.',
+      text: 'You do not need a billion dollars to compete',
       by: 'Eugene Cheah, Featherless.ai, on DeepSeek-R1',
     },
     stamp: STAMP,
@@ -192,9 +192,9 @@ export const BOOK2_MORE: Postcard[] = [
         },
         {
           value: '$300',
-          text: 'Reachy Mini, an open robot designed to be hacked (Hugging Face)',
+          text: 'Reachy Mini, a robot designed to be hacked (Hugging Face)',
           hot: true,
-          basis: ['Reachy Mini, a $300 open-source robot that is designed to be hacked'],
+          basis: ['Reachy Mini, a $300 robot that is designed to be hacked'],
         },
       ],
       sources:
@@ -234,7 +234,7 @@ export const BOOK2_MORE: Postcard[] = [
         {
           value: '44M',
           text: 'tax returns — and the model never calculates the number (Intuit)',
-          basis: ['TurboTax successfully processed 44 million tax returns for tax year 23'],
+          basis: ['successfully processed 44 million tax returns for tax year 23'],
         },
         {
           value: '50M',
