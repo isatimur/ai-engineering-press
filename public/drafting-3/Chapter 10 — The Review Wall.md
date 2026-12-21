@@ -7,7 +7,7 @@ Every efficiency in this book — cheaper generation, parallel agents, isolated 
 
 ## The numbers are not incremental
 
-Anthropic merges roughly 30,000 code changes a day. A few months earlier the figure was around 2,500 to 3,000 (Manish Kapur, Sonar, describing Anthropic's reported scale). An order of magnitude, in months, inside one organisation.
+Anthropic merges roughly 30,000 code changes a day. A few months earlier the figure was around 2,500 to 3,000 (Manish Kapur, Sonar, describing Anthropic's reported scale). Addy Osmani, who works on Claude Code at Anthropic, shared the stage and dated the lower figure to May. An order of magnitude, in months, inside one organisation.
 
 Treat that as a preview rather than an anomaly. It is what a team looks like when the constraints this book has described are addressed one by one and the review stage is the only one left.
 
@@ -41,6 +41,8 @@ His verdict is blunt: "human in the loop doesn't scale" (Tariq Shaukat, Sonar).
 
 The phrase is doing something specific in those conversations, and it is worth naming. It converts an unsolved capacity problem into a solved-sounding policy. A human is in the loop — therefore the output is supervised, therefore the risk is managed. But the human in the loop at 30,000 changes a day is a human in the loop for a few seconds per change, which is the same human attention spread thinner and relabelled as control.
 
+Speed is only half of the trouble. Shaukat cites a study of how often people agree with an AI. When the AI is right, they agree 93 percent of the time. "And four out of five times they agree with it when the AI is wrong" (Tariq Shaukat, Sonar). The name for this is cognitive surrender. Shaukat sells automated verification, and the talk does not name the study, so hold the exact figures loosely. The shape is what matters. A reviewer who approves nearly everything that is right and most of what is wrong is adding very little information, and giving that reviewer more time would not obviously help.
+
 This is Chapter 6's independence argument in organisational form. A check that cannot fail is not a check. A reviewer who cannot refuse, because refusing means becoming the bottleneck for the entire org, is not a reviewer. Both are structures that produce the appearance of verification, and both are believed because the alternative is admitting the thing is unsupervised.
 
 ## What review is for decides what can be automated
@@ -57,6 +59,16 @@ The third is the one that does not survive the volume, and it is the one nobody 
 
 Horthy's practical answer from Chapter 4 is the best available: move the human attention upstream, to the plans, where one artifact covers a hundred lines of consequence and reading is still possible. You do not scale review by reading faster. You scale it by making fewer, larger decisions reviewable.
 
+## Spend attention where the door is one-way
+
+Matt Pocock works on the same problem from the other end, at the pull request itself. The first question to ask of a change is "is it a one-way door or is it a two-way door" (Matt Pocock, AIHero). Most changes can be reverted, and those can be skimmed. A migration that loses data cannot. Neither can the small, innocent change that sends an email to 60,000 people. So each of Pocock's pull requests ends with a short note on merge danger: which kind of door it is, and how far the damage would spread. The reviewer learns how hard to look before looking.
+
+Two of Pocock's other habits cut the work rather than sort it. An automated reviewer should fix what it finds. If it only leaves comments, "it's providing more work for the human reviewer" (Matt Pocock, AIHero), who now has a change to read and a list of opinions to read as well. And "you never want to write the same comment twice" (Matt Pocock, AIHero). A comment made once should become a check or a written standard, so the next change arrives without the fault. This is how review pays back: each pass can make the next one smaller.
+
+Osmani describes where the person ends up. At Anthropic, Claude reviews first and tries the change out as a user would, and "people are responsible for checking on the agent's evidence" (Addy Osmani, Anthropic). The change still carries a human owner: "If something goes wrong, I have to go and fix it" (Addy Osmani, Anthropic).
+
+Pocock and Horthy part ways here, and the difference is worth keeping. Pocock is content to leave some two-way doors unread. Horthy wants every line read, and plans hard so that it stays possible. The deciding question is what a bad merge costs you. If a mistake can be undone in minutes, Pocock's rule is enough. But a revert undoes a behaviour. It does not undo a year of small reversible changes that each made the system a little harder to understand.
+
 ## What is actually true here
 
 Three things, held together, because each alone is misleading.
@@ -65,7 +77,7 @@ Automated review is necessary and not sufficient. At these volumes there is no a
 
 Human review does not scale, and saying so is not defeatism. It is the premise of any honest design. Systems built on the assumption that a person will catch it are already failing silently.
 
-And the correct response to a queue is not always a faster queue. Sometimes it is less inventory. A team generating more changes than it can judge has a generation problem, not a review problem, and the cheapest intervention available is to stop producing work nobody has capacity to want.
+And the correct response to a queue is not always a faster queue. Sometimes it is less inventory. Horthy puts it as a correction: "If you're drowning in PRs, you actually have too many bad PRs" (Dex Horthy, HumanLayer). A team generating more changes than it can judge has a generation problem, not a review problem, and the cheapest intervention available is to stop producing work nobody has capacity to want.
 
 ## What follows
 

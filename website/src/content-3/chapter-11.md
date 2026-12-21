@@ -33,7 +33,11 @@ The outages are Chapter 8. Removing humans from the loop removes the last stage 
 
 The decaying codebases are Chapter 9. Volume against a system too large to hold in view produces local correctness and global incoherence, and no per-change gate catches it.
 
-His title carries the argument: harness engineering is not enough. You can build excellent machinery — isolation, gates, parallelism, retries — and still fail, because the machinery does not supply judgement about what should be built or coherence about how it fits together.
+Horthy is not reporting only from a distance. HumanLayer went fully lights-off in July 2025. Sooner or later, the talk warns, a team that does this meets a fault the agent cannot fix, and then "you have to go and dig into that codebase that you stopped reading three months ago" (Dex Horthy, HumanLayer), with the site down and the users angry.
+
+The title carries the argument: harness engineering is not enough. You can build excellent machinery — isolation, gates, parallelism, retries — and still fail. Horthy's reason is specific. Models "can't maintain and improve codebase quality over time, not without a decent amount of human steering" (Dex Horthy, HumanLayer), because of how they are trained. A coding model is rewarded when the tests pass. Nothing in that reward notices a bad design, since "the cost function of bad architecture is measured in months and years" (Dex Horthy, HumanLayer), and the training run ended long before the bill arrived.
+
+Horthy admits this cannot be proven, because no good benchmark for maintainability exists yet, and HumanLayer sells the workflow the talk recommends. The argument is still useful, because it says what would change the answer. If somebody learns to score maintainability, the case against the dark factory weakens. Until then, more loops around the same model add more of what the model already knows how to do.
 
 ## The measurement objection
 
@@ -43,9 +47,17 @@ The usual proof that a factory is working is throughput: more pull requests, a h
 
 So his team measures outcomes rather than code output, and asks whether the automation is driving value for the engineering organisation — a question with a cost attached, since building this needs dedicated full-time teams.
 
+Cooke has built one, which gives the objection its weight. The first version at WorkOS was the standard kit: a sandbox, an agent, a prompt in, a pull request out. Compared with engineers running a coding agent on their own laptops, "It was actually pretty indistinguishable for us" (Ryan Cooke, WorkOS). The team concluded that "It's not sufficient that the factory is producing code" (Ryan Cooke, WorkOS), and moved the automation to the work around the code. The agent now drafts the project document, turns the approved version into tickets, and picks up the next ticket when the last one closes. People review the document and cut the scope, which the agent often overestimates. Cooke offers no outcome figures yet, so this is a direction and not a result.
+
 This is Chapter 10's statistic in decision form. Lines of code up 2,450%, releases up 30%. Any factory measured on the first number is a triumph. The same factory measured on the second is an expensive way to grow a queue.
 
 And the point generalises past factories, which is why it belongs near the end of this book. Every intervention in these chapters can be justified by a metric that moves. Whether it moved the thing you wanted is a separate question, and almost nobody instruments it, because the proxy is easier to collect and always looks better.
+
+## What the builders had to add
+
+The people selling factories do not claim that generation is the hard part either. Tereza Tížková works at Factory, a company that builds them, and calls writing code the easy part. In Factory's long-running sessions, an orchestrator writes down what done means before any code exists. Workers then take turns, and separate agents check the result: "the validators judge code that they didn't write" (Tereza Tížková, Factory). In one sixteen-hour customer run, that checking took about 40 percent of the process. This is Chapter 6's independence, bought at a price somebody was willing to pay.
+
+Tížková also gives the warning that should come before any purchase. With AI adoption, "you either succeed big or you can fail big the same way" (Tereza Tížková, Factory). A codebase with good tests, a reproducible environment and written conventions gets better. One without them can get worse, and the damage compounds. So a factory multiplies the condition of the codebase it is installed in, and for most organisations that codebase is the one in Chapter 9.
 
 ## Where the metaphor leaks
 
