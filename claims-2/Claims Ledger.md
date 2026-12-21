@@ -475,7 +475,7 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
     - **Quote:** "81% sounds a great number if you think in the reality"
     - **Currency checked (2026-11-13):** still current. Swept the 370 newer talks for `grounding (score|ceiling)|hallucination rate|domain[- ]specific model|general (purpose )?models? (now )?(match|beat)` — one hit, #1226, and it only lists hallucination rate among five metrics worth tracking. Nothing reports a general model closing the grounding gap on a finance benchmark, and no newer FAIL run exists on tape. The model list on the tape is now a year older, which strengthens rather than weakens the pinning instruction below: cite the figure with its date, its benchmark and its vendor, or not at all.
     - **Currency checked (2026-09-14):** still current — `81 ?%` across the corpus returns three hits, only this one on topic, and sweeps for `grounding score|hallucination rate|domain-specific models are|general models now match` across every newer talk found nothing that overtakes it. **Pin the context when citing:** the benchmark is FAIL, Writer's own, financial-services domain; the metric is robustness *and* context grounding combined, not an accuracy score; the newest models named on tape are o1 and o3 (08:06), and one name is garbled in the transcript, so the model list is incomplete. **The tape never says which model reached 81%** — "the top model" is as specific as the source gets. Alshikh time-bounds it himself, which is stronger than the ledger asserting it: *"what we start seeing believe at least today with the technology we have with the current model we have until we have something completely different"* (10:35).
-  - [[473-of-SV35YqvY-training-albatross-an-expert-finance-llm-leo-pekelis|#473 — Pekelis, Gradient]] — a team that actually trains a finance LLM; the motivating challenge is the reliability of chained financial workflows (tabular reasoning, sentiment analysis), the finance instance of the reliability argument.
+  - [[473-of-SV35YqvY-training-albatross-an-expert-finance-llm-leo-pekelis|#473 — Pekelis, Gradient]] — a team that actually trains a finance LLM; the stated motive is missing domain knowledge ("base model doesn't know a lot about finance, let's train it some finance"). Corrected 2026-12-21: this entry said the motive was the reliability of chained workflows (tabular reasoning, sentiment analysis). The transcript has zero hits for `tabular`, `sentiment`, `chain` and `reliab`; `finance` returns 13.
     - **Anchor:** `of-SV35YqvY` 00:01:40.560 → 00:01:47.560 · confidence: high
     - **Quote:** "taking a generalist language model uh or or a base language model kind of off the shelf because it isn't really going to get you too far"
 - **Caveats / counterevidence:** Support is moderate because both cited speakers frame their findings as *general*, not finance-specific: Writer sees the same grounding failure in a medical benchmark, and Pekelis states his training requirements "apply across industries" (his headline long-context demo is Mark Twain style transfer, not a financial task). So the domain supplies the *standard* (near-zero error tolerance) and the *stake* that justifies the spend, not a novel technique. #473 is kept here as the domain instance, not re-argued as a book-1 training-method claim; its recipe is a generic domain-adaptation pipeline by the speaker's own account.
@@ -637,3 +637,31 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
 - **Caveats / counterevidence:** Distinct facet of #918 from ledger claim 38 (which uses #918 for the human-authored-truth point); claim 43 owns the *local/on-device-for-accessibility* point. Both draw on the same boilerplate note, so both legs rest on its title and verbatim transcript-excerpt quotes; do not merge them. Single-source; a full transcript read would let #918 carry the local-agentic architecture in more detail. Relates to ledger claim 9 (on-device inference, Ch 2) applied to play.
 - **Candidate chapters:** 7
 - **Reusable phrasing:** In games the agent goes local for reach and speed, and the puzzle stays human for craft.
+
+## 44) A generic benchmark cannot tell you whether training worked for your task
+- **Why it matters:** A training run is a gamble until you can measure the job it was meant to improve. Public benchmarks compare models with each other; they do not score your inputs. So the team has to build its own evaluation, and when a model grades the outputs, a person still has to check the grader.
+- **Support level:** moderate
+- **Supporting sources:**
+  - [[506-pj_hKFhnJCw-how-to-evaluate-a-model-for-your-use-case-emmanuel-turlay|#506 — Emmanuel Turlay]] — benchmarks and leaderboards show how models compare, not how one performs on your task and your data.
+    - **Anchor:** `pj_hKFhnJCw` 00:04:46.759 → 00:04:49.400 · confidence: high
+    - **Quote:** "they do not tell you how they perform for your particular task"
+  - [[558-IIL2tE4n1Q0-judging-llms-alex-volkov|#558 — Alex Volkov, Weights & Biases]] — an LLM judge is cost-effective, but needs people to set criteria, check for bias and iterate.
+    - **Anchor:** `IIL2tE4n1Q0` 00:00:59.359 → 00:01:02.160 · confidence: high
+    - **Quote:** "you shouldn't try an llm judge without a bit of human in the loop"
+- **Caveats / counterevidence:** Each source carries one half: #506 the limit of benchmarks, #558 the limit of the LLM judge. Both speakers present evaluation tooling from their own companies. Distinct from claim 17, which is about benchmarks steering the field.
+- **Candidate chapters:** 1
+- **Reusable phrasing:** A leaderboard ranks models. It does not grade your fine-tune.
+
+## 45) Realtime voice has a latency budget set by human conversation, and wasted compute spends it
+- **Why it matters:** A caller hears every delay. The budget comes from how people talk, not from what the hardware finds convenient, so any compute that yields nothing useful costs the product as well as the bill.
+- **Support level:** moderate
+- **Supporting sources:**
+  - [[662-P_RI1kCkRbo-voice-ai-when-is-the-her-moment-neil-zeghidour-gradium-ai|#662 — Neil Zeghidour, Gradium AI]] — the whole loop of understanding, answering and speaking has to land near 200 ms to feel human.
+    - **Anchor:** `P_RI1kCkRbo` 00:06:15.960 → 00:06:22.760 · confidence: high
+    - **Quote:** "in a human conversation, you need the entire stack of understanding, producing an answer, and pronouncing it to be around 200 milliseconds."
+  - [[147-rD23-VZZHOo-serving-voice-ai-at-1-hr-open-source-loras-latency-load-balancing-neil-dwyer-gabber|#147 — Neil Dwyer, Gabber]] — the stock Orpheus voice opened with about 600 ms of silence; a LoRA fine-tune cut latency to roughly 100 ms at the median.
+    - **Anchor:** `rD23-VZZHOo` 00:09:27.279 → 00:09:28.800 · confidence: high
+    - **Quote:** "we could actually just fine-tune the silence away."
+- **Caveats / counterevidence:** Both speakers sell voice infrastructure. The silence is specific to Orpheus, by Dwyer's own account. The $1-an-hour figure is in the talk's title only; on tape he gives "upwards of $5 an hour" for other platforms. Chapter 4 owns latency as architecture (claim 22); this claim owns latency as serving waste.
+- **Candidate chapters:** 2
+- **Reusable phrasing:** In realtime voice, wasted compute is a delay the caller can hear.
