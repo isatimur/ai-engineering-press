@@ -426,7 +426,13 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[334-WXy8Yy9xGss-ci-in-the-era-of-ai-from-unit-tests-to-stochastic-evals-nathan-sobo-zed|#334 — Nathan Sobo, Zed]] — what a model does to it.
     - **Anchor:** `WXy8Yy9xGss` 00:02:24.319 → 00:02:27.520 · confidence: high
     - **Quote:** "as soon as an LLM enters the picture, that's all out the window,"
-- **Caveats / counterevidence:** One team's experience. The move to distributions and thresholds is the chapter's synthesis, not a quoted recommendation.
+  - [[334-WXy8Yy9xGss-ci-in-the-era-of-ai-from-unit-tests-to-stochastic-evals-nathan-sobo-zed|#334 — Nathan Sobo, Zed]] — what replaces it: repeated runs against a pass threshold.
+    - **Anchor:** `WXy8Yy9xGss` 00:12:44.880 → 00:12:53.680 · confidence: high
+    - **Quote:** "we have to embrace this more statistical approach where we're running it 100 times 200 times and asserting a threshold of pass versus fail"
+  - [[334-WXy8Yy9xGss-ci-in-the-era-of-ai-from-unit-tests-to-stochastic-evals-nathan-sobo-zed|#334 — Nathan Sobo, Zed]] — a statistical gate that can still go red.
+    - **Anchor:** `WXy8Yy9xGss` 00:06:08.400 → 00:06:13.680 · confidence: high
+    - **Quote:** "we want 100% of these 200 examples to pass or this test should like literally fail the build."
+- **Caveats / counterevidence:** One team's experience. Sobo recommends the statistical approach on stage (12:44); until 2026-12-21 this entry said the recommendation was only the chapter's synthesis.
 - **Candidate chapters:** 07
 - **Reusable phrasing:** The gate stops asking whether this produced the right answer and starts asking whether it is still within the range we decided was acceptable.
 
@@ -437,7 +443,10 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1356-7b9tov5Uc5s-rebuilding-ci-for-ai-scale-commit-volume-gautam-korlam-sonar|#1356 — Gautam Korlam, Sonar]] — frames CI for AI-scale commit volume as a new bottleneck in software factories.
     - **Anchor:** `7b9tov5Uc5s` 00:00:20.000 → 00:00:21.680 · confidence: high
     - **Quote:** "new bottlenecks we're seeing in software factories"
-- **Caveats / counterevidence:** The quote names the bottleneck only. The arithmetic and the claim that cost-driven fixes degrade gates are the chapter's own argument, not the speaker's.
+  - [[1356-7b9tov5Uc5s-rebuilding-ci-for-ai-scale-commit-volume-gautam-korlam-sonar|#1356 — Gautam Korlam, Sonar]] — Uber's monorepo before its merge queue: merging freely broke main.
+    - **Anchor:** `7b9tov5Uc5s` 00:01:44.159 → 00:01:47.520 · confidence: high
+    - **Quote:** "we would see red main all the time because changes would conflict with each other"
+- **Caveats / counterevidence:** The arithmetic and the claim that cost-driven fixes degrade gates are the chapter's own argument, not the speaker's. Korlam in fact recommends moving expensive checks after the merge (08:30), and the chapter says so.
 - **Candidate chapters:** 07
 - **Reusable phrasing:** No one decides to stop gates from failing. Sensible optimisations pile up until the pipeline is fast and green and nobody can say what it last caught.
 
@@ -478,6 +487,9 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1227-I2LL_wd89-A-how-vs-code-went-from-monthly-to-weekly-releases-with-ai-harald-kirschner|#1227 — Harald Kirschner, VS Code]] — the talk is about the systems behind the change, not speed alone.
     - **Anchor:** `I2LL_wd89-A` 00:00:35.680 → 00:00:42.879 · confidence: high
     - **Quote:** "the things we learned, the systems that made this work, not just to ship faster, but actually to ship more effectively."
+  - [[1227-I2LL_wd89-A-how-vs-code-went-from-monthly-to-weekly-releases-with-ai-harald-kirschner|#1227 — Harald Kirschner, VS Code]] — why releases moved from everyone at once to staged rollouts.
+    - **Anchor:** `I2LL_wd89-A` 00:15:38.240 → 00:15:40.240 · confidence: high
+    - **Quote:** "because of agents we want to derisk that process."
 - **Caveats / counterevidence:** One product team. The claim that faster cadence removes slack is the chapter's reasoning, not a figure from the talk.
 - **Candidate chapters:** 08
 - **Reusable phrasing:** Shipping more often is usually discussed as courage. It is mostly plumbing.
@@ -489,7 +501,13 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1514-JxNCuXkSWyQ-a-valid-key-let-an-ai-agent-delete-production-sagar-batchu-speakeasy|#1514 — Sagar Batchu, Speakeasy]] — a widely reported incident that began as a routine staging fix.
     - **Anchor:** `JxNCuXkSWyQ` 00:01:46.480 → 00:01:48.840 · confidence: high
     - **Quote:** "a pretty ordinary request, ordinary afternoon."
-- **Caveats / counterevidence:** The anchored quote sets the scene only. The token, its scope and the outcome come from the chapter's retelling of the talk, and the incident is second-hand for the speaker.
+  - [[1514-JxNCuXkSWyQ-a-valid-key-let-an-ai-agent-delete-production-sagar-batchu-speakeasy|#1514 — Sagar Batchu, Speakeasy]] — the diagnosis: the key worked as designed and nothing stood between the agent and the API.
+    - **Anchor:** `JxNCuXkSWyQ` 00:02:44.932 → 00:02:48.252 · confidence: high
+    - **Quote:** "the agent had valid credentials but it didn't have valid intent."
+  - [[899-LqLoYksJ6do-we-gave-an-agent-production-code-access-and-then-tried-to-sleep-at-night-moritz-johner-for|#899 — Moritz Johner, Form3]] — first-hand: write access and CI triggers stay with a deterministic controller, away from the agent.
+    - **Anchor:** `LqLoYksJ6do` 00:03:12.880 → 00:03:16.640 · confidence: high
+    - **Quote:** "A useful coding agent is a supply chain actor, whether you plan for that or not."
+- **Caveats / counterevidence:** The Batchu incident is second-hand for the speaker, who does not name the company. Form3 is one team, and it reports having run a weaker design (an exposed Docker socket) in production first.
 - **Candidate chapters:** 08, 05
 - **Reusable phrasing:** A credential reachable from a development workspace is a production credential in a development workspace.
 
@@ -677,3 +695,34 @@ Example of the form (inside a fence, so the verifier skips it):
 - **Caveats / counterevidence:** n = 2, one repo, one model. Both changes were repairs with a known right answer, not greenfield design. Spec Kit, OpenSpec and Elephant-Goldfish were not run, so nothing here judges them. The control arm is a capable model with strong defaults, not "no discipline".
 - **Candidate chapters:** 12
 - **Reusable phrasing:** Adding process did not change the result. It changed the cost, and what it bought showed up in verification, not in the scorecard.
+
+## 43) An approval is a gate only if the approver is independent of the author and able to refuse
+- **Why it matters:** At high volume a human approval turns into a rubber stamp, which looks the same as a real one. Sorting changes by risk keeps human attention for the changes that need it, and barring an agent from approving its own change keeps the check independent.
+- **Support level:** weak
+- **Supporting sources:**
+  - [[1356-7b9tov5Uc5s-rebuilding-ci-for-ai-scale-commit-volume-gautam-korlam-sonar|#1356 — Gautam Korlam, Sonar]] — reviewers approve without reading because they cannot keep up.
+    - **Anchor:** `7b9tov5Uc5s` 00:06:37.280 → 00:06:40.960 · confidence: high
+    - **Quote:** "a lot of folks are just rubber stamping them because they cannot keep up with the high rate of PR."
+  - [[1356-7b9tov5Uc5s-rebuilding-ci-for-ai-scale-commit-volume-gautam-korlam-sonar|#1356 — Gautam Korlam, Sonar]] — the control an auditor needs to see.
+    - **Anchor:** `7b9tov5Uc5s` 00:16:00.399 → 00:16:03.680 · confidence: high
+    - **Quote:** "the change was approved and tested by someone who did not write it."
+- **Caveats / counterevidence:** One speaker, whose company sells pull-request validation. The rubber-stamping claim is an observation, not a measurement.
+- **Candidate chapters:** 07, 10
+- **Reusable phrasing:** An approval that never objects is a gate that cannot fail.
+
+## 44) Autonomy should be raised in steps, with a switch that takes it back
+- **Why it matters:** Agent behaviour changes often reach every user at once. A setting for how far the agent may act, plus a kill switch that needs no deployment, turns an irreversible step into one a team can undo.
+- **Support level:** moderate
+- **Supporting sources:**
+  - [[874-zU4EagB311U-agents-need-feature-flags-sachin-gupta|#874 — Sachin Gupta]] — prompt changes ship to everyone with none of the usual rollout controls.
+    - **Anchor:** `zU4EagB311U` 00:01:27.520 → 00:01:32.560 · confidence: high
+    - **Quote:** "There is no canary, no segment, and no roll back"
+  - [[874-zU4EagB311U-agents-need-feature-flags-sachin-gupta|#874 — Sachin Gupta]] — the autonomy setting: suggest, auto-approve or auto-execute.
+    - **Anchor:** `zU4EagB311U` 00:09:12.160 → 00:09:14.640 · confidence: high
+    - **Quote:** "the single biggest blast radius dial you own."
+  - [[1224-y-OVWZD4j6U-the-5-levels-of-self-driving-production-eric-schwartz-traversal|#1224 — Eric Schwartz, Traversal]] — levels of autonomy for incident response, with most companies at the manual end.
+    - **Anchor:** `y-OVWZD4j6U` 00:07:18.720 → 00:07:22.720 · confidence: high
+    - **Quote:** "level zero is where most companies are today where everything is fully manual."
+- **Caveats / counterevidence:** Schwartz's levels describe production troubleshooting, not agent autonomy in general, and Traversal sells a product at the top of the ladder. That each rung should be earned by evidence is the chapter's rule; neither speaker states it.
+- **Candidate chapters:** 08
+- **Reusable phrasing:** Autonomy is a dial you raise a step at a time, not a property you grant once.
