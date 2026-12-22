@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { graphUrl } from './lib/chapterLinks';
-import book1EvidenceData from './evidence.json';
 import { AnchorCard } from './components/evidence/AnchorCard';
 import { ArtifactAnchorCard } from './components/evidence/ArtifactAnchorCard';
 import type { ArtifactAnchor } from './lib/evidenceTypes';
@@ -17,13 +16,13 @@ export type EvidenceIndex = Record<string, EvidenceClaim[]>;
 
 type EvidenceRailProps = {
   chapterNumber: string;
-  evidenceData?: EvidenceIndex;
+  evidenceData: EvidenceIndex;
   showGraphLink?: boolean;
 };
 
 export const EvidenceRail = ({
   chapterNumber,
-  evidenceData = book1EvidenceData as EvidenceIndex,
+  evidenceData,
   showGraphLink = true,
 }: EvidenceRailProps) => {
   const claims = evidenceData[String(parseInt(chapterNumber, 10))] ?? [];

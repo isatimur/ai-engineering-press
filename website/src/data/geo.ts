@@ -1,7 +1,7 @@
 import stats from './stats.json';
 import { BOOK, authorsLine, SITE_ORIGIN } from './book';
 import type { BookChapter } from './bookChapters';
-import { BOOK_RU } from './bookChaptersRu';
+import { BOOK_RU } from './ruEdition';
 
 export const chapterMetaDescription = (c: Pick<BookChapter, 'number' | 'promise'>): string =>
   `${c.promise} Chapter ${Number(c.number)} of ${BOOK.title}, a book on AI engineering.`;

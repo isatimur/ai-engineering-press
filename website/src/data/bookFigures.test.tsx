@@ -5,11 +5,13 @@ import { resolve } from 'node:path';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { normaliseHeading } from './bookFigures';
-import { bookTwo, bookThree, type DraftBook } from './draftBooks';
+import type { DraftBook } from './draftBooks';
+import { bookTwo } from './draftBookTwo';
+import { bookThree } from './draftBookThree';
 import { DraftBookChapterPage } from '../pages/DraftBookChapterPage';
 import { DraftBookGraphPage } from '../pages/DraftBookGraphPage';
 import { DraftBookFiguresPage } from '../pages/DraftBookFiguresPage';
-import { getEvidenceGraph } from '../lib/evidenceGraph';
+import { bookOneGraph } from '../lib/bookOneGraph';
 import { chapters as bookOneChapters } from './bookChapters';
 
 vi.mock('../components/Seo', () => ({ Seo: () => null }));
@@ -157,7 +159,7 @@ describe.each(BOOKS)('$folder pages', ({ book, folder }) => {
 
 describe('evidence graphs per book', () => {
   it('keeps one graph per book, and book 1 unchanged', () => {
-    const one = getEvidenceGraph();
+    const one = bookOneGraph.api.getGraph();
     const two = bookTwo.graph.api.getGraph();
     const three = bookThree.graph.api.getGraph();
     expect(two).not.toBe(one);

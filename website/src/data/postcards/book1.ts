@@ -31,7 +31,44 @@ const common = (chapter: string, n: number) => ({
   theme: THEME,
 });
 
-export const BOOK1_MORE: Postcard[] = [
+export const BOOK1_POSTCARDS: Postcard[] = [
+  {
+    ...common('01', 1),
+    riddle: 'No one reads its work for a whole day. What has changed by morning?',
+    art: art(
+      '01',
+      'A person sleeps at a desk under a tree while a small robot with a lantern hauls finished parcels past an opened gate and a new bridge; a row of suns crosses the sky.',
+    ),
+    back: {
+      kicker: 'Twenty-four hours, no one reading',
+      headline: ['If anything changed, ', 'it was never just an assistant.'],
+      bars: [
+        { label: 'assistant', text: 'the suggestion goes stale — harmless, ignorable' },
+        { label: 'delegate', text: 'a pull request opened, a record updated, a clock running', hot: true },
+      ],
+      barNote: {
+        value: '24 h',
+        text: 'the test: no human looks at the output. Does anything change in the world?',
+        basis: ['ask what happens if no human looks at the output for the next 24 hours'],
+      },
+      stats: [
+        {
+          value: '7',
+          text: 'things a trustworthy delegate needs that chat alone does not provide',
+          basis: ['A trustworthy delegate needs seven things chat alone does not provide'],
+        },
+        {
+          value: '3',
+          text: 'ways to phrase one request, no one watching — drift means not ready',
+          hot: true,
+          basis: ['Run the same request three different ways with no one watching.'],
+        },
+      ],
+      sources: 'Sources: chapter 1 (the 24-hour test, the seven needs) · #766 — Rafael Levi, Bright Data',
+    },
+    quote: { text: 'There’s no error, no warning, just the wrong answer.', by: 'Rafael Levi, Bright Data' },
+    postmarkRing: 'FROM COPILOT TO COLLEAGUE · CHAPTER ONE · THE SHIFT ·',
+  },
   {
     ...common('02', 2),
     riddle: 'Code now costs almost nothing to make. So what just got expensive?',

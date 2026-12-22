@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { bookThree } from '../data/draftBooks';
+import { bookThree } from '../data/draftBookThree';
 import { DraftBookLanding } from '../components/draft/DraftBookLanding';
 import { LightboxProvider } from '../lib/lightbox';
 import { chaptersThree, chapterThreePath, BOOK_THREE_COVER } from '../data/bookChaptersThree';
@@ -75,7 +75,7 @@ export const ThirdBookReader = () => {
         fullText={
           isEmpty ? undefined : (
             <div className="flex w-full flex-col border-t border-[var(--color-border)]">
-              {chaptersThree.map((chapter, index) => (
+              {bookThree.chapters.map((chapter, index) => (
                 <article
                   key={chapter.number}
                   id={`third-book-chapter-${chapter.number}`}

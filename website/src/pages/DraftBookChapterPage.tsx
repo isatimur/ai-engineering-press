@@ -55,7 +55,7 @@ export const DraftBookChapterPage = ({ book }: { book: DraftBook }) => {
   const opener = book.figures.opener(chapter.number);
   const video = book.video(chapter);
   const chapterNo = parseInt(chapter.number, 10);
-  const postcard = postcardFor(book.key, chapter.number);
+  const postcard = postcardFor(book.postcards, chapter.number);
 
   return (
     <LightboxProvider>

@@ -3,9 +3,10 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
 import 'vite-react-ssg';
+import {wordCountImports} from './scripts/word-count.mjs';
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [wordCountImports(), react(), tailwindcss()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),

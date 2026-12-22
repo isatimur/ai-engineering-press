@@ -2,8 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import { JsonLd } from '../components/JsonLd';
 import { Seo } from '../components/Seo';
 import { AnchorCard } from '../components/evidence/AnchorCard';
-import { getEventLedger, ledgerStats } from '../lib/eventLedgers';
-import { eventLedgerJsonLd } from '../lib/structuredData';
+import { eventLedgerSlugs, getEventLedger, ledgerStats } from '../lib/eventLedgers';
+import { eventLedgerJsonLd } from '../lib/ledgerStructuredData';
 import { LedgersIndexPage } from './LedgersIndexPage';
 
 const supportBadge = (level: string) => {
@@ -17,7 +17,9 @@ const supportBadge = (level: string) => {
   }
 };
 
-export const EventLedgerPage = () => {
+export const eventLedgerStaticPaths = (): string[] => eventLedgerSlugs().map((slug) => `/ledgers/${slug}`);
+
+export const EventLedgerPage =() => {
   const { slug = '' } = useParams();
   const ledger = getEventLedger(slug);
 

@@ -23,7 +23,52 @@ const address = (chapter: number): Postcard['address'] => ({
   at: at('/second-book'),
 });
 
-export const BOOK2_MORE: Postcard[] = [
+export const BOOK2_POSTCARDS: Postcard[] = [
+  {
+    book: 'book2',
+    bookNo: 2,
+    chapter: '01',
+    bookTitle: BOOK_TITLE,
+    riddle: 'Patch one leak in the prompt and another springs. Where does the fix belong?',
+    art: art(
+      '01',
+      'A worker on a ladder patches a leaking water tank while new jets spray out; beside it a water wheel turns a mill, its water channelled back to the wheel in a closed loop.',
+    ),
+    back: {
+      kicker: 'One defect, two places to fix it',
+      headline: ['Not in the prompt. ', 'Train it into the weights.'],
+      bars: [
+        { label: 'prompt', text: 'fix one defect, add another — no handle on the trade-off' },
+        { label: 'weights', text: 'production data joins the training loop', hot: true },
+      ],
+      barNote: {
+        value: '95%',
+        text: 'of generative-AI pilots never reach production at all (Cappelli, Adaptive ML)',
+        basis: ['ninety-five percent of generative-AI pilots never reach production at all'],
+      },
+      stats: [
+        {
+          value: '4',
+          text: 'copies of the model held in memory for PPO-style RLHF',
+          basis: ['PPO-style RLHF keeps four copies of the model in memory'],
+        },
+        {
+          value: '3',
+          text: 'still, with GRPO — the hard part is operations, not the algorithm',
+          hot: true,
+          basis: ["even DeepSeek's GRPO, which drops the value model, still needs three"],
+        },
+      ],
+      sources: 'Sources: #674 — Alessandro Cappelli, Adaptive ML · #251 — Aakanksha Chowdhery, Reflection.ai',
+    },
+    quote: {
+      text: 'An algorithm that at its core will bring models to production.',
+      by: 'Alessandro Cappelli, Adaptive ML, on RL',
+    },
+    stamp: STAMP,
+    postmarkRing: 'AIEPRESS.COM · CHAPTER ONE · THE TURN TO RL ·',
+    address: address(1),
+  },
   {
     book: 'book2',
     bookNo: 2,

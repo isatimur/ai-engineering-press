@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { type BookChapter } from '../../data/bookChapters';
+import type { ChapterWithText } from '../../data/bookChapters';
 
 type Props = {
-  chapter: BookChapter;
+  chapter: ChapterWithText;
 };
 
 export const ExpandableSummary = ({ chapter }: Props) => {

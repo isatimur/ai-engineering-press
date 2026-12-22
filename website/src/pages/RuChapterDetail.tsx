@@ -1,14 +1,8 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { chapterPath } from '../data/bookChapters';
-import {
-  BOOK_RU,
-  ruChapters,
-  ruChapterByParam,
-  ruChapterPath,
-  ruInlineFigs,
-  ruOverview,
-} from '../data/bookChaptersRu';
+import { ruChapters, ruChapterByParam, ruInlineFigs, ruOverview } from '../data/bookChaptersRu';
+import { BOOK_RU, ruChapterPath } from '../data/ruEdition';
 import { LightboxProvider, useLightbox } from '../lib/lightbox';
 import { MarkdownBlock } from '../components/text/MarkdownBlock';
 import { InlineIllustration } from '../components/chapter/InlineIllustration';
@@ -155,6 +149,8 @@ export const RuChapterDetail = () => {
   );
 };
 
+export const ruChapterStaticPaths = (): string[] => ruChapters.map(ruChapterPath);
+
 export const RuReader = () => (
   <div lang="ru" className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)] antialiased pb-24">
     <Seo
@@ -163,7 +159,7 @@ export const RuReader = () => (
       path="/ru/read"
       lang="ru"
     />
-    <JsonLd data={ruBookJsonLd()} />
+    <JsonLd data={ruBookJsonLd(ruChapters)} />
     <header className="border-b border-[var(--color-border)] px-6 lg:px-12 py-5 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-[var(--color-ink-muted)]">
       <Link to="/" className="hover:text-[var(--color-ink)]">← На главную</Link>
       <span className="hidden sm:inline">{BOOK_RU}</span>

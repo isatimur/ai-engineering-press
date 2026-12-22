@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { bookExcerpts } from './bookExcerpts';
@@ -10,6 +10,11 @@ const sentences = (passage: string) => passage.split(/(?<=[.?!])\s+(?=[A-Z])/);
 
 const publicDir = resolve(__dirname, '../../public');
 
+const CONTENT_DIRS = { one: 'content', two: 'content-2', three: 'content-3' };
+
+const firstChapterOf = (book: keyof typeof CONTENT_DIRS) =>
+  readFileSync(resolve(__dirname, '..', CONTENT_DIRS[book], 'chapter-01.md'), 'utf8');
+
 describe('book excerpts', () => {
   it('has one excerpt per book', () => {
     expect(bookExcerpts.map((e) => e.path)).toEqual(['/excerpt', '/second-book/excerpt', '/third-book/excerpt']);
@@ -17,7 +22,7 @@ describe('book excerpts', () => {
 
   for (const excerpt of bookExcerpts) {
     describe(excerpt.path, () => {
-      const chapter = collapse(excerpt.chapterText);
+      const chapter = collapse(firstChapterOf(excerpt.id));
 
       it('has 4 to 6 sections', () => {
         expect(excerpt.sections.length).toBeGreaterThanOrEqual(4);

@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { type BookChapter } from '../../data/bookChapters';
+import type { ChapterWithText } from '../../data/bookChapters';
 import { MarkdownBlock } from '../text/MarkdownBlock';
 import { InlineIllustration } from './InlineIllustration';
 import { type PlacedFigure, normaliseHeading, stripWikilinks } from '../../data/bookFigures';
@@ -8,7 +8,7 @@ export const SecondBookArticle = ({
   chapter,
   figures = [],
 }: {
-  chapter: BookChapter;
+  chapter: ChapterWithText;
   figures?: PlacedFigure[];
 }) => {
   const chapterNo = parseInt(chapter.number, 10);

@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { chapters } from './bookChapters';
+import { chaptersWithText as chapters } from './bookText';
 import { ruChapters, ruInlineFigs, ruOverview } from './bookChaptersRu';
 
 const count = (md: string, re: RegExp) => md.split('\n').filter((l) => re.test(l)).length;

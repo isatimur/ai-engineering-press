@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { claimsForChapter } from '../../lib/evidenceGraph';
+import { bookOneGraph } from '../../lib/bookOneGraph';
 import { graphUrl } from '../../lib/chapterLinks';
 
 type Props = {
@@ -7,7 +7,7 @@ type Props = {
 };
 
 export const EvidenceClaimMarkers = ({ chapterNumber }: Props) => {
-  const claims = claimsForChapter(chapterNumber);
+  const claims = bookOneGraph.api.claimsForChapter(chapterNumber);
   if (claims.length === 0) return null;
 
   return (

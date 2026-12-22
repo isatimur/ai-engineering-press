@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildEvidenceGraph, filterGraphByChapter, parseSpeakerLabel } from './evidenceGraph';
+import { filterGraphByChapter, parseSpeakerLabel } from './evidenceGraph';
+import { bookOneGraph } from './bookOneGraph';
 
 describe('evidenceGraph', () => {
   it('parses practitioner labels from anchor metadata', () => {
@@ -9,7 +10,7 @@ describe('evidenceGraph', () => {
   });
 
   it('builds a non-empty graph from committed evidence', () => {
-    const graph = buildEvidenceGraph();
+    const graph = bookOneGraph.api.getGraph();
     expect(graph.stats.chapters).toBe(10);
     expect(graph.stats.claims).toBeGreaterThan(40);
     expect(graph.stats.videos).toBeGreaterThan(50);
@@ -17,7 +18,7 @@ describe('evidenceGraph', () => {
   });
 
   it('filters to a chapter neighborhood', () => {
-    const full = buildEvidenceGraph();
+    const full = bookOneGraph.api.getGraph();
     const ch1 = filterGraphByChapter(full, '01');
     expect(ch1.nodes.some((n) => n.id === 'chapter:01')).toBe(true);
     expect(ch1.stats.claims).toBeGreaterThan(0);

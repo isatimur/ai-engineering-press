@@ -1,5 +1,3 @@
-import evidenceData from '../evidence.json';
-import { chapters } from '../data/bookChapters';
 import type {
   Anchor,
   EvidenceClaim,
@@ -217,14 +215,3 @@ export const createEvidenceGraphApi = (
     chapterLabel: (num) => chapters.find((c) => c.number === num)?.title ?? `Chapter ${num}`,
   };
 };
-
-export const bookOneEvidenceGraph = createEvidenceGraphApi(
-  evidenceData as EvidenceIndex,
-  chapters,
-);
-export const buildEvidenceGraph = (): EvidenceGraphData =>
-  buildEvidenceGraphFor(evidenceData as EvidenceIndex, chapters);
-export const getEvidenceGraph = bookOneEvidenceGraph.getGraph;
-export const claimsForChapter = bookOneEvidenceGraph.claimsForChapter;
-export const anchorForNode = bookOneEvidenceGraph.anchorForNode;
-export const chapterLabel = bookOneEvidenceGraph.chapterLabel;

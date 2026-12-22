@@ -5,7 +5,7 @@ import { RedThreadNav } from '../components/nav/RedThreadNav';
 import { ChapterContextBanner } from '../components/evidence/ChapterContextBanner';
 import { chapterByNumber } from '../lib/chapterLinks';
 import { chapters } from '../data/bookChapters';
-import { getEvidenceGraph } from '../lib/evidenceGraph';
+import { bookOneGraph } from '../lib/bookOneGraph';
 import stats from '../data/stats.json';
 
 const EvidenceGraphView = lazy(() =>
@@ -15,14 +15,14 @@ const EvidenceGraphView = lazy(() =>
 const EvidenceGraphContent = () => {
   const [params] = useSearchParams();
   const chapter = params.get('chapter') ?? undefined;
-  return <EvidenceGraphView chapterNumber={chapter} />;
+  return <EvidenceGraphView chapterNumber={chapter} book={bookOneGraph} />;
 };
 
 export const EvidenceGraphPage = () => {
   const [params] = useSearchParams();
   const activeChapter = params.get('chapter') ?? undefined;
   const chapterMeta = activeChapter ? chapterByNumber(activeChapter) : undefined;
-  const graphStats = getEvidenceGraph().stats;
+  const graphStats = bookOneGraph.api.getGraph().stats;
 
   return (
     <>

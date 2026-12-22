@@ -27,7 +27,40 @@ const art = (chapter: string, alt: string) => ({
   alt,
 });
 
-export const BOOK3_MORE: Postcard[] = [
+export const BOOK3_POSTCARDS: Postcard[] = [
+  {
+    ...base('01', 'ONE', 'THE BOTTLENECK MOVED'),
+    riddle: 'The machine got faster. Why did nothing arrive sooner?',
+    art: art('01', 'A fast machine on a long conveyor; paper piles up in front of one reviewer.'),
+    back: {
+      kicker: 'One change, idea to user',
+      headline: ['Perfect code still leaves ', 'most of the stream untouched.'],
+      bars: [{ label: 'code', text: 'the rest of the value stream — no faster', hot: true }],
+      barNote: {
+        value: '14–16%',
+        text: 'the share flawless, instant code could ever touch (Reock, DX)',
+        basis: ['still only be attacking anywhere from maybe 14 to 16% of the overall value stream'],
+      },
+      stats: [
+        {
+          value: '10–20%',
+          text: 'faster, when only the coding sped up',
+          basis: ['not just the sort of 10 15 20% like a little bit faster coding'],
+        },
+        {
+          value: '2×',
+          text: 'end to end, when the flow changed — 20–25% of companies (McKinsey)',
+          hot: true,
+          basis: ['real, you know, 2x like end-to-end improvements', "there's a 20 25% of of companies"],
+        },
+      ],
+      sources: 'Sources: #1216, #62 — Justin Reock, DX · #1618 — Martin Harrysson & Prakhar Dixit, McKinsey',
+    },
+    quote: {
+      text: 'An hour saved on something that isn’t the bottleneck is worthless.',
+      by: 'Goldratt, as Reock quotes it',
+    },
+  },
   {
     ...base('02', 'TWO', 'INTENT FIRST'),
     riddle: 'The agents build faster than ever. So why do good products get worse faster?',

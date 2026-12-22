@@ -1,7 +1,6 @@
 import { useId, useState, type CSSProperties } from 'react';
 import type { Postcard } from '../../data/figurePostcards';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
-import './FigureFlip.css';
 
 const RING_LENGTH = 270;
 

@@ -1,12 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { useRef, useState } from 'react';
-import {
-  chapters,
-  chapterByParam,
-  chapterParam,
-  chapterPath,
-  ogCardPath,
-} from '../data/bookChapters';
+import { chapterParam, chapterPath, ogCardPath } from '../data/bookChapters';
+import { chaptersWithText as chapters } from '../data/bookText';
 import { opener } from '../lib/manifest';
 import { LightboxProvider, useLightbox } from '../lib/lightbox';
 import { ChapterArticle } from '../components/chapter/ChapterArticle';
@@ -24,11 +19,13 @@ import { chapterVideoFor } from '../data/chapterVideos';
 import { ChapterExplainerVideo } from '../components/chapter/ChapterExplainerVideo';
 import { FigureFlip } from '../components/chapter/FigureFlip';
 import { postcardFor } from '../data/figurePostcards';
+import { BOOK1_POSTCARDS } from '../data/postcards/book1';
+import { bookOneGraph, evidenceOne } from '../lib/bookOneGraph';
 import { useTextOnlyMode } from '../hooks/useTextOnlyMode';
 import { MobileReaderBar } from '../components/nav/MobileReaderBar';
 import { MobileChapterChoice } from '../components/nav/MobileChapterChoice';
 import { LangSwitch } from '../components/nav/LangSwitch';
-import { hasRu, ruChapterPath } from '../data/bookChaptersRu';
+import { hasRu, ruChapterPath } from '../data/ruEdition';
 
 const EvidenceExhibit = ({ chapter, title }: { chapter: string; title: string }) => {
   const op = opener(chapter);
@@ -65,7 +62,7 @@ const NotFound = () => (
 
 export const ChapterDetail = () => {
   const { slug } = useParams();
-  const chapter = slug ? chapterByParam(slug) : undefined;
+  const chapter = chapters.find((c) => chapterParam(c) === slug);
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const { textOnly, toggleTextOnly, setTextOnlyMode } = useTextOnlyMode();
   const articleRef = useRef<HTMLElement>(null);
@@ -76,7 +73,7 @@ export const ChapterDetail = () => {
   const next = idx < chapters.length - 1 ? chapters[idx + 1] : undefined;
   const op = opener(chapter.number);
   const video = chapterVideoFor(chapter.slug);
-  const postcard = postcardFor('book1', chapter.number);
+  const postcard = postcardFor(BOOK1_POSTCARDS, chapter.number);
   const ru = hasRu(chapter) ? ruChapterPath(chapter) : undefined;
 
   const startTextReading = () => {
@@ -164,13 +161,14 @@ export const ChapterDetail = () => {
               chapterNumber={chapter.number}
               onOpenSources={() => setSourcesOpen(true)}
             />
-            <EvidenceRail chapterNumber={chapter.number} />
+            <EvidenceRail chapterNumber={chapter.number} evidenceData={evidenceOne} />
           </section>
 
           <SourcesDrawer
             chapterNumber={chapter.number}
             isOpen={sourcesOpen}
             onClose={() => setSourcesOpen(false)}
+            book={bookOneGraph}
           />
         </main>
 

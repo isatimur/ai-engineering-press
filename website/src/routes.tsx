@@ -1,46 +1,6 @@
 import type { RouteRecord } from 'vite-react-ssg';
 import { Outlet, ScrollRestoration } from 'react-router-dom';
-import { Catalogue } from './pages/Catalogue';
-import { VisualGuide } from './pages/VisualGuide';
-import { Reader } from './pages/Reader';
-import { Versions } from './pages/Versions';
-import { Quality } from './pages/Quality';
-import { Search } from './pages/Search';
-import { Assess } from './pages/Assess';
-import { Enterprise } from './pages/Enterprise';
-import { Workshop } from './pages/Workshop';
-import { ChapterDetail } from './pages/ChapterDetail';
-import { RuChapterDetail, RuReader } from './pages/RuChapterDetail';
-import { ruChapters, ruChapterPath } from './data/bookChaptersRu';
-import { Books } from './pages/Books';
-import { Press } from './pages/Press';
-import { EvidenceGraphPage } from './pages/EvidenceGraphPage';
-import { EvidenceReference } from './pages/EvidenceReference';
-import { LedgersIndexPage } from './pages/LedgersIndexPage';
-import { EventLedgerPage } from './pages/EventLedgerPage';
-import { eventLedgerSlugs } from './lib/eventLedgers';
-import { ConceptDetail } from './pages/ConceptDetail';
-import { MapDetail } from './pages/MapDetail';
-import { chapters, chapterParam } from './data/bookChapters';
-import { SpadeHero } from './pages/SpadeHero';
-import { manifest } from './lib/manifest';
-import { SecondBookReader } from './pages/SecondBookReader';
-import {
-  SecondBookChapterDetail,
-  SecondBookFigures,
-  SecondBookGraph,
-  secondBookChapterStaticPaths,
-} from './pages/SecondBookChapterDetail';
-import { ThirdBookReader } from './pages/ThirdBookReader';
-import {
-  ThirdBookChapterDetail,
-  ThirdBookFigures,
-  ThirdBookGraph,
-  thirdBookChapterStaticPaths,
-} from './pages/ThirdBookChapterDetail';
-
-import { BookOneExcerpt, SecondBookExcerpt, ThirdBookExcerpt } from './pages/BookExcerpt';
-
+import { RouteError } from './components/RouteError';
 import { SettingsProvider, AppLayout } from './context/SettingsContext';
 import { GlossaryProvider } from './context/GlossaryProvider';
 import { PRESS_ORIGIN } from './data/book';
@@ -58,77 +18,139 @@ const Root = () => (
   </SettingsProvider>
 );
 
-export const homeFor = (hostname: string | undefined) =>
-  hostname === PRESS_HOST ? <Press /> : <Catalogue />;
+const onPressHost = () => typeof window !== 'undefined' && window.location.hostname === PRESS_HOST;
 
-const Home = () => homeFor(typeof window === 'undefined' ? undefined : window.location.hostname);
+const loadPress = () => import('./pages/Press').then((m) => ({ Component: m.Press }));
+
+const loadVersions = () => import('./pages/Versions').then((m) => ({ Component: m.Versions }));
+
+const withoutPreloadLinks =
+  <Page,>(load: () => Promise<Page>) =>
+  () =>
+    load();
 
 export const routes: RouteRecord[] = [
   {
     path: '/',
     element: <Root />,
+    errorElement: <RouteError />,
     children: [
-      { index: true, element: <Home /> },
-      { path: 'visual-guide', element: <VisualGuide /> },
+      {
+        index: true,
+        lazy: () =>
+          onPressHost() ? loadPress() : import('./pages/Catalogue').then((m) => ({ Component: m.Catalogue })),
+      },
+      { path: 'visual-guide', lazy: () => import('./pages/VisualGuide').then((m) => ({ Component: m.VisualGuide })) },
       {
         path: 'visual-guide/concepts/:slug',
-        element: <ConceptDetail />,
-        getStaticPaths: () => manifest.concepts.map((c) => `visual-guide/concepts/${c.id}`),
+        lazy: () =>
+          import('./pages/ConceptDetail').then((m) => ({
+            Component: m.ConceptDetail,
+            getStaticPaths: m.conceptStaticPaths,
+          })),
       },
       {
         path: 'visual-guide/maps/:slug',
-        element: <MapDetail />,
-        getStaticPaths: () => manifest.maps.map((m) => `visual-guide/maps/${m.id}`),
+        lazy: () =>
+          import('./pages/MapDetail').then((m) => ({ Component: m.MapDetail, getStaticPaths: m.mapStaticPaths })),
       },
-      { path: 'read', element: <Reader /> },
-      { path: 'excerpt', element: <BookOneExcerpt /> },
-      { path: 'books', element: <Books /> },
-      { path: 'press', element: <Press /> },
-      { path: 'read/graph', element: <EvidenceGraphPage /> },
-      { path: 'evidence', element: <EvidenceReference /> },
-      { path: 'ledgers', element: <LedgersIndexPage /> },
+      { path: 'read', lazy: () => import('./pages/Reader').then((m) => ({ Component: m.Reader })) },
+      { path: 'excerpt', lazy: () => import('./pages/BookExcerpt').then((m) => ({ Component: m.BookOneExcerpt })) },
+      { path: 'books', lazy: () => import('./pages/Books').then((m) => ({ Component: m.Books })) },
+      { path: 'press', lazy: () => import('./pages/Press').then((m) => ({ Component: m.Press })) },
+      {
+        path: 'read/graph',
+        lazy: () => import('./pages/EvidenceGraphPage').then((m) => ({ Component: m.EvidenceGraphPage })),
+      },
+      {
+        path: 'evidence',
+        lazy: () => import('./pages/EvidenceReference').then((m) => ({ Component: m.EvidenceReference })),
+      },
+      {
+        path: 'ledgers',
+        lazy: () => import('./pages/LedgersIndexPage').then((m) => ({ Component: m.LedgersIndexPage })),
+      },
       {
         path: 'ledgers/:slug',
-        element: <EventLedgerPage />,
-        getStaticPaths: () => eventLedgerSlugs().map((slug) => `ledgers/${slug}`),
+        lazy: () =>
+          import('./pages/EventLedgerPage').then((m) => ({
+            Component: m.EventLedgerPage,
+            getStaticPaths: m.eventLedgerStaticPaths,
+          })),
       },
       {
         path: 'read/:slug',
-        element: <ChapterDetail />,
-        getStaticPaths: () => chapters.map((c) => `read/${chapterParam(c)}`),
+        lazy: () =>
+          import('./pages/ChapterDetail').then((m) => ({
+            Component: m.ChapterDetail,
+            getStaticPaths: m.chapterStaticPaths,
+          })),
       },
-      { path: 'ru/read', element: <RuReader /> },
+      { path: 'ru/read', lazy: () => import('./pages/RuChapterDetail').then((m) => ({ Component: m.RuReader })) },
       {
         path: 'ru/read/:slug',
-        element: <RuChapterDetail />,
-        getStaticPaths: () => ruChapters.map((c) => ruChapterPath(c).slice(1)),
+        lazy: () =>
+          import('./pages/RuChapterDetail').then((m) => ({
+            Component: m.RuChapterDetail,
+            getStaticPaths: m.ruChapterStaticPaths,
+          })),
       },
-      { path: 'second-book', element: <SecondBookReader /> },
-      { path: 'second-book/graph', element: <SecondBookGraph /> },
-      { path: 'second-book/figures', element: <SecondBookFigures /> },
-      { path: 'second-book/excerpt', element: <SecondBookExcerpt /> },
+      {
+        path: 'second-book',
+        lazy: () => import('./pages/SecondBookReader').then((m) => ({ Component: m.SecondBookReader })),
+      },
+      {
+        path: 'second-book/graph',
+        lazy: () => import('./pages/SecondBookChapterDetail').then((m) => ({ Component: m.SecondBookGraph })),
+      },
+      {
+        path: 'second-book/figures',
+        lazy: () => import('./pages/SecondBookChapterDetail').then((m) => ({ Component: m.SecondBookFigures })),
+      },
+      {
+        path: 'second-book/excerpt',
+        lazy: () => import('./pages/BookExcerpt').then((m) => ({ Component: m.SecondBookExcerpt })),
+      },
       {
         path: 'second-book/:slug',
-        element: <SecondBookChapterDetail />,
-        getStaticPaths: secondBookChapterStaticPaths,
+        lazy: () =>
+          import('./pages/SecondBookChapterDetail').then((m) => ({
+            Component: m.SecondBookChapterDetail,
+            getStaticPaths: m.secondBookChapterStaticPaths,
+          })),
       },
-      { path: 'third-book', element: <ThirdBookReader /> },
-      { path: 'third-book/graph', element: <ThirdBookGraph /> },
-      { path: 'third-book/figures', element: <ThirdBookFigures /> },
-      { path: 'third-book/excerpt', element: <ThirdBookExcerpt /> },
+      {
+        path: 'third-book',
+        lazy: () => import('./pages/ThirdBookReader').then((m) => ({ Component: m.ThirdBookReader })),
+      },
+      {
+        path: 'third-book/graph',
+        lazy: () => import('./pages/ThirdBookChapterDetail').then((m) => ({ Component: m.ThirdBookGraph })),
+      },
+      {
+        path: 'third-book/figures',
+        lazy: () => import('./pages/ThirdBookChapterDetail').then((m) => ({ Component: m.ThirdBookFigures })),
+      },
+      {
+        path: 'third-book/excerpt',
+        lazy: () => import('./pages/BookExcerpt').then((m) => ({ Component: m.ThirdBookExcerpt })),
+      },
       {
         path: 'third-book/:slug',
-        element: <ThirdBookChapterDetail />,
-        getStaticPaths: thirdBookChapterStaticPaths,
+        lazy: () =>
+          import('./pages/ThirdBookChapterDetail').then((m) => ({
+            Component: m.ThirdBookChapterDetail,
+            getStaticPaths: m.thirdBookChapterStaticPaths,
+          })),
       },
-      { path: 'versions', element: <Versions /> },
-      { path: 'quality', element: <Quality /> },
-      { path: 'search', element: <Search /> },
-      { path: 'assess', element: <Assess /> },
-      { path: 'enterprise', element: <Enterprise /> },
-      { path: 'workshop', element: <Workshop /> },
-      { path: 'spade-hero', element: <SpadeHero /> },
-      { path: '*', element: <Catalogue /> },
+      { path: 'versions', lazy: withoutPreloadLinks(loadVersions) },
+      { path: 'quality', lazy: () => import('./pages/Quality').then((m) => ({ Component: m.Quality })) },
+      { path: 'search', lazy: () => import('./pages/Search').then((m) => ({ Component: m.Search })) },
+      { path: 'assess', lazy: () => import('./pages/Assess').then((m) => ({ Component: m.Assess })) },
+      { path: 'enterprise', lazy: () => import('./pages/Enterprise').then((m) => ({ Component: m.Enterprise })) },
+      { path: 'workshop', lazy: () => import('./pages/Workshop').then((m) => ({ Component: m.Workshop })) },
+      { path: 'spade-hero', lazy: () => import('./pages/SpadeHero').then((m) => ({ Component: m.SpadeHero })) },
+      { path: '*', lazy: () => import('./pages/Catalogue').then((m) => ({ Component: m.Catalogue })) },
     ],
   },
 ];

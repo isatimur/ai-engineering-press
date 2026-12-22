@@ -9,7 +9,7 @@ React components that show the book's evidence layer. They render source anchors
 - `ChapterContextBanner({ activeChapter?, surface: 'graph' | 'experience' })`: "Resume read" banner with links to `readChapterUrl` and `graphUrl` / `experienceUrl`. [ChapterContextBanner.tsx:ChapterContextBanner]
 - `EvidenceClaimMarkers({ chapterNumber })`: aside with numbered claim links to `${graphUrl(ch)}&claim=<claim_id>`. [EvidenceClaimMarkers.tsx:EvidenceClaimMarkers]
 - `EvidenceSectionHeader({ chapterNumber, onOpenSources? })`: shows claim and anchor counts, an optional "Explore graph" button, a "Full graph" link, and `ExperienceLink`. [EvidenceSectionHeader.tsx:EvidenceSectionHeader]
-- `RedThreadLinks({ chapterNumber })`: "Read chapter" link, `GraphLink`, and `ExperienceLink`. [EvidenceSectionHeader.tsx:RedThreadLinks]
+- `RedThreadLinks({ chapterNumber })`: "Read chapter" link, `GraphLink`, and `ExperienceLink`. [RedThreadLinks.tsx:RedThreadLinks]
 - `ExperienceLink({ chapterNumber, className? })`: plain `<a href={experienceUrl(ch)}>` labelled "3D Journey". [ExperienceLink.tsx:ExperienceLink]
 - `GraphLink({ chapterNumber, className? })`: router `Link` to `graphUrl(ch)`. [ExperienceLink.tsx:GraphLink]
 - `SourcesDrawer({ chapterNumber, isOpen, onClose })`: right-side drawer that lazy-loads a compact `EvidenceGraphView`. [SourcesDrawer.tsx:SourcesDrawer]
