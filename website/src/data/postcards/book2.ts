@@ -42,9 +42,9 @@ export const BOOK2_MORE: Postcard[] = [
         { label: 'system', text: 'engine, kernels, device — speed and cost are set here', hot: true },
       ],
       barNote: {
-        value: '10×',
-        text: 'faster open models — a serving problem, not a new model (Dzhulgakov, Fireworks)',
-        basis: ['making open models roughly ten times faster is a serving problem'],
+        value: '2×',
+        text: 'the tokens per second from the same 16 GPUs, at best, with the work split differently (Kranen, NVIDIA)',
+        basis: ['we can achieve up to two times the tokens per second per GPU at a fixed latency'],
       },
       stats: [
         {

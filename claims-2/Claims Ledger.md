@@ -108,21 +108,25 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
 - **Reusable phrasing:** If the model is the product, inference is the cost of goods sold.
 
 ## 8) A model's speed and cost are a system property, not a model property
-- **Why it matters:** The same weights, served on a good stack versus a naive one, differ by an order of magnitude in throughput and price. The Pareto frontier — latency against cost against quality — is set by the deployment, not the checkpoint. So the lever for making a model fast and cheap is the serving system, and treating serving as an afterthought pays an order-of-magnitude penalty.
+- **Why it matters:** The same weights on the same GPUs can differ by up to two times in throughput and price, depending only on how the work is split. The Pareto frontier — latency against cost against quality — is set by the deployment, not the checkpoint. So the serving system is a lever of its own for making a model fast and cheap, whichever model you choose.
 - **Support level:** strong
 - **Supporting sources:**
   - [[141-Y2qc0UhDSnc-hacking-the-inference-pareto-frontier-kyle-kranen-nvidia|#141 — Kyle Kranen, NVIDIA]] — "A good model and a good system that takes into account the actual constraints for what you need from your deployment is actually key to the success of both your deployment and the application." (ran NVIDIA's largest inference deployment)
     - **Anchor:** `Y2qc0UhDSnc` 00:00:24.880 → 00:00:34.880 · confidence: high
     - **Quote:** "a good model and a good system that takes into account the actual constraints for what you need from your deployment is actually key to the success of both your deployment and the application"
+  - [[141-Y2qc0UhDSnc-hacking-the-inference-pareto-frontier-kyle-kranen-nvidia|#141 — Kyle Kranen, NVIDIA]] — disaggregating prefill and decode on the same 16 H100s.
+    - **Anchor:** `Y2qc0UhDSnc` 00:09:06.000 → 00:09:11.279 · confidence: high
+    - **Quote:** "we can achieve up to two times uh the tokens per second per GPU at a fixed latency,"
   - [[514-9tvJ_GYJA-o-mastering-llm-inference-optimization-from-theory-to-cost-effective-deployment-mark-moyou|#514 — Mark Moyou, NVIDIA]] — LLM inference is not a normal deployment; managing scale, performance, and cost at once is non-trivial.
     - **Anchor:** `9tvJ_GYJA-o` 00:00:58.320 → 00:01:06.960 · confidence: high
     - **Quote:** "controlling the cost of a deployment cuz that's often times the thing that's going to really prevent you from taking this taking this to any meaningful scale"
-  - [[548-C1CXwRYbwuQ-making-open-models-10x-faster-and-better-for-modern-application-innovation-dmytro-dima-dzh|#548 — Dmytro Dzhulgakov, Fireworks]] — making open models ~10x faster is a serving problem, not a new model.
+  - [[548-C1CXwRYbwuQ-making-open-models-10x-faster-and-better-for-modern-application-innovation-dmytro-dima-dzh|#548 — Dmytro Dzhulgakov, Fireworks]] — tuning settings across the serving stack is a gain of its own.
     - **Anchor:** `C1CXwRYbwuQ` 00:06:01.800 → 00:06:11.639 · confidence: high
     - **Quote:** "and choosing the optimal settings across the stack is actually not trival and as I show later in many cases you can get multiple X improvements from doing from doing this efficiently"
-- **Caveats / counterevidence:** Distinct from claim 6 (RL's operational cost, on the training side): this is about *serving* system properties. The order-of-magnitude figure is a general claim from practitioners, not a controlled benchmark. Model quality still bounds what any system can serve.
+- **Caveats / counterevidence:** Distinct from claim 6 (RL's operational cost, on the training side): this is about *serving* system properties. Both speakers sell serving products, and Kranen says the gain from disaggregation depends on the use case. Model quality still bounds what any system can serve.
+- **Correction (2026-12-22):** this entry said the same weights differ "by an order of magnitude" and credited Dzhulgakov with a 10x gain from serving. Neither is on tape. Kranen says "up to two times". Dzhulgakov's "up to 10 times faster" describes a smaller model tuned for a narrow domain; for serving settings he says "multiple X".
 - **Candidate chapters:** 2
-- **Reusable phrasing:** If you want a model to be fast and cheap, you optimize the system, not the model.
+- **Reusable phrasing:** If you want a model to be fast and cheap, you optimize the system, not just the model.
 
 ## 9) On-device inference is crossing from demo to default
 - **Why it matters:** Consumer silicon — Apple chips, phones, ordinary CPUs — can now run capable open models locally, turning a per-month subscription into a one-time energy cost and a data-center round trip into a local call. This changes who can reach AI at all, not just what it costs: it works offline, keeps data private, and removes the subscription barrier for users the cloud never served.
@@ -183,8 +187,14 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
   - [[345-Zz4QjZsYWK0-the-geopolitics-of-ai-infrastructure-dylan-patel-semianalysis|#345 — Dylan Patel, SemiAnalysis]] — chips, data centers, power, and supply chains are now an arena for geopolitical competition (China/US/Middle East; Huawei closing the gap).
     - **Anchor:** `Zz4QjZsYWK0` 00:02:37.200 → 00:02:43.200 · confidence: high
     - **Quote:** "what's interesting about the geopolitics of this is that despite the fact that Huawei is a sanctioned entity, China is a sanctioned country,"
-- **Caveats / counterevidence:** The geopolitical claim (#345) is analysis, not a settled forecast; specifics (export controls, Huawei's position) move quickly and date fast. The new-silicon bet (#547) is a vendor's framing of its own chip.
-- **Candidate chapters:** 2, 3
+  - [[547-gADhNzFjGeI-breaking-ai-s-1-ghz-barrier-sunny-madra-groq|#547 — Sunny Madra, Groq]] — compares Groq's inference speed with the 1 GHz mark in microprocessors.
+    - **Anchor:** `gADhNzFjGeI` 00:00:17.640 → 00:00:21.320 · confidence: high
+    - **Quote:** "just 25 years ago we crossed the 1 gigahertz speed barrier"
+  - [[235-EY4O9M6AsWI-dream-machine-scaling-to-1m-users-in-4-days-keegan-mccallum-luma-ai|#235 — Keegan McCallum, Luma AI]] — the GPUs set aside for the Dream Machine launch were too few, and a queue formed within the hour.
+    - **Anchor:** `EY4O9M6AsWI` 00:00:37.120 → 00:00:41.840 · confidence: high
+    - **Quote:** "we'd allocated about 500 H100 GPUs. We thought that was a lot at the time. It wasn't."
+- **Caveats / counterevidence:** The geopolitical claim (#345) is analysis, not a settled forecast; specifics (export controls, Huawei's position) move quickly and date fast. The new-silicon bet (#547) is a vendor's framing of its own chip. The Luma shortage (#235) is one launch, not a trend.
+- **Candidate chapters:** 2, 3, 4
 - **Reusable phrasing:** Movement A is the frontier you can push; Movement B is the ceiling that pushes back.
 
 ## 12) Trust and confidentiality are becoming first-class inference requirements
@@ -249,7 +259,7 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
 - **Reusable phrasing:** Frontier progress is a sequence of correctly chosen bottlenecks, and choosing them is the skill that separates the labs.
 
 ## 16) Code is where labs learn to model computation, not just imitate it
-- **Why it matters:** Frontier labs start reasoning work in code, and the reason is deeper than code being lucrative or easy to grade. Code is the first world simple enough to simulate honestly — constrained, rule-bound, and executable — so a model can be trained to predict what a program *does*, not just how it looks. The ambition is modeling computation itself, the semantics under the syntax, and reasoning learned there is meant to generalize outward.
+- **Why it matters:** Meta's FAIR lab starts its reasoning work in code, and the reason is deeper than code being lucrative or easy to grade. Code is the first world simple enough to simulate honestly — constrained, rule-bound, and executable — so a model can be trained to predict what a program *does*, not just how it looks. The ambition is modeling computation itself, the semantics under the syntax, and reasoning learned there is meant to generalize outward.
 - **Support level:** moderate — downgraded 2026-09-09, and now single-source. The second source (#49, Poolside) was dropped: its anchor was a company self-description ("Poolside exists to close the gap between models and human intelligence") that never mentions code, and a sweep for `world model`, `verifiab`, `start with code`, `code because`, `generalize` returned zero hits across the talk. Its real content — next-token prediction needing RL — belongs to claims 1 and 2.
 - **Supporting sources:**
   - [[067-sYgE4ppDFOQ-code-world-model-building-world-models-for-computation-jacob-kahn-fair-meta|#67 — Jacob Kahn, FAIR Meta]] — "Our primary goal is to build models that reason, plan and make decisions. And we start with code because it's an interesting sandbox in which to think about reasoning"; goal is predicting future observations (execution), not syntax.
@@ -665,3 +675,25 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
 - **Caveats / counterevidence:** Both speakers sell voice infrastructure. The silence is specific to Orpheus, by Dwyer's own account. The $1-an-hour figure is in the talk's title only; on tape he gives "upwards of $5 an hour" for other platforms. Chapter 4 owns latency as architecture (claim 22); this claim owns latency as serving waste.
 - **Candidate chapters:** 2
 - **Reusable phrasing:** In realtime voice, wasted compute is a delay the caller can hear.
+
+## 46) Reinforcement learning at training time and extra thinking at answer time scale together
+- **Why it matters:** Compute spent teaching a model to reason also raises what the model gains from thinking longer at answer time. The two budgets are linked, so a team cannot plan one without the other.
+- **Support level:** moderate, single-source
+- **Supporting sources:**
+  - [[231-jQcsVk0KWiQ-a-taxonomy-for-next-gen-reasoning-nathan-lambert-allen-institute-ai2-interconnects-ai|#231 — Nathan Lambert, Ai2]] — training-time RL scaling correlates with inference-time scaling.
+    - **Anchor:** `jQcsVk0KWiQ` 00:00:31.119 → 00:00:37.600 · confidence: high
+    - **Quote:** "you can scale RL at training time and the numbers will go up and that's deeply correlated with being able to then do this inference time scaling."
+- **Caveats / counterevidence:** One researcher's summary. Lambert says "correlated", not that one causes the other. That a team must plan both together is the chapter's inference.
+- **Candidate chapters:** 1
+- **Reusable phrasing:** Training-time reasoning and answer-time reasoning are two knobs on one machine.
+
+## 47) Significant model releases arrive faster than one engineer can follow
+- **Why it matters:** When a careful reviewer has to cut the scope of a yearly review to six months, building near the frontier is no longer the work of two or three labs. Following it is a job in itself.
+- **Support level:** moderate, single-source
+- **Supporting sources:**
+  - [[269-YpY83-kA7Bo-2025-in-llms-so-far-illustrated-by-pelicans-on-bicycles-simon-willison|#269 — Simon Willison]] — one reviewer's count for the first half of 2025.
+    - **Anchor:** `YpY83-kA7Bo` 00:00:42.160 → 00:00:46.079 · confidence: high
+    - **Quote:** "I counted 30 significant model releases in the past six months."
+- **Caveats / counterevidence:** One person's count, dated to 2025. Willison defines "significant" as releases that people working in the field should at least know about.
+- **Candidate chapters:** 3
+- **Reusable phrasing:** Thirty significant releases in six months is more than one a week.
