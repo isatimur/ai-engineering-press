@@ -51,7 +51,3 @@ export function splitWithGlossary(text: string, terms: GlossaryTerm[]): Part[] {
   }
   return parts;
 }
-
-export function _resetGlossaryCache() {
-  cachedRegex = null;
-}

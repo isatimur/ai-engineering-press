@@ -1,4 +1,3 @@
-import React from 'react';
 import { GLOSSARY } from '../../data/glossary';
 import { splitWithGlossary } from '../../lib/glossaryMatch';
 import { useGlossary } from '../../lib/glossaryContext';

@@ -39,7 +39,7 @@ gcloud run deploy editorial-book-ui \
   - [src](./src/README.md): the vite-react-ssg app (routes, pages, components, data, lib).
   - [scripts](./scripts/README.md): prebuild sync and generation scripts.
 - npm scripts: `dev` (Vite on port 3000), `build` (`vite-react-ssg build`, after `prebuild`), `start` (`node server.js`), `test` (`vitest run`), `typecheck` (`tsc --noEmit`, strict), `lint` (runs `typecheck`), plus the `sync-*` and `gen-*` scripts. [package.json:scripts]
-- `server.js`: static server for `dist/`. It listens on `PORT` (default 8080) on `0.0.0.0`. A missing path, or a directory without `index.html`, falls back to `dist/index.html`. [server.js:port] [server.js:filePath]
+- `server.js`: static server for `dist/`. It listens on `PORT` (default 8080) on `0.0.0.0`. A missing path, or a directory without `index.html`, falls back to `dist/index.html`. A malformed URL or `Host` header gets a 400. `src/lib/server.test.ts` checks this. [server.js:port] [server.js:filePath] [server.js:decodedPathname]
 - `middleware.ts`: default export `middleware(request)` for Vercel. It splits two hosts: `fromcopilottocolleague.com` (book) and `aiepress.com` (press). [middleware.ts:middleware] [middleware.ts:BOOK_HOST] [middleware.ts:PRESS_HOST]
   - On the press host, `/` rewrites to `/press`, and `/press` redirects (308) to `/`. `/robots.txt` and `/sitemap.xml` rewrite to `/robots-press.txt` and `/sitemap-press.xml`. Press paths and files pass through. Any other path redirects (308) to the book host. [middleware.ts:middleware]
   - On the book host, the press paths (`/press`, `/books`, `/second-book`, `/third-book`) redirect (308) to the press host. The query string is kept. [middleware.ts:PRESS_PATH_PREFIXES] [middleware.ts:redirectTo]

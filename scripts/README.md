@@ -43,10 +43,6 @@ Build and sync scripts:
 | `build-cover-derivatives.sh` | `<slug>` or `--all` | Writes `website/public/covers/<slug>.png`, `<slug>.webp` and `<slug>-600w.webp` (`[build-cover-derivatives.sh:build_one]`). |
 | `commit_regenerated.sh` | `--message`, `--regen CMD`, `-- FILES...` (all required) | Commits and pushes regenerated files, with retry. On a rejected push it resets to the remote tip and re-runs the generator; it never rebases. |
 
-Library:
-
-- `book_mash_path.py`: `[book_mash_path.py:ensure_on_path]` puts the sibling `book-mash` checkout on `sys.path`, or raises `RuntimeError`.
-
 ## Invariants
 
 - Gate exit codes: 0 pass, 1 drift or failure. `verify_artifact_anchors.py` exits 2 on an unusable git repo (`[verify_artifact_anchors.py:GitEnvironmentError]`). `check_claims_integrity.py` exits 2 when any verifier crashes; a crash outranks every other result (`[check_claims_integrity.py:crashed]`).
@@ -68,7 +64,7 @@ Library:
 - Subprocesses: `check_claims_integrity.py` runs the verifiers in `99_Meta/scripts/anchor/`. `bakeoff_score.py` runs `check_claims_integrity.py`. `bakeoff_score_r2.py` runs `99_Meta/scripts/anchor/build_evidence.py`. `sync_manuscript_to_public.py` runs `node`. Cover scripts run ImageMagick `magick`. `sync-diagrams.sh` runs `npx` (may download the renderer) and `jq`.
 - Temporary file mutation: `bakeoff_score.py` replaces `99_Meta/scripts/anchor/verify_prose_quotes.py` with a crashing stub and restores it in `finally`. `bakeoff_score_r2.py` appends a seed to `claims-3/Claims Ledger.md`, rebuilds `website/src/evidence*.json`, and restores them in `finally`. Both act on the `--repo` worktree.
 - Disk writes: `public/drafting/`, `website/src/content/` (sync script); `diagrams/covers/<slug>.png` and `website/public/covers/` (cover scripts); `website/public/` diagram copies (`sync-diagrams.sh`).
-- Reads outside the repo: `compose-cover.sh` needs `/System/Library/Fonts/Supplemental/Didot.ttc`. `book_mash_path.py`, `show_unit.py` and `check_claim_staleness.py` load the sibling `book-mash` checkout.
+- Reads outside the repo: `compose-cover.sh` needs `/System/Library/Fonts/Supplemental/Didot.ttc`. `show_unit.py` and `check_claim_staleness.py` load the sibling `book-mash` checkout.
 - Env vars (names only): `COVER_INK`, `COVER_SUB_INK`, `COVER_RULE` (`build-covers.sh`); `COMMIT_REGEN_MAX_ATTEMPTS`, `COMMIT_REGEN_BACKOFF`, `COMMIT_REGEN_BRANCH`, `GITHUB_OUTPUT` (`commit_regenerated.sh`).
 
 ## Verification

@@ -119,8 +119,6 @@ def _density_scorer():
 
 _FULL_LEDGER_MAX_CHARS = 80_000
 
-SUPPORTED_DIMS = set(DIM_GRANULARITY)
-
 
 def _corpus_config() -> dict:
     import tomllib

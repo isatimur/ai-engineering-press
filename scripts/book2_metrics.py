@@ -14,7 +14,6 @@ from build_evidence import _ANCHOR, _QUOTE, _claim_blocks  # noqa: E402
 
 LEDGER = "claims-2/Claims Ledger.md"
 CHAPTER_GLOB = "public/drafting-2/*.md"
-WORD_BAND = (1500, 4000)
 
 _HEADING = re.compile(r"^(#{2,3})\s+(.+?)\s*#*\s*$")
 _FENCE = re.compile(r"^\s*(```|~~~)")

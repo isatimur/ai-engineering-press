@@ -97,7 +97,5 @@ export const chaptersTwoWordCount = chaptersTwo.reduce((sum, c) => sum + c.wordC
 
 export const chapterTwoPath = (c: BookChapter): string => `/second-book/${c.slug}`;
 
-export const chapterTwoParam = (c: BookChapter): string => c.slug;
-
 export const chapterTwoByParam = (param: string): BookChapter | undefined =>
   chaptersTwo.find((c) => c.slug === param);

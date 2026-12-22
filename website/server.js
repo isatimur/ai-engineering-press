@@ -19,9 +19,22 @@ const types = {
   '.woff2': 'font/woff2',
 };
 
+const decodedPathname = (request) => {
+  try {
+    const url = new URL(request.url || '/', `http://${request.headers.host || 'localhost'}`);
+    return decodeURIComponent(url.pathname);
+  } catch {
+    return null;
+  }
+};
+
 const server = createServer((request, response) => {
-  const url = new URL(request.url || '/', `http://${request.headers.host || 'localhost'}`);
-  const requestedPath = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');
+  const pathname = decodedPathname(request);
+  if (pathname === null) {
+    response.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Bad request');
+    return;
+  }
+  const requestedPath = normalize(pathname).replace(/^(\.\.[/\\])+/, '');
   let filePath = join(root, requestedPath);
 
   if (!existsSync(filePath)) {

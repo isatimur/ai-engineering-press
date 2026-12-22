@@ -79,8 +79,6 @@ idf = {w: math.log((len(docs) + 1) / (c + 1)) + 1.0 for w, c in df.items()}
 claims = load_claims_index(_corpus_config()["claims_dir"])
 raw = (REPO / "claims" / "Claims Ledger.md").read_text()
 cited: dict[str, list[int]] = {}
-for i, blk in enumerate(re.split(r"\n## (\d+)\) ", raw)):
-    pass
 parts = re.split(r"\n## (\d+)\) ", raw)
 for i in range(1, len(parts), 2):
     cited[f"claims#{parts[i]}"] = sorted({int(x) for x in re.findall(r"#(\d+) —", parts[i + 1])})

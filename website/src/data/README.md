@@ -5,12 +5,12 @@ Typed content and configuration for the site: the three books' chapter lists, th
 
 ## Interface
 - `bookChapters.ts`: types `BookChapter`, `ChapterStatus`; `chapters` (10 chapters); `chapterPath(c)` -> `/read/NN-slug`, `ogCardPath(c)`, `chapterParam(c)`, `chapterByParam(param)`. [bookChapters.ts:chapters]
-- `bookChaptersTwo.ts`: `BOOK_TWO_TITLE`, `BOOK_TWO_SUBTITLE`, `BOOK_TWO_COVER`, `chaptersTwo` (8), `chaptersTwoWordCount`, `chapterTwoPath`, `chapterTwoParam`, `chapterTwoByParam`. [bookChaptersTwo.ts:chaptersTwo]
-- `bookChaptersThree.ts`: `BOOK_THREE_TITLE`, `BOOK_THREE_SUBTITLE`, `BOOK_THREE_COVER`, `chaptersThree` (12), `chaptersThreeWordCount`, `chapterThreePath`, `chapterThreeParam`, `chapterThreeByParam`. [bookChaptersThree.ts:chaptersThree]
+- `bookChaptersTwo.ts`: `BOOK_TWO_TITLE`, `BOOK_TWO_SUBTITLE`, `BOOK_TWO_COVER`, `chaptersTwo` (8), `chaptersTwoWordCount`, `chapterTwoPath`, `chapterTwoByParam`. [bookChaptersTwo.ts:chaptersTwo]
+- `bookChaptersThree.ts`: `BOOK_THREE_TITLE`, `BOOK_THREE_SUBTITLE`, `BOOK_THREE_COVER`, `chaptersThree` (12), `chapterThreePath`, `chapterThreeByParam`. [bookChaptersThree.ts:chaptersThree]
 - `book.ts`: `BOOK_ORIGIN`, `PRESS_ORIGIN`, `SITE_ORIGIN`, `PRESS_HOME_PATH`, `PRESS_PATH_PREFIXES`, `isPressPath`, `publicUrl`, `absoluteUrl`, `BOOK`, `authorsLine`, `authorsSpineLine`. [book.ts:publicUrl]
-- `library.ts`: `LIBRARY` (3 entries), type `LibraryEntry`, `PLANNED_CHAPTERS = 12`, `CLASSIFIED_TALKS = 133`, `LIBRARY_SUBTITLES`. [library.ts:LIBRARY]
+- `library.ts`: `LIBRARY` (3 entries), type `LibraryEntry`, `PLANNED_CHAPTERS = 12`, `CLASSIFIED_TALKS = 133`. [library.ts:LIBRARY]
 - `assessment.ts`: `DIMENSIONS` (5), `QUESTIONS` (30), `LIKERT`, `BAND_INFO`, `QUESTIONS_PER_DIMENSION = 6`, `normalizeDimension`, `bandForScore`, `computeResult`, `questionsForDimension`. [assessment.ts:computeResult]
-- `audiobook.ts`: `AUDIOBOOK` (10 tracks), `PLAYBACK_SPEEDS`, `NARRATION_CREDIT`, `TOTAL_SECONDS`, `formatClock`. [audiobook.ts:AUDIOBOOK]
+- `audiobook.ts`: `AUDIOBOOK` (10 tracks), `PLAYBACK_SPEEDS`, `NARRATION_CREDIT`, `formatClock`. [audiobook.ts:AUDIOBOOK]
 - `glossary.ts`: type `GlossaryTerm`, `GLOSSARY`. [glossary.ts:GLOSSARY]
 - `geo.ts`: `whatIsThisBookAnswer`, `howIsThisDifferentAnswer`, `bookDefinitionEntries`. [geo.ts:bookDefinitionEntries]
 - `chapterVideos.ts`: type `ChapterVideo`, `chapterVideos`, `chapterVideoFor(slug)`. [chapterVideos.ts:chapterVideoFor]

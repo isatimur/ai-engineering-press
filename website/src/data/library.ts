@@ -107,8 +107,3 @@ export const libraryNeighbours = (
 };
 
 export const libraryEntry = (id: string): LibraryEntry | undefined => LIBRARY.find((b) => b.id === id);
-
-export const LIBRARY_SUBTITLES = {
-  two: BOOK_TWO_SUBTITLE,
-  three: BOOK_THREE_SUBTITLE,
-};

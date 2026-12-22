@@ -42,20 +42,6 @@ const nodeMatchesQuery = (node: GraphNode, query: string): boolean => {
   );
 };
 
-const NODE_COLORS: Record<GraphNode['type'], string> = {
-  chapter: '#18181A',
-  claim: '#EAC6C0',
-  speaker: '#A4B8C4',
-  video: '#6b6664',
-};
-
-const EDGE_COLORS: Record<string, string> = {
-  cited_in: 'rgba(24,24,26,0.18)',
-  supports: 'rgba(234,198,192,0.55)',
-  appears_in: 'rgba(164,184,196,0.45)',
-  same_theme: 'rgba(24,24,26,0.08)',
-};
-
 const typePriority: Record<GraphNode['type'], number> = {
   chapter: 4,
   claim: 3,
@@ -420,7 +406,6 @@ export const EvidenceGraphCanvas = ({
     const hovered = pickNode(e.clientX, e.clientY);
     setHoverId(hovered?.id ?? null);
     if (hovered && canvasRef.current) {
-      const rect = canvasRef.current.getBoundingClientRect();
       const pan = panRef.current;
       setHoverPos({
         x: hovered.x * pan.scale + pan.x,

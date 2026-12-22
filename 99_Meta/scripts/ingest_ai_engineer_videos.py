@@ -538,10 +538,6 @@ def transcript_status_summary(records: list[NoteRecord]) -> dict[str, int]:
     return dict(sorted(counts.items()))
 
 
-def record_text(record: NoteRecord) -> str:
-    return f"{record.title} {record.summary} {' '.join(record.themes)}".lower()
-
-
 def top_speakers(records: list[NoteRecord], limit: int = 12) -> list[tuple[str, int]]:
     counts = Counter()
     for r in records:
@@ -553,11 +549,6 @@ def top_speakers(records: list[NoteRecord], limit: int = 12) -> list[tuple[str, 
             continue
         counts[speaker] += 1
     return counts.most_common(limit)
-
-
-def strongest_theme_examples(theme_to_notes: dict[str, list[NoteRecord]], theme: str, limit: int = 5) -> list[NoteRecord]:
-    notes = theme_to_notes.get(theme, [])
-    return sorted(notes, key=lambda r: (-(len(r.summary)), r.playlist_index))[:limit]
 
 
 def write_theme_notes(theme_to_notes: dict[str, list[NoteRecord]]) -> None:
