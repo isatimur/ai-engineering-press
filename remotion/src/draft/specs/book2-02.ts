@@ -30,7 +30,7 @@ export const spec: ExplainerSpec = {
   stats: {
     kicker: 'Speed and cost are a system property, not a model property',
     items: [
-      ['10x', 'faster open models, a serving problem'],
+      ['2x', 'the tokens per second at best, on the same 16 GPUs'],
       ['40', 'tokens per second, Gemma 4 on an iPhone'],
     ],
     line: "A model's latency and cost are not printed on the checkpoint.",
