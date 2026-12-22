@@ -10,6 +10,14 @@ _REPO = Path(__file__).resolve().parents[3]
 _PLAIN = _REPO / "99_Meta" / "transcripts" / "plain"
 
 
+_NEGATIONS = {"not", "no", "never", "nor", "none", "nobody", "nothing", "neither", "without",
+              "cannot", "hardly"}
+
+
+def is_negation(token: str) -> bool:
+    return token in _NEGATIONS or token.endswith("n't")
+
+
 def subseq_match(quote_tokens: list[str], body_tokens: list[str], max_gap: int = 3) -> bool:
     if not quote_tokens:
         return False
@@ -20,9 +28,10 @@ def subseq_match(quote_tokens: list[str], body_tokens: list[str], max_gap: int =
         while qi < len(quote_tokens):
             gap = 0
             while bi < len(body_tokens) and body_tokens[bi] != quote_tokens[qi]:
-                bi += 1
                 gap += 1
-                if gap > max_gap:
+                drops_negation = is_negation(body_tokens[bi])
+                bi += 1
+                if gap > max_gap or drops_negation:
                     ok = False
                     break
             if not ok or bi >= len(body_tokens):
@@ -96,6 +105,9 @@ def main() -> int:
                     help="print COUNT=<unmatched> as the last line, for the "
                          "tiered gate runner")
     args = ap.parse_args()
+    chapters = sorted(_REPO.glob(args.glob))
+    if not chapters:
+        ap.error(f"no chapter matches {args.glob!r}, so there is nothing to check")
 
     print("[prose] loading transcripts…", flush=True)
     corpus = {p.stem: norm(p.read_text(errors="ignore")) for p in _PLAIN.iterdir() if p.is_file()}
@@ -108,7 +120,7 @@ def main() -> int:
     titled: list[tuple[str, str]] = []
     titles = load_titles(_REPO / "01_Videos")
     report: list[dict] = []
-    for f in sorted(_REPO.glob(args.glob)):
+    for f in chapters:
         text = f.read_text()
         for q, line, offset in quoted_spans(text, args.min_words):
             if labelled_title(text, offset, q, titles):

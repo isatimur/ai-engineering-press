@@ -24,6 +24,15 @@ class TestCreditedNames(unittest.TestCase):
 
 
 class TestAttributionHolds(unittest.TestCase):
+    def test_second_hand_quote_passes_when_the_relayer_gave_the_talk(self):
+        for tail in (" (Dax Raad, quoted by Leonard Tang, Haize Labs)",
+                     " (Geoffrey Huntley, cited by Leonard B. Tang)"):
+            self.assertTrue(attribution_holds("", tail, [TANG]), tail)
+
+    def test_second_hand_quote_with_the_wrong_relayer_is_flagged(self):
+        tail = " (Dax Raad, quoted by Preeti Somal, Temporal)"
+        self.assertFalse(attribution_holds("", tail, [TANG]))
+
     def test_correct_speaker_passes(self):
         self.assertTrue(attribution_holds("Leonard Tang says ", "", [TANG]))
 

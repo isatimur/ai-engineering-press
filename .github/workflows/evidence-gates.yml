@@ -6,11 +6,14 @@ on:
     paths:
       - 'public/drafting/**'
       - 'public/drafting-2/**'
+      - 'public/drafting-3/**'
       - 'claims/**'
       - 'claims-2/**'
+      - 'claims-3/**'
       - '01_Videos/**'
       - '99_Meta/scripts/anchor/**'
       - 'scripts/check_claims_integrity.py'
+      - 'scripts/verify_artifact_anchors.py'
       - 'scripts/book2_metrics.py'
       - 'scripts/book2_baseline.json'
       - 'scripts/book_loop/**'
@@ -19,14 +22,18 @@ on:
     paths:
       - 'public/drafting/**'
       - 'public/drafting-2/**'
+      - 'public/drafting-3/**'
       - 'claims/**'
       - 'claims-2/**'
+      - 'claims-3/**'
       - '01_Videos/**'
       - '99_Meta/scripts/anchor/**'
       - 'scripts/check_claims_integrity.py'
+      - 'scripts/verify_artifact_anchors.py'
       - 'scripts/book2_metrics.py'
       - 'scripts/book2_baseline.json'
       - 'scripts/book_loop/**'
+      - '.github/workflows/evidence-gates.yml'
   schedule:
     - cron: '0 9 * * *'
   workflow_dispatch:
@@ -128,15 +135,23 @@ jobs:
             --body "${BODY}" \
             --label "automated"
 
-  book-2-gates:
+  later-book-gates:
+    name: book-${{ matrix.book }}-gates
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        book: [2, 3]
+    env:
+      BOOK3_CHAPTERS: 'public/drafting-3/*.md'
+      BOOK3_LEDGER: 'claims-3/Claims Ledger.md'
     steps:
       - name: Require the transcript corpus
         env:
           CORPUS_SSH_KEY: ${{ secrets.CORPUS_SSH_KEY }}
         run: |
           if [ -z "${CORPUS_SSH_KEY}" ]; then
-            echo "::error::CORPUS_SSH_KEY is not set, so Book 2's gates cannot run."
+            echo "::error::CORPUS_SSH_KEY is not set, so the gates for Book ${{ matrix.book }} cannot run."
             echo "::error::A gate that does not run is a failed gate (book-loop design, D4)."
             exit 1
           fi
@@ -166,6 +181,33 @@ jobs:
           python-version: '3.11'
 
       - name: Book 2 tiered gates (invariant, count, advisory)
+        if: matrix.book == 2
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 scripts/check_claims_integrity.py --book 2 --gates --since origin/main
+
+      - name: Ledger anchors resolve — book 3 (blocking)
+        if: matrix.book == 3
+        run: python3 99_Meta/scripts/anchor/verify_ledger.py --ledger "${BOOK3_LEDGER}" --quiet
+
+      - name: Artifact anchors resolve — book 3 (blocking)
+        if: matrix.book == 3
+        run: python3 scripts/verify_artifact_anchors.py --ledger "${BOOK3_LEDGER}" --repo .
+
+      - name: Prose quotes verbatim — book 3 (blocking)
+        if: matrix.book == 3
+        run: |
+          python3 99_Meta/scripts/anchor/verify_prose_quotes.py \
+            --glob "${BOOK3_CHAPTERS}" --max-unmatched 0
+
+      - name: Quote speakers — book 3 (blocking)
+        if: matrix.book == 3
+        run: python3 99_Meta/scripts/anchor/check_quote_speakers.py --glob "${BOOK3_CHAPTERS}" --strict
+
+      - name: Title-as-speech — book 3 (blocking)
+        if: matrix.book == 3
+        run: python3 99_Meta/scripts/anchor/check_title_quotes.py --glob "${BOOK3_CHAPTERS}" --strict
+
+      - name: Credited but unmatched — book 3 (blocking)
+        if: matrix.book == 3
+        run: python3 99_Meta/scripts/anchor/check_credited_unmatched.py --glob "${BOOK3_CHAPTERS}" --strict

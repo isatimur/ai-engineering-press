@@ -1,6 +1,6 @@
 import unittest
 
-from verify_prose_quotes import labelled_title, norm, quoted_spans
+from verify_prose_quotes import labelled_title, norm, quoted_spans, subseq_match
 
 TITLES = [norm("teaching cars to think").split(),
           norm("ai music generation from prompt to production").split()]
@@ -20,6 +20,27 @@ class TestQuotedSpans(unittest.TestCase):
     def test_line_number_is_one_based(self):
         text = 'first line\nhe said "this is a long enough quote to check"'
         self.assertEqual(quoted_spans(text, 4)[0][1], 2)
+
+
+class TestSubseqMatch(unittest.TestCase):
+    def _match(self, quote, tape):
+        return subseq_match(norm(quote).split(), norm(tape).split())
+
+    def test_a_dropped_filler_still_matches(self):
+        self.assertTrue(self._match("agents are the bottleneck", "agents are, um, the bottleneck"))
+
+    def test_a_dropped_negation_does_not_match(self):
+        for tape in ("agents are not the bottleneck", "agents are never the bottleneck",
+                     "agents, they aren't, are the bottleneck"):
+            self.assertFalse(self._match("agents are the bottleneck", tape), tape)
+
+    def test_a_quoted_negation_matches(self):
+        self.assertTrue(self._match("agents are not the bottleneck",
+                                    "agents are not really the bottleneck"))
+
+    def test_a_later_clean_occurrence_matches(self):
+        self.assertTrue(self._match("agents are the bottleneck",
+                                    "agents are not the bottleneck but agents are the bottleneck"))
 
 
 class TestLabelledTitle(unittest.TestCase):

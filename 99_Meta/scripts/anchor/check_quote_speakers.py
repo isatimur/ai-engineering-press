@@ -28,6 +28,8 @@ POSSESSIVE = re.compile(
 
 PAREN = re.compile(r"\(([A-Z][a-z]+(?:\s+[A-Z][a-z'’]+){0,2})\s*(?:,|\))")
 
+RELAYED_BY = re.compile(r"\([A-Z][^(),]*,\s*(?:quoted|cited)\s+by\s+([A-Z][^(),]*[^(),\s])")
+
 ALL_NAMES = re.compile(r"\b([A-Z][a-z]+\s+[A-Z][a-z'\u2019]+)\b")
 
 IGNORE = {"The", "This", "That", "And", "But", "For", "One", "His", "Her", "Their",
@@ -40,7 +42,7 @@ def credited_names(lead: str, tail: str) -> list[str]:
 
 
 def attribution_holds(lead: str, tail: str, matched_slugs: list[str]) -> bool:
-    window = credited_names(lead, tail) + [
+    window = credited_names(lead, tail) + RELAYED_BY.findall(tail) + [
         n for n in ALL_NAMES.findall(lead) if n.split()[0] not in IGNORE
     ]
     return any(n.split()[-1].lower() in sl for n in window for sl in matched_slugs)

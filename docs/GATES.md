@@ -37,7 +37,7 @@ run" again.** The guard step prints a notice when it skips.
 
 | Check | Catches | Runs in |
 |---|---|---|
-| `verify_ledger.py` | an anchor that no longer resolves to its quote | evidence-gates *(dormant)* · integrity runner |
+| `verify_ledger.py` | a ledger quote that is not word for word on the tape near its time, or an anchor that cannot be read | evidence-gates *(dormant)* · integrity runner |
 | `verify_prose_quotes.py` | a chapter quote in no transcript | evidence-gates *(dormant)* · integrity runner |
 | `check_quote_speakers.py` | a quote credited to the wrong person | evidence-gates *(dormant)* |
 | `check_title_quotes.py` | a talk title printed as speech | evidence-gates *(dormant)* |
@@ -140,6 +140,13 @@ edits the list, and `--measure` carries it over.
 Unlike the Book 1 job, it is not dormant without `CORPUS_SSH_KEY`: it fails. The
 controls are `scripts/test_book_loop_gates.py`: one test per failure mode with
 a faked gate, plus end-to-end runs of the real scripts in a copied tree.
+
+## Book 3: blocking gates
+
+Added 2026-12-22. The `book-3-gates` job runs six checks on `claims-3/` and
+`public/drafting-3/`, and all six block: Source Anchors, Artifact anchors,
+prose quotes (ceiling 0), quote speakers, titles as speech, and credited but
+unmatched. Like Book 2, it fails without `CORPUS_SSH_KEY`.
 
 ## The gate on how the prose reads
 
