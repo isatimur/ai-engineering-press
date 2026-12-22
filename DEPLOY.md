@@ -25,7 +25,9 @@ prebuilt output. Requires three GitHub repository secrets (see below).
 or `99_Meta/scripts/anchor/**`
 
 Runs `99_Meta/scripts/anchor/build_evidence.py` (stdlib only, no pip deps) once per
-book and commits the three `website/src/evidence*.json` files back to `main` if the output changed.
+book, then `website/scripts/gen-press-explainer.mjs`, which summarises the evidence. Commits the
+three `website/src/evidence*.json` files and `website/src/data/press-explainer.json` back to `main`
+if the output changed.
 Book 3's file carries Artifact anchors (ADR-0003) as well as Source anchors.
 Commit message includes `[skip ci]` to avoid infinite loops.
 

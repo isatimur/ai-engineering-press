@@ -24,6 +24,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Install Python deps (if any)
         run: |
           if [ -f 99_Meta/scripts/anchor/requirements.txt ]; then
@@ -38,13 +41,14 @@ jobs:
           python 99_Meta/scripts/anchor/build_evidence.py \
             --ledger 'claims-3/Claims Ledger.md' \
             --out website/src/evidence-3.json
+          node website/scripts/gen-press-explainer.mjs
       - name: Commit changes (if any)
         id: commit
         run: |
           scripts/commit_regenerated.sh \
             --message "chore(evidence): regenerate evidence.json, evidence-2.json and evidence-3.json from updated ledgers [skip ci]" \
-            --regen "python 99_Meta/scripts/anchor/build_evidence.py && python 99_Meta/scripts/anchor/build_evidence.py --ledger 'claims-2/Claims Ledger.md' --out website/src/evidence-2.json && python 99_Meta/scripts/anchor/build_evidence.py --ledger 'claims-3/Claims Ledger.md' --out website/src/evidence-3.json" \
-            -- website/src/evidence.json website/src/evidence-2.json website/src/evidence-3.json
+            --regen "python 99_Meta/scripts/anchor/build_evidence.py && python 99_Meta/scripts/anchor/build_evidence.py --ledger 'claims-2/Claims Ledger.md' --out website/src/evidence-2.json && python 99_Meta/scripts/anchor/build_evidence.py --ledger 'claims-3/Claims Ledger.md' --out website/src/evidence-3.json && node website/scripts/gen-press-explainer.mjs" \
+            -- website/src/evidence.json website/src/evidence-2.json website/src/evidence-3.json website/src/data/press-explainer.json
 
       - name: Deploy the site so the new evidence is the published evidence
         if: steps.commit.outputs.pushed == 'true'
