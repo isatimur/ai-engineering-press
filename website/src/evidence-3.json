@@ -416,6 +416,24 @@
           "confidence": "high",
           "label": "#1428 — Addy Osmani, Anthropic",
           "quote": "people are responsible for checking on the agent's evidence."
+        },
+        {
+          "video_id": "AnsXWH2_EBU",
+          "start": "00:05:50.969",
+          "end": "00:05:54.397",
+          "start_seconds": 350,
+          "confidence": "high",
+          "label": "#1428 — Manish Kapur, Sonar",
+          "quote": "they merge about 30,000 code changes every day."
+        },
+        {
+          "video_id": "AnsXWH2_EBU",
+          "start": "00:06:15.231",
+          "end": "00:06:18.525",
+          "start_seconds": 375,
+          "confidence": "high",
+          "label": "#1428 — Addy Osmani, Anthropic",
+          "quote": "we merged about 2,500 changes back in May."
         }
       ]
     },
@@ -581,6 +599,24 @@
           "confidence": "high",
           "label": "#161 — Kenneth Auchenberg, ex-Stripe and VS Code",
           "quote": "building products is really about shipping something to someone always wins"
+        },
+        {
+          "video_id": "bdHaOXZOhcM",
+          "start": "00:00:40.480",
+          "end": "00:00:42.640",
+          "start_seconds": 40,
+          "confidence": "high",
+          "label": "#1042 — Hursh Agrawal, The Browser Company",
+          "quote": "So I have 15 plus recurring meetings a week"
+        },
+        {
+          "video_id": "bdHaOXZOhcM",
+          "start": "00:03:02.879",
+          "end": "00:03:05.760",
+          "start_seconds": 182,
+          "confidence": "high",
+          "label": "#1042 — Hursh Agrawal, The Browser Company",
+          "quote": "All of that intuition comes from actually using the models and building."
         }
       ]
     }
@@ -726,6 +762,22 @@
           "confidence": "high",
           "label": "#633 — David Gomes, Cursor",
           "quote": "almost as good as the previous one."
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#45",
+      "text": "The consistency problems teams face with AI are older than AI",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "504PvfXou5Y",
+          "start": "00:00:35.680",
+          "end": "00:00:42.040",
+          "start_seconds": 35,
+          "confidence": "high",
+          "label": "#738 — Michal Cichra, Safe Intelligence",
+          "quote": "The consistency problems we face with AI and the story of capturing decisions show up in every product I have seen."
         }
       ]
     }
@@ -1455,6 +1507,24 @@
           "confidence": "high",
           "label": "#1428 — Addy Osmani, Anthropic",
           "quote": "people are responsible for checking on the agent's evidence."
+        },
+        {
+          "video_id": "AnsXWH2_EBU",
+          "start": "00:05:50.969",
+          "end": "00:05:54.397",
+          "start_seconds": 350,
+          "confidence": "high",
+          "label": "#1428 — Manish Kapur, Sonar",
+          "quote": "they merge about 30,000 code changes every day."
+        },
+        {
+          "video_id": "AnsXWH2_EBU",
+          "start": "00:06:15.231",
+          "end": "00:06:18.525",
+          "start_seconds": 375,
+          "confidence": "high",
+          "label": "#1428 — Addy Osmani, Anthropic",
+          "quote": "we merged about 2,500 changes back in May."
         }
       ]
     },
@@ -1679,6 +1749,24 @@
           "confidence": "high",
           "label": "#1428 — Addy Osmani, Anthropic",
           "quote": "people are responsible for checking on the agent's evidence."
+        },
+        {
+          "video_id": "AnsXWH2_EBU",
+          "start": "00:05:50.969",
+          "end": "00:05:54.397",
+          "start_seconds": 350,
+          "confidence": "high",
+          "label": "#1428 — Manish Kapur, Sonar",
+          "quote": "they merge about 30,000 code changes every day."
+        },
+        {
+          "video_id": "AnsXWH2_EBU",
+          "start": "00:06:15.231",
+          "end": "00:06:18.525",
+          "start_seconds": 375,
+          "confidence": "high",
+          "label": "#1428 — Addy Osmani, Anthropic",
+          "quote": "we merged about 2,500 changes back in May."
         }
       ]
     }

@@ -233,6 +233,22 @@
           "quote": "you shouldn't try an llm judge without a bit of human in the loop"
         }
       ]
+    },
+    {
+      "claim_id": "claims#46",
+      "text": "Reinforcement learning at training time and extra thinking at answer time scale together",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "jQcsVk0KWiQ",
+          "start": "00:00:31.119",
+          "end": "00:00:37.600",
+          "start_seconds": 31,
+          "confidence": "high",
+          "label": "#231 — Nathan Lambert, Ai2",
+          "quote": "you can scale RL at training time and the numbers will go up and that's deeply correlated with being able to then do this inference time scaling."
+        }
+      ]
     }
   ],
   "3": [
@@ -342,6 +358,24 @@
           "confidence": "high",
           "label": "#345 — Dylan Patel, SemiAnalysis",
           "quote": "what's interesting about the geopolitics of this is that despite the fact that Huawei is a sanctioned entity, China is a sanctioned country,"
+        },
+        {
+          "video_id": "gADhNzFjGeI",
+          "start": "00:00:17.640",
+          "end": "00:00:21.320",
+          "start_seconds": 17,
+          "confidence": "high",
+          "label": "#547 — Sunny Madra, Groq",
+          "quote": "just 25 years ago we crossed the 1 gigahertz speed barrier"
+        },
+        {
+          "video_id": "EY4O9M6AsWI",
+          "start": "00:00:37.120",
+          "end": "00:00:41.840",
+          "start_seconds": 37,
+          "confidence": "high",
+          "label": "#235 — Keegan McCallum, Luma AI",
+          "quote": "we'd allocated about 500 H100 GPUs. We thought that was a lot at the time. It wasn't."
         }
       ]
     },
@@ -503,6 +537,22 @@
           "quote": "We love open sourcing because open sourcing really helps us quite a lot. Um by uh the developers can give us some feedbacks to help us uh improve our models."
         }
       ]
+    },
+    {
+      "claim_id": "claims#47",
+      "text": "Significant model releases arrive faster than one engineer can follow",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "YpY83-kA7Bo",
+          "start": "00:00:42.160",
+          "end": "00:00:46.079",
+          "start_seconds": 42,
+          "confidence": "high",
+          "label": "#269 — Simon Willison",
+          "quote": "I counted 30 significant model releases in the past six months."
+        }
+      ]
     }
   ],
   "2": [
@@ -594,6 +644,15 @@
           "confidence": "high",
           "label": "#141 — Kyle Kranen, NVIDIA",
           "quote": "a good model and a good system that takes into account the actual constraints for what you need from your deployment is actually key to the success of both your deployment and the application"
+        },
+        {
+          "video_id": "Y2qc0UhDSnc",
+          "start": "00:09:06.000",
+          "end": "00:09:11.279",
+          "start_seconds": 546,
+          "confidence": "high",
+          "label": "#141 — Kyle Kranen, NVIDIA",
+          "quote": "we can achieve up to two times uh the tokens per second per GPU at a fixed latency,"
         },
         {
           "video_id": "9tvJ_GYJA-o",
@@ -732,6 +791,24 @@
           "confidence": "high",
           "label": "#345 — Dylan Patel, SemiAnalysis",
           "quote": "what's interesting about the geopolitics of this is that despite the fact that Huawei is a sanctioned entity, China is a sanctioned country,"
+        },
+        {
+          "video_id": "gADhNzFjGeI",
+          "start": "00:00:17.640",
+          "end": "00:00:21.320",
+          "start_seconds": 17,
+          "confidence": "high",
+          "label": "#547 — Sunny Madra, Groq",
+          "quote": "just 25 years ago we crossed the 1 gigahertz speed barrier"
+        },
+        {
+          "video_id": "EY4O9M6AsWI",
+          "start": "00:00:37.120",
+          "end": "00:00:41.840",
+          "start_seconds": 37,
+          "confidence": "high",
+          "label": "#235 — Keegan McCallum, Luma AI",
+          "quote": "we'd allocated about 500 H100 GPUs. We thought that was a lot at the time. It wasn't."
         }
       ]
     },
@@ -1104,6 +1181,58 @@
           "confidence": "high",
           "label": "#307 — Emma Ning, Microsoft",
           "quote": "this convergence now makes the local AI a reality."
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#11",
+      "text": "The compute substrate is a hard constraint — and now a geopolitical variable",
+      "support_level": "strong",
+      "anchors": [
+        {
+          "video_id": "y-UGrYbJsJk",
+          "start": "00:03:21.680",
+          "end": "00:03:34.319",
+          "start_seconds": 201,
+          "confidence": "high",
+          "label": "#228 — Charles Frye, Modal",
+          "quote": "Um, and I think we're reaching this point now with uh with language models where um where you'll have more ability to like integrate tightly run your own language models and so more need to like use the index"
+        },
+        {
+          "video_id": "3j1dHivahFQ",
+          "start": "00:10:41.440",
+          "end": "00:10:55.040",
+          "start_seconds": 641,
+          "confidence": "high",
+          "label": "#402 — Paul Gilbert, Arista Networks",
+          "quote": "RS because they they actually draw with 8 gpus 10.2 KW so you need new racks uh most Enterprises now waking up to this and they're building racks between 100 200 KW and they're water called"
+        },
+        {
+          "video_id": "Zz4QjZsYWK0",
+          "start": "00:02:37.200",
+          "end": "00:02:43.200",
+          "start_seconds": 157,
+          "confidence": "high",
+          "label": "#345 — Dylan Patel, SemiAnalysis",
+          "quote": "what's interesting about the geopolitics of this is that despite the fact that Huawei is a sanctioned entity, China is a sanctioned country,"
+        },
+        {
+          "video_id": "gADhNzFjGeI",
+          "start": "00:00:17.640",
+          "end": "00:00:21.320",
+          "start_seconds": 17,
+          "confidence": "high",
+          "label": "#547 — Sunny Madra, Groq",
+          "quote": "just 25 years ago we crossed the 1 gigahertz speed barrier"
+        },
+        {
+          "video_id": "EY4O9M6AsWI",
+          "start": "00:00:37.120",
+          "end": "00:00:41.840",
+          "start_seconds": 37,
+          "confidence": "high",
+          "label": "#235 — Keegan McCallum, Luma AI",
+          "quote": "we'd allocated about 500 H100 GPUs. We thought that was a lot at the time. It wasn't."
         }
       ]
     },
