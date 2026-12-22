@@ -55,9 +55,9 @@ export const BOOK3_MORE: Postcard[] = [
         },
         {
           value: '15+',
-          text: 'meetings a week, and the CTO still prototypes to keep his judgement',
+          text: 'meetings a week, and the CTO still builds, to learn what each new model can do',
           hot: true,
-          basis: ['His week is fifteen-plus recurring meetings'],
+          basis: ['The week holds "15 plus recurring meetings"'],
         },
       ],
       sources: 'Sources: #1244, #1245 — Kent C. Dodds, EpicProduct.engineer · chapter 2 (Hursh Agrawal, The Browser Company)',
@@ -89,8 +89,8 @@ export const BOOK3_MORE: Postcard[] = [
       stats: [
         {
           value: '10 yrs',
-          text: 'of the same consistency problems on one product, before agents (Cichra)',
-          basis: ['the same ones he saw across a decade on a single product'],
+          text: 'on one product, and the same consistency problems in every product seen (Cichra)',
+          basis: ['That career includes ten years on a single product'],
         },
         {
           value: '2nd',

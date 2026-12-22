@@ -43,7 +43,7 @@ Gallon's framing also usefully narrows the claim. The hangover appears when you 
 
 What is new is that the document now has a second audience that did not exist before, and that audience reads everything.
 
-Michal Cichra frames his material as capturing decisions for humans and AI alike, and reports that the consistency problems teams hit with AI are the same ones he saw across a decade on a single product (Michal Cichra, Safe Intelligence). The problem predates the agents. The agents made it expensive enough to fix.
+Michal Cichra frames his material as capturing decisions for humans and AI alike, and reports that the consistency problems teams face with AI "show up in every product I have seen" (Michal Cichra, Safe Intelligence). That career includes ten years on a single product. The problem predates the agents. The agents made it expensive enough to fix.
 
 A human picking up unfamiliar code asks a colleague why it is that way. An agent does not. It infers, confidently, from whatever is in front of it, and writes more code consistent with its inference. Where a missing rationale used to cost one awkward conversation, it now propagates. That is the economic change: documentation of decisions moved from courtesy to load-bearing infrastructure, because the fastest-moving contributor on the team cannot ask.
 
@@ -75,6 +75,6 @@ That is a harder problem than the demos show, and most real work is that problem
 
 ## What follows
 
-A specification says what should be true. It does not say in what order to make it true, or how to cut the work so that each piece can be checked on its own. That is planning, and it is where the disagreement between these systems becomes concrete — how much of the plan to fix in advance, how small a unit has to be before an agent can finish it without losing the thread, and who decides when the plan was wrong.
+Planning comes next. It is where the disagreement between these systems becomes concrete — how much of the plan to fix in advance, how small a unit has to be before an agent can finish it without losing the thread, and who decides when the plan was wrong.
 
 That is Chapter 4.

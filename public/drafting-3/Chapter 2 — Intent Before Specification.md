@@ -47,7 +47,7 @@ Kenneth Auchenberg, who worked on the early VS Code team and later ran developer
 
 Both things are true, and the resolution is not a compromise between them. Shipping is how you learn what people want. Intent is how you decide what to ship next and what to stop doing. Teams get into trouble by treating either as the whole job — endless discovery that reaches nobody, or continuous shipping with no account of what any of it was for, which is Raad's wrong-things problem with a faster engine.
 
-Hursh Agrawal, CTO of The Browser Company, shows the same instinct applied to his own time. His week is fifteen-plus recurring meetings, and his answer to the manager's schedule is to keep prototyping — not to stay technically relevant, but because building the thing is how he keeps a grip on what it should be (Hursh Agrawal, The Browser Company). Judgment about what to build decays when it stops touching the material.
+Hursh Agrawal, CTO of The Browser Company, shows the same instinct applied to a manager's own time. The week holds "15 plus recurring meetings", and Agrawal still makes room to build. Each new model changes what is possible, and "all of that intuition comes from actually using the models and building" (Hursh Agrawal, The Browser Company). Judgment about what to build decays when it stops touching the material.
 
 ## What this means in practice
 

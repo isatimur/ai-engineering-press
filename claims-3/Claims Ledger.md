@@ -185,6 +185,12 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[161-mHzJhXppwUA-shipping-something-to-someone-always-wins-kenneth-auchenberg-ex-stripe-vscode|#161 — Kenneth Auchenberg, ex-Stripe and VS Code]] — shipping something to someone always wins.
     - **Anchor:** `mHzJhXppwUA` 00:00:17.359 → 00:00:21.039 · confidence: high
     - **Quote:** "building products is really about shipping something to someone always wins"
+  - [[1042-bdHaOXZOhcM-prototyping-as-leadership-how-a-cto-ships-with-ai-agents-hursh-agrawal-the-browser-company|#1042 — Hursh Agrawal, The Browser Company]] — the size of the manager's schedule that building has to fit into.
+    - **Anchor:** `bdHaOXZOhcM` 00:00:40.480 → 00:00:42.640 · confidence: high
+    - **Quote:** "So I have 15 plus recurring meetings a week"
+  - [[1042-bdHaOXZOhcM-prototyping-as-leadership-how-a-cto-ships-with-ai-agents-hursh-agrawal-the-browser-company|#1042 — Hursh Agrawal, The Browser Company]] — what a new model can do is learned by building with it.
+    - **Anchor:** `bdHaOXZOhcM` 00:03:02.879 → 00:03:05.760 · confidence: high
+    - **Quote:** "All of that intuition comes from actually using the models and building."
 - **Caveats / counterevidence:** This is an argument against a theory of where intent comes from, not against intent. Continuous shipping with no account of its purpose is the wrong-things problem with a faster engine.
 - **Candidate chapters:** 2
 - **Reusable phrasing:** Shipping is how you learn what people want. Intent is how you decide what to ship next and what to stop doing.
@@ -658,7 +664,13 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1428-AnsXWH2_EBU-how-anthropic-merges-30-000-code-changes-a-day-manish-kapur-sonar-addy-osmani-anthropic|#1428 — Addy Osmani, Anthropic]] — at 30,000 changes a day, people check evidence instead of reading every change.
     - **Anchor:** `AnsXWH2_EBU` 00:07:52.455 → 00:07:55.135 · confidence: high
     - **Quote:** "people are responsible for checking on the agent's evidence."
-- **Caveats / counterevidence:** Only Shaukat states the claim outright, and that company sells automated review. The talk does not name the agreement study. Horthy (#923) disagrees in part: with planning up front, reading every line stays feasible. Automated review is necessary but not sufficient: it covers correctness, not coherence or the team's shared understanding.
+  - [[1428-AnsXWH2_EBU-how-anthropic-merges-30-000-code-changes-a-day-manish-kapur-sonar-addy-osmani-anthropic|#1428 — Manish Kapur, Sonar]] — the volume, as Kapur reads it from an Anthropic post.
+    - **Anchor:** `AnsXWH2_EBU` 00:05:50.969 → 00:05:54.397 · confidence: high
+    - **Quote:** "they merge about 30,000 code changes every day."
+  - [[1428-AnsXWH2_EBU-how-anthropic-merges-30-000-code-changes-a-day-manish-kapur-sonar-addy-osmani-anthropic|#1428 — Addy Osmani, Anthropic]] — the lower figure, dated by someone who works there.
+    - **Anchor:** `AnsXWH2_EBU` 00:06:15.231 → 00:06:18.525 · confidence: high
+    - **Quote:** "we merged about 2,500 changes back in May."
+- **Caveats / counterevidence:** The 30,000 figure is second-hand: Kapur reports an Anthropic post, and Osmani does not repeat the number. Only Shaukat states the claim outright, and that company sells automated review. The talk does not name the agreement study. Horthy (#923) disagrees in part: with planning up front, reading every line stays feasible. Automated review is necessary but not sufficient: it covers correctness, not coherence or the team's shared understanding.
 - **Candidate chapters:** 10, 6, 12
 - **Reusable phrasing:** A human in the loop for a few seconds per change is the same attention spread thinner and relabelled as control.
 
@@ -798,3 +810,14 @@ Example of the form (inside a fence, so the verifier skips it):
 - **Caveats / counterevidence:** Schwartz's levels describe production troubleshooting, not agent autonomy in general, and Traversal sells a product at the top of the ladder. That each rung should be earned by evidence is the chapter's rule; neither speaker states it.
 - **Candidate chapters:** 08
 - **Reusable phrasing:** Autonomy is a dial you raise a step at a time, not a property you grant once.
+
+## 45) The consistency problems teams face with AI are older than AI
+- **Why it matters:** If the problem came with the agents, better agents would fix it. It did not. Teams have long lost the reasons behind their decisions, and agents make that loss expensive enough to fix.
+- **Support level:** moderate, single-source
+- **Supporting sources:**
+  - [[738-504PvfXou5Y-bdd-adr-prd-wtf-capturing-decisions-for-humans-and-ai-alike-michal-cichra-safe-intelligenc|#738 — Michal Cichra, Safe Intelligence]] — the same consistency problems in every product, not only the ones built with agents.
+    - **Anchor:** `504PvfXou5Y` 00:00:35.680 → 00:00:42.040 · confidence: high
+    - **Quote:** "The consistency problems we face with AI and the story of capturing decisions show up in every product I have seen."
+- **Caveats / counterevidence:** One speaker's experience, which includes ten years on a single product. Cichra introduces a product for testing agents in the same talk. That agents raise the cost of the problem is the chapter's argument.
+- **Candidate chapters:** 3
+- **Reusable phrasing:** The problem predates the agents. The agents made it expensive enough to fix.

@@ -71,6 +71,6 @@ That third state is the structural answer to this whole chapter. Most gates offe
 
 ## What follows
 
-A change that passes every gate is not yet in front of a user. Between the green tick and the running system there is a deployment, and that gap turns out to be wider than most teams believe — wide enough that this repository published thirty consecutive commits that triggered no deployment at all, while reporting success on every one.
+A gate tells you about the change. It does not tell you whether the change reached anyone. This repository published thirty consecutive commits that triggered no deployment at all, while reporting success on every one.
 
 That is Chapter 8.
