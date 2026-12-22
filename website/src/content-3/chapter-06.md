@@ -21,7 +21,7 @@ The obvious response is to add an automated reviewer. The problem is that the re
 
 A team from Browserbase, working with a Microsoft researcher, measured exactly this on a web-agent benchmark. Judged by the official WebVoyager judge, the model scored 74%. Judged by a verifier built to agree with human labels, the same model on the same benchmark scored around 38%. As they put it, "there's a huge gap between what the existing verifiers say and what is actually the ground truth" (Browserbase).
 
-Sit with the size of that. The judge did not shade the result. It nearly doubled it. Every decision made on the strength of that 74% — ship it, move on, optimise something else — was made on a number with no relationship to whether the agent had done the task.
+Sit with the size of that. The judge did not shade the result. It nearly doubled it. Every decision made on the strength of that 74% — ship it, move on, optimise something else — was made on a number in which, by the stricter count, about half the successes were false.
 
 And note the direction of the error. The judge was not randomly noisy; it was systematically generous. A noisy instrument announces itself through inconsistency. A generous one reads as good news, and good news is rarely audited.
 
@@ -39,7 +39,7 @@ Daksh Gupta's company, Greptile, reviews pull requests for thousands of others, 
 
 Shaukat also frames the upstream half of this as preemptive verification — reducing how much there is to verify in the first place, which is where Chapters 2 through 4 earn their place. A specification that was argued over produces less for the verifier to catch.
 
-Uber's uReview is the same philosophy at industrial scale, built for thousands of engineers across hundreds of services (Will Bond & Ameya Ketkar, Uber). At that size the economics are unforgiving in a specific way: a reviewer that cries wolf gets ignored, and an ignored reviewer is worse than no reviewer, because it occupies the slot where a real check would have gone. The reviewer cannot be asked how sure it is, either: "the model doesn't know that it's wrong" (Ameya Ketkar, Uber). So Uber asks the engineers, by tracking whether a comment leads to a change. About two thirds do. The measure of the reviewer comes from outside the reviewer.
+Uber's uReview is the same philosophy at industrial scale, built for thousands of engineers across hundreds of services (Will Bond & Ameya Ketkar, Uber). At that size the economics are unforgiving in a specific way: a reviewer that cries wolf gets ignored, and an ignored reviewer is worse than no reviewer, because it occupies the slot where a real check would have gone. The reviewer cannot be asked how sure it is, either: "the model doesn't know that it's wrong" (Ameya Ketkar, Uber). So Uber asks the engineers, by tracking whether a comment leads to a change. About two thirds do. That shows the comments are acted on, not that they are right, because an engineer can accept a bad suggestion too. But the signal does come from outside the reviewer.
 
 ## What a cold reader sees
 
@@ -49,7 +49,7 @@ Next came reviewers with none of the drafting agent's history. Each got the lett
 
 The drafting agent had read that contract. While revising, it had even deleted a line that had the renewal right. Gallon's summary fits this whole chapter: "The original agent's own check had agreed with its own error" (Corey Gallon, Rexmore).
 
-Look at what made the difference. Gallon's talk credits no better model. The reviewers had less information than the author, and that was the point: no drafts, no history, and no conclusion to agree with. Context is what makes an agent useful while it writes, and it is what blinds it when it checks.
+Look at what made the difference. Gallon's talk credits no better model. The reviewers had less information than the author, and that was the point: no drafts, no history, and no conclusion to agree with. One letter does not prove a rule, but it shows the risk: the context that makes an agent useful while it writes can blind it when it checks.
 
 ## Why your own gates are the most dangerous
 

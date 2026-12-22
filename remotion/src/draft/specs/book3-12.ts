@@ -34,8 +34,8 @@ export const spec: ExplainerSpec = {
     kicker: 'Two rounds, one repository, one model',
     items: [
       ['3', 'arms: no process, full pipeline, sharp skills'],
-      ['0', 'planning artifacts before code, in all three arms'],
+      ['0', 'planning artifacts before code in round one, in all three arms'],
     ],
-    line: 'A single habit outperformed an entire pipeline at a fraction of the price.',
+    line: 'In round one, a single habit matched an entire pipeline at a fraction of the price.',
   },
 };

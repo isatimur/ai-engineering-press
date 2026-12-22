@@ -43,19 +43,19 @@ A test that fails for the wrong reason looks exactly like a test that works. Tha
 
 The limits, stated plainly: two rounds, one repository, one model, and both tasks were repairs with knowable right answers rather than open-ended construction. Three of the five systems this book set out to compare were never run at all, because this Lab has never used them and a poor score would have measured the driving rather than the tool.
 
-What it does support is narrow and still useful. Ceremony's cost is real and measurable. Its benefit did not show up on tasks of this shape. And a single habit — write the failing test first, and confirm it failed for the reason you think — outperformed an entire pipeline at a fraction of the price.
+What it does support is narrow and still useful. Ceremony's cost is real and measurable. Its benefit did not show up on tasks of this shape. And in round one a single habit — write the failing test first, and confirm it failed for the reason you think — matched an entire pipeline at a fraction of the price. In round two nothing on the scorecard separated the arms.
 
 ## Evidence from the other side
 
 There is larger evidence, and it points the other way. Amazon's stores organisation followed 50 ordinary teams, on existing systems, for most of a year, and measured how often they deployed to production. Half saw less than a threefold increase. The other half saw a median of 4.5 times. Clare Liguori reports what separated them: "it wasn't about the tools, it was about the way that they worked" (Clare Liguori, AWS). The slower half had added the tools to their old habits. The faster half wrote down their context, made intent explicit, gave agents checks they could run alone, and paid for it first, since "their productivity actually went down" (Clare Liguori, AWS) while they changed.
 
-Read it with care. AWS sells one of the tools, the talk mentions no control group, and a team able to rebuild its habits may have been a stronger team already. Deployments are also a throughput number, which Chapter 11 taught us to distrust. Still, the two results fit together. Our rounds measured process added to a single change, where it bought little. Amazon's teams changed the ground that every change stands on. A plan is paid for each time. A test suite an agent can run by itself is paid for once.
+Read it with care. AWS sells one of the tools, the talk mentions no control group, and a team able to rebuild its habits may have been a stronger team already. Deployments are also a throughput number, which Chapter 11 taught us to distrust. Still, the two results fit together. Our rounds measured process added to a single change, where it bought little. Amazon's teams changed the ground that every change stands on. A plan serves one change. A test suite an agent can run by itself needs upkeep, but it serves every change after it.
 
 ## Let process expire
 
 Whatever you add, plan to remove it. Jediah Katz, a longtime engineer on Cursor's agent harness, argues that a fancy harness "no longer adds coding intelligence" (Jediah Katz, SpaceXAI), because newer models have learned the habits the scaffolding was there to teach. The team keeps a list of the workarounds, called shims, that are still in place, and logs each time one is used. Then, "whenever a shim stops firing" (Jediah Katz, SpaceXAI), an agent proposes deleting it.
 
-Liguori's teams ask the same of their instruction files: "do I still need this in my steering files" (Clare Liguori, AWS), or is it only taking up room? Few teams ask it of their own ceremonies.
+Liguori's teams ask the same of their instruction files: "do I still need this in my steering files" (Clare Liguori, AWS), or is it only taking up room? The same question fits a team's own ceremonies.
 
 Not everything should expire. Katz says permissions, cost control and reliable infrastructure stay, because a smarter model does not absorb them. That gives a useful line. Process that makes up for what the model cannot do is temporary. Process that limits what it is allowed to do, or tells you whether it did it, is not. And there is a trap here from Chapter 6: a rule that never fires may be obsolete, or it may be broken. Test which one before you delete it.
 
