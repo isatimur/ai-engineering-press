@@ -9,7 +9,8 @@ Slide-in panels for the reader: the glossary term drawer and the table-of-conten
 
 ## Invariants
 - `GlossaryDrawer` is open only when `termId` matches a term. The "See full diagram" link goes to `/visual-guide/concepts/{id}` when `conceptById(id)` exists, else to `/visual-guide`. [GlossaryDrawer.tsx:GlossaryDrawer]
-- `Sidebar` marks the chapter where `loadLastChapter() === chapter.number` with "· reading". The panel stays mounted and moves offscreen when closed. It has no Escape handler. [Sidebar.tsx:Sidebar]
+- `Sidebar` marks the chapter where `loadLastChapter() === chapter.number` with "· reading". It has no Escape handler. [Sidebar.tsx:Sidebar]
+- Both panels stay mounted and move offscreen when closed. A closed panel is `inert`, so Tab skips it. [Sidebar.tsx:Sidebar] [GlossaryDrawer.tsx:GlossaryDrawer]
 
 ## Side Effects
 - `GlossaryDrawer` focuses its close button when it opens. It adds a `window` `keydown` listener (Escape closes) and removes it on cleanup. [GlossaryDrawer.tsx:GlossaryDrawer]

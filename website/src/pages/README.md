@@ -21,10 +21,10 @@ One component per route. `src/routes.tsx` maps each route to a page. vite-react-
 - `ThirdBookReader` shows the outline from `third-book-outline.json` when `chaptersThree` is empty. [ThirdBookReader.tsx:ThirdBookReader]
 - `Search` caps results at 30. [Search.tsx:Search]
 - `Versions` lists only chapters that have versions. A `cancelled` flag drops stale loads. [Versions.tsx:Versions]
-- `Reader` keyboard shortcuts (`g`, `f`, `[`, `]`, arrow keys) ignore events from inputs, textareas, and `contenteditable`. [Reader.tsx:Reader]
+- `Reader` keyboard shortcuts (`g`, `f`, `[`, `]`, arrow keys) ignore events from inputs, textareas, and `contenteditable`, and any press with Cmd, Ctrl, or Alt. [Reader.tsx:Reader]
 
 ## Side Effects
-- `Reader` saves scroll progress (600 ms debounce) and the last chapter through `src/lib/readingProgress.ts`. It runs a Lenis smooth-scroll instance, adds `window` `keydown` and `scroll` listeners, and sets `document.body.style.overflow` while the sidebar is open. Cleanup does not cancel the Lenis `requestAnimationFrame` loop or reset the overflow on unmount. [Reader.tsx:Reader] [Reader.tsx:debouncedSaveProgress]
+- `Reader` saves scroll progress (600 ms debounce) and the last chapter through `src/lib/readingProgress.ts`. It runs a Lenis smooth-scroll instance, adds `window` `keydown` and `scroll` listeners, and sets `document.body.style.overflow` while the sidebar is open. Cleanup cancels the Lenis `requestAnimationFrame` loop. It does not reset the overflow on unmount. [Reader.tsx:Reader] [Reader.tsx:debouncedSaveProgress]
 - `Catalogue` calls `scrollAudio.initialize()` and navigates to `/read` after a 2400 ms timer that is not cleared on unmount. [Catalogue.tsx:handleSelect]
 - `Versions` loads version markdown through `loadVersionContent`. [Versions.tsx:Versions]
 - `Assess` and `Workshop` call `window.print()`. [Assess.tsx:Results] [Workshop.tsx:Workshop]

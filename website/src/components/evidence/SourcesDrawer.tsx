@@ -39,6 +39,7 @@ export const SourcesDrawer = ({ chapterNumber, isOpen, onClose, book }: Props) =
             onClick={onClose}
           />
           <motion.aside
+            data-lenis-prevent
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}

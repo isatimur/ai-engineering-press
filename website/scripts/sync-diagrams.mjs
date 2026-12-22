@@ -62,6 +62,14 @@ function humanize(s) {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+async function titleDrawnIn(excalidrawPath) {
+  if (!existsSync(excalidrawPath)) return undefined;
+  const texts = JSON.parse(await readFile(excalidrawPath, 'utf8')).elements
+    .filter((e) => e.type === 'text' && !e.isDeleted && /\p{L}{3}/u.test(e.text ?? ''));
+  const largest = texts.sort((a, b) => b.fontSize - a.fontSize)[0];
+  return largest?.text.replace(/\s*\n\s*/g, ' ').trim();
+}
+
 async function listPngs(dir) {
   if (!existsSync(dir)) return [];
   return (await readdir(dir)).filter((f) => f.endsWith('.png')).sort();
@@ -136,8 +144,11 @@ async function main() {
   for (const png of inlinePngs) {
     const sourceFile = png.replace('.png', '.excalidraw');
     const m = meta.inline[sourceFile];
-    if (!m) {
-      warn(`no meta entry for inline ${sourceFile} - humanizing title`);
+    const title = m?.title ?? (await titleDrawnIn(join(diagramsRoot, 'inline', sourceFile)));
+    if (!title) {
+      console.error(`[sync-diagrams][error] no title for inline ${sourceFile}: add one to diagram-meta.json`);
+      process.exitCode = 1;
+      continue;
     }
     const parsed = png.match(/^ch(\d{2})-fig(\d+)/);
     const shortId = parsed ? `ch${parsed[1]}-fig${parsed[2]}` : png.slice(0, 9);
@@ -146,8 +157,7 @@ async function main() {
     const dst = join(publicDiagrams, 'inline', `${shortId}.png`);
     (await copyIfDifferent(join(diagramsRoot, 'inline', png), dst)) ? copied++ : kept++;
     manifest.inline.push({
-      chapter, index,
-      title: m?.title ?? humanize(png),
+      chapter, index, title,
       src: `/diagrams/inline/${shortId}.png`,
       sourceFile,
     });
@@ -194,12 +204,8 @@ async function main() {
     await ensureDir(join(publicDiagrams, 'ru'));
     for (const png of (await readdir(ruDir)).filter((f) => f.endsWith('.ru.png')).sort()) {
       (await copyIfDifferent(join(ruDir, png), join(publicDiagrams, 'ru', png))) ? copied++ : kept++;
-      const src = join(ruDir, png.replace(/\.png$/, '.excalidraw'));
-      if (!existsSync(src)) continue;
-      const texts = JSON.parse(await readFile(src, 'utf8')).elements
-        .filter((e) => e.type === 'text' && !e.isDeleted && /\p{L}{3}/u.test(e.text ?? ''));
-      const top = texts.sort((a, b) => b.fontSize - a.fontSize)[0];
-      if (top) ruTitles[png.replace(/\.ru\.png$/, '.excalidraw')] = top.text.replace(/\s*\n\s*/g, ' ').trim();
+      const title = await titleDrawnIn(join(ruDir, png.replace(/\.png$/, '.excalidraw')));
+      if (title) ruTitles[png.replace(/\.ru\.png$/, '.excalidraw')] = title;
     }
   }
   await writeFile(join(websiteRoot, 'src', 'data', 'diagram-titles-ru.json'), JSON.stringify(ruTitles, null, 2) + '\n');

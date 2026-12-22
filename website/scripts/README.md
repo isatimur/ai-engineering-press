@@ -17,7 +17,7 @@ Node build scripts. `npm run prebuild` runs eight of them in this order: `sync-d
 
 ## Invariants
 - The sync scripts exit 0 and skip when their source directory is missing. A fatal error calls `process.exit(1)`. [sync-diagrams.mjs:main] [sync-audio.mjs:main] [sync-second-book.mjs:main] [sync-third-book.mjs:main]
-- `sync-diagrams` sets `process.exitCode = 1` when an overview or opener PNG is missing. It copies by size and sha256. `sync-audio` copies by mtime. [sync-diagrams.mjs:differs] [sync-audio.mjs:newer]
+- `sync-diagrams` sets `process.exitCode = 1` when an overview or opener PNG is missing, or when an inline figure has no title. An inline title comes from `diagram-meta.json`, else from the largest text drawn in the `.excalidraw` file. It copies by size and sha256. `sync-audio` copies by mtime. [sync-diagrams.mjs:differs] [sync-audio.mjs:newer]
 - `gen-data` never fails the build. It keeps the committed artifact when the scripts directory, Python, or the generator is missing or fails. [gen-data.mjs:process.exit]
 - `gen-press-explainer` fails the build when claim `claims#4` or its lead anchor is missing from `evidence.json`. [press-explainer-lib.mjs:buildSample]
 - `gen-llms` throws when its parsed chapter count does not match `bookChapters.ts`, or when a `src/content/chapter-<n>.md` file is missing. [gen-llms.mjs:declaredChapters]

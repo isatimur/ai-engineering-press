@@ -142,7 +142,7 @@ export const ChapterDetail = () => {
 
           {!textOnly && postcard && (
             <div className="px-6 pt-4 pb-14">
-              <FigureFlip card={postcard} />
+              <FigureFlip key={chapter.number} card={postcard} />
             </div>
           )}
 
@@ -154,7 +154,7 @@ export const ChapterDetail = () => {
             ref={articleRef}
             className={`max-w-3xl mx-auto px-6 pt-16 ${textOnly ? 'reader-text-only-prose px-5 sm:px-8' : ''}`}
           >
-            <ChapterArticle chapter={chapter} />
+            <ChapterArticle chapter={chapter} figuresAlwaysVisible={!textOnly} />
           </article>
 
           {chapter.slug === 'ai-native-org' && <AssessmentCta />}

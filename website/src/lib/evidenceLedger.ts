@@ -5,6 +5,7 @@ import type { EvidenceClaim } from './evidenceTypes';
 const evidence = evidenceData as Record<string, EvidenceClaim[]>;
 
 export type LedgerRow = {
+  rowKey: string;
   claimId: string;
   chapterNumber: string;
   chapterTitle: string;
@@ -31,6 +32,7 @@ export const buildEvidenceLedger = (): LedgerRow[] => {
     const claims = evidence[key] ?? [];
     for (const claim of claims) {
       rows.push({
+        rowKey: `${chapter.number}:${claim.claim_id}`,
         claimId: claim.claim_id,
         chapterNumber: chapter.number,
         chapterTitle: chapter.title,

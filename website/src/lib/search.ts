@@ -38,6 +38,8 @@ export function markdownToText(md: string): string {
 const isHeading = (line: string) => /^#{1,6}\s+/.test(line);
 const headingText = (line: string) => line.replace(/^#{1,6}\s+/, '').trim();
 
+const ABOUT_THE_LAB_PATH = '/#about-the-lab';
+
 export function buildSearchIndex(
   chapters: BookChapter[],
   glossary: GlossaryTerm[],
@@ -67,12 +69,12 @@ export function buildSearchIndex(
   }
 
   for (const term of glossary) {
-    const href = term.chapterRef ? `/read/${term.chapterRef}` : `/read#term-${term.id}`;
+    const chapter = chapters.find((c) => c.number === term.chapterRef);
     records.push({
       kind: 'glossary',
       title: term.display[0],
       text: `${term.display.join(' ')} ${term.definition}`,
-      href,
+      href: chapter ? chapterPath(chapter) : ABOUT_THE_LAB_PATH,
     });
   }
 

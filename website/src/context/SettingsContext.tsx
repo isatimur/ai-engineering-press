@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useMemo, useEffect } from 'react';
+import React, { createContext, useContext, useState, useMemo, useEffect, useLayoutEffect } from 'react';
 import { loadSettings, saveSettings } from '../lib/readingProgress';
 
 export type Settings = {
@@ -16,16 +16,20 @@ export type SettingsContextType = {
 
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined);
 
+const DEFAULT_SETTINGS: Settings = {
+  theme: 'sepia',
+  typography: 'serif',
+  fontSize: 'md',
+  lineSpacing: 'relaxed',
+  sound: 'off',
+};
+
 export const SettingsProvider = ({ children }: { children: React.ReactNode }) => {
-  const [settings, setSettings] = useState<Settings>(() =>
-    loadSettings<Settings>({
-      theme: 'sepia',
-      typography: 'serif',
-      fontSize: 'md',
-      lineSpacing: 'relaxed',
-      sound: 'off',
-    })
-  );
+  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
+
+  useLayoutEffect(() => {
+    setSettings(loadSettings(DEFAULT_SETTINGS));
+  }, []);
 
   const updateSettings = (newSettings: Partial<Settings>) => {
     setSettings((prev) => {

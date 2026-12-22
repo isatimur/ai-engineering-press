@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useMemo, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { motion, AnimatePresence, useMotionValueEvent, useScroll } from 'motion/react';
 import Lenis from 'lenis';
 import { useNavigate } from 'react-router-dom';
@@ -8,10 +8,8 @@ import { BottomNav } from '../components/nav/BottomNav';
 import { Hero } from '../components/chapter/Hero';
 import { FullBookReader } from '../components/chapter/FullBookReader';
 import { Sidebar } from '../components/drawers/Sidebar';
-import { GlossaryDrawer } from '../components/drawers/GlossaryDrawer';
 import { SettingsModal } from '../components/modals/SettingsModal';
 import { ShareModal } from '../components/modals/ShareModal';
-import { GlossaryContext } from '../lib/glossaryContext';
 import { AudiobookProvider } from '../context/AudiobookContext';
 import { ListenHighlightProvider } from '../context/ListenHighlightContext';
 import { scrollAudio } from '../lib/audio';
@@ -40,7 +38,6 @@ export const Reader = () => {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const navigate = useNavigate();
-  const [glossaryTermId, setGlossaryTermId] = useState<string | null>(null);
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [isFocusMode, setIsFocusMode] = useState(false);
   const [resumeProgress, setResumeProgress] = useState<number | null>(null);
@@ -53,6 +50,7 @@ export const Reader = () => {
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest('input, textarea, [contenteditable]')) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       if (e.key === 'f' || e.key === 'F') {
         setIsFocusMode((v) => !v);
@@ -60,7 +58,6 @@ export const Reader = () => {
       }
 
       if (e.key === 'g' || e.key === 'G') {
-        if (e.metaKey || e.ctrlKey) return;
         navigate('/read/graph');
         return;
       }
@@ -118,14 +115,16 @@ export const Reader = () => {
       }
     });
 
+    let frame = 0;
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      frame = requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
+    frame = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(frame);
       lenis.destroy();
     };
   }, [settings.sound]);
@@ -176,7 +175,6 @@ export const Reader = () => {
   }, []);
 
   return (
-    <GlossaryContext.Provider value={{ open: setGlossaryTermId }}>
      <AudiobookProvider>
       <ListenHighlightProvider>
       <Seo
@@ -245,7 +243,6 @@ export const Reader = () => {
           textOnly={textOnly}
           onToggleTextOnly={toggleTextOnly}
         />
-        <GlossaryDrawer termId={glossaryTermId} onClose={() => setGlossaryTermId(null)} />
         <ShareModal isOpen={isShareOpen} onClose={() => setIsShareOpen(false)} />
 
         <AnimatePresence>
@@ -288,6 +285,5 @@ export const Reader = () => {
       </div>
      </ListenHighlightProvider>
      </AudiobookProvider>
-    </GlossaryContext.Provider>
   );
 };

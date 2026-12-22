@@ -6,6 +6,7 @@ export const ChapterExplainerVideo = ({ video }: { video: ChapterVideo }) => (
       {video.durationSeconds}-second explainer
     </div>
     <video
+      key={video.src}
       controls
       preload="metadata"
       poster={video.poster}
