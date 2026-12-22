@@ -65,7 +65,7 @@ A gate that validated generated diagrams reported zero stale and zero missing-so
 
 An integrity runner that ran several sub-checks collected the exit code of one of them into a variable and never read the variable. A crash in that sub-check printed a traceback and the runner reported that all anchors resolve.
 
-An anchor verifier required an excerpt of at least three characters, so that a quote could not be a single punctuation mark. But `---` and `+++` are three characters, and both appear in every diff ever produced, so either would have certified whichever commit it was pointed at.
+An anchor verifier required an excerpt of at least three characters, so that a quote could not be a single punctuation mark. But `---` and `+++` are three characters, and both appear in almost every diff, so either would have certified nearly any commit it was pointed at.
 
 And a capture format asked authors to paste the evidence block into the same file the verifier searched for the evidence — so the file proved the claim by containing the claim. Stripping the pasted blocks turned a clean result into three failures.
 

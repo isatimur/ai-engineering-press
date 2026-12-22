@@ -71,6 +71,6 @@ The practical content is three questions, and a team can answer them this week.
 
 ## What follows
 
-Everything so far has quietly assumed a system you are building. Most software is not that. It is large, old, partly understood, and documented by people who left — and specifications written for it have to be recovered from code rather than written in advance.
+These habits are easiest to adopt in a system you started. Most teams inherit theirs, and have to recover the specification from the code before they can change anything safely.
 
 That is Chapter 9.

@@ -61,7 +61,7 @@ Not everything should expire. Katz says permissions, cost control and reliable i
 
 ## How to decide
 
-Horthy's sliding scale from Chapter 4 remains the most practical rule available, and it is worth noting again that it comes from the most process-heavy voice in that chapter. Changing a button's colour: talk to the agent. A small feature: a simple plan. A medium feature across several repositories: research first, then a plan. The harder the problem, the more context engineering it repays. And when asked how to know, his answer is that it takes repetitions and you will get it wrong in both directions.
+Horthy's sliding scale from Chapter 4 remains the most practical rule available, and it comes from the most process-heavy voice in that chapter: start by talking to the agent, and add a plan, then research, only as the problem gets harder. Asked how to know the right amount, Horthy says that it takes repetitions and you will get it wrong in both directions.
 
 Three questions narrow it further, and they come from the chapters rather than from taste.
 
