@@ -38,7 +38,7 @@ gcloud run deploy editorial-book-ui \
 - Source and subdirectories:
   - [src](./src/README.md): the vite-react-ssg app (routes, pages, components, data, lib).
   - [scripts](./scripts/README.md): prebuild sync and generation scripts.
-- npm scripts: `dev` (Vite on port 3000), `build` (`vite-react-ssg build`, after `prebuild`), `start` (`node server.js`), `test` (`vitest run`), `lint` (`tsc --noEmit`), plus the `sync-*` and `gen-*` scripts. [package.json:scripts]
+- npm scripts: `dev` (Vite on port 3000), `build` (`vite-react-ssg build`, after `prebuild`), `start` (`node server.js`), `test` (`vitest run`), `typecheck` (`tsc --noEmit`, strict), `lint` (runs `typecheck`), plus the `sync-*` and `gen-*` scripts. [package.json:scripts]
 - `server.js`: static server for `dist/`. It listens on `PORT` (default 8080) on `0.0.0.0`. A missing path, or a directory without `index.html`, falls back to `dist/index.html`. [server.js:port] [server.js:filePath]
 - `middleware.ts`: default export `middleware(request)` for Vercel. It splits two hosts: `fromcopilottocolleague.com` (book) and `aiepress.com` (press). [middleware.ts:middleware] [middleware.ts:BOOK_HOST] [middleware.ts:PRESS_HOST]
   - On the press host, `/` rewrites to `/press`, and `/press` redirects (308) to `/`. `/robots.txt` and `/sitemap.xml` rewrite to `/robots-press.txt` and `/sitemap-press.xml`. Press paths and files pass through. Any other path redirects (308) to the book host. [middleware.ts:middleware]
@@ -58,8 +58,7 @@ gcloud run deploy editorial-book-ui \
 
 ## Side Effects
 - `server.js` opens an HTTP server and streams files from disk. [server.js:createReadStream]
-- `vite.config.ts` reads `GEMINI_API_KEY` with `loadEnv` and defines `process.env.GEMINI_API_KEY` for client code. Vite inlines the value wherever client code uses that name. No file under `src/` uses it today, so the bundle carries no key; any future use would ship the key to every browser. [vite.config.ts:define]
 - `npm run build` runs `prebuild`, which writes into `src/` and `public/`. See [scripts](./scripts/README.md). [package.json:prebuild]
 
 ## Verification
-- Run: `npm test` (Vitest) and `npm run lint` (`tsc --noEmit`).
+- Run: `npm test` (Vitest) and `npm run typecheck` (`tsc --noEmit`). `website-ci.yml` runs both on pull requests.
