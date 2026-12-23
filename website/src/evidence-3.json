@@ -548,7 +548,7 @@
           "start_seconds": 96,
           "confidence": "high",
           "label": "#162 — James Lowe, i.AI",
-          "quote": "this will lead to increased demand for people who can decide what to AI"
+          "quote": "this will lead to increased demand for people who can decide what to build."
         }
       ]
     },
@@ -648,9 +648,9 @@
           "start": "00:06:33.120",
           "end": "00:06:44.160",
           "start_seconds": 393,
-          "confidence": "medium",
+          "confidence": "high",
           "label": "#265 — Sean Grove, OpenAI",
-          "quote": "specification effectively aligns and it is the artifact that you use to communicate and to discuss and debate and refer to and synchronize on."
+          "quote": "specification effectively aligns humans and it is the artifact that you use to communicate and to discuss and debate and refer to and synchronize on."
         },
         {
           "video_id": "8rABwKRsec4",
