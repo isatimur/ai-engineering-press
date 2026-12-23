@@ -1,3 +1,4 @@
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -35,6 +36,19 @@ class TestWordStream(unittest.TestCase):
     def test_inline_timestamps_attach_to_their_word(self):
         self.assertEqual(self.stream[1].word, "north")
         self.assertEqual(self.stream[1].timestamp, "00:00:01.200")
+
+    def test_one_word_cue_without_inline_timestamps_is_kept_once(self):
+        cues = ("00:00:01.000 --> 00:00:02.000\n \nwhat<00:00:01.200><c> to</c>\n\n"
+                "00:00:02.000 --> 00:00:02.010\nwhat to\n \n\n"
+                "00:00:02.010 --> 00:00:03.000\nwhat to\nbuild.\n\n"
+                "00:00:03.000 --> 00:00:03.010\nbuild.\n \n\n"
+                "00:00:03.010 --> 00:00:04.000\nbuild.\nAI<00:00:03.500><c> product</c>\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            track = Path(tmp) / "one_word.vtt"
+            track.write_text("WEBVTT\n\n" + cues)
+            stream = load_word_stream(str(track))
+        self.assertEqual([w.norm for w in stream], ["what", "to", "build", "ai", "product"])
+        self.assertEqual(stream[2].timestamp, "00:00:02.010")
 
     def test_fresh_word_after_settle_cue_takes_new_cue_start(self):
         self.assertEqual(self.stream[4].word, "shifted")

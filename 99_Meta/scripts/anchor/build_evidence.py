@@ -17,15 +17,15 @@ _CLAIM = re.compile(r"^##\s+(\d+)\)\s+(.+?)\s*$", re.MULTILINE)
 _SUPPORT = re.compile(r"\*\*Support level:\*\*\s*([A-Za-z]+)")
 _CANDIDATE = re.compile(r"\*\*Candidate chapters:\*\*\s*([0-9,\s]+)")
 _SOURCE_BULLET = re.compile(r"^\s*-\s+\[\[([^\]]+)\]\]")
-_ANCHOR = re.compile(
+ANCHOR = re.compile(
     r"\*\*Anchor:\*\*\s*`([A-Za-z0-9_-]{11})`\s*"
     r"(\d\d:\d\d:\d\d\.\d\d\d)\s*(?:→|-{1,2}>)\s*(\d\d:\d\d:\d\d\.\d\d\d)"
     r".*?confidence:\s*(\w+)"
 )
-_QUOTE = re.compile(r'\*\*Quote:\*\*\s*"(.+)"\s*$')
+QUOTE = re.compile(r'\*\*Quote:\*\*\s*"(.+)"\s*$')
 
 
-def _to_seconds(ts: str) -> int:
+def to_seconds(ts: str) -> int:
     h, m, s = ts.split(":")
     return int(h) * 3600 + int(m) * 60 + int(float(s))
 
@@ -52,18 +52,18 @@ def parse_ledger(ledger_path: str) -> list[dict]:
             if sb:
                 inner = sb.group(1)
                 current_label = inner.split("|", 1)[1].strip() if "|" in inner else inner.strip()
-            a = _ANCHOR.search(line)
+            a = ANCHOR.search(line)
             if a:
                 pending = {
                     "video_id": a.group(1),
                     "start": a.group(2),
                     "end": a.group(3),
-                    "start_seconds": _to_seconds(a.group(2)),
+                    "start_seconds": to_seconds(a.group(2)),
                     "confidence": a.group(4).lower(),
                     "label": current_label,
                 }
                 continue
-            q = _QUOTE.search(line)
+            q = QUOTE.search(line)
             if q and pending is not None:
                 pending["quote"] = q.group(1)
                 anchors.append(pending)

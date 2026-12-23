@@ -10,7 +10,7 @@ from pathlib import Path
 
 _REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_REPO / "99_Meta" / "scripts" / "anchor"))
-from build_evidence import _ANCHOR, _QUOTE, _claim_blocks  # noqa: E402
+from build_evidence import ANCHOR, QUOTE, _claim_blocks  # noqa: E402
 
 LEDGER = "claims-2/Claims Ledger.md"
 CHAPTER_GLOB = "public/drafting-2/*.md"
@@ -88,11 +88,11 @@ def parse_claims(ledger_path: str | Path) -> list[Claim]:
         anchors: list[tuple[str, str, int]] = []
         pending: tuple[str, int] | None = None
         for k, line in enumerate(body.split("\n")):
-            a = _ANCHOR.search(line)
+            a = ANCHOR.search(line)
             if a:
                 pending = (a.group(1), base + k)
                 continue
-            q = _QUOTE.search(line)
+            q = QUOTE.search(line)
             if q and pending is not None:
                 anchors.append((pending[0], q.group(1), pending[1]))
                 pending = None

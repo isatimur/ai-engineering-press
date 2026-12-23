@@ -27,15 +27,7 @@ jobs:
           python-version: '3.11'
 
       - name: Manuscript sync check (blocking)
-        run: |
-          set +e
-          OUTPUT=$(python3 scripts/check_book_consistency.py --sync-only 2>&1)
-          echo "$OUTPUT"
-          if echo "$OUTPUT" | grep -q "DRIFT"; then
-            echo "::error::website/src/content and public/drafting have diverged."
-            echo "::error::Canonical is public/drafting. Reconcile the two copies before merging."
-            exit 1
-          fi
+        run: python3 scripts/check_book_consistency.py --sync-only
 
       - name: Full consistency report (advisory)
         continue-on-error: true

@@ -27,7 +27,7 @@ Command-line tools (run from the repo root):
 | --- | --- | --- |
 | `cli.py` | `video` `phrase` `--transcripts` `--markdown` | bad video id or missing transcript [cli.py:main] |
 | `build_evidence.py` | `--ledger` `--out` | never; parse errors raise `ValueError` [build_evidence.py:main] |
-| `verify_ledger.py` | `--ledger` `--transcripts` `--quiet` | any Anchor/Quote pair fails to resolve [verify_ledger.py:main] |
+| `verify_ledger.py` | `--ledger` `--transcripts` `--quiet` | any quote is not word for word on the tape near its time, any anchor cannot be read, or there is nothing to check [verify_ledger.py:main] |
 | `verify_prose_quotes.py` | `--glob` `--min-words` `--max-unmatched` `--json` | unmatched spans exceed `--max-unmatched` [verify_prose_quotes.py:main] |
 | `check_credited_unmatched.py` | `--glob` `--strict` | `verify_prose_quotes.py` fails, or `--strict` and a hit [check_credited_unmatched.py:main] |
 | `check_quote_speakers.py` | `--glob` `--min-words` `--strict` | `--strict` and a hit [check_quote_speakers.py:main] |
@@ -46,12 +46,14 @@ Command-line tools (run from the repo root):
 - Repo root is `parents[3]` of each script [verify_ledger.py:_REPO]. `cli.py` uses `parents[2]` to reach `99_Meta/transcripts/raw` [cli.py:_DEFAULT_TRANSCRIPTS]; `check_credited_unmatched.py` uses `HERE.parents[2]` [check_credited_unmatched.py:REPO]. Moving this folder breaks every default path.
 - A video id is exactly 11 chars of `[A-Za-z0-9_-]` [cli.py:_BARE_ID].
 - Confidence bands: ratio >= 0.9 is `high`, >= 0.6 is `medium`, else `low` [locate.py:_confidence]. An empty phrase or a stream shorter than the phrase gives an empty `low` anchor [locate.py:locate_quote].
-- The VTT parser uses only the last cue line that carries an inline `<HH:MM:SS.mmm>` tag; cues without one are dropped [vtt.py:_CUE_HEADER].
-- Ledger format: `**Anchor:** \`<id>\` start → end` followed by `**Quote:** "..."` at end of line. Each Quote pairs with the nearest preceding unpaired Anchor [verify_ledger.py:_ANCHOR]. Claim headings match `^## (\d+)\)` [build_evidence.py:_CLAIM].
-- `verify_ledger.py` passes an anchor only at `high` or `medium` confidence with a start time; otherwise it falls back to a normalized substring match against `plain/<vid>.txt` [verify_ledger.py:main].
+- The VTT parser reads the last cue line that carries an inline `<HH:MM:SS.mmm>` tag. In a cue without one, a line that was not on screen in the cue before is new speech, usually a single word, and takes the cue's start time [vtt.py:load_word_stream].
+- Ledger format: `**Anchor:** \`<id>\` start → end · confidence: <band>` followed by `**Quote:** "..."` at end of line. The arrow may be `→` or `->`. The verifier and the builder share one pattern [build_evidence.py:ANCHOR]. Claim headings match `^## (\d+)\)` [build_evidence.py:_CLAIM].
+- `verify_ledger.py` passes a quote only when every word matches one caption track in order (`.en.vtt` or `.en-orig.vtt`; case and punctuation do not count) and it is spoken within 10 seconds of the anchor. An anchor line that does not parse, an anchor with no quote, and a ledger with no pair all fail [verify_ledger.py:problem_with].
+- `subseq_match` may skip up to `max_gap` spoken words between quoted words, but never a negation such as "not" or "don't" [verify_prose_quotes.py:is_negation].
+- `check_quote_speakers.py` accepts a second-hand credit, `(X, quoted by Y)` or `(X, cited by Y)`, when Y gave the talk that holds the words [check_quote_speakers.py:RELAYED_BY].
 - `build_evidence.py` raises `ValueError` when a claim has Artifact anchors but no `**Candidate chapters:**`, or when an Artifact block misses or repeats one of `kind`, `ref`, `date`, `excerpt` [build_evidence.py:_artifact_anchors]. It adds `artifact_anchors` to the output only when present [build_evidence.py:build_index].
 - Time-bound review markers are `**Superseded`, `**Newer edition`, `**Prescription superseded`, `**Currency checked` [check_time_bound_evidence.py:_MARKERS].
-- Ledger and prose verifiers need local transcripts. `99_Meta/transcripts` is gitignored, so on a clean checkout they have nothing to check [verify_ledger.py:docstring].
+- Ledger and prose verifiers need local transcripts. `99_Meta/transcripts` is gitignored, so on a clean checkout `verify_ledger.py` fails every anchor with "no transcript on disk". CI checks out the private mirror [evidence-gates.yml].
 
 ## Side Effects
 
@@ -66,5 +68,5 @@ Command-line tools (run from the repo root):
 
 ## Verification
 
-- Run: `cd 99_Meta/scripts/anchor && python3 -m unittest discover -p 'test_*.py'` (68 tests, fixtures in `./testdata/`).
-- CI does not run these tests. `.github/workflows/script-tests.yml` finds tests with `-maxdepth 1`, so it stops at `99_Meta/scripts/`.
+- Run: `cd 99_Meta/scripts/anchor && python3 -m unittest discover -p 'test_*.py'` (fixtures in `./testdata/`).
+- CI runs each file in `.github/workflows/script-tests.yml`.

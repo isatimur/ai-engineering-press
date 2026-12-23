@@ -2,25 +2,84 @@
 from __future__ import annotations
 
 import argparse
-import re
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from locate import locate_quote  # noqa: E402
-from vtt import load_word_stream  # noqa: E402
+from build_evidence import ANCHOR, QUOTE, to_seconds  # noqa: E402
+from vtt import TimedWord, load_word_stream, normalize  # noqa: E402
 
 _REPO = Path(__file__).resolve().parents[3]
-_ANCHOR = re.compile(
-    r"\*\*Anchor:\*\*\s*`([A-Za-z0-9_-]{11})`\s*([0-9:.]+)\s*→\s*([0-9:.]+)"
-)
-_QUOTE = re.compile(r'\*\*Quote:\*\*\s*"(.+?)"\s*$')
+_ANCHOR_LABEL = "**Anchor:**"
+_CAPTION_SUFFIXES = (".en.vtt", ".en-orig.vtt")
+MAX_DRIFT_SECONDS = 10
 
 
-def _norm(text: str) -> str:
-    t = text.replace("\u2019", "'").replace("\u2018", "'")
-    t = t.replace("\u201c", '"').replace("\u201d", '"').replace("\u2014", "-")
-    return re.sub(r"\s+", " ", t).strip().lower()
+@dataclass
+class Pair:
+    line: int
+    video_id: str
+    start: str
+    quote: str
+
+
+def read_pairs(lines: list[str]) -> tuple[list[Pair], list[str]]:
+    pairs: list[Pair] = []
+    problems: list[str] = []
+    pending: tuple[int, str, str] | None = None
+
+    def report_missing_quote() -> None:
+        if pending:
+            problems.append(f"  L{pending[0]} {pending[1]}: anchor has no readable quote")
+
+    for number, line in enumerate(lines, 1):
+        anchor = ANCHOR.search(line)
+        if anchor or _ANCHOR_LABEL in line or line.startswith("## "):
+            report_missing_quote()
+            pending = (number, anchor.group(1), anchor.group(2)) if anchor else None
+            if _ANCHOR_LABEL in line and not anchor:
+                problems.append(f"  L{number}: anchor line does not parse: {line.strip()[:80]}")
+            continue
+        quote = QUOTE.search(line)
+        if quote and pending:
+            pairs.append(Pair(*pending, quote.group(1)))
+            pending = None
+    report_missing_quote()
+    return pairs, problems
+
+
+def words_of(text: str) -> list[str]:
+    return [n for n in map(normalize, text.split()) if n]
+
+
+def exact_positions(body: list[str], wanted: list[str]) -> list[int]:
+    if not wanted:
+        return []
+    size = len(wanted)
+    return [i for i in range(len(body) - size + 1)
+            if body[i] == wanted[0] and body[i:i + size] == wanted]
+
+
+def exact_times(streams: list[list[TimedWord]], quote: str) -> list[str]:
+    wanted = words_of(quote)
+    return [stream[i].timestamp for stream in streams
+            for i in exact_positions([w.norm for w in stream], wanted)]
+
+
+def problem_with(pair: Pair, raw_dir: Path) -> str | None:
+    tracks = [raw_dir / f"{pair.video_id}{suffix}" for suffix in _CAPTION_SUFFIXES]
+    streams = [load_word_stream(str(t)) for t in tracks if t.exists()]
+    if not streams:
+        return "no transcript on disk"
+    times = exact_times(streams, pair.quote)
+    if not times:
+        return f"quote NOT FOUND word for word\n        quote: {pair.quote[:80]}"
+    anchored = to_seconds(pair.start)
+    nearest = min(times, key=lambda t: abs(to_seconds(t) - anchored))
+    if abs(to_seconds(nearest) - anchored) > MAX_DRIFT_SECONDS:
+        return f"quote is spoken at {nearest}, but the anchor says {pair.start}"
+    return None
 
 
 def main() -> int:
@@ -33,64 +92,25 @@ def main() -> int:
     ledger = _REPO / args.ledger
     if ledger.is_dir():
         ledger = ledger / "Claims Ledger.md"
-    lines = ledger.read_text().splitlines()
-
-    pairs: list[tuple[str, str, str, int]] = []
-    pending: tuple[str, str, int] | None = None
-    for i, line in enumerate(lines, 1):
-        m = _ANCHOR.search(line)
-        if m:
-            pending = (m.group(1), m.group(2), i)
-            continue
-        q = _QUOTE.search(line)
-        if q and pending:
-            pairs.append((pending[0], pending[1], q.group(1), pending[2]))
-            pending = None
-
+    pairs, failures = read_pairs(ledger.read_text(encoding="utf-8").splitlines())
     print(f"[verify] {ledger.name}: {len(pairs)} anchor/quote pairs")
 
-    ok = 0
-    failures: list[str] = []
-    missing_transcript: set[str] = set()
-    for vid, start, quote, lineno in pairs:
-        vtt = Path(args.transcripts) / f"{vid}.en.vtt"
-        if not vtt.exists():
-            alt = Path(args.transcripts) / f"{vid}.en-orig.vtt"
-            vtt = alt if alt.exists() else vtt
-        if not vtt.exists():
-            missing_transcript.add(vid)
-            failures.append(f"  L{lineno} {vid}: no transcript on disk")
+    resolved = 0
+    for pair in pairs:
+        problem = problem_with(pair, Path(args.transcripts))
+        if problem:
+            failures.append(f"  L{pair.line} {pair.video_id}: {problem}")
             continue
-        try:
-            found = locate_quote(load_word_stream(str(vtt)), quote, vid)
-        except Exception as exc:  # noqa: BLE001 - report, never abort the sweep
-            failures.append(f"  L{lineno} {vid}: verifier error: {exc}")
-            continue
-        if found.confidence in ("high", "medium") and found.start:
-            ok += 1
-            if not args.quiet and found.start != start:
-                print(f"  L{lineno} {vid}: OK but timestamp moved {start} -> {found.start}")
-        else:
-            plain = _REPO / "99_Meta" / "transcripts" / "plain" / f"{vid}.txt"
-            if plain.exists() and _norm(quote) in _norm(plain.read_text()):
-                ok += 1
-                if not args.quiet:
-                    print(f"  L{lineno} {vid}: OK via text fallback "
-                          f"(stream confidence={found.confidence})")
-            else:
-                failures.append(
-                    f"  L{lineno} {vid}: quote NOT FOUND (confidence={found.confidence})\n"
-                    f"        quote: {quote[:80]}"
-                )
+        resolved += 1
+        if not args.quiet:
+            print(f"  L{pair.line} {pair.video_id}: OK")
 
-    print(f"[verify] resolved {ok}/{len(pairs)}")
-    if missing_transcript:
-        print(f"[verify] {len(missing_transcript)} video(s) have no local transcript "
-              "— fetch them before trusting this result")
+    print(f"[verify] resolved {resolved}/{len(pairs)}")
+    if not pairs:
+        failures.append("  the ledger has no anchor/quote pair, so nothing was checked")
     if failures:
         print(f"\nFAILURES ({len(failures)}):")
-        for f in failures:
-            print(f)
+        print("\n".join(failures))
         return 1
     print("PASS — every anchor resolves to its quote.")
     return 0

@@ -27,6 +27,10 @@ def _words(text: str, timestamp: str) -> list[TimedWord]:
     return out
 
 
+def _visible(line: str) -> str:
+    return " ".join(_TAGS.sub("", line).split())
+
+
 def _parse_fresh_line(line: str, cue_start: str) -> list[TimedWord]:
     parts = _INLINE_TS.split(line)
     words = _words(parts[0], cue_start)
@@ -38,6 +42,7 @@ def _parse_fresh_line(line: str, cue_start: str) -> list[TimedWord]:
 def load_word_stream(vtt_path: str) -> list[TimedWord]:
     lines = Path(vtt_path).read_text(encoding="utf-8").splitlines()
     stream: list[TimedWord] = []
+    on_screen: set[str] = set()
     i = 0
     while i < len(lines):
         m = _CUE_HEADER.match(lines[i])
@@ -50,7 +55,13 @@ def load_word_stream(vtt_path: str) -> list[TimedWord]:
         while i < len(lines) and lines[i] != "":
             text_lines.append(lines[i])
             i += 1
+        text_lines = [ln for ln in text_lines if ln.strip()]
         fresh = next((ln for ln in reversed(text_lines) if _INLINE_TS.search(ln)), None)
         if fresh is not None:
             stream.extend(_parse_fresh_line(fresh, cue_start))
+        else:
+            for line in text_lines:
+                if _visible(line) not in on_screen:
+                    stream.extend(_words(line, cue_start))
+        on_screen = {_visible(ln) for ln in text_lines}
     return stream

@@ -156,7 +156,7 @@ Example of the form (inside a fence, so the verifier skips it):
     - **Quote:** "is work on the wrong things. Products go from good to bad faster than ever."
   - [[162-xzJdSi2Tsqw-why-your-product-needs-an-ai-product-manager-and-why-it-should-be-you-james-lowe-i-ai|#162 — James Lowe, i.AI]] — Lowe reports Andrew Ng: cheaper software raises demand for people who decide what to build.
     - **Anchor:** `xzJdSi2Tsqw` 00:01:36.079 → 00:01:41.439 · confidence: high
-    - **Quote:** "this will lead to increased demand for people who can decide what to AI"
+    - **Quote:** "this will lead to increased demand for people who can decide what to build."
 - **Caveats / counterevidence:** Both lines are second-hand: Dodds quotes Raad, and Lowe quotes Ng. Neither is a measurement.
 - **Candidate chapters:** 2
 - **Reusable phrasing:** Agents are not making worse code. They are making more of whatever they are pointed at.
@@ -211,8 +211,8 @@ Example of the form (inside a fence, so the verifier skips it):
 - **Support level:** moderate
 - **Supporting sources:**
   - [[265-8rABwKRsec4-the-new-code-sean-grove-openai|#265 — Sean Grove, OpenAI]] — the specification aligns people and is what they discuss and synchronize on.
-    - **Anchor:** `8rABwKRsec4` 00:06:33.120 → 00:06:44.160 · confidence: medium
-    - **Quote:** "specification effectively aligns and it is the artifact that you use to communicate and to discuss and debate and refer to and synchronize on."
+    - **Anchor:** `8rABwKRsec4` 00:06:33.120 → 00:06:44.160 · confidence: high
+    - **Quote:** "specification effectively aligns humans and it is the artifact that you use to communicate and to discuss and debate and refer to and synchronize on."
   - [[265-8rABwKRsec4-the-new-code-sean-grove-openai|#265 — Sean Grove, OpenAI]] — without a specification there is only a vague idea.
     - **Anchor:** `8rABwKRsec4` 00:06:44.960 → 00:06:48.639 · confidence: high
     - **Quote:** "If you don't have a specification, you just have a vague idea."

@@ -514,8 +514,8 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
     - **Anchor:** `TquUsN1QsWs` 00:00:37.680 → 00:00:39.600 · confidence: high
     - **Quote:** "Almost half the hospitals in the country are losing money."
   - [[883-_cVfz88_j7A-can-oncology-workflows-run-without-human-touch-anant-shankhdhar-risa-labs|#883 — Shankhdhar, Risa Labs]] — oncology automation whose flagship is prior authorization for cancer drugs (order intake, eligibility-and-benefits verification), i.e. the administrative process, not the clinical decision.
-    - **Anchor:** `_cVfz88_j7A` 00:00:18.000 → 00:00:23.840 · confidence: medium
-    - **Quote:** "is prior authorizations where file for authorizations for drugs for cancer patients."
+    - **Anchor:** `_cVfz88_j7A` 00:00:18.000 → 00:00:23.840 · confidence: high
+    - **Quote:** "is prior authorizations where we file for authorizations for drugs for cancer patients."
 - **Caveats / counterevidence:** The #187 ROI figures (40% faster, overturn rate) are the company's own; the "40% of hospitals negative-margin" figure is the speaker's framing. #883's note is auto-generated boilerplate — the prior-auth/back-office point is grounded on its transcript excerpt only, and its title poses (does not answer) the human-touch question, which claim 37 answers from other sources.
 - **Candidate chapters:** 6
 - **Reusable phrasing:** The medical AI that pays is not at the bedside — it is in the revenue cycle, where almost half of hospitals are quietly losing money.
