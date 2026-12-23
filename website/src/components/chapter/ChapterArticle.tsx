@@ -1,5 +1,5 @@
 import React from 'react';
-import { type BookChapter } from '../../data/bookChapters';
+import type { ChapterWithText } from '../../data/bookChapters';
 import { MarkdownBlock } from '../text/MarkdownBlock';
 import { InlineIllustration } from './InlineIllustration';
 import { ExpandableSummary } from './ExpandableSummary';
@@ -8,7 +8,7 @@ import { inlineFigsForChapter } from '../../lib/manifest';
 import { useListenWords } from '../../context/ListenHighlightContext';
 
 type Props = {
-  chapter: BookChapter;
+  chapter: ChapterWithText;
   figuresAlwaysVisible?: boolean;
 };
 

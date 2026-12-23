@@ -8,7 +8,8 @@ import {
   ruChapterJsonLd,
 } from './structuredData';
 import { chapters, chapterPath } from '../data/bookChapters';
-import { BOOK_RU, ruChapters, ruChapterPath } from '../data/bookChaptersRu';
+import { ruChapters } from '../data/bookChaptersRu';
+import { BOOK_RU, ruChapterPath } from '../data/ruEdition';
 import { publicUrl } from '../data/book';
 import { chapterMetaDescription, ruChapterMetaDescription } from '../data/geo';
 import { manifest } from './manifest';
@@ -41,7 +42,7 @@ describe('Russian edition JSON-LD', () => {
   });
 
   it('declares the Russian book a translation of book 1, with every translated chapter', () => {
-    const book = ruBookJsonLd();
+    const book = ruBookJsonLd(ruChapters);
     expect(book['@type']).toBe('Book');
     expect(book.name).toBe(BOOK_RU);
     expect(book.inLanguage).toBe('ru');
@@ -50,7 +51,7 @@ describe('Russian edition JSON-LD', () => {
   });
 
   it('links book 1 to its translation, both ways', () => {
-    expect(bookJsonLd().workTranslation?.url).toBe(ruBookJsonLd().url);
+    expect(bookJsonLd().workTranslation?.url).toBe(ruBookJsonLd(ruChapters).url);
     const c = ruChapters[0];
     const en = chapters.find((x) => x.number === c.number)!;
     expect(chapterJsonLd(en, 0).workTranslation?.url).toBe(publicUrl(ruChapterPath(c)));

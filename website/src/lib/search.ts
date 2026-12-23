@@ -1,5 +1,5 @@
 
-import type { BookChapter } from '../data/bookChapters';
+import type { ChapterWithText } from '../data/bookChapters';
 import { chapterPath } from '../data/bookChapters';
 import type { GlossaryTerm } from '../data/glossary';
 
@@ -41,7 +41,7 @@ const headingText = (line: string) => line.replace(/^#{1,6}\s+/, '').trim();
 const ABOUT_THE_LAB_PATH = '/#about-the-lab';
 
 export function buildSearchIndex(
-  chapters: BookChapter[],
+  chapters: ChapterWithText[],
   glossary: GlossaryTerm[],
 ): SearchRecord[] {
   const records: SearchRecord[] = [];

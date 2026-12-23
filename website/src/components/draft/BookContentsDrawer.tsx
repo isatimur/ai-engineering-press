@@ -2,10 +2,10 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import type { DraftBook } from '../../data/draftBooks';
-import type { BookChapter } from '../../data/bookChapters';
+import type { ChapterWithText } from '../../data/bookChapters';
 import { normaliseHeading } from '../../data/bookFigures';
 
-export const sectionsOf = (chapter: BookChapter): { text: string; level: 2 | 3 }[] =>
+export const sectionsOf = (chapter: ChapterWithText): { text: string; level: 2 | 3 }[] =>
   chapter.content
     .split('\n')
     .filter((l) => /^#{2,3} /.test(l))
@@ -25,7 +25,7 @@ export const BookContentsDrawer = ({
   onClose,
 }: {
   book: DraftBook;
-  chapter: BookChapter;
+  chapter: ChapterWithText;
   isOpen: boolean;
   onClose: () => void;
 }) => {

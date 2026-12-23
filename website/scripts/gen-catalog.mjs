@@ -1,23 +1,23 @@
 
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
+import { wordCountModule } from './word-count.mjs';
 
 const websiteRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const log = (...a) => console.log('[gen-catalog]', ...a);
 
-const rawText = {
-  name: 'raw-text',
+const wordCounts = {
+  name: 'word-counts',
   setup(b) {
-    b.onResolve({ filter: /\?raw$/ }, (args) => ({
-      path: resolve(args.resolveDir, args.path.replace(/\?raw$/, '')),
-      namespace: 'raw-text',
+    b.onResolve({ filter: /\.md\?words$/ }, (args) => ({
+      path: resolve(args.resolveDir, args.path.replace(/\?words$/, '')),
+      namespace: 'word-counts',
     }));
-    b.onLoad({ filter: /.*/, namespace: 'raw-text' }, (args) => ({
-      contents: readFileSync(args.path, 'utf8'),
-      loader: 'text',
+    b.onLoad({ filter: /.*/, namespace: 'word-counts' }, (args) => ({
+      contents: wordCountModule(args.path),
     }));
   },
 };
@@ -33,7 +33,7 @@ try {
     platform: 'node',
     format: 'esm',
     outfile: outFile,
-    plugins: [rawText],
+    plugins: [wordCounts],
     logLevel: 'warning',
   });
   const mod = await import(pathToFileURL(outFile).href);

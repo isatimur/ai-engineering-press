@@ -1,4 +1,4 @@
-import { bookThree } from '../data/draftBooks';
+import { bookThree } from '../data/draftBookThree';
 import { DraftBookChapterPage } from './DraftBookChapterPage';
 import { DraftBookGraphPage } from './DraftBookGraphPage';
 import { DraftBookFiguresPage } from './DraftBookFiguresPage';

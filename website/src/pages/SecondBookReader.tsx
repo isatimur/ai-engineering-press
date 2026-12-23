@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { bookTwo } from '../data/draftBooks';
+import { bookTwo } from '../data/draftBookTwo';
 import { DraftBookLanding } from '../components/draft/DraftBookLanding';
 import { LightboxProvider } from '../lib/lightbox';
 import { chaptersTwo, chapterTwoPath, BOOK_TWO_COVER } from '../data/bookChaptersTwo';
@@ -40,7 +40,7 @@ export const SecondBookReader = () => (
       }
       fullText={
         <div className="flex w-full flex-col border-t border-[var(--color-border)]">
-          {chaptersTwo.map((chapter, index) => (
+          {bookTwo.chapters.map((chapter, index) => (
             <article
               key={chapter.number}
               id={`second-book-chapter-${chapter.number}`}

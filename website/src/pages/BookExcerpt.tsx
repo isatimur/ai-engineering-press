@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { excerptById, type BookExcerpt as Excerpt } from '../data/bookExcerpts';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-import './BookExcerpt.css';
 
 
 const pad = (n: number) => String(n).padStart(2, '0');

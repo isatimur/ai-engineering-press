@@ -1,17 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { chapterByNumber, experienceUrl, graphUrl, readChapterUrl } from '../../lib/chapterLinks';
-import { anchorForNode, filterGraphByChapter, getEvidenceGraph } from '../../lib/evidenceGraph';
+import { chapterByNumber, experienceUrl } from '../../lib/chapterLinks';
+import { filterGraphByChapter } from '../../lib/evidenceGraph';
 import type { GraphBook } from '../../lib/graphBooks';
 import type { GraphNode } from '../../lib/evidenceTypes';
-import { RedThreadLinks } from './EvidenceSectionHeader';
+import { RedThreadLinks } from './RedThreadLinks';
 import { EvidenceGraphCanvas } from './EvidenceGraphCanvas';
 import { useSettings } from '../../context/SettingsContext';
 
 type Props = {
   chapterNumber?: string;
   compact?: boolean;
-  book?: GraphBook;
+  book: GraphBook;
 };
 
 const LEGEND = [
@@ -33,7 +33,7 @@ export const EvidenceGraphView = ({ chapterNumber, compact = false, book }: Prop
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const claimParam = searchParams.get('claim');
-  const fullGraph = useMemo(() => (book ? book.api.getGraph() : getEvidenceGraph()), [book]);
+  const fullGraph = useMemo(() => book.api.getGraph(), [book]);
   const graph = useMemo(
     () => (chapterNumber ? filterGraphByChapter(fullGraph, chapterNumber) : fullGraph),
     [fullGraph, chapterNumber],
@@ -47,23 +47,23 @@ export const EvidenceGraphView = ({ chapterNumber, compact = false, book }: Prop
     const node = graph.nodes.find((n) => n.id === claimParam);
     if (node) setSelected(node);
   }, [claimParam, graph.nodes]);
-  const selectedAnchor = selected ? (book ? book.api.anchorForNode(selected) : anchorForNode(selected)) : undefined;
+  const selectedAnchor = selected ? book.api.anchorForNode(selected) : undefined;
 
   const chapterForLinks =
     selected?.type === 'chapter'
       ? selected.chapterNumber
       : selected?.chapterNumber ?? chapterNumber;
   const chapterMeta = chapterForLinks
-    ? book
-      ? { title: book.api.chapterLabel(chapterForLinks.padStart(2, '0')) }
-      : chapterByNumber(chapterForLinks)
+    ? book.hasRedThread
+      ? chapterByNumber(chapterForLinks)
+      : { title: book.api.chapterLabel(chapterForLinks.padStart(2, '0')) }
     : undefined;
   const isEmpty = graph.nodes.length === 0;
 
   const handleSelect = (node: GraphNode | null) => {
     setSelected(node);
     if (node?.type === 'chapter' && node.chapterNumber) {
-      navigate(book ? book.graphUrl(node.chapterNumber) : graphUrl(node.chapterNumber));
+      navigate(book.graphUrl(node.chapterNumber));
     }
   };
 
@@ -103,7 +103,7 @@ export const EvidenceGraphView = ({ chapterNumber, compact = false, book }: Prop
               No evidence nodes for this chapter filter yet.
             </p>
             <Link
-              to={book ? book.graphUrl() : '/read/graph'}
+              to={book.graphUrl()}
               className="font-mono text-[10px] uppercase tracking-widest border border-[var(--color-border)] px-3 py-1.5 hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)] transition-colors"
             >
               View full book graph
@@ -134,7 +134,7 @@ export const EvidenceGraphView = ({ chapterNumber, compact = false, book }: Prop
                 Ch {chapterForLinks} · {chapterMeta.title}
               </p>
             )}
-            {!book && <RedThreadLinks chapterNumber={chapterForLinks} />}
+            {book.hasRedThread && <RedThreadLinks chapterNumber={chapterForLinks} />}
           </div>
         )}
 
@@ -200,7 +200,7 @@ export const EvidenceGraphView = ({ chapterNumber, compact = false, book }: Prop
               </a>
             )}
 
-            {!book && chapterForLinks && selected.type !== 'chapter' && (
+            {book.hasRedThread && chapterForLinks && selected.type !== 'chapter' && (
               <div className="mt-4 pt-3 border-t border-[var(--color-border)]">
                 <p className="text-[var(--color-ink-muted)] text-[9px] uppercase tracking-widest mb-2">Red thread</p>
                 <RedThreadLinks chapterNumber={chapterForLinks} />
@@ -210,12 +210,12 @@ export const EvidenceGraphView = ({ chapterNumber, compact = false, book }: Prop
             {selected.type === 'chapter' && chapterMeta && (
               <div className="mt-4 pt-3 border-t border-[var(--color-border)] space-y-2">
                 <Link
-                  to={book ? book.chapterUrl(chapterForLinks!) : readChapterUrl(chapterForLinks!)}
+                  to={book.chapterUrl(chapterForLinks!)}
                   className="block underline hover:opacity-70 font-serif text-sm normal-case tracking-normal"
                 >
                   Read ch {chapterForLinks} — {chapterMeta.title} →
                 </Link>
-                {!book && (
+                {book.hasRedThread && (
                   <a
                     href={experienceUrl(chapterForLinks!)}
                     className="block underline hover:opacity-70"
@@ -230,9 +230,9 @@ export const EvidenceGraphView = ({ chapterNumber, compact = false, book }: Prop
           <p className="border-t border-[var(--color-border)] pt-4 text-[var(--color-ink-muted)] normal-case tracking-normal font-serif text-sm">
             {chapterNumber
               ? 'Tap any node to inspect claims and sources for this chapter.'
-              : book
-                ? 'Select a node — or tap a chapter hub — to inspect its claims and sources.'
-                : 'Select a node — or tap a chapter hub — to inspect and jump across read, graph, and 3D.'}
+              : book.hasRedThread
+                ? 'Select a node — or tap a chapter hub — to inspect and jump across read, graph, and 3D.'
+                : 'Select a node — or tap a chapter hub — to inspect its claims and sources.'}
           </p>
         )}
       </aside>

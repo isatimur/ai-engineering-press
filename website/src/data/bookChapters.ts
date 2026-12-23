@@ -1,13 +1,13 @@
-import chapter01 from '../content/chapter-01.md?raw';
-import chapter02 from '../content/chapter-02.md?raw';
-import chapter03 from '../content/chapter-03.md?raw';
-import chapter04 from '../content/chapter-04.md?raw';
-import chapter05 from '../content/chapter-05.md?raw';
-import chapter06 from '../content/chapter-06.md?raw';
-import chapter07 from '../content/chapter-07.md?raw';
-import chapter08 from '../content/chapter-08.md?raw';
-import chapter09 from '../content/chapter-09.md?raw';
-import chapter10 from '../content/chapter-10.md?raw';
+import words01 from '../content/chapter-01.md?words';
+import words02 from '../content/chapter-02.md?words';
+import words03 from '../content/chapter-03.md?words';
+import words04 from '../content/chapter-04.md?words';
+import words05 from '../content/chapter-05.md?words';
+import words06 from '../content/chapter-06.md?words';
+import words07 from '../content/chapter-07.md?words';
+import words08 from '../content/chapter-08.md?words';
+import words09 from '../content/chapter-09.md?words';
+import words10 from '../content/chapter-10.md?words';
 
 export type ChapterStatus = 'Drafting' | 'Starter' | 'Outlined';
 
@@ -19,10 +19,9 @@ export type BookChapter = {
   promise: string;
   status: ChapterStatus;
   wordCount: number;
-  content: string;
 };
 
-const countWords = (content: string) => content.trim().split(/\s+/).filter(Boolean).length;
+export type ChapterWithText = BookChapter & { content: string };
 
 export const chapters: BookChapter[] = [
   {
@@ -32,8 +31,7 @@ export const chapters: BookChapter[] = [
     seoTitle: 'From Assistant to Delegate',
     promise: 'Why the important transition is not better chat UX, but reliable delegated work.',
     status: 'Drafting',
-    content: chapter01,
-    wordCount: countWords(chapter01),
+    wordCount: words01,
   },
   {
     number: '02',
@@ -42,8 +40,7 @@ export const chapters: BookChapter[] = [
     seoTitle: 'Why Taste Still Matters',
     promise: 'Why fundamentals, judgment, craft, and constraint become more valuable.',
     status: 'Drafting',
-    content: chapter02,
-    wordCount: countWords(chapter02),
+    wordCount: words02,
   },
   {
     number: '03',
@@ -52,8 +49,7 @@ export const chapters: BookChapter[] = [
     seoTitle: 'Harnesses for Agent-Ready Code',
     promise: 'How prepared environments make coding agents useful without accepting slop.',
     status: 'Drafting',
-    content: chapter03,
-    wordCount: countWords(chapter03),
+    wordCount: words03,
   },
   {
     number: '04',
@@ -61,8 +57,7 @@ export const chapters: BookChapter[] = [
     title: 'Evals Are the Control System',
     promise: 'Why production trust comes from measurement loops, not vibes.',
     status: 'Drafting',
-    content: chapter04,
-    wordCount: countWords(chapter04),
+    wordCount: words04,
   },
   {
     number: '05',
@@ -70,8 +65,7 @@ export const chapters: BookChapter[] = [
     title: 'Context Is Infrastructure',
     promise: 'Retrieval, memory, and knowledge layers as first-class system design.',
     status: 'Drafting',
-    content: chapter05,
-    wordCount: countWords(chapter05),
+    wordCount: words05,
   },
   {
     number: '06',
@@ -80,8 +74,7 @@ export const chapters: BookChapter[] = [
     seoTitle: 'Runtimes and the Control Plane',
     promise: 'Durable agents, replay vs snapshot, and why autonomy needs architecture.',
     status: 'Drafting',
-    content: chapter06,
-    wordCount: countWords(chapter06),
+    wordCount: words06,
   },
   {
     number: '07',
@@ -90,8 +83,7 @@ export const chapters: BookChapter[] = [
     seoTitle: 'Security, Identity, and Trust',
     promise: 'Why delegated authority needs boundaries, audit trails, and real controls.',
     status: 'Drafting',
-    content: chapter07,
-    wordCount: countWords(chapter07),
+    wordCount: words07,
   },
   {
     number: '08',
@@ -100,8 +92,7 @@ export const chapters: BookChapter[] = [
     seoTitle: 'Realtime and Interruptibility',
     promise: 'What voice, latency, and turn-taking reveal about production AI.',
     status: 'Drafting',
-    content: chapter08,
-    wordCount: countWords(chapter08),
+    wordCount: words08,
   },
   {
     number: '09',
@@ -109,8 +100,7 @@ export const chapters: BookChapter[] = [
     title: 'The AI-Native Organization',
     promise: 'How teams and incentives change when AI becomes part of the workforce.',
     status: 'Drafting',
-    content: chapter09,
-    wordCount: countWords(chapter09),
+    wordCount: words09,
   },
   {
     number: '10',
@@ -118,8 +108,7 @@ export const chapters: BookChapter[] = [
     title: 'What Endures',
     promise: 'The principles that survive tool churn: context, evals, control, and taste.',
     status: 'Drafting',
-    content: chapter10,
-    wordCount: countWords(chapter10),
+    wordCount: words10,
   },
 ];
 

@@ -1,14 +1,12 @@
 import { Link } from 'react-router-dom';
-import { bookThree, bookTwo, type DraftBook } from '../../data/draftBooks';
+import { DRAFT_BOOK_PATHS, type DraftBook } from '../../data/draftBooks';
 import { libraryNeighbours, type LibraryEntry } from '../../data/library';
 import { CATALOGUE_PATH } from '../../hooks/useEscToCatalogue';
 import { SectionLabel } from './SectionLabel';
 
-const DRAFT_BOOKS = [bookTwo, bookThree];
-
 export const neighbourTarget = (entry: LibraryEntry): { to: string; internal: boolean } => {
-  const draft = DRAFT_BOOKS.find((b) => b.libraryId === entry.id);
-  return draft ? { to: draft.indexPath, internal: true } : { to: entry.href, internal: false };
+  const draftPath = DRAFT_BOOK_PATHS[entry.id];
+  return draftPath ? { to: draftPath, internal: true } : { to: entry.href, internal: false };
 };
 
 const Neighbour = ({ entry, dir }: { entry: LibraryEntry; dir: 'prev' | 'next' }) => {

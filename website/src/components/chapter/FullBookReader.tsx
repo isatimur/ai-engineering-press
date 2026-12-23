@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { chapters, type BookChapter } from '../../data/bookChapters';
+import type { ChapterWithText } from '../../data/bookChapters';
+import { chaptersWithText } from '../../data/bookText';
+import { bookOneGraph, evidenceOne } from '../../lib/bookOneGraph';
 import { AskAI } from '../AskAI';
 import { opener } from '../../lib/manifest';
 import { LightboxProvider, useLightbox } from '../../lib/lightbox';
@@ -77,7 +79,7 @@ const ChapterReaderItem = ({
   index,
   textOnly,
 }: {
-  chapter: BookChapter;
+  chapter: ChapterWithText;
   index: number;
   textOnly: boolean;
 }) => {
@@ -191,7 +193,7 @@ const ChapterReaderItem = ({
             chapterNumber={chapter.number}
             onOpenSources={() => setSourcesOpen(true)}
           />
-          <EvidenceRail chapterNumber={chapter.number} />
+          <EvidenceRail chapterNumber={chapter.number} evidenceData={evidenceOne} />
         </div>
       </div>
 
@@ -199,6 +201,7 @@ const ChapterReaderItem = ({
         chapterNumber={chapter.number}
         isOpen={sourcesOpen}
         onClose={() => setSourcesOpen(false)}
+        book={bookOneGraph}
       />
 
       {scoreForChapter(chapter.number) && (
@@ -223,7 +226,7 @@ export const FullBookReader = ({ textOnly = false }: FullBookReaderProps) => {
   return (
     <LightboxProvider>
       <section className="w-full bg-[var(--color-paper)] relative pb-24 border-t border-[var(--color-border)] flex flex-col z-20">
-        {chapters.map((chapter, index) => (
+        {chaptersWithText.map((chapter, index) => (
           <ChapterReaderItem key={chapter.number} chapter={chapter} index={index} textOnly={textOnly} />
         ))}
         <div className="w-full max-w-3xl mx-auto px-6 md:px-12 pb-12">

@@ -2,10 +2,8 @@ import { BOOK, SITE_ORIGIN, PRESS_ORIGIN, absoluteUrl } from '../data/book';
 import { chapters, chapterPath, type BookChapter } from '../data/bookChapters';
 import { bookDefinitionEntries, whatIsThisBookAnswer } from '../data/geo';
 import type { ChapterVideo } from '../data/chapterVideos';
-import type { EventLedger } from './eventLedgers';
-import { listEventLedgers, ledgerStats } from './eventLedgers';
 import { LIBRARY } from '../data/library';
-import { BOOK_RU, ruChapters, ruChapterPath } from '../data/bookChaptersRu';
+import { BOOK_RU, hasRu, hasRuEdition, ruChapterPath } from '../data/ruEdition';
 import type { ConceptDiagram } from './manifest';
 
 
@@ -31,7 +29,7 @@ export const bookJsonLd = () => ({
   image: absoluteUrl(BOOK.coverImage),
   inLanguage: 'en',
   publisher: pressRef(),
-  ...(ruChapters.length ? { workTranslation: ruBookRef() } : {}),
+  ...(hasRuEdition ? { workTranslation: ruBookRef() } : {}),
   genre: BOOK.category,
   bookFormat: 'https://schema.org/EBook',
   isAccessibleForFree: true,
@@ -89,56 +87,10 @@ export const chapterJsonLd = (chapter: BookChapter, index: number) => ({
     name: BOOK.title,
     url: `${SITE_ORIGIN}/`,
   },
-  ...(ruChapters.some((r) => r.number === chapter.number)
+  ...(hasRu(chapter)
     ? { workTranslation: { '@type': 'Chapter', inLanguage: 'ru', url: absoluteUrl(ruChapterPath(chapter)) } }
     : {}),
 });
-
-export const ledgersIndexJsonLd = () => {
-  const ledgers = listEventLedgers();
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'Fact-checked event ledgers',
-    description:
-      'Source-anchored claim ledgers from the AI Engineer practitioner corpus — every claim links to the exact second of the talk.',
-    url: `${SITE_ORIGIN}/ledgers`,
-    isPartOf: {
-      '@type': 'Book',
-      name: BOOK.title,
-      url: `${SITE_ORIGIN}/`,
-    },
-    hasPart: ledgers.map((ledger) => ({
-      '@type': 'CreativeWork',
-      name: ledger.title,
-      url: `${SITE_ORIGIN}/ledgers/${ledger.slug}`,
-    })),
-  };
-};
-
-export const eventLedgerJsonLd = (ledger: EventLedger) => {
-  const stats = ledgerStats(ledger);
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: ledger.title,
-    description: `${stats.claims} source-anchored claims · ${ledger.subtitle}`,
-    url: `${SITE_ORIGIN}/ledgers/${ledger.slug}`,
-    author: { '@type': 'Organization', name: 'claims-ledger' },
-    isPartOf: {
-      '@type': 'CollectionPage',
-      name: 'Fact-checked event ledgers',
-      url: `${SITE_ORIGIN}/ledgers`,
-    },
-    citation: ledger.claims.flatMap((claim) =>
-      claim.anchors.map((anchor) => ({
-        '@type': 'CreativeWork',
-        name: anchor.label,
-        url: `https://www.youtube.com/watch?v=${anchor.video_id}&t=${anchor.start_seconds}s`,
-      })),
-    ),
-  };
-};
 
 export const chapterVideoJsonLd = (chapter: BookChapter, video: ChapterVideo) => ({
   '@context': 'https://schema.org',
@@ -197,7 +149,7 @@ export const breadcrumbJsonLd = (chapter: BookChapter) => ({
   ],
 });
 
-export const ruBookJsonLd = () => ({
+export const ruBookJsonLd = (ruChapters: BookChapter[]) => ({
   '@context': 'https://schema.org',
   '@type': 'Book',
   name: BOOK_RU,

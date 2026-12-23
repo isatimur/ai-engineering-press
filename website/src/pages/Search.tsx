@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Seo } from '../components/Seo';
-import { chapters } from '../data/bookChapters';
+import { chaptersWithText } from '../data/bookText';
 import { GLOSSARY } from '../data/glossary';
 import { buildSearchIndex, search, type MatchRange, type SearchResult } from '../lib/search';
 
@@ -41,7 +41,7 @@ const ResultRow = ({ r }: { r: SearchResult }) => (
 
 export const Search = () => {
   const [query, setQuery] = useState('');
-  const index = useMemo(() => buildSearchIndex(chapters, GLOSSARY), []);
+  const index = useMemo(() => buildSearchIndex(chaptersWithText, GLOSSARY), []);
   const results = useMemo(() => search(index, query, 30), [index, query]);
   const trimmed = query.trim();
 

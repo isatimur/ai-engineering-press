@@ -5,7 +5,7 @@ import stats from '../data/stats.json';
 import { chapters } from '../data/bookChapters';
 import { graphUrl } from '../lib/chapterLinks';
 import { buildEvidenceLedger } from '../lib/evidenceLedger';
-import { getEvidenceGraph } from '../lib/evidenceGraph';
+import { bookOneGraph } from '../lib/bookOneGraph';
 import { DIM_LABELS, DIMS, hasJudgeData, judgeScores } from '../lib/judgeScores';
 
 type StatsData = typeof stats;
@@ -146,7 +146,7 @@ const JudgeSummary = () => {
 
 export const EvidenceReference = () => {
   const ledger = useMemo(() => buildEvidenceLedger(), []);
-  const graphStats = useMemo(() => getEvidenceGraph().stats, []);
+  const graphStats = useMemo(() => bookOneGraph.api.getGraph().stats, []);
   const [chapterFilter, setChapterFilter] = useState<string>('all');
   const [supportFilter, setSupportFilter] = useState<string>('all');
 

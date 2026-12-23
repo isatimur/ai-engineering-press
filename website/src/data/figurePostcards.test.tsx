@@ -2,10 +2,16 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { renderToString } from 'react-dom/server';
-import { POSTCARDS, postcardFor, type PostcardBook } from './figurePostcards';
-import { bookTwo, bookThree } from './draftBooks';
+import { postcardFor, type PostcardBook } from './figurePostcards';
+import { BOOK1_POSTCARDS } from './postcards/book1';
+import { BOOK2_POSTCARDS } from './postcards/book2';
+import { BOOK3_POSTCARDS } from './postcards/book3';
+import { bookTwo } from './draftBookTwo';
+import { bookThree } from './draftBookThree';
 import { contrastRatio } from '../lib/bookTheme';
 import { FigureFlip } from '../components/chapter/FigureFlip';
+
+const POSTCARDS = [...BOOK1_POSTCARDS, ...BOOK2_POSTCARDS, ...BOOK3_POSTCARDS];
 
 const website = resolve(__dirname, '../..');
 const repo = resolve(website, '..');
@@ -33,7 +39,7 @@ describe('figure postcards', () => {
     const keys = POSTCARDS.map((p) => `${p.book}/${p.chapter}`);
     expect(new Set(keys).size).toBe(keys.length);
     for (const key of ['book1/01', 'book2/01', 'book3/01']) expect(keys).toContain(key);
-    expect(postcardFor('book3', '1')?.bookNo).toBe(3);
+    expect(postcardFor(BOOK3_POSTCARDS, '1')?.bookNo).toBe(3);
     for (const p of POSTCARDS) {
       expect(existsSync(resolve(website, SOURCES[p.book].content, `chapter-${p.chapter}.md`)), `${p.book}/${p.chapter}`).toBe(true);
     }
@@ -76,7 +82,7 @@ describe('figure postcards', () => {
 
   it('prints the accent and ink at WCAG AA on the card', () => {
     const themes = [
-      postcardFor('book1', '01')!.theme!,
+      postcardFor(BOOK1_POSTCARDS, '01')!.theme!,
       bookTwo.theme,
       bookThree.theme,
     ];
@@ -87,8 +93,8 @@ describe('figure postcards', () => {
   });
 
   it('gives each book the right "At" line', () => {
-    expect(postcardFor('book1', '01')!.address.at).toBe('fromcopilottocolleague.com');
-    expect(postcardFor('book2', '01')!.address.at).toBe('aiepress.com/second-book');
-    expect(postcardFor('book3', '01')!.address.at).toBe('aiepress.com/third-book');
+    expect(postcardFor(BOOK1_POSTCARDS, '01')!.address.at).toBe('fromcopilottocolleague.com');
+    expect(postcardFor(BOOK2_POSTCARDS, '01')!.address.at).toBe('aiepress.com/second-book');
+    expect(postcardFor(BOOK3_POSTCARDS, '01')!.address.at).toBe('aiepress.com/third-book');
   });
 });

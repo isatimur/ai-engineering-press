@@ -1,14 +1,12 @@
-import chapter01 from '../content-2/chapter-01.md?raw';
-import chapter02 from '../content-2/chapter-02.md?raw';
-import chapter03 from '../content-2/chapter-03.md?raw';
-import chapter04 from '../content-2/chapter-04.md?raw';
-import chapter05 from '../content-2/chapter-05.md?raw';
-import chapter06 from '../content-2/chapter-06.md?raw';
-import chapter07 from '../content-2/chapter-07.md?raw';
-import chapter08 from '../content-2/chapter-08.md?raw';
+import words01 from '../content-2/chapter-01.md?words';
+import words02 from '../content-2/chapter-02.md?words';
+import words03 from '../content-2/chapter-03.md?words';
+import words04 from '../content-2/chapter-04.md?words';
+import words05 from '../content-2/chapter-05.md?words';
+import words06 from '../content-2/chapter-06.md?words';
+import words07 from '../content-2/chapter-07.md?words';
+import words08 from '../content-2/chapter-08.md?words';
 import type { BookChapter } from './bookChapters';
-
-const countWords = (content: string) => content.trim().split(/\s+/).filter(Boolean).length;
 
 export const BOOK_TWO_TITLE = 'The Model Layer & The Long Tail';
 
@@ -24,8 +22,7 @@ export const chaptersTwo: BookChapter[] = [
     title: 'Training and the Turn to RL',
     promise: 'Why the center of gravity in model-building moved from pre-training to post-training — and reinforcement learning above all.',
     status: 'Drafting',
-    content: chapter01,
-    wordCount: countWords(chapter01),
+    wordCount: words01,
   },
   {
     number: '02',
@@ -33,8 +30,7 @@ export const chaptersTwo: BookChapter[] = [
     title: 'Inference Economics',
     promise: 'Why serving a model, not training it, is where the cost, the latency, and most AI engineering careers actually live.',
     status: 'Drafting',
-    content: chapter02,
-    wordCount: countWords(chapter02),
+    wordCount: words02,
   },
   {
     number: '03',
@@ -42,8 +38,7 @@ export const chaptersTwo: BookChapter[] = [
     title: 'Building Frontier Models',
     promise: 'Why building a frontier model became its own engineering culture, and why the frontier is now crowded rather than a two-lab race.',
     status: 'Drafting',
-    content: chapter03,
-    wordCount: countWords(chapter03),
+    wordCount: words03,
   },
   {
     number: '04',
@@ -52,8 +47,7 @@ export const chaptersTwo: BookChapter[] = [
     seoTitle: 'Beyond Text',
     promise: 'How speech, media, recommendation, driving, and embodiment models are all converging on the same LLM-shaped design.',
     status: 'Drafting',
-    content: chapter04,
-    wordCount: countWords(chapter04),
+    wordCount: words04,
   },
   {
     number: '05',
@@ -61,8 +55,7 @@ export const chaptersTwo: BookChapter[] = [
     title: 'Robotics and the Physical World',
     promise: 'Why robotics is not "agents plus a body" — the physical world adds constraints the standard harness never has to handle.',
     status: 'Drafting',
-    content: chapter05,
-    wordCount: countWords(chapter05),
+    wordCount: words05,
   },
   {
     number: '06',
@@ -70,8 +63,7 @@ export const chaptersTwo: BookChapter[] = [
     title: 'Regulated and High-Stakes Domains',
     promise: 'Why finance, legal, insurance, and medicine need a different engineering posture, not just a smarter general model.',
     status: 'Drafting',
-    content: chapter06,
-    wordCount: countWords(chapter06),
+    wordCount: words06,
   },
   {
     number: '07',
@@ -79,8 +71,7 @@ export const chaptersTwo: BookChapter[] = [
     title: 'Creative, Education, and Games',
     promise: 'Why creative, educational, and game applications keep the model in a narrow lane while structured systems hold the ground truth.',
     status: 'Drafting',
-    content: chapter07,
-    wordCount: countWords(chapter07),
+    wordCount: words07,
   },
   {
     number: '08',
@@ -88,8 +79,7 @@ export const chaptersTwo: BookChapter[] = [
     title: 'What the Edges Teach',
     promise: 'What the model layer and the long tail say together: capability consolidates, accountability does not, and the constraints were never compensation for a weak model.',
     status: 'Drafting',
-    content: chapter08,
-    wordCount: countWords(chapter08),
+    wordCount: words08,
   },
 ];
 
@@ -97,5 +87,4 @@ export const chaptersTwoWordCount = chaptersTwo.reduce((sum, c) => sum + c.wordC
 
 export const chapterTwoPath = (c: BookChapter): string => `/second-book/${c.slug}`;
 
-export const chapterTwoByParam = (param: string): BookChapter | undefined =>
-  chaptersTwo.find((c) => c.slug === param);
+export const chapterTwoParam = (c: BookChapter): string => c.slug;

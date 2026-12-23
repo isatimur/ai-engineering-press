@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { markdownToText, buildSearchIndex, search } from './search';
-import { chapterByParam, chapters as bookChapters, type BookChapter } from '../data/bookChapters';
+import { chapterByParam, type ChapterWithText } from '../data/bookChapters';
+import { chaptersWithText as bookChapters } from '../data/bookText';
 import { GLOSSARY, type GlossaryTerm } from '../data/glossary';
 
-const chapters: BookChapter[] = [
+const chapters: ChapterWithText[] = [
   {
     number: '01',
     slug: 'the-shift',

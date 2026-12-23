@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { bookTwo, bookThree } from './draftBooks';
+import { bookTwo } from './draftBookTwo';
+import { bookThree } from './draftBookThree';
 import { LIBRARY, AUTHOR_BIO, libraryEntry, libraryNeighbours } from './library';
 import { authorsLine } from './book';
 import { colophonFor, talksCited, TYPEFACES } from './colophon';

@@ -27,7 +27,6 @@ export type BookExcerpt = {
   cover: string;
   description: string;
   accent: string;
-  chapterText: string;
   sections: ExcerptSection[];
 };
 
@@ -69,7 +68,6 @@ export const bookExcerpts: BookExcerpt[] = [
     cover: BOOK.coverImage,
     description: 'A short, scroll-driven excerpt from chapter 1: why AI is moving from assistant to delegate.',
     accent: '#C2410C',
-    chapterText: one.content,
     sections: [
       {
         quote: 'For a while, the most impressive thing AI could do was answer.',
@@ -113,7 +111,6 @@ export const bookExcerpts: BookExcerpt[] = [
     cover: BOOK_TWO_COVER,
     description: 'A short, scroll-driven excerpt from book 2, chapter 1: behavior is trained in, not prompted in.',
     accent: '#0F766E',
-    chapterText: two.content,
     sections: [
       {
         quote:
@@ -154,7 +151,6 @@ export const bookExcerpts: BookExcerpt[] = [
     cover: BOOK_THREE_COVER,
     description: 'A short, scroll-driven excerpt from book 3, chapter 1: writing code got cheap, and the bottleneck moved.',
     accent: '#C2410C',
-    chapterText: three.content,
     sections: [
       {
         quote:

@@ -4,7 +4,8 @@
 Node build scripts. `npm run prebuild` runs eight of them in this order: `sync-diagrams`, `sync-audio`, `sync-second-book`, `sync-third-book`, `gen-data`, `gen-press-explainer`, `gen-sitemap`, `gen-llms`. They copy content from the parent repository into `src/` and `public/` and generate data files. None reads an environment variable or makes a network call. [../package.json:prebuild]
 
 ## Interface
-- `press-explainer-lib.mjs`: the only module with exports. Pure functions: `SAMPLE`, `indexClaims`, `buildSample`, `buildWeb`, `PANEL_MODELS`, `buildPanel`, and `buildExplainer({ book1, book2, scores })` that returns `{ sample, webs, panel }`. [press-explainer-lib.mjs:buildExplainer]
+- `word-count.mjs`: the Vite plugin `wordCountImports()` and `wordCountModule(file)`. They turn `chapter.md?words` into the chapter's word count, so a page can show the count without the text. [word-count.mjs:wordCountImports]
+- `press-explainer-lib.mjs`: pure functions: `SAMPLE`, `indexClaims`, `buildSample`, `buildWeb`, `PANEL_MODELS`, `buildPanel`, and `buildExplainer({ book1, book2, scores })` that returns `{ sample, webs, panel }`. [press-explainer-lib.mjs:buildExplainer]
 - `sync-diagrams.mjs`: copies PNGs from a `diagrams/` directory found above the repo root into `public/diagrams/**`. It writes `public/diagrams/manifest.json` and `src/data/diagram-manifest.json`, using metadata from `diagram-meta.json`. [sync-diagrams.mjs:main]
 - `sync-audio.mjs`: copies `<repoRoot>/dist/audiobook/marketplace/NN-*.mp3` (NN 01..10) to `public/audiobook/ch-NN.mp3` and updates `approxSeconds` in `src/data/audiobook.ts`. [sync-audio.mjs:main] [sync-audio.mjs:patchAudiobookTs]
 - `sync-second-book.mjs`: copies `public/drafting-2/` chapter files to `src/content-2/chapter-NN.md`. [sync-second-book.mjs:main]

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { graphUrl, readChapterUrl } from '../../lib/chapterLinks';
-import { claimsForChapter } from '../../lib/evidenceGraph';
-import { ExperienceLink, GraphLink } from './ExperienceLink';
+import { graphUrl } from '../../lib/chapterLinks';
+import { bookOneGraph } from '../../lib/bookOneGraph';
+import { ExperienceLink } from './ExperienceLink';
 
 type Props = {
   chapterNumber: string;
@@ -9,7 +9,7 @@ type Props = {
 };
 
 export const EvidenceSectionHeader = ({ chapterNumber, onOpenSources }: Props) => {
-  const claims = claimsForChapter(chapterNumber);
+  const claims = bookOneGraph.api.claimsForChapter(chapterNumber);
   const anchors = claims.reduce((n, c) => n + c.anchors.length, 0);
   if (claims.length === 0) return null;
 
@@ -39,16 +39,3 @@ export const EvidenceSectionHeader = ({ chapterNumber, onOpenSources }: Props) =
     </div>
   );
 };
-
-export const RedThreadLinks = ({ chapterNumber }: { chapterNumber: string }) => (
-  <div className="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.15em]">
-    <Link
-      to={readChapterUrl(chapterNumber)}
-      className="border border-[var(--color-border)] px-3 py-1.5 hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)] transition-colors"
-    >
-      Read chapter
-    </Link>
-    <GraphLink chapterNumber={chapterNumber} />
-    <ExperienceLink chapterNumber={chapterNumber} />
-  </div>
-);

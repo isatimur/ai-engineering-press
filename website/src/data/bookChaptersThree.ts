@@ -1,18 +1,16 @@
 import type { BookChapter } from './bookChapters';
-import chapter01 from '../content-3/chapter-01.md?raw';
-import chapter02 from '../content-3/chapter-02.md?raw';
-import chapter03 from '../content-3/chapter-03.md?raw';
-import chapter04 from '../content-3/chapter-04.md?raw';
-import chapter05 from '../content-3/chapter-05.md?raw';
-import chapter06 from '../content-3/chapter-06.md?raw';
-import chapter07 from '../content-3/chapter-07.md?raw';
-import chapter08 from '../content-3/chapter-08.md?raw';
-import chapter09 from '../content-3/chapter-09.md?raw';
-import chapter10 from '../content-3/chapter-10.md?raw';
-import chapter11 from '../content-3/chapter-11.md?raw';
-import chapter12 from '../content-3/chapter-12.md?raw';
-
-const countWords = (content: string) => content.trim().split(/\s+/).filter(Boolean).length;
+import words01 from '../content-3/chapter-01.md?words';
+import words02 from '../content-3/chapter-02.md?words';
+import words03 from '../content-3/chapter-03.md?words';
+import words04 from '../content-3/chapter-04.md?words';
+import words05 from '../content-3/chapter-05.md?words';
+import words06 from '../content-3/chapter-06.md?words';
+import words07 from '../content-3/chapter-07.md?words';
+import words08 from '../content-3/chapter-08.md?words';
+import words09 from '../content-3/chapter-09.md?words';
+import words10 from '../content-3/chapter-10.md?words';
+import words11 from '../content-3/chapter-11.md?words';
+import words12 from '../content-3/chapter-12.md?words';
 
 export const BOOK_THREE_TITLE = 'The Shape of the Work';
 
@@ -29,8 +27,7 @@ export const chaptersThree: BookChapter[] = [
     promise:
       'Why "code generation was never the bottleneck" reframes the whole lifecycle — and why the feeling of going faster is not evidence that you are.',
     status: 'Drafting',
-    content: chapter01,
-    wordCount: countWords(chapter01),
+    wordCount: words01,
   },
   {
     number: '02',
@@ -39,8 +36,7 @@ export const chaptersThree: BookChapter[] = [
     promise:
       'What has to be settled before any document helps — and why the instinct to specify first fails on capabilities nobody has mapped yet.',
     status: 'Drafting',
-    content: chapter02,
-    wordCount: countWords(chapter02),
+    wordCount: words02,
   },
   {
     number: '03',
@@ -49,8 +45,7 @@ export const chaptersThree: BookChapter[] = [
     promise:
       'Code is a lossy projection of the reasoning that produced it. A specification is the surface you argue on before that reasoning is lost.',
     status: 'Drafting',
-    content: chapter03,
-    wordCount: countWords(chapter03),
+    wordCount: words03,
   },
   {
     number: '04',
@@ -59,8 +54,7 @@ export const chaptersThree: BookChapter[] = [
     promise:
       'Why the size of a planned step is a context constraint rather than a matter of taste, and why a bad line in a plan costs a hundred bad lines of code.',
     status: 'Drafting',
-    content: chapter04,
-    wordCount: countWords(chapter04),
+    wordCount: words04,
   },
   {
     number: '05',
@@ -69,8 +63,7 @@ export const chaptersThree: BookChapter[] = [
     promise:
       'A specification binds through exactly two mechanisms — what the agent can reach, and what gets checked afterwards. Everything else is advisory.',
     status: 'Drafting',
-    content: chapter05,
-    wordCount: countWords(chapter05),
+    wordCount: words05,
   },
   {
     number: '06',
@@ -79,8 +72,7 @@ export const chaptersThree: BookChapter[] = [
     promise:
       'A judge that nearly doubled a benchmark score, and why the most dangerous gate in your pipeline is the one you wrote yourself.',
     status: 'Drafting',
-    content: chapter06,
-    wordCount: countWords(chapter06),
+    wordCount: words06,
   },
   {
     number: '07',
@@ -89,8 +81,7 @@ export const chaptersThree: BookChapter[] = [
     promise:
       'Gates die two ways: crying wolf, or never objecting. The second is silent, gets praised, and is far more dangerous.',
     status: 'Drafting',
-    content: chapter07,
-    wordCount: countWords(chapter07),
+    wordCount: words07,
   },
   {
     number: '08',
@@ -99,8 +90,7 @@ export const chaptersThree: BookChapter[] = [
     promise:
       'Thirty consecutive commits that deployed nothing while every indicator said success — and why an absence produces no artifact.',
     status: 'Drafting',
-    content: chapter08,
-    wordCount: countWords(chapter08),
+    wordCount: words08,
   },
   {
     number: '09',
@@ -109,8 +99,7 @@ export const chaptersThree: BookChapter[] = [
     promise:
       'When the system is too large to hold in view, every slice is locally correct and the whole drifts. Three different decays hide under one phrase.',
     status: 'Drafting',
-    content: chapter09,
-    wordCount: countWords(chapter09),
+    wordCount: words09,
   },
   {
     number: '10',
@@ -119,8 +108,7 @@ export const chaptersThree: BookChapter[] = [
     promise:
       'Lines of code up 2,450%. Commits up 240%. Releases up 30%. The gap is inventory, and "human in the loop" is where it gets relabelled as control.',
     status: 'Drafting',
-    content: chapter10,
-    wordCount: countWords(chapter10),
+    wordCount: words10,
   },
   {
     number: '11',
@@ -129,8 +117,7 @@ export const chaptersThree: BookChapter[] = [
     promise:
       'A factory makes the same thing repeatedly. Software never makes the same thing twice — which is why the metaphor works for some work and strains everywhere else.',
     status: 'Drafting',
-    content: chapter11,
-    wordCount: countWords(chapter11),
+    wordCount: words11,
   },
   {
     number: '12',
@@ -139,13 +126,10 @@ export const chaptersThree: BookChapter[] = [
     promise:
       'Two measured rounds where ceremony cost a third more tokens for an identical scorecard — and the one result no scorecard could see.',
     status: 'Drafting',
-    content: chapter12,
-    wordCount: countWords(chapter12),
+    wordCount: words12,
   },
 ];
 
 export const chapterThreePath = (c: BookChapter): string => `/third-book/${c.slug}`;
 
-export const chapterThreeByParam = (param: string): BookChapter | undefined =>
-  chaptersThree.find((c) => c.slug === param);
-
+export const chapterThreeParam = (c: BookChapter): string => c.slug;

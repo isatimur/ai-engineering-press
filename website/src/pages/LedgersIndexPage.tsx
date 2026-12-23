@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { JsonLd } from '../components/JsonLd';
 import { Seo } from '../components/Seo';
 import { listEventLedgers, ledgerStats } from '../lib/eventLedgers';
-import { ledgersIndexJsonLd } from '../lib/structuredData';
+import { ledgersIndexJsonLd } from '../lib/ledgerStructuredData';
 
 const talkThumbnail = (videoId: string) => `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
 
