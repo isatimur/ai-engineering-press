@@ -157,8 +157,8 @@ Reusable skeletons live in **[`templates/`](templates/)** — copy one, fill the
 ## Interface
 
 This directory also holds the Python scripts that write or update diagram
-sources. Each one runs as a script from the repo root. None of them is a
-library.
+sources. Each one runs as a script from the repo root. The one library is
+`_gap_dsl.py`, which the gap-figure generators import.
 
 ### Subdirectories with contracts
 
@@ -192,17 +192,14 @@ Rewrites the corpus counts in three diagram sources from
 
 ### Inline gap-figure generators (`_gen_*gap_diagrams.py`)
 
-Eleven scripts write inline figures into `inline/`. Each one holds its own
-copy of the same small drawing DSL: `base`, `T`, `box`, `ln`, `arr`, `save`,
-and in most files `header` and `node`. The copies differ:
+Eleven scripts write inline figures into `inline/`. They share one small
+drawing DSL, `_gap_dsl.py`: the palette, `base`, `T`, `box`, `ln`, `arr`,
+`header`, `node`, `save` and `start_ids_after(n)`. Two scripts add to it:
 
-- `_gen_ch03_gap_diagrams.py` adds `cite()` and the `CODE`, `PATH`,
-  `CODE_RED` inks.
+- `_gen_ch03_gap_diagrams.py` adds `cite()` and the `PATH` ink.
 - `_gen_ch04_gap_diagrams.py` uses `header4` and `footer4` instead of
-  `header`.
-- `_gen_ch05_gap_diagrams.py` defines no `node`.
-- In `ch04`, `ch06`, `ch07` and `ch10`, `box` takes an `ss` (stroke style)
-  argument.
+  `header`, has its own `CITE` and `CAP` inks, and saves with a grid size
+  of 20.
 
 Running a script calls every figure function in its `__main__` block.
 
@@ -243,8 +240,8 @@ Every file in the last column ends in `.excalidraw` and exists in `inline/`.
   row's count exceeds the upper row's by more than the tolerance.
 - A second run of `_update_corpus_counts.py` against an unchanged stats file
   writes nothing.
-- Each gap generator takes element ids from a fixed counter `_s` and sets
-  `updated=1`. A rerun with unchanged code writes the same files. Ids are
+- Each gap generator sets its first element id with `start_ids_after(n)`, and
+  every element has `updated=1`. A rerun with unchanged code writes the same files. Ids are
   unique within one file, not across files.
 - No two generators write the same `inline/` file
   (`grep -ho 'save("[^"]*"' diagrams/_gen_*.py | sort | uniq -d` prints

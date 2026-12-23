@@ -144,11 +144,7 @@ export const chaptersThree: BookChapter[] = [
   },
 ];
 
-export const chaptersThreeWordCount = chaptersThree.reduce((sum, c) => sum + c.wordCount, 0);
-
 export const chapterThreePath = (c: BookChapter): string => `/third-book/${c.slug}`;
-
-export const chapterThreeParam = (c: BookChapter): string => c.slug;
 
 export const chapterThreeByParam = (param: string): BookChapter | undefined =>
   chaptersThree.find((c) => c.slug === param);

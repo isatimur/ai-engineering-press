@@ -21,8 +21,6 @@ export const PLAYBACK_SPEEDS = [1, 1.25, 1.5, 1.75, 2] as const;
 
 export const NARRATION_CREDIT = 'AI narration · ElevenLabs (Oliver)';
 
-export const TOTAL_SECONDS = AUDIOBOOK.reduce((s, t) => s + t.approxSeconds, 0);
-
 export const formatClock = (seconds: number): string => {
   if (!Number.isFinite(seconds) || seconds < 0) seconds = 0;
   const h = Math.floor(seconds / 3600);

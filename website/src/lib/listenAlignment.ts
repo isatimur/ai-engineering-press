@@ -50,11 +50,6 @@ export function activeDisplayWordIndex(alignment: ChapterAlignment, spokenIdx: n
   return hit >= 0 ? hit : null;
 }
 
-export function spokenIndexForDisplay(alignment: ChapterAlignment, displayIdx: number): number | null {
-  const v = alignment.displayMap[displayIdx];
-  return v === null || v === undefined ? null : v;
-}
-
 export function isDisplayWordActive(
   alignment: ChapterAlignment | null,
   activeSpokenIdx: number,

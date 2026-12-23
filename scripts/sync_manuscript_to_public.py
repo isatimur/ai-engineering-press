@@ -10,7 +10,6 @@ REPO = Path(__file__).resolve().parent.parent
 SOURCE = REPO / "05_Book_Ideas/Drafting Layer/AI Engineering Book - Manuscript Draft.md"
 DRAFTING_DIR = REPO / "public/drafting"
 CONTENT_DIR = REPO / "website/src/content"
-WEBSITE_ROOT = REPO / "website"
 
 
 def extract_chapters(text: str) -> list[tuple[int, str, str]]:

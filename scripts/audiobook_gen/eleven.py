@@ -12,7 +12,6 @@ from audiobook_gen import ffmpeg_ops as ff
 API_ROOT = "https://api.elevenlabs.io/v1/text-to-speech"
 DEFAULT_MODEL = "eleven_v3"
 DEFAULT_VOICE = "L1aJrPa7pLJEyYlh3Ilq"
-VOICE_LABEL = "Oliver"
 LANGUAGE_CODE = "en"
 OUTPUT_FORMAT = "mp3_44100_128"
 DEFAULT_SETTINGS = {
