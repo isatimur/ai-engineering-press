@@ -5,10 +5,14 @@ import {
   saveTextOnlyPreference,
   syncTextOnlyUrl,
 } from '../lib/readerMode';
+import { useHydrated } from './useHydrated';
 
 export function useTextOnlyMode() {
   const [searchParams] = useSearchParams();
-  const [textOnly, setTextOnly] = useState(() => isTextOnlyFromSearch(searchParams.toString()));
+  const hydrated = useHydrated();
+  const [textOnly, setTextOnly] = useState(
+    () => hydrated && isTextOnlyFromSearch(searchParams.toString()),
+  );
 
   useEffect(() => {
     setTextOnly(isTextOnlyFromSearch(searchParams.toString()));

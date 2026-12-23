@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useHydratedSearchParams } from '../hooks/useHydrated';
 import { Seo } from '../components/Seo';
 import { RedThreadNav } from '../components/nav/RedThreadNav';
 import { ChapterContextBanner } from '../components/evidence/ChapterContextBanner';
@@ -13,13 +14,13 @@ const EvidenceGraphView = lazy(() =>
 );
 
 const EvidenceGraphContent = () => {
-  const [params] = useSearchParams();
-  const chapter = params.get('chapter') ?? undefined;
+  const params = useHydratedSearchParams();
+  const chapter =params.get('chapter') ?? undefined;
   return <EvidenceGraphView chapterNumber={chapter} book={bookOneGraph} />;
 };
 
 export const EvidenceGraphPage = () => {
-  const [params] = useSearchParams();
+  const params = useHydratedSearchParams();
   const activeChapter = params.get('chapter') ?? undefined;
   const chapterMeta = activeChapter ? chapterByNumber(activeChapter) : undefined;
   const graphStats = bookOneGraph.api.getGraph().stats;
@@ -59,7 +60,7 @@ export const EvidenceGraphPage = () => {
               : 'How claims connect to practitioners and videos'}
           </h1>
           <p className="font-serif text-lg text-[var(--color-ink-muted)] max-w-2xl mb-8 leading-relaxed">
-            Auto-generated from {stats.corpus.videos.toLocaleString()} mapped corpus videos and{' '}
+            Auto-generated from {stats.corpus.videos.toLocaleString('en-US')} mapped corpus videos and{' '}
             {graphStats.claims} book claims with {graphStats.anchors} timestamp anchors. Explore
             co-citations between practitioners quoted on the same claim.
           </p>

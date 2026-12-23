@@ -168,7 +168,7 @@ const ChapterReaderItem = ({
               <ListenButton index={index} />
             </div>
             <div className="text-left md:text-right text-[var(--color-ink-muted)] flex flex-col gap-1">
-              <span>{chapter.wordCount.toLocaleString()} words</span>
+              <span>{chapter.wordCount.toLocaleString('en-US')} words</span>
               <span>{formatReadingTime(chapter.wordCount)}</span>
             </div>
           </div>

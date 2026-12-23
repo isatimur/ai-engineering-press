@@ -108,7 +108,7 @@ export const Hero = () => {
 
       <motion.div variants={textVariants} className="absolute bottom-32 left-6 lg:left-12 font-mono text-[10px] lg:text-xs tracking-widest text-[var(--color-ink)] z-20 leading-[1.8] uppercase">
         AI Engineer Knowledge Base<br/>
-        [ {stats.corpus.videos.toLocaleString()} source videos mapped ]<br/>
+        [ {stats.corpus.videos.toLocaleString('en-US')} source videos mapped ]<br/>
         [ {bookReadingTime} ]
       </motion.div>
 

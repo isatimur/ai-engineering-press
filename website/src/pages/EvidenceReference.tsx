@@ -10,7 +10,7 @@ import { DIM_LABELS, DIMS, hasJudgeData, judgeScores } from '../lib/judgeScores'
 
 type StatsData = typeof stats;
 
-const fmt = (n: number) => n.toLocaleString();
+const fmt = (n: number) => n.toLocaleString('en-US');
 
 const supportColor = (level: string) => {
   switch (level) {

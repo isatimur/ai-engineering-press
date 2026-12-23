@@ -62,7 +62,7 @@ export const Enterprise = () => {
           Adopting AI and becoming AI-native are different sentences with different price
           tags. The first is a budget line. The second is a redesign of how work is created,
           reviewed, and trusted. This book is the operating manual for that redesign —
-          drawn from {videos.toLocaleString()} talks by the people doing it, every claim
+          drawn from {videos.toLocaleString('en-US')} talks by the people doing it, every claim
           tied to a timestamped source.
         </p>
         <div className="flex flex-wrap gap-4">
@@ -135,7 +135,7 @@ export const Enterprise = () => {
               </div>
             </div>
             <div>
-              <div className="font-serif text-3xl leading-none">{videos.toLocaleString()}</div>
+              <div className="font-serif text-3xl leading-none">{videos.toLocaleString('en-US')}</div>
               <div className="mt-2 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--color-ink-muted)]">
                 talks in the corpus
               </div>

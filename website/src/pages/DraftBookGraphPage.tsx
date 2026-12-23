@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useHydratedSearchParams } from '../hooks/useHydrated';
 import type { DraftBook } from '../data/draftBooks';
 import { Seo } from '../components/Seo';
 
@@ -8,7 +9,7 @@ const EvidenceGraphView = lazy(() =>
 );
 
 export const DraftBookGraphPage = ({ book }: { book: DraftBook }) => {
-  const [params] = useSearchParams();
+  const params = useHydratedSearchParams();
   const active = params.get('chapter') ?? undefined;
   const chapter = active ? book.chapters.find((c) => c.number === active.padStart(2, '0')) : undefined;
   const stats = book.graph.api.getGraph().stats;
