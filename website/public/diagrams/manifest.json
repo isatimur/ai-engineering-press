@@ -269,28 +269,28 @@
     {
       "chapter": "01",
       "index": 5,
-      "title": "Ch01 Fig5 Capability Vs Expertise",
+      "title": "Capability Is Not Expertise",
       "src": "/diagrams/inline/ch01-fig5.png",
       "sourceFile": "ch01-fig5-capability-vs-expertise.excalidraw"
     },
     {
       "chapter": "01",
       "index": 6,
-      "title": "Ch01 Fig6 Two Recurring Cases",
+      "title": "Two Cases, One Pattern",
       "src": "/diagrams/inline/ch01-fig6.png",
       "sourceFile": "ch01-fig6-two-recurring-cases.excalidraw"
     },
     {
       "chapter": "01",
       "index": 7,
-      "title": "Ch01 Fig7 Make Standards Explicit",
+      "title": "Make the Standard Explicit",
       "src": "/diagrams/inline/ch01-fig7.png",
       "sourceFile": "ch01-fig7-make-standards-explicit.excalidraw"
     },
     {
       "chapter": "01",
       "index": 8,
-      "title": "Ch01 Fig8 Scattered To Discipline",
+      "title": "Not Subcultures — One Discipline",
       "src": "/diagrams/inline/ch01-fig8.png",
       "sourceFile": "ch01-fig8-scattered-to-discipline.excalidraw"
     },
@@ -318,49 +318,49 @@
     {
       "chapter": "02",
       "index": 4,
-      "title": "Ch02 Fig4 Comprehension Debt",
+      "title": "Comprehension Stops Being Free",
       "src": "/diagrams/inline/ch02-fig4.png",
       "sourceFile": "ch02-fig4-comprehension-debt.excalidraw"
     },
     {
       "chapter": "02",
       "index": 5,
-      "title": "Ch02 Fig5 Mode Switch Cost Of Wrong",
+      "title": "Switch on the Cost of Being Wrong",
       "src": "/diagrams/inline/ch02-fig5.png",
       "sourceFile": "ch02-fig5-mode-switch-cost-of-wrong.excalidraw"
     },
     {
       "chapter": "02",
       "index": 6,
-      "title": "Ch02 Fig6 Framing Gate",
+      "title": "The Framing Gate",
       "src": "/diagrams/inline/ch02-fig6.png",
       "sourceFile": "ch02-fig6-framing-gate.excalidraw"
     },
     {
       "chapter": "02",
       "index": 7,
-      "title": "Ch02 Fig7 Review War On Slop",
+      "title": "Review Is Where Standards Survive Abundance",
       "src": "/diagrams/inline/ch02-fig7.png",
       "sourceFile": "ch02-fig7-review-war-on-slop.excalidraw"
     },
     {
       "chapter": "02",
       "index": 8,
-      "title": "Ch02 Fig8 Constraints Are Care",
+      "title": "Constraints Are What Let You Delegate",
       "src": "/diagrams/inline/ch02-fig8.png",
       "sourceFile": "ch02-fig8-constraints-are-care.excalidraw"
     },
     {
       "chapter": "02",
       "index": 9,
-      "title": "Ch02 Fig9 Adults In The Room",
+      "title": "Better Harness, Same Need for Adults",
       "src": "/diagrams/inline/ch02-fig9.png",
       "sourceFile": "ch02-fig9-adults-in-the-room.excalidraw"
     },
     {
       "chapter": "02",
       "index": 10,
-      "title": "Ch02 Fig10 Production To Direction",
+      "title": "Fundamentals Migrate Upward",
       "src": "/diagrams/inline/ch02-fig10.png",
       "sourceFile": "ch02-fig10-production-to-direction.excalidraw"
     },
@@ -388,35 +388,35 @@
     {
       "chapter": "03",
       "index": 4,
-      "title": "Ch03 Fig4 Slop Era Tuesday",
+      "title": "One Tuesday in the Slop Era",
       "src": "/diagrams/inline/ch03-fig4.png",
       "sourceFile": "ch03-fig4-slop-era-tuesday.excalidraw"
     },
     {
       "chapter": "03",
       "index": 5,
-      "title": "Ch03 Fig5 Unstated Decisions",
+      "title": "A Patch Is ~500 Unstated Decisions",
       "src": "/diagrams/inline/ch03-fig5.png",
       "sourceFile": "ch03-fig5-unstated-decisions.excalidraw"
     },
     {
       "chapter": "03",
       "index": 6,
-      "title": "Ch03 Fig6 Agent Ready Checklist",
+      "title": "Agent-Ready Is a Checklist, Not a Vibe",
       "src": "/diagrams/inline/ch03-fig6.png",
       "sourceFile": "ch03-fig6-agent-ready-checklist.excalidraw"
     },
     {
       "chapter": "03",
       "index": 7,
-      "title": "Ch03 Fig7 Subagents Specialization",
+      "title": "Specialization Is Encoded Judgment",
       "src": "/diagrams/inline/ch03-fig7.png",
       "sourceFile": "ch03-fig7-subagents-specialization.excalidraw"
     },
     {
       "chapter": "03",
       "index": 8,
-      "title": "Ch03 Fig8 Environment Design",
+      "title": "The Edge Is Environment, Not the Model",
       "src": "/diagrams/inline/ch03-fig8.png",
       "sourceFile": "ch03-fig8-environment-design.excalidraw"
     },
@@ -444,49 +444,49 @@
     {
       "chapter": "04",
       "index": 4,
-      "title": "Ch04 Fig4 Admin Override Regression",
+      "title": "The admin-override regression",
       "src": "/diagrams/inline/ch04-fig4.png",
       "sourceFile": "ch04-fig4-admin-override-regression.excalidraw"
     },
     {
       "chapter": "04",
       "index": 5,
-      "title": "Ch04 Fig5 Revert And Reproduce",
+      "title": "Revert, then reproduce",
       "src": "/diagrams/inline/ch04-fig5.png",
       "sourceFile": "ch04-fig5-revert-and-reproduce.excalidraw"
     },
     {
       "chapter": "04",
       "index": 6,
-      "title": "Ch04 Fig6 Layers Of Evidence",
+      "title": "Self-verification is one layer, not proof",
       "src": "/diagrams/inline/ch04-fig6.png",
       "sourceFile": "ch04-fig6-layers-of-evidence.excalidraw"
     },
     {
       "chapter": "04",
       "index": 7,
-      "title": "Ch04 Fig7 Weight By Consequence",
+      "title": "Weight slices by consequence",
       "src": "/diagrams/inline/ch04-fig7.png",
       "sourceFile": "ch04-fig7-weight-by-consequence.excalidraw"
     },
     {
       "chapter": "04",
       "index": 8,
-      "title": "Ch04 Fig8 Externalize Judgment",
+      "title": "Evals externalize judgment",
       "src": "/diagrams/inline/ch04-fig8.png",
       "sourceFile": "ch04-fig8-externalize-judgment.excalidraw"
     },
     {
       "chapter": "04",
       "index": 9,
-      "title": "Ch04 Fig9 Organizational Control",
+      "title": "From one hero to shared infrastructure",
       "src": "/diagrams/inline/ch04-fig9.png",
       "sourceFile": "ch04-fig9-organizational-control.excalidraw"
     },
     {
       "chapter": "04",
       "index": 10,
-      "title": "Ch04 Fig10 Control System",
+      "title": "The control system, assembled",
       "src": "/diagrams/inline/ch04-fig10.png",
       "sourceFile": "ch04-fig10-control-system.excalidraw"
     },
@@ -528,28 +528,28 @@
     {
       "chapter": "05",
       "index": 6,
-      "title": "Ch05 Fig6 Misranked Matter Note",
+      "title": "The Misranked Matter Note",
       "src": "/diagrams/inline/ch05-fig6.png",
       "sourceFile": "ch05-fig6-misranked-matter-note.excalidraw"
     },
     {
       "chapter": "05",
       "index": 7,
-      "title": "Ch05 Fig7 Cost Is Mostly Input",
+      "title": "90% of the Cost Is Input",
       "src": "/diagrams/inline/ch05-fig7.png",
       "sourceFile": "ch05-fig7-cost-is-mostly-input.excalidraw"
     },
     {
       "chapter": "05",
       "index": 8,
-      "title": "Ch05 Fig8 Acceptance Test",
+      "title": "Context Quality Is Measured Downstream",
       "src": "/diagrams/inline/ch05-fig8.png",
       "sourceFile": "ch05-fig8-acceptance-test.excalidraw"
     },
     {
       "chapter": "05",
       "index": 9,
-      "title": "Ch05 Fig9 Amplification Rule",
+      "title": "A Better Model Amplifies Both",
       "src": "/diagrams/inline/ch05-fig9.png",
       "sourceFile": "ch05-fig9-amplification-rule.excalidraw"
     },
@@ -584,63 +584,63 @@
     {
       "chapter": "06",
       "index": 5,
-      "title": "Ch06 Fig5 Factory Operating System",
+      "title": "The Factory Needs an Operating System",
       "src": "/diagrams/inline/ch06-fig5.png",
       "sourceFile": "ch06-fig5-factory-operating-system.excalidraw"
     },
     {
       "chapter": "06",
       "index": 6,
-      "title": "Ch06 Fig6 Workflows With State",
+      "title": "Stateful Workflows, Not Loose Intelligence",
       "src": "/diagrams/inline/ch06-fig6.png",
       "sourceFile": "ch06-fig6-workflows-with-state.excalidraw"
     },
     {
       "chapter": "06",
       "index": 7,
-      "title": "Ch06 Fig7 History Is Execution",
+      "title": "History Is Execution, Not Just Debugging",
       "src": "/diagrams/inline/ch06-fig7.png",
       "sourceFile": "ch06-fig7-history-is-execution.excalidraw"
     },
     {
       "chapter": "06",
       "index": 8,
-      "title": "Ch06 Fig8 Replay Vs Snapshot",
+      "title": "Replay or Snapshot",
       "src": "/diagrams/inline/ch06-fig8.png",
       "sourceFile": "ch06-fig8-replay-vs-snapshot.excalidraw"
     },
     {
       "chapter": "06",
       "index": 9,
-      "title": "Ch06 Fig9 Two Scarce Resources",
+      "title": "The Control Plane Rations Two Scarce Resources",
       "src": "/diagrams/inline/ch06-fig9.png",
       "sourceFile": "ch06-fig9-two-scarce-resources.excalidraw"
     },
     {
       "chapter": "06",
       "index": 10,
-      "title": "Ch06 Fig10 Legacy As Runtime",
+      "title": "Legacy Systems Become Runtime Components",
       "src": "/diagrams/inline/ch06-fig10.png",
       "sourceFile": "ch06-fig10-legacy-as-runtime.excalidraw"
     },
     {
       "chapter": "06",
       "index": 11,
-      "title": "Ch06 Fig11 Observability Control Plane",
+      "title": "Observability Makes the Control Plane Real",
       "src": "/diagrams/inline/ch06-fig11.png",
       "sourceFile": "ch06-fig11-observability-control-plane.excalidraw"
     },
     {
       "chapter": "06",
       "index": 12,
-      "title": "Ch06 Fig12 Isolation Rungs",
+      "title": "Isolation Must Be Enforced by the Environment",
       "src": "/diagrams/inline/ch06-fig12.png",
       "sourceFile": "ch06-fig12-isolation-rungs.excalidraw"
     },
     {
       "chapter": "06",
       "index": 13,
-      "title": "Ch06 Fig13 Coordination Substitutes",
+      "title": "One Missing Primitive, Three Substitutes",
       "src": "/diagrams/inline/ch06-fig13.png",
       "sourceFile": "ch06-fig13-coordination-substitutes.excalidraw"
     },
@@ -675,35 +675,35 @@
     {
       "chapter": "07",
       "index": 5,
-      "title": "Ch07 Fig5 Four Control Baseline",
+      "title": "Four Controls, On By Default",
       "src": "/diagrams/inline/ch07-fig5.png",
       "sourceFile": "ch07-fig5-four-control-baseline.excalidraw"
     },
     {
       "chapter": "07",
       "index": 6,
-      "title": "Ch07 Fig6 Default Permission Table",
+      "title": "One Row Per Agent",
       "src": "/diagrams/inline/ch07-fig6.png",
       "sourceFile": "ch07-fig6-default-permission-table.excalidraw"
     },
     {
       "chapter": "07",
       "index": 7,
-      "title": "Ch07 Fig7 Disputed Filing Reconstruction",
+      "title": "The Day a Filing Is Disputed",
       "src": "/diagrams/inline/ch07-fig7.png",
       "sourceFile": "ch07-fig7-disputed-filing-reconstruction.excalidraw"
     },
     {
       "chapter": "07",
       "index": 8,
-      "title": "Ch07 Fig8 Tuned Autonomy",
+      "title": "Autonomy Is Dialed, Not Maximized",
       "src": "/diagrams/inline/ch07-fig8.png",
       "sourceFile": "ch07-fig8-tuned-autonomy.excalidraw"
     },
     {
       "chapter": "07",
       "index": 9,
-      "title": "Ch07 Fig9 Deserved Trust",
+      "title": "Deserved Trust Has Shape",
       "src": "/diagrams/inline/ch07-fig9.png",
       "sourceFile": "ch07-fig9-deserved-trust.excalidraw"
     },
@@ -745,28 +745,28 @@
     {
       "chapter": "08",
       "index": 6,
-      "title": "Ch08 Fig6 Realtime Stress Test",
+      "title": "Voice Is a Systems Stress Test",
       "src": "/diagrams/inline/ch08-fig6.png",
       "sourceFile": "ch08-fig6-realtime-stress-test.excalidraw"
     },
     {
       "chapter": "08",
       "index": 7,
-      "title": "Ch08 Fig7 Three Failure Modes",
+      "title": "Three Ways a Live Conversation Breaks",
       "src": "/diagrams/inline/ch08-fig7.png",
       "sourceFile": "ch08-fig7-three-failure-modes.excalidraw"
     },
     {
       "chapter": "08",
       "index": 8,
-      "title": "Ch08 Fig8 False Confidence Trap",
+      "title": "The False-Confidence Trap",
       "src": "/diagrams/inline/ch08-fig8.png",
       "sourceFile": "ch08-fig8-false-confidence-trap.excalidraw"
     },
     {
       "chapter": "08",
       "index": 9,
-      "title": "Ch08 Fig9 Forgiveness Gradient",
+      "title": "The Forgiveness Gradient",
       "src": "/diagrams/inline/ch08-fig9.png",
       "sourceFile": "ch08-fig9-forgiveness-gradient.excalidraw"
     },
@@ -801,35 +801,35 @@
     {
       "chapter": "09",
       "index": 5,
-      "title": "Ch09 Fig5 Monday Morning",
+      "title": "The Monday Pile Isn’t the Problem",
       "src": "/diagrams/inline/ch09-fig5.png",
       "sourceFile": "ch09-fig5-monday-morning.excalidraw"
     },
     {
       "chapter": "09",
       "index": 6,
-      "title": "Ch09 Fig6 Seats Vs Approval Path",
+      "title": "Count Seats, or Count Approval Paths",
       "src": "/diagrams/inline/ch09-fig6.png",
       "sourceFile": "ch09-fig6-seats-vs-approval-path.excalidraw"
     },
     {
       "chapter": "09",
       "index": 7,
-      "title": "Ch09 Fig7 Throughput Not Velocity",
+      "title": "More Output Is Not More Throughput",
       "src": "/diagrams/inline/ch09-fig7.png",
       "sourceFile": "ch09-fig7-throughput-not-velocity.excalidraw"
     },
     {
       "chapter": "09",
       "index": 8,
-      "title": "Ch09 Fig8 Consensus Review",
+      "title": "A Cheaper Verdict from Redundancy",
       "src": "/diagrams/inline/ch09-fig8.png",
       "sourceFile": "ch09-fig8-consensus-review.excalidraw"
     },
     {
       "chapter": "09",
       "index": 9,
-      "title": "Ch09 Fig9 Accountability Owner",
+      "title": "Every Widened Path Names an Owner",
       "src": "/diagrams/inline/ch09-fig9.png",
       "sourceFile": "ch09-fig9-accountability-owner.excalidraw"
     },
@@ -857,7 +857,7 @@
     {
       "chapter": "10",
       "index": 4,
-      "title": "Ch10 Fig4 Situated Intelligence",
+      "title": "Intelligence Has to Be Situated",
       "src": "/diagrams/inline/ch10-fig4.png",
       "sourceFile": "ch10-fig4-situated-intelligence.excalidraw"
     }

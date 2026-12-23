@@ -1,12 +1,13 @@
 # context
 
 ## Overview
-React context providers for reader settings, audiobook playback, and word-level listen highlighting. `src/routes.tsx` wraps every page in `SettingsProvider` and `AppLayout`. The `Reader` page adds `AudiobookProvider` and `ListenHighlightProvider`.
+React context providers for reader settings, audiobook playback, and word-level listen highlighting. `src/routes.tsx` wraps every page in `SettingsProvider`, `AppLayout`, and `GlossaryProvider`. The `Reader` page adds `AudiobookProvider` and `ListenHighlightProvider`.
 
 ## Interface
 - `AudiobookProvider({ children })` and `useAudiobook(): AudiobookContextType`. The value holds `tracks`, `currentIndex` (-1 means nothing loaded), `isPlaying`, `currentTime`, `duration`, `speed`, `speeds`, `playChapter(index)`, `toggle(fallbackIndex = 0)`, `seek(seconds)`, `setSpeed(speed)`, `next()`, and `prev()`. [AudiobookContext.tsx:AudiobookProvider] [AudiobookContext.tsx:useAudiobook]
 - `ListenHighlightProvider({ children })` and `useListenWords()`. The value holds `listenChapter`, `allocDisplayWordIndex()`, and `isWordActive(displayIdx)`. [ListenHighlightContext.tsx:ListenHighlightProvider] [ListenHighlightContext.tsx:useListenWords]
 - `SettingsProvider({ children })`, `useSettings()`, and types `Settings`, `SettingsContextType`. [SettingsContext.tsx:SettingsProvider] [SettingsContext.tsx:useSettings]
+- `GlossaryProvider({ children })`: holds the open term, renders `GlossaryDrawer`, and returns focus to the clicked term on close. [GlossaryProvider.tsx:GlossaryProvider]
 - `AppLayout({ children })`: wrapper that sets CSS variables (`--color-paper`, `--color-ink`, `--font-reader`, `--reader-line-spacing`, and others) from the settings. [SettingsContext.tsx:AppLayout]
 
 ## Invariants
@@ -15,7 +16,7 @@ React context providers for reader settings, audiobook playback, and word-level 
 - The `Audio` element is created only in `useEffect`, never during SSG. Playback calls do nothing before mount. [AudiobookContext.tsx:AudiobookProvider]
 - `loadAndPlay` ignores an index outside `AUDIOBOOK`. On `ended` it plays the next chapter, or stops after the last. `seek` clamps to `[0, audio.duration]`. `prev` clamps to 0. [AudiobookContext.tsx:loadAndPlay] [AudiobookContext.tsx:seek] [AudiobookContext.tsx:prev]
 - `listenChapter` is non-null only while a track is loaded and playing. The word counter resets to 0 on each render. A `cancelled` flag drops stale alignment loads. [ListenHighlightContext.tsx:ListenHighlightProvider]
-- Settings defaults: theme `sepia`, typography `serif`, font size `md`, line spacing `relaxed`, sound `off`. `updateSettings` merges the partial and saves the result. [SettingsContext.tsx:SettingsProvider] [SettingsContext.tsx:updateSettings]
+- Settings defaults: theme `sepia`, typography `serif`, font size `md`, line spacing `relaxed`, sound `off`. The first render always uses the defaults, so it matches the prerendered HTML; saved settings load right after hydration. `updateSettings` merges the partial and saves the result. [SettingsContext.tsx:SettingsProvider] [SettingsContext.tsx:updateSettings]
 
 ## Side Effects
 - `AudiobookProvider` creates `new Audio()` on mount and removes its listeners and pauses on unmount. Each `loadAndPlay` scrolls `#book-chapter-<n>` into view. [AudiobookContext.tsx:AudiobookProvider] [AudiobookContext.tsx:loadAndPlay]

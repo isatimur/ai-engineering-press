@@ -106,7 +106,7 @@ export const DraftBookChapterPage = ({ book }: { book: DraftBook }) => {
 
           {!textOnly && postcard && (
             <div className="px-6 pt-4 pb-14">
-              <FigureFlip card={postcard} />
+              <FigureFlip key={chapter.number} card={postcard} />
             </div>
           )}
 

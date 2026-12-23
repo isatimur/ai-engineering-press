@@ -85,6 +85,7 @@ export const LightboxProvider = ({ children }: { children: React.ReactNode }) =>
         >
           <div
             className="flex-1 overflow-hidden flex items-center justify-center"
+            data-lenis-prevent
             onWheel={onWheel}
             onMouseDown={onMouseDown}
             onMouseMove={onMouseMove}

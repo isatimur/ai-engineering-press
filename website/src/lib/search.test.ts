@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { markdownToText, buildSearchIndex, search } from './search';
-import type { BookChapter } from '../data/bookChapters';
-import type { GlossaryTerm } from '../data/glossary';
+import { chapterByParam, chapters as bookChapters, type BookChapter } from '../data/bookChapters';
+import { GLOSSARY, type GlossaryTerm } from '../data/glossary';
 
 const chapters: BookChapter[] = [
   {
@@ -43,7 +43,7 @@ const glossary: GlossaryTerm[] = [
     id: 'harness-engineering',
     display: ['Harness engineering', 'Harness'],
     definition: 'Shaping the environment around a model so delegated work succeeds.',
-    chapterRef: '03',
+    chapterRef: '01',
   },
   {
     id: 'eval',
@@ -95,7 +95,18 @@ describe('search', () => {
     const g = search(index, 'harness').find((r) => r.kind === 'glossary');
     expect(g).toBeTruthy();
     expect(g!.title).toBe('Harness engineering');
-    expect(g!.href).toContain('/read/03');
+    expect(g!.href).toBe('/read/01-the-shift');
+  });
+  it('links a glossary term without a chapter ref to the About the lab section', () => {
+    const g = search(index, 'eval').find((r) => r.kind === 'glossary');
+    expect(g!.href).toBe('/#about-the-lab');
+  });
+  it('links every record of the real book to a page that exists', () => {
+    const records = buildSearchIndex(bookChapters, GLOSSARY);
+    expect(records.filter((r) => r.kind === 'glossary')).toHaveLength(GLOSSARY.length);
+    for (const r of records.filter((r) => r.href !== '/#about-the-lab')) {
+      expect(chapterByParam(r.href.replace('/read/', '')), `${r.title}: ${r.href}`).toBeDefined();
+    }
   });
   it('ranks a title/term match above an incidental body mention', () => {
     expect(search(index, 'evals')[0].title.toLowerCase()).toContain('eval');

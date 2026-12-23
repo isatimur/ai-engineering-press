@@ -5,7 +5,7 @@ Components that render a book chapter: the article body, illustrations, the stic
 
 ## Interface
 - `AssessmentCta()`: aside with links to `/assess` and `/enterprise`. [AssessmentCta.tsx:AssessmentCta]
-- `ChapterArticle({ chapter: BookChapter })`: splits `chapter.content` on blank lines and renders a `MarkdownBlock` per block. It adds `InlineIllustration` after `## ` headings, `ExpandableSummary`, `EvidenceClaimMarkers`, and a "Practical checklist" callout. [ChapterArticle.tsx:ChapterArticle]
+- `ChapterArticle({ chapter: BookChapter, figuresAlwaysVisible? = false })`: splits `chapter.content` on blank lines and renders a `MarkdownBlock` per block. It adds `InlineIllustration` after `## ` headings, `ExpandableSummary`, `EvidenceClaimMarkers`, and a "Practical checklist" callout. [ChapterArticle.tsx:ChapterArticle]
 - `ChapterExplainerVideo({ video: ChapterVideo })`. [ChapterExplainerVideo.tsx:ChapterExplainerVideo]
 - `ChapterIllustration({ chapter, index? })`: the `index` prop is declared but not used. [ChapterIllustration.tsx:ChapterIllustration]
 - `ChapterStage({ chapter, activeIndex })`: crossfading stack of the opener and inline figures, with a progress bar. [ChapterStage.tsx:ChapterStage]
@@ -21,7 +21,7 @@ Components that render a book chapter: the article body, illustrations, the stic
 - `ChapterArticle` splits the checklist at the block equal to `## Practical checklist`. With no such block, no callout renders. Checklist blocks get no figures. [ChapterArticle.tsx:ChapterArticle] [ChapterArticle.tsx:renderBlock]
 - `ChapterIllustration` returns `null` when `opener(chapter.number)` is empty. `ChapterStage` returns `null` when it has no opener and no figures. [ChapterIllustration.tsx:ChapterIllustration] [ChapterStage.tsx:ChapterStage]
 - `ChapterReaderItem` counts a figure anchor as passed when its top is above 35% of `window.innerHeight`. `textOnly` hides the opener and the sticky stage. `JudgeScorecard` renders only when `scoreForChapter(chapter.number)` returns a value. [FullBookReader.tsx:ChapterReaderItem]
-- `InlineIllustration` is hidden at `lg` and up, because the sticky stage shows the figure on desktop. With `alwaysVisible` (book 2, which has no sticky stage) it shows at every width. [InlineIllustration.tsx:InlineIllustration]
+- `InlineIllustration` is hidden at `lg` and up, because the sticky stage shows the figure on desktop. With `alwaysVisible` (the book 1 chapter pages, book 2, and the Russian edition, which have no sticky stage) it shows at every width. [InlineIllustration.tsx:InlineIllustration]
 - `SecondBookArticle` turns `[[id|Label]]` into `Label` and `[[id]]` into `id`. It does not use the book 1 manifest or evidence markers. [SecondBookArticle.tsx:stripWikilinks]
 
 ## Side Effects

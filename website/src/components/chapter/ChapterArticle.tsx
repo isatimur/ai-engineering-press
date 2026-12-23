@@ -7,7 +7,12 @@ import { EvidenceClaimMarkers } from '../evidence/EvidenceClaimMarkers';
 import { inlineFigsForChapter } from '../../lib/manifest';
 import { useListenWords } from '../../context/ListenHighlightContext';
 
-export const ChapterArticle = ({ chapter }: { chapter: BookChapter }) => {
+type Props = {
+  chapter: BookChapter;
+  figuresAlwaysVisible?: boolean;
+};
+
+export const ChapterArticle = ({ chapter, figuresAlwaysVisible = false }: Props) => {
   const { listenChapter } = useListenWords();
   const listen = listenChapter === chapter.number;
   const rawBlocks = chapter.content
@@ -40,6 +45,7 @@ export const ChapterArticle = ({ chapter }: { chapter: BookChapter }) => {
           <InlineIllustration
             fig={fig}
             label={`Figure ${chapter.number}.${figIndex + 1}`}
+            alwaysVisible={figuresAlwaysVisible}
           />
         ) : null}
       </React.Fragment>

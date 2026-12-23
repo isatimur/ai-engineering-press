@@ -41,10 +41,12 @@ export const GlossaryDrawer = ({ termId, onClose }: Props) => {
         onClick={onClose}
       />
       <motion.div
+        inert={!isOpen}
+        data-lenis-prevent
         initial={{ x: '100%' }}
         animate={{ x: isOpen ? '0%' : '100%' }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed top-0 right-0 bottom-0 w-full md:w-[440px] lg:w-[500px] bg-[var(--color-paper)] z-[70] border-l border-[var(--color-border)] shadow-2xl flex flex-col"
+        className={`fixed top-0 right-0 bottom-0 w-full md:w-[440px] lg:w-[500px] bg-[var(--color-paper)] z-[70] border-l border-[var(--color-border)] flex flex-col ${isOpen ? 'shadow-2xl' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-label={term ? `Glossary: ${term.display[0]}` : 'Glossary'}

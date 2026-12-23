@@ -1,5 +1,5 @@
 import type { RouteRecord } from 'vite-react-ssg';
-import { Outlet } from 'react-router-dom';
+import { Outlet, ScrollRestoration } from 'react-router-dom';
 import { Catalogue } from './pages/Catalogue';
 import { VisualGuide } from './pages/VisualGuide';
 import { Reader } from './pages/Reader';
@@ -42,6 +42,7 @@ import {
 import { BookOneExcerpt, SecondBookExcerpt, ThirdBookExcerpt } from './pages/BookExcerpt';
 
 import { SettingsProvider, AppLayout } from './context/SettingsContext';
+import { GlossaryProvider } from './context/GlossaryProvider';
 import { PRESS_ORIGIN } from './data/book';
 
 const PRESS_HOST = new URL(PRESS_ORIGIN).hostname;
@@ -49,7 +50,10 @@ const PRESS_HOST = new URL(PRESS_ORIGIN).hostname;
 const Root = () => (
   <SettingsProvider>
     <AppLayout>
-      <Outlet />
+      <GlossaryProvider>
+        <Outlet />
+      </GlossaryProvider>
+      <ScrollRestoration />
     </AppLayout>
   </SettingsProvider>
 );

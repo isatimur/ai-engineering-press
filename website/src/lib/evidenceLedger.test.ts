@@ -9,6 +9,12 @@ describe('evidenceLedger', () => {
     expect(rows.every((r) => r.anchorCount > 0)).toBe(true);
   });
 
+  it('gives every row its own key, though chapters share claims', () => {
+    const rows = buildEvidenceLedger();
+    expect(new Set(rows.map((r) => r.claimId)).size).toBeLessThan(rows.length);
+    expect(new Set(rows.map((r) => r.rowKey)).size).toBe(rows.length);
+  });
+
   it('groups rows by chapter without loss', () => {
     const rows = buildEvidenceLedger();
     const grouped = ledgerByChapter(rows);

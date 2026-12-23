@@ -45,6 +45,8 @@ export const Sidebar = ({ isOpen, onClose }: Props) => {
       />
 
       <motion.div
+        inert={!isOpen}
+        data-lenis-prevent
         initial={{ x: "100%" }}
         animate={{ x: isOpen ? "0%" : "100%" }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}

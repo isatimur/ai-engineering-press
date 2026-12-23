@@ -23,6 +23,13 @@ describe('manifest', () => {
     expect(figs[0].index).toBe(1);
   });
 
+  it('captions every inline figure with words, never with its file name', () => {
+    for (const fig of manifest.inline) {
+      expect(fig.title, fig.sourceFile).toMatch(/\p{L}{3}/u);
+      expect(fig.title, fig.sourceFile).not.toMatch(/^ch\d+ fig\d+/i);
+    }
+  });
+
   it('conceptById() finds a known concept', () => {
     const c = conceptById('harness-engineering');
     expect(c).toBeDefined();
