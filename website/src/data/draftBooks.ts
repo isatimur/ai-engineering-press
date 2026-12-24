@@ -4,6 +4,7 @@ import type { FigureBook } from './bookFigures';
 import type { Postcard } from './figurePostcards';
 import { createEvidenceGraphApi } from '../lib/evidenceGraph';
 import type { ChapterVideo } from './chapterVideos';
+import type { ChapterAudio } from './draftAudio';
 import type { GraphBook } from '../lib/graphBooks';
 import type { BookTheme } from '../lib/bookTheme';
 
@@ -22,6 +23,7 @@ export type DraftBook = {
   ogCard: (c: BookChapter) => string;
   video: (c: BookChapter) => ChapterVideo | undefined;
   videos: ChapterVideo[];
+  audio: (c: BookChapter) => ChapterAudio | undefined;
   libraryId: string;
   theme: BookTheme;
   description: string;
@@ -32,12 +34,13 @@ export const DRAFT_BOOK_PATHS: Record<string, string> = {
   'the-shape-of-the-work': '/third-book',
 };
 
-type DraftBookSource = Omit<DraftBook, 'indexPath' | 'chapters' | 'byParam' | 'graph' | 'ogCard' | 'video'> & {
+type DraftBookSource = Omit<DraftBook, 'indexPath' | 'chapters' | 'byParam' | 'graph' | 'ogCard' | 'video' | 'audio'> & {
   chapters: BookChapter[];
   textOf: (chapterNumber: string) => string;
+  recordings?: ChapterAudio[];
 };
 
-export const createDraftBook = ({ textOf, ...source }: DraftBookSource): DraftBook => {
+export const createDraftBook = ({ textOf, recordings = [], ...source }: DraftBookSource): DraftBook => {
   const { chapterPath, evidence, videos } = source;
   const indexPath = DRAFT_BOOK_PATHS[source.libraryId];
   const chapters = source.chapters.map((c) => ({ ...c, content: textOf(c.number) }));
@@ -56,6 +59,7 @@ export const createDraftBook = ({ textOf, ...source }: DraftBookSource): DraftBo
     },
     ogCard: (c) => `/og${indexPath}/chapter-${c.number}.png`,
     video: (c) => videos.find((v) => v.chapterSlug === c.slug),
+    audio: (c) => recordings.find((r) => r.chapterSlug === c.slug),
     videos: chapters.flatMap((c) => videos.filter((v) => v.chapterSlug === c.slug)),
   };
 };

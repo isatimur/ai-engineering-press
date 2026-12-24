@@ -6,6 +6,7 @@ Components that render a book chapter: the article body, illustrations, the stic
 ## Interface
 - `AssessmentCta()`: aside with links to `/assess` and `/enterprise`. [AssessmentCta.tsx:AssessmentCta]
 - `ChapterArticle({ chapter: BookChapter, figuresAlwaysVisible? = false })`: splits `chapter.content` on blank lines and renders a `MarkdownBlock` per block. It adds `InlineIllustration` after `## ` headings, `ExpandableSummary`, `EvidenceClaimMarkers`, and a "Practical checklist" callout. [ChapterArticle.tsx:ChapterArticle]
+- `ChapterAudioPlayer({ audio: ChapterAudio, title })`: a native `<audio controls preload="none">` with its length and narration credit. Draft book chapter pages show it when a recording exists. [ChapterAudioPlayer.tsx:ChapterAudioPlayer]
 - `ChapterExplainerVideo({ video: ChapterVideo })`. [ChapterExplainerVideo.tsx:ChapterExplainerVideo]
 - `ChapterStage({ chapter, activeIndex })`: crossfading stack of the opener and inline figures, with a progress bar. [ChapterStage.tsx:ChapterStage]
 - `DynamicVisuals({ colorMarker, type: 'gradient' | 'particles' | 'geometric' })`. [DynamicVisuals.tsx:DynamicVisuals]
