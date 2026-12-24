@@ -3,7 +3,8 @@ import { Chapter01 } from './chapter01/Chapter01';
 import { TOTAL_DURATION_IN_FRAMES as CH01_DURATION } from './chapter01/durations';
 import { Chapter02 } from './chapter02/Chapter02';
 import { TOTAL_DURATION_IN_FRAMES as CH02_DURATION } from './chapter02/durations';
-import { DraftExplainer, TOTAL_DURATION_IN_FRAMES as DRAFT_DURATION } from './draft/Explainer';
+import { DraftExplainer } from './draft/Explainer';
+import { totalFrames } from './draft/spec';
 import { draftSpecs } from './draft/specs';
 import { FPS } from './theme';
 import { OgCard, ogCardDefaultProps } from './ogcard/OgCard';
@@ -31,7 +32,7 @@ export const RemotionRoot = () => (
         key={spec.id}
         id={spec.id}
         component={DraftExplainer}
-        durationInFrames={DRAFT_DURATION}
+        durationInFrames={totalFrames(spec)}
         fps={FPS}
         width={1920}
         height={1080}

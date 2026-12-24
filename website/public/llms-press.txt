@@ -20,12 +20,12 @@ Status: Published (10 chapters · 32,906 words).
 
 ## The Model Layer & The Long Tail: Training, Inference, and the Domains Beyond Text
 
-An early, source-anchored draft on how AI engineering is reshaping training, inference, and the long tail of domains beyond text. Status: Drafting (8 chapters · 17,648 words · 47 claims · 98 anchors).
+An early, source-anchored draft on how AI engineering is reshaping training, inference, and the long tail of domains beyond text. Status: Drafting (8 chapters · 18,079 words · 47 claims · 98 anchors).
 
 - [The Model Layer & The Long Tail](https://aiepress.com/second-book): the book's home page.
 - [Chapter 1: Training and the Turn to RL](https://aiepress.com/second-book/the-turn-to-rl): Why the center of gravity in model-building moved from pre-training to post-training — and reinforcement learning above all.
 - [Chapter 2: Inference Economics](https://aiepress.com/second-book/inference-economics): Why serving a model, not training it, is where the cost, the latency, and most AI engineering careers actually live.
-- [Chapter 3: Building Frontier Models](https://aiepress.com/second-book/frontier-models): Why building a frontier model became its own engineering culture, and why the frontier is now crowded rather than a two-lab race.
+- [Chapter 3: Building Frontier Models](https://aiepress.com/second-book/frontier-models): How frontier labs choose what to work on, why some give the result away, and how to build so that you can change models.
 - [Chapter 4: Beyond Text: Models for Speech, Media, Perception, and Action](https://aiepress.com/second-book/beyond-text): How speech, media, recommendation, driving, and embodiment models are all converging on the same LLM-shaped design.
 - [Chapter 5: Robotics and the Physical World](https://aiepress.com/second-book/robotics): Why robotics is not "agents plus a body" — the physical world adds constraints the standard harness never has to handle.
 - [Chapter 6: Regulated and High-Stakes Domains](https://aiepress.com/second-book/high-stakes-domains): Why finance, legal, insurance, and medicine need a different engineering posture, not just a smarter general model.

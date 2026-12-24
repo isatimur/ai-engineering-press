@@ -229,19 +229,26 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
 - **Candidate chapters:** 3
 - **Reusable phrasing:** The gap the industry assumed was permanent turned out to be a lead measured in months, and a lead measured in months is not a moat.
 
-## 14) Perceived "stagnation" is a training-budget story, not a ceiling
-- **Why it matters:** The common complaint that the frontier has plateaued mistakes a spending decision for a physical limit. Today's flagships are close to 2022-era architecture and pre-training, refined rather than replaced; gains come from training longer and from post-training, not from a new way to build. The leap is still available — it just costs a training run nobody has finished paying for. This is why hardware and strategy are inseparable: what a lab can build is set by what it can afford to train.
-- **Support level:** moderate (single-source; one analyst's account, not a settled consensus)
+## 14) Whether the frontier has stalled is disputed: a gap between training runs, or a ceiling on size
+- **Why it matters:** A team that plans around a much larger model is betting on one side of an open question. Around mid-2024 Patel read the plateau as a gap between runs. In 2026 Hooker and Han say size itself has stopped paying, and that gains now come from post-training and reasoning. Neither side supports waiting for the next model.
+- **Support level:** moderate (three named sources who disagree; the claim is the dispute, not either answer)
 - **Supporting sources:**
   - [[476-gFyBdBm0AGo-system-design-for-next-gen-frontier-models-dylan-patel-semianalysis|#476 — Dylan Patel, SemiAnalysis]] — "The models that we're using today are largely the same as the models that were trained in 2022"; flagships are smaller models trained for longer (GPT-4/Turbo/4o; 3.5 Sonnet smaller than Opus but better because trained better).
     - **Anchor:** `gFyBdBm0AGo` 00:00:33.559 → 00:00:38.680 · confidence: high
     - **Quote:** "uh models that we're using today are largely the same as the models that were trained in 2022"
     - **Currency checked (2026-11-13):** the premise still stands, and the strongest counter-example in the newer corpus confirms it rather than breaking it. Swept the 370 newer talks for `no longer a transformer|not a transformer|new architecture|post[- ]transformer|beyond transformers` — 5 hits, and the only genuine non-transformer at scale is #1185 (`T72nqdC92PM`), a 3B state-space vision model trained from scratch and claimed SOTA for block-level OCR. But its own speaker says why that is a story: today's vision-language models, "like Gwen [Qwen — the transcript garbles the name], Gemma, etc., *are built on transformers.*" (00:04:43.414), and the SSM is his deliberate departure. A specialist exception that has to explain itself against the default is evidence of the default. Patel's claim is about frontier models, and nothing here displaces one.
     - **Currency checked (2026-09-14):** the *premise* stands. Sweeps across all 333 talks added after this source for `same architecture|still (just )?a transformer|architecture has(n't) changed|new architecture|architecturally`, `\b2022\b`, and `stagnat|plateau|hit a wall|scaling laws are` produced no source saying today's flagships are not largely 2022-era. The architecture hits fail the test on reading: DeepMind's text diffusion self-describes as "a more forward-looking research area" and "a research preview"; diffusion Gemma is cited as an inference trick. The strongest churn hit actually confirms Patel — *"every model was dense the transformer plus plus… it's an old transformer. Okay. Plus RMS lay plus some extra tricks… And then now it's like oh my it's like transformer plus+ plus"* (#1006-batch `J4_jCrTxMkk`, 35:25) — increments on the 2022 transformer, by the speaker's own framing. **Date the "today":** Patel pins it himself to roughly mid-2024 — *"3.5 CET came out recently but again that's actually smaller than Opus but it's somehow better because they trained it for longer right but we haven't seen a extremely large Model come out yet and and but we will soon"* (00:46). "We will soon" is an unfulfilled prediction two years before the reader's present.
-- **Caveats / counterevidence:** Single-source; Patel's analysis, not a settled consensus. Some argue the plateau is real and architectural, not budgetary. **The corroborating source this caveat asked for was searched on 2026-09-14, and what turned up points the other way.** Patel's premise (same architecture, gains from training longer) survives, but his *resolution* — that the leap is still available and merely costs a training run nobody has finished paying for — now has two newer named sources against it. Sara Hooker (Adaption Labs, `XEd_SRVHBgU`, 2026-08-14): *"my argument is in no frontier AI lab is going to four exercise their model again for pre-training"* (18:44), *"we are probably at the ceiling of size"* (18:59), and *"again we've hit the ceiling and so it's almost like no one is going to supersize their model or if they do it's not clear it's beneficial"* (19:42). Daniel Han (`uIiA6DquRiE`, 2026-07-15): *"scaling intelligence in terms of parameters probably has plateaued most likely"* (01:41:12). Treat the budget-vs-ceiling question as contested, not settled, and do not let this claim carry public weight on its own.
+  - [[1008-XEd_SRVHBgU-adaption-labs-gradient-free-continual-learning-sara-hooker-adaption|#1008 — Sara Hooker, Adaption]] — frontier labs will not scale pre-training up again; the gains come from what is done at the current size.
+    - **Anchor:** `XEd_SRVHBgU` 00:18:58.840 → 00:19:06.480 · confidence: high
+    - **Quote:** "I'm saying we are probably at the ceiling of size, which means that that's fine because it means okay, it's what you innovate within that."
+  - [[834-uIiA6DquRiE-special-topics-in-kernels-rl-reward-hacking-in-agents-daniel-han-unsloth|#834 — Daniel Han, Unsloth]] — parameter scaling has probably plateaued, so the effort moves to reasoning.
+    - **Anchor:** `uIiA6DquRiE` 01:41:08.719 → 01:41:19.119 · confidence: high
+    - **Quote:** "scaling intelligence in terms of parameters probably has plateaued most likely"
+- **Restated (2026-12-24):** this claim used to say that stagnation is a training-budget story and not a ceiling. Hooker and Han moved from the caveat to the sources, and the claim is now the dispute itself.
+- **Caveats / counterevidence:** Patel spoke around mid-2024, Hooker and Han in mid-2026, so part of the disagreement may be the date. **The corroborating source this caveat asked for was searched on 2026-09-14, and what turned up points the other way.** Patel's premise (same architecture, gains from training longer) survives, but his *resolution* — that the leap is still available and merely costs a training run nobody has finished paying for — now has two newer named sources against it. Sara Hooker (Adaption Labs, `XEd_SRVHBgU`, 2026-08-14): *"my argument is in no frontier AI lab is going to four exercise their model again for pre-training"* (18:44), *"we are probably at the ceiling of size"* (18:59), and *"again we've hit the ceiling and so it's almost like no one is going to supersize their model or if they do it's not clear it's beneficial"* (19:42). Daniel Han (`uIiA6DquRiE`, 2026-07-15): *"scaling intelligence in terms of parameters probably has plateaued most likely"* (01:41:12). Treat the budget-vs-ceiling question as contested, not settled, and do not let this claim carry public weight on its own.
 - **Correction (2026-08-28):** support level lowered from `strong` during the book-2 claim-support audit. The caveat already conceded the weakness in prose; the level field did not carry it. See `research_passes/2026-08-27-book2-claim-support-audit.md`.
 - **Candidate chapters:** 3
-- **Reusable phrasing:** The plateau is not the ceiling of the architecture. It is the lag between what has been trained and what could be.
+- **Reusable phrasing:** Ship something that earns its keep on the model you have today, and treat the next one as a bonus.
 
 ## 15) Frontier progress is bottleneck-hunting, not broad improvement
 - **Why it matters:** Labs advance by identifying the single most limiting weakness in the current best system and unblocking it — a diagnostic discipline, where naming the right bottleneck is harder than generating fixes. This also explains how a smaller team competes without matching compute: if the next gain is one correct unblocking rather than broad expensive improvement, focus can beat scale.
@@ -301,6 +308,9 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
   - [[400-b0xlsQ_6wUQ-the-future-of-qwen-a-generalist-agent-model-junyang-lin-alibaba-qwen|#400 — Junyang Lin, Alibaba Qwen]] — Qwen shipped continuously as an open series since 2023 toward the stated goal of a generalist agent model.
     - **Anchor:** `b0xlsQ_6wUQ` 00:15:55.680 → 00:16:06.720 · confidence: high
     - **Quote:** "We love open sourcing because open sourcing really helps us quite a lot. Um by uh the developers can give us some feedbacks to help us uh improve our models."
+  - [[439-wJwTlvb_TSo-wtf-do-people-use-open-models-for|#439 — Eugene Cheah, Featherless.ai]] — the adopter's side: Mistral Nemo spread partly because its licence did not worry company lawyers.
+    - **Anchor:** `wJwTlvb_TSo` 00:04:41.240 → 00:04:49.680 · confidence: high
+    - **Quote:** "it was without the Llama license restriction that many Enterprise lawyers were rather uncomfortable about"
 - **Caveats / counterevidence:** Sources are the releasing labs themselves, so the "strategy" reading is partly their own narrative; a critic might see competitive pressure or talent signaling as equal drivers. The ecosystem-control mechanism is argued, not measured here.
 - **Candidate chapters:** 3
 - **Reusable phrasing:** Open weights are how a lab that is not first in raw capability can still become the substrate the field standardizes on.
@@ -697,3 +707,86 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
 - **Caveats / counterevidence:** One person's count, dated to 2025. Willison defines "significant" as releases that people working in the field should at least know about.
 - **Candidate chapters:** 3
 - **Reusable phrasing:** Thirty significant releases in six months is more than one a week.
+
+## 48) Open weights are worth running for four narrow reasons, and lock-in is rarely one of them
+- **Why it matters:** Teams argue about open against closed as a matter of principle. The companies that move do it for one workload with a specific need: quality on a task, latency, cost per user action, or difference from competitors.
+- **Support level:** moderate (one vendor's view of its buyers, plus a survey that shows open and closed used together)
+- **Supporting sources:**
+  - [[189-3WV1vT0B0cg-the-rise-of-open-models-in-the-enterprise-amir-haghighat-baseten|#189 — Amir Haghighat, Baseten]] — rejects lock-in and compliance as reasons, then names the four that hold.
+    - **Anchor:** `3WV1vT0B0cg` 00:09:21.680 → 00:09:29.600 · confidence: high
+    - **Quote:** "every single user action can result in literally 50 inference calls"
+    - **Anchor:** `3WV1vT0B0cg` 00:05:49.840 → 00:05:53.520 · confidence: high
+    - **Quote:** "is not something that I hear about"
+    - **Anchor:** `3WV1vT0B0cg` 00:08:32.159 → 00:08:37.440 · confidence: high
+    - **Quote:** "optimized for high throughput and high QPS at the expense of latency"
+  - [[906-RGe6EjucbzI-the-biggest-challenge-in-your-stack-evals-evals-evals-2026-state-of-ai-engineering-results|#906 — Barr Yaron, Amplify]] — 2026 survey: 94% use closed models in production, 45% use open weights, and over 90% of the open-weight users also use closed ones.
+    - **Anchor:** `RGe6EjucbzI` 00:05:56.160 → 00:06:03.440 · confidence: high
+    - **Quote:** "94% use closed models. 45% are using openweight models."
+    - **Currency checked (2026-12-24):** the newest edition of the survey, and no later share found. Swept talks #834 and up for open or closed models next to a percentage: 8 hits, and this is the only measured production share.
+    - **Anchor:** `RGe6EjucbzI` 00:18:28.640 → 00:18:39.280 · confidence: high
+    - **Quote:** "Open weights augment but they don't replace."
+- **Caveats / counterevidence:** Baseten sells hosting for open models, so Haghighat gains when companies move. Sachs (claim 50) treats freedom to switch as leverage, which cuts against the point about lock-in.
+- **Candidate chapters:** 3
+- **Reusable phrasing:** If none of the four describes you, stay on the API. If one does, move that one workload.
+
+## 49) Running open weights yourself means building a service, not starting a server
+- **Why it matters:** The weights are free and the operation is not. A team that prices only the GPUs will miss failover, cold starts and crash recovery.
+- **Support level:** moderate, single-source
+- **Supporting sources:**
+  - [[189-3WV1vT0B0cg-the-rise-of-open-models-in-the-enterprise-amir-haghighat-baseten|#189 — Amir Haghighat, Baseten]] — an open model, a serving engine and GPUs do not add up to production inference.
+    - **Anchor:** `3WV1vT0B0cg` 00:13:46.639 → 00:13:55.600 · confidence: high
+    - **Quote:** "does not guarantee you you know more than two nines uh and I and I saw this firsthand"
+- **Caveats / counterevidence:** Haghighat sells the alternative. The downtime figures in the chapter (over seven hours a month at two nines, about four minutes at four) are arithmetic, not from the talk.
+- **Candidate chapters:** 2, 3
+- **Reusable phrasing:** The weights are free and the service is not.
+
+## 50) The model in production rarely changes, so the ability to switch has to be built
+- **Why it matters:** Releases arrive weekly and production models stay for quarters or years. A team that cannot prove quickly that a replacement is good enough is locked in, whatever its contract says.
+- **Support level:** strong (three independent sources; the design advice comes from Sachs)
+- **Supporting sources:**
+  - [[439-wJwTlvb_TSo-wtf-do-people-use-open-models-for|#439 — Eugene Cheah, Featherless.ai]] — production models stay far longer than people expect.
+    - **Anchor:** `wJwTlvb_TSo` 00:04:23.320 → 00:04:31.960 · confidence: high
+    - **Quote:** "production in in Enterprises tends to not be changed for quarters or or even years at a time"
+  - [[335-84Vtz2IL1Ug-fun-stories-from-building-openrouter-and-where-all-this-is-going-alex-atallah-openrouter|#335 — Alex Atallah, OpenRouter]] — the same holds on a platform where switching costs almost nothing.
+    - **Anchor:** `84Vtz2IL1Ug` 00:13:22.399 → 00:13:31.200 · confidence: high
+    - **Quote:** "It's not the case that people just hop from model to model. Like it tends to be sticky"
+  - [[924--I5W5QVAT8E-notion-s-token-town-sarah-sachs-notion|#924 — Sarah Sachs, Notion]] — Notion routes about 75% of its traffic automatically and refuses commitments that remove the choice.
+    - **Anchor:** `-I5W5QVAT8E` 00:13:22.160 → 00:13:30.399 · confidence: high
+    - **Quote:** "we also have an auto model there at the top that handles about 75% of our traffic"
+    - **Currency checked (2026-12-24):** no later figure for Notion. Swept talks #834 and up for auto mode, auto model or model routing next to a percentage: 4 hits, and only this one is a share of traffic.
+    - **Anchor:** `-I5W5QVAT8E` 00:14:52.720 → 00:15:00.320 · confidence: high
+    - **Quote:** "I don't think the discount is ever worth the loss in optionality."
+    - **Anchor:** `-I5W5QVAT8E` 00:16:41.759 → 00:16:54.320 · confidence: high
+    - **Quote:** "if the tasks that you're having today are good enough, then in six months, they're probably covered by open weight."
+    - **Currency checked (2026-12-24):** still a forecast, and the newer talks lean the same way. Swept talks #834 and up for open models next to a time lag or "catch up": 10 hits. #849 (`7JgIS42mz7U`) says the gap is shrinking, #1042 (`bdHaOXZOhcM`) puts it at three to six months, and none says it is growing.
+- **Caveats / counterevidence:** Notion and OpenRouter both sell model choice. That a missing proof is what traps a team is the chapter's inference. The six-month figure is a forecast.
+- **Candidate chapters:** 3
+- **Reusable phrasing:** The danger is a model you keep because nobody knows what would break.
+
+## 51) A model upgrade can raise your bill even when the price per token stays the same
+- **Why it matters:** Teams compare price per token. A reasoning model that writes three times as many output tokens costs three times as much to run, and a forced retirement removes the option to stay.
+- **Support level:** moderate, single-source
+- **Supporting sources:**
+  - [[924--I5W5QVAT8E-notion-s-token-town-sarah-sachs-notion|#924 — Sarah Sachs, Notion]] — two upgrades Notion has faced; the labs are not named.
+    - **Anchor:** `-I5W5QVAT8E` 00:05:46.720 → 00:05:49.919 · confidence: high
+    - **Quote:** "it uses three times as many output tokens"
+    - **Anchor:** `-I5W5QVAT8E` 00:06:01.280 → 00:06:12.080 · confidence: high
+    - **Quote:** "It's 40% more than its predecessor, which is being deprecated in the next four months. These are real scenarios that we face at notion."
+    - **Currency checked (2026-12-24):** a dated event, not a standing price. Swept talks #834 and up for model price rises and retirement notices: 2 hits, neither about a forced upgrade. Read "the next four months" from the date of the talk.
+- **Caveats / counterevidence:** One buyer's account. The models are not identified, so the figures cannot be checked.
+- **Candidate chapters:** 2, 3
+- **Reusable phrasing:** An upgrade at the same price per token can still triple the bill.
+
+## 52) A small private benchmark tells you more about a release than a public leaderboard
+- **Why it matters:** Public tests wear out as labs train toward them. A few dozen cases from your own product show, on the day of a release, whether it helps you.
+- **Support level:** moderate
+- **Supporting sources:**
+  - [[269-YpY83-kA7Bo-2025-in-llms-so-far-illustrated-by-pelicans-on-bicycles-simon-willison|#269 — Simon Willison]] — stopped trusting leaderboards and relies on a home-made test.
+    - **Anchor:** `YpY83-kA7Bo` 00:01:05.360 → 00:01:14.159 · confidence: high
+    - **Quote:** "my own little benchmark, which started as a joke and has actually turned into something that I I rely on quite a lot"
+  - [[253-W3khHzajE04-benchmarks-are-memes-how-what-we-measure-shapes-ai-and-us-alex-duffy-every-to|#253 — Alex Duffy, Every.to]] — a public benchmark spreads, gets trained on, and saturates.
+    - **Anchor:** `W3khHzajE04` 00:03:11.519 → 00:03:24.800 · confidence: high
+    - **Quote:** "the model providers then train on it or test on it until it eventually becomes saturated"
+- **Caveats / counterevidence:** Willison's benchmark is public now, so labs can aim at it too. The figure of fifty cases is the chapter's advice, not from a source.
+- **Candidate chapters:** 3
+- **Reusable phrasing:** Take fifty real cases from your product, including the ones that went wrong.

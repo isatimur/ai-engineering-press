@@ -11,7 +11,7 @@
   },
   "exempt_sections": {
     "Chapter 2 — Inference Economics.md": ["Inference is the discipline, not the afterthought"],
-    "Chapter 3 — Building Frontier Models.md": ["The frontier is a discipline, not a club"],
+    "Chapter 3 — Building Frontier Models.md": ["Practical checklist"],
     "Chapter 4 — Beyond Text.md": ["The model layer is one discipline"],
     "Chapter 5 — Robotics and the Physical World.md": ["What robotics makes the playbook unlearn"],
     "Chapter 6 — Regulated and High-Stakes Domains.md": ["The stake is the standard"],

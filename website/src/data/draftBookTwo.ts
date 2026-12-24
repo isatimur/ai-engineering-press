@@ -27,8 +27,8 @@ export const bookTwo = createDraftBook({
   theme: { accent: '#0F6B63', paper: '#EDF3F0', ink: '#0E1F1C' },
   description:
     'Part I is the model layer: why model-building moved from pre-training to post-training and ' +
-    'reinforcement learning, why serving a model is where the cost and the latency live, and why the ' +
-    'frontier is now crowded rather than a two-lab race. Part II is the long tail: speech, media, ' +
+    'reinforcement learning, why serving a model is where the cost and the latency live, and how to ' +
+    'build when the model underneath you keeps changing. Part II is the long tail: speech, media, ' +
     'perception and action converging on one LLM-shaped design; robotics, where the physical world adds ' +
     'constraints the standard harness never has to handle; regulated domains, which need a different ' +
     'engineering posture; and creative, education and game work, which keeps the model in a narrow lane ' +

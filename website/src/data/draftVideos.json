@@ -24,11 +24,11 @@
       "chapterSlug": "frontier-models",
       "src": "/video/book2/chapter-03-frontier-models.mp4",
       "poster": "/video/book2/chapter-03-poster.jpg",
-      "durationSeconds": 34,
+      "durationSeconds": 60,
       "width": 1920,
       "height": 1080,
       "uploadDate": "2026-11-24",
-      "description": "A 34-second explainer of \"Building Frontier Models\": Stagnation is a training-budget story, not a ceiling. Includes Raia Hadsell (DeepMind)'s quote, source-anchored to the claims ledger."
+      "description": "A 60-second explainer of \"Building Frontier Models\": Labs ship something significant every week. Build to switch. Includes Raia Hadsell (DeepMind)'s quote, source-anchored to the claims ledger."
     },
     {
       "chapterSlug": "beyond-text",
