@@ -2,22 +2,7 @@ import { useMemo } from 'react';
 import { Img, staticFile } from 'remotion';
 import { theme, AUTHORS } from '../theme';
 import { SceneBackground, FadeInOut, Kicker, Big, TermCard, SeriesWithProgress } from '../shared/primitives';
-import type { ExplainerSpec } from './spec';
-
-export const SCENE_DURATIONS = {
-  hook: 90,
-  titleCard: 90,
-  intro: 60,
-  term1: 75,
-  term2: 75,
-  term3: 105,
-  punch: 90,
-  quote: 150,
-  stats: 120,
-  outro: 150,
-} as const;
-
-export const TOTAL_DURATION_IN_FRAMES = Object.values(SCENE_DURATIONS).reduce((sum, d) => sum + d, 0);
+import { sceneDurations, type ExplainerSpec } from './spec';
 
 export const anchorLabel = (start: string) => {
   const [h, m, s] = start.split(':').map((p) => parseInt(p, 10));
@@ -53,7 +38,7 @@ const Accented = ({ lead, accent }: { lead: string; accent: string }) => (
 
 const scenes = (s: ExplainerSpec) => {
   const [open, middle, close] = s.backdrops;
-  const D = SCENE_DURATIONS;
+  const D = sceneDurations(s);
 
   const Hook = () => (
     <SceneBackground backdrop={open}>

@@ -36,7 +36,7 @@ export const chaptersTwo: BookChapter[] = [
     number: '03',
     slug: 'frontier-models',
     title: 'Building Frontier Models',
-    promise: 'Why building a frontier model became its own engineering culture, and why the frontier is now crowded rather than a two-lab race.',
+    promise: 'How frontier labs choose what to work on, why some give the result away, and how to build so that you can change models.',
     status: 'Drafting',
     wordCount: words03,
   },

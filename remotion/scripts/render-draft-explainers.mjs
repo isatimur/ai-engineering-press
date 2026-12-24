@@ -3,7 +3,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { addMusic } from './add-music.mjs';
+import { addMusic, addMusicUnderVoice } from './add-music.mjs';
+import { sceneDurations } from '../src/draft/spec.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const WEB = join(ROOT, '..', 'website');
@@ -49,8 +50,10 @@ for (const file of readdirSync(SPECS).filter((f) => /^book[23]-\d\d\.ts$/.test(f
     mkdirSync(dir, { recursive: true });
     console.log(`Rendering ${spec.id}...`);
     execFileSync('npx', ['remotion', 'render', spec.id, mp4, '--gl=angle', '--concurrency=1'], { cwd: ROOT, stdio: 'inherit' });
-    addMusic(book, mp4);
-    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-ss', '4', '-i', mp4, '-frames:v', '1', '-q:v', '3', poster]);
+    if (spec.narration) addMusicUnderVoice(book, mp4, join(ROOT, 'public', 'narration', `book${book}-${n}.m4a`));
+    else addMusic(book, mp4);
+    const oneSecondIntoTitle = String(sceneDurations(spec).hook / 30 + 1);
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-ss', oneSecondIntoTitle,'-i', mp4, '-frames:v', '1', '-q:v', '3', poster]);
   }
   if (!existsSync(mp4)) continue;
 

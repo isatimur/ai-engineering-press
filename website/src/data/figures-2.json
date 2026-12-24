@@ -156,27 +156,41 @@
       "title": "Building Frontier Models — the argument",
       "file": "ch03/ch03-opener.png",
       "claimIds": [
-        "claims#13",
-        "claims#14",
         "claims#15",
-        "claims#16",
         "claims#17",
-        "claims#18"
+        "claims#18",
+        "claims#48",
+        "claims#50",
+        "claims#52"
       ],
       "sources": [
-        "#439 — Eugene Cheah, Featherless.ai",
-        "#189 — Amir Haghighat, Baseten",
-        "#74 — Olive Song, MiniMax",
-        "#476 — Dylan Patel, SemiAnalysis",
         "#13 — Raia Hadsell, DeepMind",
         "#267 — Jack Rae, DeepMind",
-        "#67 — Jacob Kahn, FAIR Meta",
-        "#253 — Alex Duffy, Every.to",
-        "#137 — Barr Yaron, Amplify",
-        "#9 — Omar Sanseviero, DeepMind",
         "#528 — Devendra Chaplot, Mistral AI",
-        "#480 — Kathleen Kenealy, DeepMind",
-        "#400 — Junyang Lin, Alibaba Qwen"
+        "#400 — Junyang Lin, Alibaba Qwen",
+        "#253 — Alex Duffy, Every.to",
+        "#189 — Amir Haghighat, Baseten",
+        "#906 — Barr Yaron, Amplify",
+        "#269 — Simon Willison",
+        "#439 — Eugene Cheah, Featherless.ai",
+        "#335 — Alex Atallah, OpenRouter",
+        "#924 — Sarah Sachs, Notion"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "ch03-open-weights-decision",
+      "chapter": "03",
+      "kind": "inline",
+      "title": "When open weights are worth it",
+      "sectionHeading": "When open weights are worth it",
+      "file": "ch03/ch03-open-weights-decision.png",
+      "claimIds": [
+        "claims#48",
+        "claims#49"
+      ],
+      "sources": [
+        "#189 — Amir Haghighat, Baseten"
       ],
       "reviewed": false
     },

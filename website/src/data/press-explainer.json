@@ -266,8 +266,8 @@
     },
     {
       "book": 2,
-      "claims": 47,
-      "shared": 19,
+      "claims": 52,
+      "shared": 21,
       "chapters": [
         {
           "n": 1,
@@ -275,11 +275,11 @@
         },
         {
           "n": 2,
-          "claims": 9
+          "claims": 11
         },
         {
           "n": 3,
-          "claims": 11
+          "claims": 16
         },
         {
           "n": 4,
@@ -326,7 +326,7 @@
         {
           "a": 2,
           "b": 3,
-          "shared": 2
+          "shared": 4
         },
         {
           "a": 2,

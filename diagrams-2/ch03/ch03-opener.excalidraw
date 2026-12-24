@@ -71,7 +71,7 @@
    "id": "role",
    "x": 80,
    "y": 138,
-   "text": "The frontier stopped being a club of two labs. It is now a discipline with many practitioners.",
+   "text": "The model you build on will change. Build so that you can change it yourself.",
    "fontSize": 20,
    "fontFamily": 2,
    "strokeColor": "#64748b"
@@ -89,7 +89,7 @@
    "fillStyle": "solid",
    "roughness": 0,
    "label": {
-    "text": "\"You do not need a billion dollars to compete with the big labs.\"   #439 Eugene Cheah, Featherless.ai",
+    "text": "\"I don't think the discount is ever worth the loss in optionality.\"   #924 Sarah Sachs, Notion",
     "fontSize": 19,
     "fontFamily": 2,
     "strokeColor": "#ffffff"
@@ -100,14 +100,14 @@
    "id": "ma",
    "x": 80,
    "y": 300,
-   "text": "MOVEMENT A \u00b7 HOW A LAB ADVANCES \u00b7 the method",
+   "text": "WHAT THE LABS DO \u00b7 you do not control this",
    "fontSize": 18,
    "fontFamily": 2,
    "strokeColor": "#0f766e"
   },
   {
    "type": "rectangle",
-   "id": "b14",
+   "id": "b15",
    "x": 80,
    "y": 335,
    "width": 420,
@@ -118,7 +118,7 @@
    "fillStyle": "solid",
    "roughness": 0,
    "label": {
-    "text": "\"Stagnation\" is a training-budget lag,\nnot a ceiling\nclaims#14",
+    "text": "They hunt one bottleneck\nat a time\nclaims#15",
     "fontSize": 19,
     "fontFamily": 2,
     "strokeColor": "#134e4a"
@@ -126,7 +126,7 @@
   },
   {
    "type": "rectangle",
-   "id": "b15",
+   "id": "b18",
    "x": 530,
    "y": 335,
    "width": 420,
@@ -137,7 +137,7 @@
    "fillStyle": "solid",
    "roughness": 0,
    "label": {
-    "text": "Progress is bottleneck-hunting:\nfix the root, skip the leaves\nclaims#15",
+    "text": "They give weights away for\nreach, upgrades and feedback\nclaims#18",
     "fontSize": 19,
     "fontFamily": 2,
     "strokeColor": "#134e4a"
@@ -145,7 +145,7 @@
   },
   {
    "type": "rectangle",
-   "id": "b16",
+   "id": "b17",
    "x": 980,
    "y": 335,
    "width": 420,
@@ -156,7 +156,7 @@
    "fillStyle": "solid",
    "roughness": 0,
    "label": {
-    "text": "Reasoning work starts in code,\na sandbox the model can execute\nclaims#16",
+    "text": "They train toward the tests\nthat people watch\nclaims#17",
     "fontSize": 19,
     "fontFamily": 2,
     "strokeColor": "#134e4a"
@@ -188,7 +188,7 @@
    "id": "down_l",
    "x": 760,
    "y": 500,
-   "text": "focus beats scale, so teams without\na closed lab's budget reach the frontier",
+   "text": "you cannot set their schedule,\nso prepare your own decisions",
    "fontSize": 17,
    "fontFamily": 2,
    "strokeColor": "#9f1239"
@@ -198,14 +198,14 @@
    "id": "mb",
    "x": 80,
    "y": 590,
-   "text": "MOVEMENT B \u00b7 WHO SETS THE STANDARD \u00b7 the politics",
+   "text": "WHAT YOU DECIDE \u00b7 this is yours",
    "fontSize": 18,
    "fontFamily": 2,
    "strokeColor": "#155e75"
   },
   {
    "type": "rectangle",
-   "id": "b13",
+   "id": "b48",
    "x": 80,
    "y": 625,
    "width": 420,
@@ -216,7 +216,7 @@
    "fillStyle": "solid",
    "roughness": 0,
    "label": {
-    "text": "The open-model gap has largely closed:\na lead of months, not a moat\nclaims#13",
+    "text": "Open weights: one workload,\none good reason\nclaims#48",
     "fontSize": 19,
     "fontFamily": 2,
     "strokeColor": "#134e4a"
@@ -224,7 +224,7 @@
   },
   {
    "type": "rectangle",
-   "id": "b18",
+   "id": "b52",
    "x": 530,
    "y": 625,
    "width": 420,
@@ -235,7 +235,7 @@
    "fillStyle": "solid",
    "roughness": 0,
    "label": {
-    "text": "Open weights are a strategy:\nbecome the substrate others build on\nclaims#18",
+    "text": "Your own test: fifty real cases,\nfailures included\nclaims#52",
     "fontSize": 19,
     "fontFamily": 2,
     "strokeColor": "#134e4a"
@@ -243,7 +243,7 @@
   },
   {
    "type": "rectangle",
-   "id": "b17",
+   "id": "b50",
    "x": 980,
    "y": 625,
    "width": 420,
@@ -254,7 +254,7 @@
    "fillStyle": "solid",
    "roughness": 0,
    "label": {
-    "text": "Benchmarks steer the field:\nwhat is measured gets built\nclaims#17",
+    "text": "Build to switch: prove quickly\nthat a replacement is good enough\nclaims#50",
     "fontSize": 19,
     "fontFamily": 2,
     "strokeColor": "#134e4a"
@@ -265,7 +265,7 @@
    "id": "cite",
    "x": 80,
    "y": 780,
-   "text": "Sources: #439 Eugene Cheah (Featherless.ai) \u00b7 #189 Amir Haghighat (Baseten) \u00b7 #74 Olive Song (MiniMax) \u00b7 #476 Dylan Patel (SemiAnalysis)\n#13 Raia Hadsell (DeepMind) \u00b7 #267 Jack Rae (DeepMind) \u00b7 #67 Jacob Kahn (FAIR Meta) \u00b7 #253 Alex Duffy (Every.to) \u00b7 #137 Barr Yaron (Amplify)\n#9 Omar Sanseviero (DeepMind) \u00b7 #528 Devendra Chaplot (Mistral AI) \u00b7 #480 Kathleen Kenealy (DeepMind) \u00b7 #400 Junyang Lin (Alibaba Qwen)",
+   "text": "Sources: #13 Raia Hadsell (DeepMind) \u00b7 #267 Jack Rae (DeepMind) \u00b7 #528 Devendra Chaplot (Mistral AI) \u00b7 #400 Junyang Lin (Alibaba Qwen)\n#253 Alex Duffy (Every.to) \u00b7 #189 Amir Haghighat (Baseten) \u00b7 #906 Barr Yaron (Amplify) \u00b7 #269 Simon Willison\n#439 Eugene Cheah (Featherless.ai) \u00b7 #335 Alex Atallah (OpenRouter) \u00b7 #924 Sarah Sachs (Notion)",
    "fontSize": 15,
    "fontFamily": 2,
    "strokeColor": "#475569"

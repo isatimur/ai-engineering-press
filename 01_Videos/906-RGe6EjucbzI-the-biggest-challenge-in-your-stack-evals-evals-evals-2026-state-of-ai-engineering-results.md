@@ -21,7 +21,7 @@ summary: "Bar, an investment partner at Amplify, presents the 2026 State of AI E
 # "The biggest challenge in your stack? Evals, Evals, Evals" - 2026 State of AI Engineering results
 
 ## Summary
-Bar, an investment partner at Amplify, runs a yearly survey on the state of AI engineering. This year, for the first time, it ran with partners including Notion, and it drew 1,048 respondents. Her framing: AI engineering is "more of a discipline than a job title." The sample skews senior in software but new to AI: over half of those with 10+ years of software experience have three years or less of AI experience.
+Barr Yaron, an investment partner at Amplify, runs a yearly survey on the state of AI engineering. This year, for the first time, it ran with partners including Notion, and it drew 1,048 respondents. Her framing: AI engineering is "more of a discipline than a job title." The sample skews senior in software but new to AI: over half of those with 10+ years of software experience have three years or less of AI experience.
 
 **Modalities**
 Text dominates. Audio has the strongest "intent to adopt ratio" (non-users who plan to adopt): 56%, up from 37% last year. The biggest real jump is image generation, which doubled from 18% to 36% of respondents using it and feeling good about it.

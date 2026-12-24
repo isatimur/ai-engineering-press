@@ -415,7 +415,7 @@
     },
     {
       "claim_id": "claims#14",
-      "text": "Perceived \"stagnation\" is a training-budget story, not a ceiling",
+      "text": "Whether the frontier has stalled is disputed: a gap between training runs, or a ceiling on size",
       "support_level": "moderate",
       "anchors": [
         {
@@ -426,6 +426,24 @@
           "confidence": "high",
           "label": "#476 — Dylan Patel, SemiAnalysis",
           "quote": "uh models that we're using today are largely the same as the models that were trained in 2022"
+        },
+        {
+          "video_id": "XEd_SRVHBgU",
+          "start": "00:18:58.840",
+          "end": "00:19:06.480",
+          "start_seconds": 1138,
+          "confidence": "high",
+          "label": "#1008 — Sara Hooker, Adaption",
+          "quote": "I'm saying we are probably at the ceiling of size, which means that that's fine because it means okay, it's what you innovate within that."
+        },
+        {
+          "video_id": "uIiA6DquRiE",
+          "start": "01:41:08.719",
+          "end": "01:41:19.119",
+          "start_seconds": 6068,
+          "confidence": "high",
+          "label": "#834 — Daniel Han, Unsloth",
+          "quote": "scaling intelligence in terms of parameters probably has plateaued most likely"
         }
       ]
     },
@@ -535,6 +553,15 @@
           "confidence": "high",
           "label": "#400 — Junyang Lin, Alibaba Qwen",
           "quote": "We love open sourcing because open sourcing really helps us quite a lot. Um by uh the developers can give us some feedbacks to help us uh improve our models."
+        },
+        {
+          "video_id": "wJwTlvb_TSo",
+          "start": "00:04:41.240",
+          "end": "00:04:49.680",
+          "start_seconds": 281,
+          "confidence": "high",
+          "label": "#439 — Eugene Cheah, Featherless.ai",
+          "quote": "it was without the Llama license restriction that many Enterprise lawyers were rather uncomfortable about"
         }
       ]
     },
@@ -551,6 +578,176 @@
           "confidence": "high",
           "label": "#269 — Simon Willison",
           "quote": "I counted 30 significant model releases in the past six months."
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#48",
+      "text": "Open weights are worth running for four narrow reasons, and lock-in is rarely one of them",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "3WV1vT0B0cg",
+          "start": "00:09:21.680",
+          "end": "00:09:29.600",
+          "start_seconds": 561,
+          "confidence": "high",
+          "label": "#189 — Amir Haghighat, Baseten",
+          "quote": "every single user action can result in literally 50 inference calls"
+        },
+        {
+          "video_id": "3WV1vT0B0cg",
+          "start": "00:05:49.840",
+          "end": "00:05:53.520",
+          "start_seconds": 349,
+          "confidence": "high",
+          "label": "#189 — Amir Haghighat, Baseten",
+          "quote": "is not something that I hear about"
+        },
+        {
+          "video_id": "3WV1vT0B0cg",
+          "start": "00:08:32.159",
+          "end": "00:08:37.440",
+          "start_seconds": 512,
+          "confidence": "high",
+          "label": "#189 — Amir Haghighat, Baseten",
+          "quote": "optimized for high throughput and high QPS at the expense of latency"
+        },
+        {
+          "video_id": "RGe6EjucbzI",
+          "start": "00:05:56.160",
+          "end": "00:06:03.440",
+          "start_seconds": 356,
+          "confidence": "high",
+          "label": "#906 — Barr Yaron, Amplify",
+          "quote": "94% use closed models. 45% are using openweight models."
+        },
+        {
+          "video_id": "RGe6EjucbzI",
+          "start": "00:18:28.640",
+          "end": "00:18:39.280",
+          "start_seconds": 1108,
+          "confidence": "high",
+          "label": "#906 — Barr Yaron, Amplify",
+          "quote": "Open weights augment but they don't replace."
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#49",
+      "text": "Running open weights yourself means building a service, not starting a server",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "3WV1vT0B0cg",
+          "start": "00:13:46.639",
+          "end": "00:13:55.600",
+          "start_seconds": 826,
+          "confidence": "high",
+          "label": "#189 — Amir Haghighat, Baseten",
+          "quote": "does not guarantee you you know more than two nines uh and I and I saw this firsthand"
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#50",
+      "text": "The model in production rarely changes, so the ability to switch has to be built",
+      "support_level": "strong",
+      "anchors": [
+        {
+          "video_id": "wJwTlvb_TSo",
+          "start": "00:04:23.320",
+          "end": "00:04:31.960",
+          "start_seconds": 263,
+          "confidence": "high",
+          "label": "#439 — Eugene Cheah, Featherless.ai",
+          "quote": "production in in Enterprises tends to not be changed for quarters or or even years at a time"
+        },
+        {
+          "video_id": "84Vtz2IL1Ug",
+          "start": "00:13:22.399",
+          "end": "00:13:31.200",
+          "start_seconds": 802,
+          "confidence": "high",
+          "label": "#335 — Alex Atallah, OpenRouter",
+          "quote": "It's not the case that people just hop from model to model. Like it tends to be sticky"
+        },
+        {
+          "video_id": "-I5W5QVAT8E",
+          "start": "00:13:22.160",
+          "end": "00:13:30.399",
+          "start_seconds": 802,
+          "confidence": "high",
+          "label": "#924 — Sarah Sachs, Notion",
+          "quote": "we also have an auto model there at the top that handles about 75% of our traffic"
+        },
+        {
+          "video_id": "-I5W5QVAT8E",
+          "start": "00:14:52.720",
+          "end": "00:15:00.320",
+          "start_seconds": 892,
+          "confidence": "high",
+          "label": "#924 — Sarah Sachs, Notion",
+          "quote": "I don't think the discount is ever worth the loss in optionality."
+        },
+        {
+          "video_id": "-I5W5QVAT8E",
+          "start": "00:16:41.759",
+          "end": "00:16:54.320",
+          "start_seconds": 1001,
+          "confidence": "high",
+          "label": "#924 — Sarah Sachs, Notion",
+          "quote": "if the tasks that you're having today are good enough, then in six months, they're probably covered by open weight."
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#51",
+      "text": "A model upgrade can raise your bill even when the price per token stays the same",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "-I5W5QVAT8E",
+          "start": "00:05:46.720",
+          "end": "00:05:49.919",
+          "start_seconds": 346,
+          "confidence": "high",
+          "label": "#924 — Sarah Sachs, Notion",
+          "quote": "it uses three times as many output tokens"
+        },
+        {
+          "video_id": "-I5W5QVAT8E",
+          "start": "00:06:01.280",
+          "end": "00:06:12.080",
+          "start_seconds": 361,
+          "confidence": "high",
+          "label": "#924 — Sarah Sachs, Notion",
+          "quote": "It's 40% more than its predecessor, which is being deprecated in the next four months. These are real scenarios that we face at notion."
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#52",
+      "text": "A small private benchmark tells you more about a release than a public leaderboard",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "YpY83-kA7Bo",
+          "start": "00:01:05.360",
+          "end": "00:01:14.159",
+          "start_seconds": 65,
+          "confidence": "high",
+          "label": "#269 — Simon Willison",
+          "quote": "my own little benchmark, which started as a joke and has actually turned into something that I I rely on quite a lot"
+        },
+        {
+          "video_id": "W3khHzajE04",
+          "start": "00:03:11.519",
+          "end": "00:03:24.800",
+          "start_seconds": 191,
+          "confidence": "high",
+          "label": "#253 — Alex Duffy, Every.to",
+          "quote": "the model providers then train on it or test on it until it eventually becomes saturated"
         }
       ]
     }
@@ -859,6 +1056,47 @@
           "confidence": "high",
           "label": "#147 — Neil Dwyer, Gabber",
           "quote": "we could actually just fine-tune the silence away."
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#49",
+      "text": "Running open weights yourself means building a service, not starting a server",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "3WV1vT0B0cg",
+          "start": "00:13:46.639",
+          "end": "00:13:55.600",
+          "start_seconds": 826,
+          "confidence": "high",
+          "label": "#189 — Amir Haghighat, Baseten",
+          "quote": "does not guarantee you you know more than two nines uh and I and I saw this firsthand"
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#51",
+      "text": "A model upgrade can raise your bill even when the price per token stays the same",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "-I5W5QVAT8E",
+          "start": "00:05:46.720",
+          "end": "00:05:49.919",
+          "start_seconds": 346,
+          "confidence": "high",
+          "label": "#924 — Sarah Sachs, Notion",
+          "quote": "it uses three times as many output tokens"
+        },
+        {
+          "video_id": "-I5W5QVAT8E",
+          "start": "00:06:01.280",
+          "end": "00:06:12.080",
+          "start_seconds": 361,
+          "confidence": "high",
+          "label": "#924 — Sarah Sachs, Notion",
+          "quote": "It's 40% more than its predecessor, which is being deprecated in the next four months. These are real scenarios that we face at notion."
         }
       ]
     }

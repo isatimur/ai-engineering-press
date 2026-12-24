@@ -92,6 +92,20 @@ npm run music:explainers -- 1 ../website/public/video/chapter-01-the-shift.mp4
 
 The track is slowed to end with the video, faded in and out, and normalised to about -17 LUFS.
 
+### Narration
+
+A Book 2 or 3 spec can carry an optional `narration`: one spoken line and one length in frames per scene.
+Those lengths replace the default ones. Record the voice before you render:
+
+```bash
+ELEVENLABS_API_KEY=... npm run narrate:explainers:draft -- book2-03
+```
+
+The script records all lines in one ElevenLabs take, places each line in its scene, and writes
+`public/narration/book2-03.m4a`. It fails when a line is longer than its scene and prints the frames it needs.
+The take is cached in `out/narration/`, so a change of scene lengths does not cost a new recording.
+The render then plays the music at normal speed and lowers it under the voice.
+
 This sandbox has `google-chrome-stable` preinstalled; `remotion.config.ts`
 points the renderer at it (`/usr/local/bin/google-chrome`) so no browser
 download is needed. On a machine without a preinstalled Chrome, delete that
