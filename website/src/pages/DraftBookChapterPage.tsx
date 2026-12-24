@@ -5,6 +5,7 @@ import { SecondBookArticle } from '../components/chapter/SecondBookArticle';
 import { BookOpenerFigure } from '../components/chapter/BookOpenerFigure';
 import { FigureFlip } from '../components/chapter/FigureFlip';
 import { postcardFor } from '../data/figurePostcards';
+import { ChapterAudioPlayer } from '../components/chapter/ChapterAudioPlayer';
 import { ChapterExplainerVideo } from '../components/chapter/ChapterExplainerVideo';
 import { BookContentsDrawer } from '../components/draft/BookContentsDrawer';
 import { ShareButton } from '../components/draft/ShareButton';
@@ -54,6 +55,7 @@ export const DraftBookChapterPage = ({ book }: { book: DraftBook }) => {
   const next = idx < book.chapters.length - 1 ? book.chapters[idx + 1] : undefined;
   const opener = book.figures.opener(chapter.number);
   const video = book.video(chapter);
+  const audio = book.audio(chapter);
   const chapterNo = parseInt(chapter.number, 10);
   const postcard = postcardFor(book.postcards, chapter.number);
 
@@ -102,6 +104,7 @@ export const DraftBookChapterPage = ({ book }: { book: DraftBook }) => {
             </p>
             <h1 className="font-serif text-4xl md:text-5xl leading-tight mb-4">{chapter.title}</h1>
             <p className="font-serif italic text-xl text-[var(--color-ink-muted)] mb-6">{chapter.promise}</p>
+            {audio && <ChapterAudioPlayer audio={audio} title={chapter.title} />}
           </div>
 
           {!textOnly && postcard && (

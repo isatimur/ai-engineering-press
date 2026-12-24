@@ -148,6 +148,20 @@ describe.each(BOOKS)('$folder pages', ({ book, folder }) => {
     }
   });
 
+  it('shows each committed recording on its own chapter page only', () => {
+    for (const ch of book.chapters) {
+      const audio = book.audio(ch);
+      const html = render(book, book.chapterPath(ch), `${book.indexPath}/:slug`, <DraftBookChapterPage book={book} />);
+      if (!audio) {
+        expect(html.includes('<audio'), ch.slug).toBe(false);
+        continue;
+      }
+      expect(audio.src, ch.slug).toContain(`ch-${ch.number}.mp3`);
+      expect(existsSync(resolve(website, 'public', audio.src.slice(1))), audio.src).toBe(true);
+      expect(html).toContain(`src="${audio.src}"`);
+    }
+  });
+
   it('has a committed share card for every chapter, under this book', () => {
     for (const ch of book.chapters) {
       const card = book.ogCard(ch);
