@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:43:07+00:00",
+  "generated_at": "2026-12-24T11:58:49+00:00",
   "corpus": {
     "videos": 1576
   },
@@ -45,14 +45,14 @@
   "book2": {
     "drafting_files": 8,
     "claims": {
-      "total": 47,
-      "strong": 19,
-      "moderate": 28,
+      "total": 52,
+      "strong": 20,
+      "moderate": 32,
       "tentative": 0
     },
     "anchors": {
-      "total": 98,
-      "high": 95,
+      "total": 116,
+      "high": 113,
       "medium": 3,
       "low": 0
     },
