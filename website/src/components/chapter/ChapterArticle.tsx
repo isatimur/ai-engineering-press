@@ -57,7 +57,7 @@ export const ChapterArticle = ({ chapter, figuresAlwaysVisible = false }: Props)
       <div className="mb-12 border-b border-[var(--color-border)] pb-8 font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--color-ink-muted)]">
         <span>CHAPTER {chapter.number}</span>
         <span className="mx-3">/</span>
-        <span>{chapter.wordCount.toLocaleString()} words</span>
+        <span>{chapter.wordCount.toLocaleString('en-US')} words</span>
         <span className="mx-3">/</span>
         <span>{chapter.status}</span>
       </div>

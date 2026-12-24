@@ -99,7 +99,7 @@ export const Sidebar = ({ isOpen, onClose }: Props) => {
                       CHAPTER {chapter.number}
                       {isCurrent && <span className="ml-2 text-[var(--color-ink-muted)] font-normal">· reading</span>}
                     </span>
-                    <span className="opacity-50">{chapter.wordCount.toLocaleString()}w</span>
+                    <span className="opacity-50">{chapter.wordCount.toLocaleString('en-US')}w</span>
                   </div>
                   <div className="normal-case font-serif tracking-normal text-sm text-[var(--color-ink-muted)] group-hover:text-[var(--color-ink)]">
                     {chapter.title}

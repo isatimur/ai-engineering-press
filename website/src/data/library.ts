@@ -57,7 +57,7 @@ export const LIBRARY: LibraryEntry[] = [
     href: publicUrl('/'),
     cover: '/covers/from-copilot-to-colleague-600w.webp',
     status: 'Published',
-    measure: `${chapters.length} chapters · ${totalWordCount.toLocaleString()} words`,
+    measure: `${chapters.length} chapters · ${totalWordCount.toLocaleString('en-US')} words`,
     maturity: 'published',
     author: authorsLine,
     year: PRESS_YEAR,
@@ -73,7 +73,7 @@ export const LIBRARY: LibraryEntry[] = [
     cover: BOOK_TWO_COVER_600,
     status: 'Drafting',
     measure:
-      `${chaptersTwo.length} chapters · ${chaptersTwoWordCount.toLocaleString()} words · ` +
+      `${chaptersTwo.length} chapters · ${chaptersTwoWordCount.toLocaleString('en-US')} words · ` +
       `${stats.book2.claims.total} claims · ${stats.book2.anchors.total} anchors`,
     maturity: 'drafting',
     author: authorsLine,

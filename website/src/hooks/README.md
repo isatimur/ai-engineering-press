@@ -4,13 +4,14 @@
 Small shared React hooks for motion preference, text-only reading mode, and a typewriter effect.
 
 ## Interface
+- `useHydrated(): boolean` and `useHydratedSearchParams(): URLSearchParams`. During hydration they return `false` and empty params, as the prerendered HTML does. Use them when the first render depends on the URL's query. [useHydrated.ts:useHydratedSearchParams]
 - `usePrefersReducedMotion(): boolean`. [usePrefersReducedMotion.ts:usePrefersReducedMotion]
 - `useTextOnlyMode(): { textOnly, toggleTextOnly(), setTextOnlyMode(on) }`. [useTextOnlyMode.ts:useTextOnlyMode]
 - `useTypewriter(text, speed = 38, startDelay = 600): { displayed, done }`. [useTypewriter.ts:useTypewriter]
 
 ## Invariants
 - `usePrefersReducedMotion` returns `false` on the server and on the first render, then updates after mount. [usePrefersReducedMotion.ts:usePrefersReducedMotion]
-- `useTextOnlyMode` takes its state from the URL through `isTextOnlyFromSearch(searchParams)` and re-syncs when the search params change. `?mode=text` and `?mode=visual` override the stored preference. [useTextOnlyMode.ts:useTextOnlyMode]
+- `useTextOnlyMode` takes its state from the URL through `isTextOnlyFromSearch(searchParams)` and re-syncs when the search params change. On a prerendered page it starts as `false` and updates after mount. `?mode=text` and `?mode=visual` override the stored preference. [useTextOnlyMode.ts:useTextOnlyMode]
 - `toggleTextOnly` saves the preference and syncs the URL inside the `setState` updater. React StrictMode can run that updater twice. [useTextOnlyMode.ts:toggleTextOnly]
 - `useTypewriter` resets when `text`, `speed`, or `startDelay` changes. It sets `done` when the full text shows. Cleanup clears both timers. [useTypewriter.ts:useTypewriter]
 
