@@ -468,6 +468,24 @@
           "confidence": "high",
           "label": "#1210 — Zach Lloyd, Warp",
           "quote": "the discipline of software engineering is going to become something more like factory engineering."
+        },
+        {
+          "video_id": "AnsXWH2_EBU",
+          "start": "00:15:04.701",
+          "end": "00:15:06.301",
+          "start_seconds": 904,
+          "confidence": "high",
+          "label": "#1428 — Addy Osmani, Anthropic",
+          "quote": "light factories with some dark corners"
+        },
+        {
+          "video_id": "c3Zw3I_aowU",
+          "start": "00:13:02.699",
+          "end": "00:13:04.499",
+          "start_seconds": 782,
+          "confidence": "high",
+          "label": "#1686 — Andrew Finch, Sonar",
+          "quote": "the factory runs dim, not dark"
         }
       ]
     },
@@ -1020,6 +1038,78 @@
           "confidence": "high",
           "label": "#1205 — Tereza Tížková, Factory",
           "quote": "you either succeed big or you can fail big the same way"
+        },
+        {
+          "video_id": "Ib5GBkD555M",
+          "start": "00:08:36.240",
+          "end": "00:08:40.240",
+          "start_seconds": 516,
+          "confidence": "high",
+          "label": "#923 — Dex Horthy, HumanLayer",
+          "quote": "you have to go and dig into that codebase that you stopped reading three months ago"
+        },
+        {
+          "video_id": "-NFMsM2y0Vk",
+          "start": "00:01:46.100",
+          "end": "00:01:46.900",
+          "start_seconds": 106,
+          "confidence": "high",
+          "label": "#1742 — Dex Horthy, Factory",
+          "quote": "I don't think it was quite correct"
+        },
+        {
+          "video_id": "-NFMsM2y0Vk",
+          "start": "00:01:53.700",
+          "end": "00:01:54.600",
+          "start_seconds": 113,
+          "confidence": "high",
+          "label": "#1742 — Dex Horthy, Factory",
+          "quote": "I actually love software factories"
+        },
+        {
+          "video_id": "-NFMsM2y0Vk",
+          "start": "00:06:29.795",
+          "end": "00:06:34.695",
+          "start_seconds": 389,
+          "confidence": "high",
+          "label": "#1742 — Dex Horthy, Factory",
+          "quote": "unattended models don't do a great job of maintaining and improving codebase quality over time"
+        },
+        {
+          "video_id": "6TjFjHPjVH0",
+          "start": "00:06:07.995",
+          "end": "00:06:09.195",
+          "start_seconds": 367,
+          "confidence": "high",
+          "label": "#1636 — Keiji Kanazawa, Microsoft",
+          "quote": "they weren't what they say they are"
+        },
+        {
+          "video_id": "6TjFjHPjVH0",
+          "start": "00:16:38.502",
+          "end": "00:16:40.802",
+          "start_seconds": 998,
+          "confidence": "high",
+          "label": "#1636 — Keiji Kanazawa, Microsoft",
+          "quote": "I caught the agents cheating again"
+        },
+        {
+          "video_id": "SRhXgeNluIk",
+          "start": "00:02:27.192",
+          "end": "00:02:30.192",
+          "start_seconds": 147,
+          "confidence": "high",
+          "label": "#1744 — Steve Yegge, Gas Town",
+          "quote": "and then it just turns into garbage mountain"
+        },
+        {
+          "video_id": "SRhXgeNluIk",
+          "start": "00:20:06.903",
+          "end": "00:20:09.103",
+          "start_seconds": 1206,
+          "confidence": "high",
+          "label": "#1744 — Steve Yegge, Gas Town",
+          "quote": "despite me having to burn it down and rewrite it about every two months"
         }
       ]
     }
@@ -1371,6 +1461,24 @@
           "confidence": "high",
           "label": "#1210 — Zach Lloyd, Warp",
           "quote": "the discipline of software engineering is going to become something more like factory engineering."
+        },
+        {
+          "video_id": "AnsXWH2_EBU",
+          "start": "00:15:04.701",
+          "end": "00:15:06.301",
+          "start_seconds": 904,
+          "confidence": "high",
+          "label": "#1428 — Addy Osmani, Anthropic",
+          "quote": "light factories with some dark corners"
+        },
+        {
+          "video_id": "c3Zw3I_aowU",
+          "start": "00:13:02.699",
+          "end": "00:13:04.499",
+          "start_seconds": 782,
+          "confidence": "high",
+          "label": "#1686 — Andrew Finch, Sonar",
+          "quote": "the factory runs dim, not dark"
         }
       ]
     }
@@ -1568,6 +1676,33 @@
           "confidence": "high",
           "label": "#1206 — Ryan Cooke, WorkOS",
           "quote": "It's not sufficient that the factory is producing code."
+        },
+        {
+          "video_id": "HvboD89DyQ8",
+          "start": "00:03:43.120",
+          "end": "00:03:45.000",
+          "start_seconds": 223,
+          "confidence": "high",
+          "label": "#1206 — Ryan Cooke, WorkOS",
+          "quote": "It was actually pretty indistinguishable for us"
+        },
+        {
+          "video_id": "PEkRWqhBbl4",
+          "start": "00:12:36.880",
+          "end": "00:12:41.100",
+          "start_seconds": 756,
+          "confidence": "high",
+          "label": "#1692 — Luke Alvoeiro, Factory",
+          "quote": "the share of changes that merge and never need a revert or a follow up fix"
+        },
+        {
+          "video_id": "SRhXgeNluIk",
+          "start": "00:05:27.794",
+          "end": "00:05:29.794",
+          "start_seconds": 327,
+          "confidence": "high",
+          "label": "#1744 — Steve Yegge, Gas Town",
+          "quote": "they can't look at 100 features a day"
         }
       ]
     },
@@ -2114,6 +2249,78 @@
           "confidence": "high",
           "label": "#1205 — Tereza Tížková, Factory",
           "quote": "you either succeed big or you can fail big the same way"
+        },
+        {
+          "video_id": "Ib5GBkD555M",
+          "start": "00:08:36.240",
+          "end": "00:08:40.240",
+          "start_seconds": 516,
+          "confidence": "high",
+          "label": "#923 — Dex Horthy, HumanLayer",
+          "quote": "you have to go and dig into that codebase that you stopped reading three months ago"
+        },
+        {
+          "video_id": "-NFMsM2y0Vk",
+          "start": "00:01:46.100",
+          "end": "00:01:46.900",
+          "start_seconds": 106,
+          "confidence": "high",
+          "label": "#1742 — Dex Horthy, Factory",
+          "quote": "I don't think it was quite correct"
+        },
+        {
+          "video_id": "-NFMsM2y0Vk",
+          "start": "00:01:53.700",
+          "end": "00:01:54.600",
+          "start_seconds": 113,
+          "confidence": "high",
+          "label": "#1742 — Dex Horthy, Factory",
+          "quote": "I actually love software factories"
+        },
+        {
+          "video_id": "-NFMsM2y0Vk",
+          "start": "00:06:29.795",
+          "end": "00:06:34.695",
+          "start_seconds": 389,
+          "confidence": "high",
+          "label": "#1742 — Dex Horthy, Factory",
+          "quote": "unattended models don't do a great job of maintaining and improving codebase quality over time"
+        },
+        {
+          "video_id": "6TjFjHPjVH0",
+          "start": "00:06:07.995",
+          "end": "00:06:09.195",
+          "start_seconds": 367,
+          "confidence": "high",
+          "label": "#1636 — Keiji Kanazawa, Microsoft",
+          "quote": "they weren't what they say they are"
+        },
+        {
+          "video_id": "6TjFjHPjVH0",
+          "start": "00:16:38.502",
+          "end": "00:16:40.802",
+          "start_seconds": 998,
+          "confidence": "high",
+          "label": "#1636 — Keiji Kanazawa, Microsoft",
+          "quote": "I caught the agents cheating again"
+        },
+        {
+          "video_id": "SRhXgeNluIk",
+          "start": "00:02:27.192",
+          "end": "00:02:30.192",
+          "start_seconds": 147,
+          "confidence": "high",
+          "label": "#1744 — Steve Yegge, Gas Town",
+          "quote": "and then it just turns into garbage mountain"
+        },
+        {
+          "video_id": "SRhXgeNluIk",
+          "start": "00:20:06.903",
+          "end": "00:20:09.103",
+          "start_seconds": 1206,
+          "confidence": "high",
+          "label": "#1744 — Steve Yegge, Gas Town",
+          "quote": "despite me having to burn it down and rewrite it about every two months"
         }
       ]
     },
@@ -2153,40 +2360,6 @@
     }
   ],
   "11": [
-    {
-      "claim_id": "claims#31",
-      "text": "In a codebase too large for any context window, agents work on slices, and generation at volume erodes the system's coherence",
-      "support_level": "moderate",
-      "anchors": [
-        {
-          "video_id": "Bdrs3uAX0_M",
-          "start": "00:03:00.800",
-          "end": "00:03:03.120",
-          "start_seconds": 180,
-          "confidence": "high",
-          "label": "#1237 — Dan Adler, Sourcegraph",
-          "quote": "that keep the world running are beginning to decay."
-        },
-        {
-          "video_id": "Bdrs3uAX0_M",
-          "start": "00:03:08.640",
-          "end": "00:03:14.000",
-          "start_seconds": 188,
-          "confidence": "high",
-          "label": "#1237 — Dan Adler, Sourcegraph",
-          "quote": "way too much to fit into a context window or even just to clone and GP in real time. That's just not possible."
-        },
-        {
-          "video_id": "Bdrs3uAX0_M",
-          "start": "00:03:21.760",
-          "end": "00:03:25.840",
-          "start_seconds": 201,
-          "confidence": "high",
-          "label": "#1237 — Dan Adler, Sourcegraph",
-          "quote": "different coding standards being applied in different places by different agents across the codebase."
-        }
-      ]
-    },
     {
       "claim_id": "claims#35",
       "text": "AI multiplied code output but barely moved releases, so the gap became a queue",
@@ -2243,6 +2416,24 @@
           "confidence": "high",
           "label": "#1210 — Zach Lloyd, Warp",
           "quote": "the discipline of software engineering is going to become something more like factory engineering."
+        },
+        {
+          "video_id": "AnsXWH2_EBU",
+          "start": "00:15:04.701",
+          "end": "00:15:06.301",
+          "start_seconds": 904,
+          "confidence": "high",
+          "label": "#1428 — Addy Osmani, Anthropic",
+          "quote": "light factories with some dark corners"
+        },
+        {
+          "video_id": "c3Zw3I_aowU",
+          "start": "00:13:02.699",
+          "end": "00:13:04.499",
+          "start_seconds": 782,
+          "confidence": "high",
+          "label": "#1686 — Andrew Finch, Sonar",
+          "quote": "the factory runs dim, not dark"
         }
       ]
     },
@@ -2313,6 +2504,78 @@
           "confidence": "high",
           "label": "#1205 — Tereza Tížková, Factory",
           "quote": "you either succeed big or you can fail big the same way"
+        },
+        {
+          "video_id": "Ib5GBkD555M",
+          "start": "00:08:36.240",
+          "end": "00:08:40.240",
+          "start_seconds": 516,
+          "confidence": "high",
+          "label": "#923 — Dex Horthy, HumanLayer",
+          "quote": "you have to go and dig into that codebase that you stopped reading three months ago"
+        },
+        {
+          "video_id": "-NFMsM2y0Vk",
+          "start": "00:01:46.100",
+          "end": "00:01:46.900",
+          "start_seconds": 106,
+          "confidence": "high",
+          "label": "#1742 — Dex Horthy, Factory",
+          "quote": "I don't think it was quite correct"
+        },
+        {
+          "video_id": "-NFMsM2y0Vk",
+          "start": "00:01:53.700",
+          "end": "00:01:54.600",
+          "start_seconds": 113,
+          "confidence": "high",
+          "label": "#1742 — Dex Horthy, Factory",
+          "quote": "I actually love software factories"
+        },
+        {
+          "video_id": "-NFMsM2y0Vk",
+          "start": "00:06:29.795",
+          "end": "00:06:34.695",
+          "start_seconds": 389,
+          "confidence": "high",
+          "label": "#1742 — Dex Horthy, Factory",
+          "quote": "unattended models don't do a great job of maintaining and improving codebase quality over time"
+        },
+        {
+          "video_id": "6TjFjHPjVH0",
+          "start": "00:06:07.995",
+          "end": "00:06:09.195",
+          "start_seconds": 367,
+          "confidence": "high",
+          "label": "#1636 — Keiji Kanazawa, Microsoft",
+          "quote": "they weren't what they say they are"
+        },
+        {
+          "video_id": "6TjFjHPjVH0",
+          "start": "00:16:38.502",
+          "end": "00:16:40.802",
+          "start_seconds": 998,
+          "confidence": "high",
+          "label": "#1636 — Keiji Kanazawa, Microsoft",
+          "quote": "I caught the agents cheating again"
+        },
+        {
+          "video_id": "SRhXgeNluIk",
+          "start": "00:02:27.192",
+          "end": "00:02:30.192",
+          "start_seconds": 147,
+          "confidence": "high",
+          "label": "#1744 — Steve Yegge, Gas Town",
+          "quote": "and then it just turns into garbage mountain"
+        },
+        {
+          "video_id": "SRhXgeNluIk",
+          "start": "00:20:06.903",
+          "end": "00:20:09.103",
+          "start_seconds": 1206,
+          "confidence": "high",
+          "label": "#1744 — Steve Yegge, Gas Town",
+          "quote": "despite me having to burn it down and rewrite it about every two months"
         }
       ]
     },
@@ -2356,6 +2619,173 @@
           "confidence": "high",
           "label": "#1206 — Ryan Cooke, WorkOS",
           "quote": "It's not sufficient that the factory is producing code."
+        },
+        {
+          "video_id": "HvboD89DyQ8",
+          "start": "00:03:43.120",
+          "end": "00:03:45.000",
+          "start_seconds": 223,
+          "confidence": "high",
+          "label": "#1206 — Ryan Cooke, WorkOS",
+          "quote": "It was actually pretty indistinguishable for us"
+        },
+        {
+          "video_id": "PEkRWqhBbl4",
+          "start": "00:12:36.880",
+          "end": "00:12:41.100",
+          "start_seconds": 756,
+          "confidence": "high",
+          "label": "#1692 — Luke Alvoeiro, Factory",
+          "quote": "the share of changes that merge and never need a revert or a follow up fix"
+        },
+        {
+          "video_id": "SRhXgeNluIk",
+          "start": "00:05:27.794",
+          "end": "00:05:29.794",
+          "start_seconds": 327,
+          "confidence": "high",
+          "label": "#1744 — Steve Yegge, Gas Town",
+          "quote": "they can't look at 100 features a day"
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#46",
+      "text": "Factories that run built the check first, and kept it where the agent could not touch it",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "O_zcc6Xl12g",
+          "start": "00:01:44.400",
+          "end": "00:01:48.900",
+          "start_seconds": 104,
+          "confidence": "high",
+          "label": "#1729 — Lauren Tan, SpaceXAI",
+          "quote": "it took me six months to get to a point where I could ship thousands of pull requests"
+        },
+        {
+          "video_id": "O_zcc6Xl12g",
+          "start": "00:14:26.601",
+          "end": "00:14:28.001",
+          "start_seconds": 866,
+          "confidence": "high",
+          "label": "#1729 — Lauren Tan, SpaceXAI",
+          "quote": "steady at about half a percent"
+        },
+        {
+          "video_id": "O_zcc6Xl12g",
+          "start": "00:15:36.801",
+          "end": "00:15:42.601",
+          "start_seconds": 936,
+          "confidence": "high",
+          "label": "#1729 — Lauren Tan, SpaceXAI",
+          "quote": "if your inner coding loop produces slop, then automating that loop just produces more slop"
+        },
+        {
+          "video_id": "TvsF67C2F54",
+          "start": "00:17:30.802",
+          "end": "00:17:33.302",
+          "start_seconds": 1050,
+          "confidence": "high",
+          "label": "#1743 — Jarred Sumner, Anthropic",
+          "quote": "so that way we know that like the agent couldn't have messed with it"
+        },
+        {
+          "video_id": "TvsF67C2F54",
+          "start": "00:04:52.394",
+          "end": "00:04:53.894",
+          "start_seconds": 292,
+          "confidence": "high",
+          "label": "#1743 — Jarred Sumner, Anthropic",
+          "quote": "then you can't really trust the tests anymore"
+        },
+        {
+          "video_id": "PEkRWqhBbl4",
+          "start": "00:09:49.600",
+          "end": "00:09:54.180",
+          "start_seconds": 589,
+          "confidence": "high",
+          "label": "#1692 — Luke Alvoeiro, Factory",
+          "quote": "The owner gets to set the level, but the confidence to raise it comes from watching the work"
+        },
+        {
+          "video_id": "PEkRWqhBbl4",
+          "start": "00:12:01.880",
+          "end": "00:12:04.540",
+          "start_seconds": 721,
+          "confidence": "high",
+          "label": "#1692 — Luke Alvoeiro, Factory",
+          "quote": "the change can't rewrite the rules that it's being judged by"
+        },
+        {
+          "video_id": "oeknLUsN_GE",
+          "start": "00:13:38.599",
+          "end": "00:13:42.599",
+          "start_seconds": 818,
+          "confidence": "high",
+          "label": "#1754 — Dmitry Buykin, Maersk",
+          "quote": "every new check has to fail once on purpose before we trust it"
+        },
+        {
+          "video_id": "oeknLUsN_GE",
+          "start": "00:10:25.298",
+          "end": "00:10:28.898",
+          "start_seconds": 625,
+          "confidence": "high",
+          "label": "#1754 — Dmitry Buykin, Maersk",
+          "quote": "When I'm tired and I can't explain what changed, that's the signal"
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#47",
+      "text": "A factory can keep a promise you can check, but it cannot choose the promise or guard one that takes months to break",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "1S4hx3wgvBE",
+          "start": "00:02:24.092",
+          "end": "00:02:25.192",
+          "start_seconds": 144,
+          "confidence": "high",
+          "label": "#1756 — Justin McCarthy, Diffusion",
+          "quote": "please stop building software factories"
+        },
+        {
+          "video_id": "1S4hx3wgvBE",
+          "start": "00:02:46.292",
+          "end": "00:02:47.992",
+          "start_seconds": 166,
+          "confidence": "high",
+          "label": "#1756 — Justin McCarthy, Diffusion",
+          "quote": "most of the time we don't know what we want"
+        },
+        {
+          "video_id": "1S4hx3wgvBE",
+          "start": "00:11:11.798",
+          "end": "00:11:13.998",
+          "start_seconds": 671,
+          "confidence": "high",
+          "label": "#1756 — Justin McCarthy, Diffusion",
+          "quote": "it should be faster, it should be cheaper, it should be safer"
+        },
+        {
+          "video_id": "1S4hx3wgvBE",
+          "start": "00:11:22.298",
+          "end": "00:11:24.098",
+          "start_seconds": 682,
+          "confidence": "high",
+          "label": "#1756 — Justin McCarthy, Diffusion",
+          "quote": "better may involve more of your intent"
+        },
+        {
+          "video_id": "-NFMsM2y0Vk",
+          "start": "00:07:39.295",
+          "end": "00:07:40.695",
+          "start_seconds": 459,
+          "confidence": "high",
+          "label": "#1742 — Dex Horthy, Factory",
+          "quote": "Astra again is 16%"
         }
       ]
     }

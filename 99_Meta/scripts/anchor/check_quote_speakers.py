@@ -13,24 +13,28 @@ REPO = Path(__file__).resolve().parents[3]
 PLAIN = REPO / "99_Meta" / "transcripts" / "plain"
 VIDEOS = REPO / "01_Videos"
 
+FIRST = r"(?:Mc|Mac)?[A-Z][a-z]+"
+SURNAME = r"(?:Mc|Mac)?[A-Z][a-z'’]+"
+NAME = rf"{FIRST}(?:\s+{SURNAME}){{0,2}}"
+
 LEAD = re.compile(
-    r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z'’]+){0,2})(?:'s|’s)?\s+"
+    rf"\b({NAME})(?:'s|’s)?\s+"
     r"(?:says?|said|puts?|put|insists?|argues?|notes?|noted|calls?|describes?|"
     r"reports?|observes?|warns?|frames?|adds?|tells?|explains?|states?)\b"
 )
-TRAILING = re.compile(r"\bsays\s+([A-Z][a-z]+(?:\s+[A-Z][a-z'’]+){0,2})")
+TRAILING = re.compile(rf"\bsays\s+({NAME})")
 POSSESSIVE = re.compile(
-    r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z'’]+){0,2})(?:'s|’s)\s+"
+    rf"\b({NAME})(?:'s|’s)\s+"
     r"(?:\w+\s+){1,2}"
     r"(?:says?|said|puts?|put|insists?|argues?|notes?|noted|calls?|describes?|"
     r"reports?|observes?|warns?|frames?|adds?|tells?|explains?|states?|lands?)\b"
 )
 
-PAREN = re.compile(r"\(([A-Z][a-z]+(?:\s+[A-Z][a-z'’]+){0,2})\s*(?:,|\))")
+PAREN = re.compile(rf"\(({NAME})\s*(?:,|\))")
 
 RELAYED_BY = re.compile(r"\([A-Z][^(),]*,\s*(?:quoted|cited)\s+by\s+([A-Z][^(),]*[^(),\s])")
 
-ALL_NAMES = re.compile(r"\b([A-Z][a-z]+\s+[A-Z][a-z'\u2019]+)\b")
+ALL_NAMES = re.compile(rf"\b({FIRST}\s+{SURNAME})\b")
 
 IGNORE = {"The", "This", "That", "And", "But", "For", "One", "His", "Her", "Their",
           "Every", "Most", "Both", "When", "While", "What", "How", "Why", "Here"}

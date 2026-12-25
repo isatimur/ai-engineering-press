@@ -19,6 +19,10 @@ class TestCreditedNames(unittest.TestCase):
     def test_parenthetical_attribution(self):
         self.assertIn("Alex Atallah", credited_names("", " (Alex Atallah, OpenRouter)"))
 
+    def test_surname_with_a_capital_inside(self):
+        self.assertEqual(credited_names("", " (Justin McCarthy, Diffusion)"), ["Justin McCarthy"])
+        self.assertEqual(credited_names("McCarthy says ", ""), ["McCarthy"])
+
     def test_sentence_openers_are_not_names(self):
         self.assertEqual(credited_names("This says ", ""), [])
 
