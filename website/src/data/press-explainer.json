@@ -266,8 +266,8 @@
     },
     {
       "book": 2,
-      "claims": 52,
-      "shared": 21,
+      "claims": 56,
+      "shared": 17,
       "chapters": [
         {
           "n": 1,
@@ -299,7 +299,7 @@
         },
         {
           "n": 8,
-          "claims": 10
+          "claims": 9
         }
       ],
       "links": [
@@ -321,7 +321,7 @@
         {
           "a": 1,
           "b": 8,
-          "shared": 2
+          "shared": 1
         },
         {
           "a": 2,
@@ -344,11 +344,6 @@
           "shared": 1
         },
         {
-          "a": 3,
-          "b": 8,
-          "shared": 1
-        },
-        {
           "a": 4,
           "b": 5,
           "shared": 1
@@ -356,22 +351,17 @@
         {
           "a": 4,
           "b": 8,
-          "shared": 2
-        },
-        {
-          "a": 5,
-          "b": 8,
           "shared": 1
         },
         {
           "a": 6,
           "b": 8,
-          "shared": 3
+          "shared": 2
         },
         {
           "a": 7,
           "b": 8,
-          "shared": 2
+          "shared": 1
         }
       ]
     }

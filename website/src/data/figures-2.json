@@ -524,35 +524,17 @@
       "title": "What the Edges Teach — the argument",
       "file": "ch08/ch08-opener.png",
       "claimIds": [
-        "claims#2",
-        "claims#21",
-        "claims#19",
-        "claims#38",
-        "claims#41",
-        "claims#32",
-        "claims#37",
-        "claims#31",
-        "claims#26",
-        "claims#15"
+        "claims#53",
+        "claims#54",
+        "claims#56"
       ],
       "sources": [
-        "#674 — Alessandro Cappelli, Adaptive ML",
-        "#247 — Yesu Feng, Netflix",
-        "#245 — Devansh Tandon, YouTube",
-        "#248 — Hamed & Maziar, LinkedIn",
-        "#663 — Samuel Humeau, Mistral",
-        "#677 — Dole & Steinskog, Play Magnus",
-        "#918 — Quoraishee & Song, NYT",
-        "#755 — Schaeff, Google DeepMind",
-        "#406 — Alshikh, Writer",
-        "#473 — Pekelis, Gradient",
-        "#339 — Mason",
-        "#446 — Anterior",
-        "#187 — Wan, Ensemble Health",
-        "#938 — Reed & Revere, SonderMind",
-        "#110 — Rishabh Garg, Tesla Optimus",
-        "#13 — Raia Hadsell, DeepMind",
-        "#267 — Jack Rae, DeepMind"
+        "#1377 — Jediah Katz, SpaceXAI",
+        "#882 — Eugene Yan, Anthropic",
+        "#1679 — Philipp Schmid, Google DeepMind",
+        "#1367 — Ian Livingstone, Keycard",
+        "#1351 — Michele Grant, Leading at Scale",
+        "#1768 — Itamar Friedman, Qodo"
       ],
       "reviewed": false
     },
@@ -576,39 +558,18 @@
       "reviewed": false
     },
     {
-      "id": "ch08-escalation-paths",
+      "id": "ch08-reviewer-tests",
       "chapter": "08",
       "kind": "inline",
-      "title": "Three escalation paths, each ending at a named human",
-      "sectionHeading": "The constraint was never compensation for a weak model",
-      "file": "ch08/ch08-escalation-paths.png",
+      "title": "How often the wrong answer got through",
+      "sectionHeading": "A person in the loop is not enough",
+      "file": "ch08/ch08-reviewer-tests.png",
       "claimIds": [
-        "claims#32",
-        "claims#37"
+        "claims#55"
       ],
       "sources": [
-        "#406 — Alshikh, Writer",
-        "#339 — Mason",
-        "#446 — Anterior",
-        "#187 — Wan, Ensemble Health"
-      ],
-      "reviewed": false
-    },
-    {
-      "id": "ch08-system-failure",
-      "chapter": "08",
-      "kind": "inline",
-      "title": "Symptom at the policy, cause in the system",
-      "sectionHeading": "The failure is usually in the system",
-      "file": "ch08/ch08-system-failure.png",
-      "claimIds": [
-        "claims#26",
-        "claims#15"
-      ],
-      "sources": [
-        "#110 — Rishabh Garg, Tesla Optimus",
-        "#13 — Raia Hadsell, DeepMind",
-        "#267 — Jack Rae, DeepMind"
+        "#815 — Angel Ortmann Lee, Duolingo",
+        "#1214 — Laurie Voss, Arize AI"
       ],
       "reviewed": false
     }

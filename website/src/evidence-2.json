@@ -1119,56 +1119,6 @@
       ]
     },
     {
-      "claim_id": "claims#15",
-      "text": "Frontier progress is bottleneck-hunting, not broad improvement",
-      "support_level": "moderate",
-      "anchors": [
-        {
-          "video_id": "zZsTVBXcbow",
-          "start": "00:03:57.200",
-          "end": "00:04:01.200",
-          "start_seconds": 237,
-          "confidence": "high",
-          "label": "#13 — Raia Hadsell, DeepMind",
-          "quote": "our approach we look for root nodes. You know we're not going to waste time on the leaves."
-        },
-        {
-          "video_id": "8EQo4J2BWKw",
-          "start": "00:02:38.800",
-          "end": "00:02:44.879",
-          "start_seconds": 158,
-          "confidence": "high",
-          "label": "#267 — Jack Rae, DeepMind",
-          "quote": "So, progress has really been marked by identifying key bottlenecks towards intelligence and then solving them."
-        }
-      ]
-    },
-    {
-      "claim_id": "claims#19",
-      "text": "Non-text model architectures are converging on the LLM template by tokenization",
-      "support_level": "strong",
-      "anchors": [
-        {
-          "video_id": "3jGAU2sbAyY",
-          "start": "00:08:58.640",
-          "end": "00:09:06.560",
-          "start_seconds": 538,
-          "confidence": "high",
-          "label": "#663 — Samuel Humeau, Mistral",
-          "quote": "We're trying to uh transform the problem as a language modeling problem because humanity is extremely good at modeling sequences of token."
-        },
-        {
-          "video_id": "CXsbjcrf_5g",
-          "start": "00:02:35.680",
-          "end": "00:02:45.319",
-          "start_seconds": 155,
-          "confidence": "high",
-          "label": "#385 — Ronan McGovern",
-          "quote": "We need a transformer model that instead of taking in only text and outputting text tokens can input ideally text and audio and output a string of audio tokens."
-        }
-      ]
-    },
-    {
       "claim_id": "claims#21",
       "text": "The consolidation move is \"one foundation model for all of it\"",
       "support_level": "strong",
@@ -1203,22 +1153,6 @@
       ]
     },
     {
-      "claim_id": "claims#26",
-      "text": "In embodiment, a failure that looks like the policy is often the system",
-      "support_level": "moderate",
-      "anchors": [
-        {
-          "video_id": "bCGbuyv8PMk",
-          "start": "00:00:47.360",
-          "end": "00:00:50.320",
-          "start_seconds": 47,
-          "confidence": "high",
-          "label": "#110 — Rishabh Garg, Tesla Optimus",
-          "quote": "the issue will look like it's the policy but it's actually the software system"
-        }
-      ]
-    },
-    {
       "claim_id": "claims#31",
       "text": "In high-stakes domains, evaluation is the product, not a checkpoint",
       "support_level": "strong",
@@ -1240,31 +1174,6 @@
           "confidence": "medium",
           "label": "#938 — Reed & Revere, SonderMind",
           "quote": "That's the key move here is that our system isn't deciding what correct is in a clinical edge case like this one. A licensed professional is."
-        }
-      ]
-    },
-    {
-      "claim_id": "claims#32",
-      "text": "When a confident wrong answer carries unbounded cost, a general model's grounding ceiling is disqualifying",
-      "support_level": "moderate",
-      "anchors": [
-        {
-          "video_id": "pPvoLjYj_mY",
-          "start": "00:10:23.760",
-          "end": "00:10:27.399",
-          "start_seconds": 623,
-          "confidence": "high",
-          "label": "#406 — Alshikh, Writer",
-          "quote": "81% sounds a great number if you think in the reality"
-        },
-        {
-          "video_id": "of-SV35YqvY",
-          "start": "00:01:40.560",
-          "end": "00:01:47.560",
-          "start_seconds": 100,
-          "confidence": "high",
-          "label": "#473 — Pekelis, Gradient",
-          "quote": "taking a generalist language model uh or or a base language model kind of off the shelf because it isn't really going to get you too far"
         }
       ]
     },
@@ -1337,27 +1246,165 @@
       ]
     },
     {
-      "claim_id": "claims#41",
-      "text": "Creative production is an orchestration problem — compose several specialized models, not one generalist",
+      "claim_id": "claims#53",
+      "text": "As models improve, rules that tell the model how to work can be deleted, and new kinds of work bring some back",
+      "support_level": "strong",
+      "anchors": [
+        {
+          "video_id": "7Y4sbZgBdnc",
+          "start": "00:08:42.719",
+          "end": "00:08:51.000",
+          "start_seconds": 522,
+          "confidence": "high",
+          "label": "#1377 — Jediah Katz, SpaceXAI",
+          "quote": "we've actually found ourselves putting back a lot of these things, adding new prompting, adding new guardrails"
+        },
+        {
+          "video_id": "7Y4sbZgBdnc",
+          "start": "00:08:56.520",
+          "end": "00:09:02.000",
+          "start_seconds": 536,
+          "confidence": "high",
+          "label": "#1377 — Jediah Katz, SpaceXAI",
+          "quote": "that the models have not nailed yet."
+        },
+        {
+          "video_id": "imFedndyXYQ",
+          "start": "00:09:55.600",
+          "end": "00:10:00.399",
+          "start_seconds": 595,
+          "confidence": "high",
+          "label": "#882 — Eugene Yan, Anthropic",
+          "quote": "I actually have to cut my prompt size by maybe about 50%."
+        },
+        {
+          "video_id": "imFedndyXYQ",
+          "start": "00:10:13.120",
+          "end": "00:10:16.720",
+          "start_seconds": 613,
+          "confidence": "high",
+          "label": "#882 — Eugene Yan, Anthropic",
+          "quote": "for where untrusted data hits the trust boundary"
+        },
+        {
+          "video_id": "AnUH-wLTizU",
+          "start": "00:08:59.897",
+          "end": "00:09:07.597",
+          "start_seconds": 539,
+          "confidence": "high",
+          "label": "#1679 — Philipp Schmid, Google DeepMind",
+          "quote": "almost 2x cheaper compared to more complex, more tools, agent harnesses"
+        },
+        {
+          "video_id": "AnUH-wLTizU",
+          "start": "00:09:56.997",
+          "end": "00:10:02.997",
+          "start_seconds": 596,
+          "confidence": "high",
+          "label": "#1679 — Philipp Schmid, Google DeepMind",
+          "quote": "when models get better, they roughly need less tools."
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#54",
+      "text": "Whoever employs the agent answers for the damage, so every decision needs a named owner",
       "support_level": "moderate",
       "anchors": [
         {
-          "video_id": "Bc6Ojl2XS1w",
-          "start": "00:17:02.760",
-          "end": "00:17:05.520",
-          "start_seconds": 1022,
+          "video_id": "IavxrdVnwXM",
+          "start": "00:38:34.636",
+          "end": "00:38:41.276",
+          "start_seconds": 2314,
           "confidence": "high",
-          "label": "#755 — Schaeff, Google DeepMind",
-          "quote": "a tool to then generate a song using Lyra."
+          "label": "#1367 — Ian Livingstone, Keycard",
+          "quote": "if I employ an agent to do some action, who is liable if that action causes damage, right? It is the person who employs it"
         },
         {
-          "video_id": "CoaL4JZKsWI",
-          "start": "00:18:04.520",
-          "end": "00:18:07.400",
-          "start_seconds": 1084,
+          "video_id": "-a2oTS9J67U",
+          "start": "00:09:11.000",
+          "end": "00:09:16.500",
+          "start_seconds": 551,
           "confidence": "high",
-          "label": "#477 — Phlo Young",
-          "quote": "produce a song and then use this voice conversion technique"
+          "label": "#1351 — Michele Grant, Leading at Scale",
+          "quote": "The person who makes the decision owns the consequence."
+        },
+        {
+          "video_id": "-a2oTS9J67U",
+          "start": "00:09:31.960",
+          "end": "00:09:36.480",
+          "start_seconds": 571,
+          "confidence": "high",
+          "label": "#1351 — Michele Grant, Leading at Scale",
+          "quote": "a decision with no assigned owner."
+        },
+        {
+          "video_id": "-a2oTS9J67U",
+          "start": "00:08:01.400",
+          "end": "00:08:04.520",
+          "start_seconds": 481,
+          "confidence": "high",
+          "label": "#1351 — Michele Grant, Leading at Scale",
+          "quote": "the authority to override or reverse it"
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#55",
+      "text": "A human reviewer accepts the machine's wrong answer unless the process demands independent evidence",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "CDqzWpwkSls",
+          "start": "00:06:28.120",
+          "end": "00:06:35.500",
+          "start_seconds": 388,
+          "confidence": "high",
+          "label": "#815 — Angel Ortmann Lee, Duolingo",
+          "quote": "they actually accepted 50% of these fake signals"
+        },
+        {
+          "video_id": "CDqzWpwkSls",
+          "start": "00:08:04.480",
+          "end": "00:08:13.360",
+          "start_seconds": 484,
+          "confidence": "high",
+          "label": "#815 — Angel Ortmann Lee, Duolingo",
+          "quote": "they must find independent evidence in the video footage before upholding a flag."
+        },
+        {
+          "video_id": "_mi3alkqy4s",
+          "start": "00:21:13.520",
+          "end": "00:21:20.500",
+          "start_seconds": 1273,
+          "confidence": "high",
+          "label": "#1214 — Laurie Voss, Arize AI",
+          "quote": "fooled an autonomous review agent in 88% of attempts."
+        }
+      ]
+    },
+    {
+      "claim_id": "claims#56",
+      "text": "Autonomy is granted by risk lane and by stage, on evidence, and it can be taken back",
+      "support_level": "moderate",
+      "anchors": [
+        {
+          "video_id": "u97zh6Rx8to",
+          "start": "00:06:51.495",
+          "end": "00:06:54.500",
+          "start_seconds": 411,
+          "confidence": "high",
+          "label": "#1768 — Itamar Friedman, Qodo",
+          "quote": "even if it's just 30% by the way, you want to auto approve."
+        },
+        {
+          "video_id": "-a2oTS9J67U",
+          "start": "00:13:13.000",
+          "end": "00:13:25.000",
+          "start_seconds": 793,
+          "confidence": "high",
+          "label": "#1351 — Michele Grant, Leading at Scale",
+          "quote": "A falling override rate does not automatically mean the agent is getting smarter. It can also mean the depth of review has slipped."
         }
       ]
     }

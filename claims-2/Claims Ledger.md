@@ -262,7 +262,7 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
     - **Quote:** "So, progress has really been marked by identifying key bottlenecks towards intelligence and then solving them."
 - **Caveats / counterevidence:** Both sources are DeepMind, so this is one lab's account of research culture; balance against non-Google labs before generalizing. #267 is also cited in Chapter 1 (for how thinking is trained); here the emphasis is research method, with #13 as spine to avoid re-arguing Ch1. **Re-anchored 2026-09-09:** #267's anchor was a noun phrase lifted from his agenda sentence; he states the general form himself 110 seconds later — "progress has really been marked by identifying key bottlenecks towards intelligence and then solving them" — so the entry no longer depends on #13 to carry it.
 - **Correction (2026-08-28):** support level lowered from `strong` during the book-2 claim-support audit. The caveat already conceded the weakness in prose; the level field did not carry it. See `research_passes/2026-08-27-book2-claim-support-audit.md`.
-- **Candidate chapters:** 1, 3, 8
+- **Candidate chapters:** 1, 3
 - **Reusable phrasing:** Frontier progress is a sequence of correctly chosen bottlenecks, and choosing them is the skill that separates the labs.
 
 ## 16) Code is where labs learn to model computation, not just imitate it
@@ -326,7 +326,7 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
     - **Anchor:** `CXsbjcrf_5g` 00:02:35.680 → 00:02:45.319 · confidence: high
     - **Quote:** "We need a transformer model that instead of taking in only text and outputting text tokens can input ideally text and audio and output a string of audio tokens."
 - **Caveats / counterevidence:** The convergence is architectural, not universal — diffusion and autoregression coexist, and #663 notes the dominant trend "can change very quickly." Distinct from claim 21's *consolidation* mechanism: this is about the shape of a single non-text model (tokens), not about collapsing many models into one.
-- **Candidate chapters:** 4, 8
+- **Candidate chapters:** 4
 - **Reusable phrasing:** When speech becomes tokens, speech engineering becomes token engineering.
 
 ## 20) Recommendation may be the largest LLM application of all — bigger than search
@@ -419,7 +419,7 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
     - **Quote:** "the issue will look like it's the policy but it's actually the software system"
 - **Caveats / counterevidence:** Single-source, one team's systems experience on one humanoid. The point is that policy and system failures are hard to tell apart from the outside, not that the policy never fails — models do fail on their own merits too.
 - **Correction (2026-08-28):** support level lowered from `strong` during the book-2 claim-support audit. The caveat already conceded the weakness in prose; the level field did not carry it. See `research_passes/2026-08-27-book2-claim-support-audit.md`.
-- **Candidate chapters:** 5, 8
+- **Candidate chapters:** 5
 - **Reusable phrasing:** In a robot, the failure that looks like the policy is usually the software system between the controller and the wire.
 
 ## 27) Physical data breaks agents that handle text fine
@@ -499,7 +499,7 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
     - **Anchor:** `of-SV35YqvY` 00:01:40.560 → 00:01:47.560 · confidence: high
     - **Quote:** "taking a generalist language model uh or or a base language model kind of off the shelf because it isn't really going to get you too far"
 - **Caveats / counterevidence:** Support is moderate because both cited speakers frame their findings as *general*, not finance-specific: Writer sees the same grounding failure in a medical benchmark, and Pekelis states his training requirements "apply across industries" (his headline long-context demo is Mark Twain style transfer, not a financial task). So the domain supplies the *standard* (near-zero error tolerance) and the *stake* that justifies the spend, not a novel technique. #473 is kept here as the domain instance, not re-argued as a book-1 training-method claim; its recipe is a generic domain-adaptation pipeline by the speaker's own account.
-- **Candidate chapters:** 6, 8
+- **Candidate chapters:** 6
 - **Reusable phrasing:** Near-90% is a good demo and a disqualifying product when one in five confident answers is wrong and the cost of wrong is unbounded.
 
 ## 33) "Trust, but verify" becomes an architecture, not a slogan
@@ -631,7 +631,7 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
     - **Anchor:** `CoaL4JZKsWI` 00:18:04.520 → 00:18:07.400 · confidence: high
     - **Quote:** "produce a song and then use this voice conversion technique"
 - **Caveats / counterevidence:** Support is moderate: the claim rests on #755, and #477 is one practitioner's hand-composed workflow, not a shipped product. #477 also backs claim 23 from the model-layer side; that claim stays on Ch 4. Reprises the model-layer generative-media argument (ledger claim 23, Ch 4) from the domain side — cited here on this chapter's own cluster, not on claim 23's out-of-cluster sources, to keep the seam clean.
-- **Candidate chapters:** 7, 8
+- **Candidate chapters:** 7
 - **Reusable phrasing:** In creative work the product is not one great model — it is several specialized ones composed well, prompt to production.
 
 ## 42) A creative pipeline can now run fully autonomously, and the standard it is measured against is a human
@@ -790,3 +790,79 @@ are listed as `[[wikilink|label]]` references into `01_Videos/`. See
 - **Caveats / counterevidence:** Willison's benchmark is public now, so labs can aim at it too. The figure of fifty cases is the chapter's advice, not from a source.
 - **Candidate chapters:** 3
 - **Reusable phrasing:** Take fifty real cases from your product, including the ones that went wrong.
+
+## 53) As models improve, rules that tell the model how to work can be deleted, and new kinds of work bring some back
+- **Why it matters:** A prompt line or a tool that covered a gap in an old model keeps costing tokens after the gap closes. An accuracy score does not show the waste, so nobody removes it. The same team may still need new guardrails when the agent takes on work the model has not mastered.
+- **Support level:** strong (three independent sources; the return of guardrails is single-source)
+- **Supporting sources:**
+  - [[1377-7Y4sbZgBdnc-is-the-agent-harness-dead-jediah-katz-spacexai|#1377 — Jediah Katz, SpaceXAI]] — removed guardrails from Cursor as models improved, then added new ones to Grokbot.
+    - **Anchor:** `7Y4sbZgBdnc` 00:08:42.719 → 00:08:51.000 · confidence: high
+    - **Quote:** "we've actually found ourselves putting back a lot of these things, adding new prompting, adding new guardrails"
+    - **Anchor:** `7Y4sbZgBdnc` 00:08:56.520 → 00:09:02.000 · confidence: high
+    - **Quote:** "that the models have not nailed yet."
+  - [[882-imFedndyXYQ-using-llms-to-secure-source-code-eugene-yan-anthropic|#882 — Eugene Yan, Anthropic]] — halves the prompt with each step up in model.
+    - **Anchor:** `imFedndyXYQ` 00:09:55.600 → 00:10:00.399 · confidence: high
+    - **Quote:** "I actually have to cut my prompt size by maybe about 50%."
+    - **Currency checked (2026-12-25):** nothing newer contradicts it. Swept talks #883 to #1772 for prompts cut, shortened or removed next to a percentage or "half": one hit, #1357 (`8g1N_a3h9H0`), which also cut a prompt in half. A personal estimate, so quote it with "maybe about".
+    - **Anchor:** `imFedndyXYQ` 00:10:13.120 → 00:10:16.720 · confidence: high
+    - **Quote:** "for where untrusted data hits the trust boundary"
+  - [[1679-AnUH-wLTizU-i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid-google-deepmind|#1679 — Philipp Schmid, Google DeepMind]] — about 350 tasks through four harnesses: scores alike, cost very different.
+    - **Anchor:** `AnUH-wLTizU` 00:08:59.897 → 00:09:07.597 · confidence: high
+    - **Quote:** "almost 2x cheaper compared to more complex, more tools, agent harnesses"
+    - **Currency checked (2026-12-25):** swept talks #1680 to #1772 for harnesses next to a cost ratio: no hits. The ratio belongs to one Gemini model and one private eval set, and Schmid plans to repeat the test in six months.
+    - **Anchor:** `AnUH-wLTizU` 00:09:56.997 → 00:10:02.997 · confidence: high
+    - **Quote:** "when models get better, they roughly need less tools."
+- **Caveats / counterevidence:** All three build models or agents for a living, and the evidence is mostly about code. Schmid ran each task once and says the score differences may be noise. The "90%" in the title of #1679 is never said on tape, so the chapter does not use it. That the deleted rules share one trait (they say how to work) is the chapter's reading.
+- **Candidate chapters:** 8
+- **Reusable phrasing:** A rule about how to do the job is a patch. Test your patches.
+
+## 54) Whoever employs the agent answers for the damage, so every decision needs a named owner
+- **Why it matters:** Liability does not pass to the model. If nobody has agreed who makes a decision, the agent's warnings lead to no action and the company still pays for the mistake.
+- **Support level:** moderate (two practitioners; neither gives legal advice)
+- **Supporting sources:**
+  - [[1367-IavxrdVnwXM-an-ai-agent-got-its-user-banned-from-resy-keycard-jpmorgan-chase-aauth|#1367 — Ian Livingstone, Keycard]] — existing liability law is enough: the person or company that employs the agent is liable.
+    - **Anchor:** `IavxrdVnwXM` 00:38:34.636 → 00:38:41.276 · confidence: high
+    - **Quote:** "if I employ an agent to do some action, who is liable if that action causes damage, right? It is the person who employs it"
+  - [[1351--a2oTS9J67U-the-agent-works-does-anyone-trust-it-michele-grant-leading-at-scale|#1351 — Michele Grant, Leading at Scale]] — a one-page standard maps each decision to the role allowed to make it, the evidence and the escalation path.
+    - **Anchor:** `-a2oTS9J67U` 00:09:11.000 → 00:09:16.500 · confidence: high
+    - **Quote:** "The person who makes the decision owns the consequence."
+    - **Anchor:** `-a2oTS9J67U` 00:09:31.960 → 00:09:36.480 · confidence: high
+    - **Quote:** "a decision with no assigned owner."
+    - **Anchor:** `-a2oTS9J67U` 00:08:01.400 → 00:08:04.520 · confidence: high
+    - **Quote:** "the authority to override or reverse it"
+- **Caveats / counterevidence:** Livingstone sells access control for agents and spoke on a panel. The recording introduces only "Ian, CEO of Keycard"; the full name comes from another talk in the corpus. Grant's merger case is a worked example, not a client result.
+- **Candidate chapters:** 8
+- **Reusable phrasing:** Do not plan on answering "the model did it."
+
+## 55) A human reviewer accepts the machine's wrong answer unless the process demands independent evidence
+- **Why it matters:** Teams add a person at the end and call the system safe. Skilled reviewers still agreed with half of the false warnings they were shown, and a change of guideline wording moved that number without touching the model or the people.
+- **Support level:** moderate (one controlled test by the team that runs the exam, and one study reported second-hand)
+- **Supporting sources:**
+  - [[815-CDqzWpwkSls-build-ai-systems-for-discernment-not-approval-angel-ortmann-lee-duolingo|#815 — Angel Ortmann Lee, Duolingo]] — false AI warnings placed in clean exam sessions; rejection rose from 50% to 71% after a guideline change.
+    - **Anchor:** `CDqzWpwkSls` 00:06:28.120 → 00:06:35.500 · confidence: high
+    - **Quote:** "they actually accepted 50% of these fake signals"
+    - **Currency checked (2026-12-25):** a finished experiment, not a standing rate. Swept talks #816 to #1772 for automation bias, rubber-stamping and reviewers who approve next to a percentage: one hit, #1432 (`LQW_Wvqhp04`), which reports people agreeing with a wrong AI four times out of five.
+    - **Anchor:** `CDqzWpwkSls` 00:08:04.480 → 00:08:13.360 · confidence: high
+    - **Quote:** "they must find independent evidence in the video footage before upholding a flag."
+  - [[1214-_mi3alkqy4s-the-death-of-the-code-review-what-the-data-actually-says-laurie-voss-arize-ai|#1214 — Laurie Voss, Arize AI]] — reports a study where an innocent commit message hid vulnerable code; human reviewers let it through 35% of the time.
+    - **Anchor:** `_mi3alkqy4s` 00:21:13.520 → 00:21:20.500 · confidence: high
+    - **Quote:** "fooled an autonomous review agent in 88% of attempts."
+    - **Currency checked (2026-12-25):** a finished study from March 2026, by Voss's account. Swept talks #1215 to #1772 for review agents fooled, tricked or injected next to a percentage: no hits.
+- **Caveats / counterevidence:** Voss does not name the study, and it was not read for this entry. Voss's own advice is to stop reviewing pull requests one by one and to build the review system instead. The Duolingo result covers one kind of cheating signal. The rise is 21 percentage points; the speaker says "21% increase".
+- **Candidate chapters:** 8
+- **Reusable phrasing:** You test the model. Test the review too.
+
+## 56) Autonomy is granted by risk lane and by stage, on evidence, and it can be taken back
+- **Why it matters:** "Human in the loop" is usually treated as on or off. Sorting work by risk lets low-risk cases go through alone while people keep the rest, and a model change is a reason to check again.
+- **Support level:** moderate
+- **Supporting sources:**
+  - [[1768-u97zh6Rx8to-should-this-merge-itamar-friedman-qodo|#1768 — Itamar Friedman, Qodo]] — three lanes by potential damage, blast radius and complexity; the low lane is approved without a person.
+    - **Anchor:** `u97zh6Rx8to` 00:06:51.495 → 00:06:54.500 · confidence: high
+    - **Quote:** "even if it's just 30% by the way, you want to auto approve."
+    - **Currency checked (2026-12-25):** an illustration, so it does not expire. Swept talks #1001 to #1772 for automatic approval or merging next to a percentage: this talk is the only hit.
+  - [[1351--a2oTS9J67U-the-agent-works-does-anyone-trust-it-michele-grant-leading-at-scale|#1351 — Michele Grant, Leading at Scale]] — four stages from shadow mode to exceptions only, with independent sampling and revalidation when the model or a source changes.
+    - **Anchor:** `-a2oTS9J67U` 00:13:13.000 → 00:13:25.000 · confidence: high
+    - **Quote:** "A falling override rate does not automatically mean the agent is getting smarter. It can also mean the depth of review has slipped."
+- **Caveats / counterevidence:** Both describe a recommended method and give no results from using it. Qodo sells a tool that scores merge risk. The 30% is Friedman's illustration, not a measurement.
+- **Candidate chapters:** 8
+- **Reusable phrasing:** Open it one lane at a time. The lane can also close.
