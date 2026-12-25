@@ -20,7 +20,7 @@ Status: Published (10 chapters · 32,906 words).
 
 ## The Model Layer & The Long Tail: Training, Inference, and the Domains Beyond Text
 
-An early, source-anchored draft on how AI engineering is reshaping training, inference, and the long tail of domains beyond text. Status: Drafting (8 chapters · 17,826 words · 52 claims · 116 anchors).
+An early, source-anchored draft on how AI engineering is reshaping training, inference, and the long tail of domains beyond text. Status: Drafting (8 chapters · 17,826 words · 56 claims · 131 anchors).
 
 - [The Model Layer & The Long Tail](https://aiepress.com/second-book): the book's home page.
 - [Chapter 1: Training and the Turn to RL](https://aiepress.com/second-book/the-turn-to-rl): Why the center of gravity in model-building moved from pre-training to post-training — and reinforcement learning above all.

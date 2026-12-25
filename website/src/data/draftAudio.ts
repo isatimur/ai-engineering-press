@@ -14,4 +14,5 @@ export const bookTwoRecordings: ChapterAudio[] = [
   { chapterSlug: 'robotics', src: '/audiobook-2/ch-05.mp3', durationSeconds: 665 },
   { chapterSlug: 'high-stakes-domains', src: '/audiobook-2/ch-06.mp3', durationSeconds: 1053 },
   { chapterSlug: 'creative-and-games', src: '/audiobook-2/ch-07.mp3', durationSeconds: 636 },
+  { chapterSlug: 'what-the-edges-teach', src: '/audiobook-2/ch-08.mp3', durationSeconds: 761 },
 ];

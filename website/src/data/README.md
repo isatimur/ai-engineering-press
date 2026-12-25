@@ -15,7 +15,7 @@ Typed content and configuration for the site: the three books' chapter lists, th
 - `glossary.ts`: type `GlossaryTerm`, `GLOSSARY`. [glossary.ts:GLOSSARY]
 - `geo.ts`: `whatIsThisBookAnswer`, `howIsThisDifferentAnswer`, `bookDefinitionEntries`. [geo.ts:bookDefinitionEntries]
 - `chapterVideos.ts`: type `ChapterVideo`, `chapterVideos`, `chapterVideoFor(slug)`. [chapterVideos.ts:chapterVideoFor]
-- `draftAudio.ts`: type `ChapterAudio`, `bookTwoRecordings` (chapters 1 to 7), `DRAFT_NARRATION_CREDIT`. Files are in `public/audiobook-2/`. A text edit does not update a recording. [draftAudio.ts:bookTwoRecordings]
+- `draftAudio.ts`: type `ChapterAudio`, `bookTwoRecordings` (chapters 1 to 8), `DRAFT_NARRATION_CREDIT`. Files are in `public/audiobook-2/`. A text edit does not update a recording. [draftAudio.ts:bookTwoRecordings]
 - `artifacts.ts`: `ARTIFACTS` (3), types `Artifact`, `ArtifactLink`, `ArtifactBadge`. [artifacts.ts:ARTIFACTS]
 - `spadeHeroVideos.ts`: `SPADE_HERO_VIDEOS`, `resolveVideoSrc(slot, preferLocal = true)`, `heroScrubVideo`, `heroAmbientVideo`, `heroMobileVideo`. [spadeHeroVideos.ts:resolveVideoSrc]
 - Generated JSON: `diagram-manifest.json` (by `scripts/sync-diagrams.mjs`), `press-explainer.json` (by `scripts/gen-press-explainer.mjs`), `third-book-outline.json` (by `scripts/sync-third-book.mjs`). Other JSON: `judge-scores.json`, `stats.json`, `versions.json`, `ledgers/*.json`, `versions/NN/*.md`. [../../scripts/sync-diagrams.mjs:main] [../../scripts/gen-press-explainer.mjs:data] [../../scripts/sync-third-book.mjs:outlineSrc]
