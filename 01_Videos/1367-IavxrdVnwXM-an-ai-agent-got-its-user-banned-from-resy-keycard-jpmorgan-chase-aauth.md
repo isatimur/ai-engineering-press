@@ -21,7 +21,7 @@ summary: "Keycard shares a practical take on An AI Agent Got Its User Banned Fro
 # An AI Agent Got Its User Banned From Resy — Keycard, JPMorgan Chase & AAuth
 
 ## Summary
-Keycard shares a practical take on An AI Agent Got Its User Banned From Resy. Key angle: focuses on agent design and orchestration; touches MCP and tool integration.
+A panel with Ian Livingstone (CEO, Keycard), Michael Davis (JPMorgan Chase) and Dick Hardt (founder of OAuth) on authorizing agents by intent, one tool call at a time. Livingstone argues that existing liability law already covers agents: whoever employs the agent is liable for the damage it causes.
 
 ## Why it matters
 - Helps map the current AI engineering landscape into reusable patterns, tradeoffs, and case studies.

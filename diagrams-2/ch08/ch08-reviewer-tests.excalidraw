@@ -1,0 +1,297 @@
+{
+ "type": "excalidraw-skeleton",
+ "appState": {
+  "viewBackgroundColor": "#ffffff"
+ },
+ "elements": [
+  {
+   "type": "text",
+   "id": "eyebrow",
+   "x": 80,
+   "y": 40,
+   "text": "BOOK 2 \u00b7 CHAPTER 8 \u00b7 HOW IT WORKS",
+   "fontSize": 16,
+   "fontFamily": 2,
+   "strokeColor": "#64748b"
+  },
+  {
+   "type": "text",
+   "id": "title",
+   "x": 80,
+   "y": 68,
+   "text": "How often the wrong answer got through",
+   "fontSize": 34,
+   "fontFamily": 2,
+   "strokeColor": "#155e75"
+  },
+  {
+   "type": "line",
+   "id": "sig_teal",
+   "x": 80,
+   "y": 122,
+   "width": 110,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     110,
+     0
+    ]
+   ],
+   "strokeColor": "#0e7490",
+   "strokeWidth": 3,
+   "roughness": 0
+  },
+  {
+   "type": "line",
+   "id": "sig_rose",
+   "x": 190,
+   "y": 122,
+   "width": 110,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     110,
+     0
+    ]
+   ],
+   "strokeColor": "#be185d",
+   "strokeWidth": 3,
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "id": "role",
+   "x": 80,
+   "y": 138,
+   "text": "Two tests of the reviewer. Shorter bars are better.",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "strokeColor": "#64748b"
+  },
+  {
+   "type": "text",
+   "id": "h1",
+   "x": 80,
+   "y": 205,
+   "text": "DUOLINGO \u00b7 false cheating warnings that trained reviewers accepted",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "strokeColor": "#0f766e"
+  },
+  {
+   "type": "text",
+   "id": "d1_l",
+   "x": 80,
+   "y": 256,
+   "text": "before: the usual guidelines",
+   "fontSize": 19,
+   "fontFamily": 2,
+   "strokeColor": "#134e4a"
+  },
+  {
+   "type": "rectangle",
+   "id": "d1_bg",
+   "x": 560,
+   "y": 240,
+   "width": 640,
+   "height": 56,
+   "backgroundColor": "#f1f5f9",
+   "strokeColor": "#cbd5e1",
+   "strokeWidth": 2,
+   "fillStyle": "solid",
+   "roughness": 0
+  },
+  {
+   "type": "rectangle",
+   "id": "d1_v",
+   "x": 560,
+   "y": 240,
+   "width": 320,
+   "height": 56,
+   "backgroundColor": "#f5d5d0",
+   "strokeColor": "#a8412e",
+   "strokeWidth": 2,
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "50%",
+    "fontSize": 21,
+    "fontFamily": 2,
+    "strokeColor": "#4d1d13"
+   }
+  },
+  {
+   "type": "text",
+   "id": "d2_l",
+   "x": 80,
+   "y": 328,
+   "text": "after: find your own evidence first",
+   "fontSize": 19,
+   "fontFamily": 2,
+   "strokeColor": "#134e4a"
+  },
+  {
+   "type": "rectangle",
+   "id": "d2_bg",
+   "x": 560,
+   "y": 312,
+   "width": 640,
+   "height": 56,
+   "backgroundColor": "#f1f5f9",
+   "strokeColor": "#cbd5e1",
+   "strokeWidth": 2,
+   "fillStyle": "solid",
+   "roughness": 0
+  },
+  {
+   "type": "rectangle",
+   "id": "d2_v",
+   "x": 560,
+   "y": 312,
+   "width": 185,
+   "height": 56,
+   "backgroundColor": "#ccfbf1",
+   "strokeColor": "#0f766e",
+   "strokeWidth": 2,
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "29%",
+    "fontSize": 21,
+    "fontFamily": 2,
+    "strokeColor": "#134e4a"
+   }
+  },
+  {
+   "type": "text",
+   "id": "h2",
+   "x": 80,
+   "y": 415,
+   "text": "A STUDY LAURIE VOSS CITES \u00b7 vulnerable code behind an innocent commit message",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "strokeColor": "#0f766e"
+  },
+  {
+   "type": "text",
+   "id": "v1_l",
+   "x": 80,
+   "y": 466,
+   "text": "review agent let it through",
+   "fontSize": 19,
+   "fontFamily": 2,
+   "strokeColor": "#134e4a"
+  },
+  {
+   "type": "rectangle",
+   "id": "v1_bg",
+   "x": 560,
+   "y": 450,
+   "width": 640,
+   "height": 56,
+   "backgroundColor": "#f1f5f9",
+   "strokeColor": "#cbd5e1",
+   "strokeWidth": 2,
+   "fillStyle": "solid",
+   "roughness": 0
+  },
+  {
+   "type": "rectangle",
+   "id": "v1_v",
+   "x": 560,
+   "y": 450,
+   "width": 563,
+   "height": 56,
+   "backgroundColor": "#f5d5d0",
+   "strokeColor": "#a8412e",
+   "strokeWidth": 2,
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "88%",
+    "fontSize": 21,
+    "fontFamily": 2,
+    "strokeColor": "#4d1d13"
+   }
+  },
+  {
+   "type": "text",
+   "id": "v2_l",
+   "x": 80,
+   "y": 538,
+   "text": "human reviewer let it through",
+   "fontSize": 19,
+   "fontFamily": 2,
+   "strokeColor": "#134e4a"
+  },
+  {
+   "type": "rectangle",
+   "id": "v2_bg",
+   "x": 560,
+   "y": 522,
+   "width": 640,
+   "height": 56,
+   "backgroundColor": "#f1f5f9",
+   "strokeColor": "#cbd5e1",
+   "strokeWidth": 2,
+   "fillStyle": "solid",
+   "roughness": 0
+  },
+  {
+   "type": "rectangle",
+   "id": "v2_v",
+   "x": 560,
+   "y": 522,
+   "width": 224,
+   "height": 56,
+   "backgroundColor": "#ccfbf1",
+   "strokeColor": "#0f766e",
+   "strokeWidth": 2,
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "35%",
+    "fontSize": 21,
+    "fontFamily": 2,
+    "strokeColor": "#134e4a"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "card",
+   "x": 80,
+   "y": 625,
+   "width": 1120,
+   "height": 84,
+   "backgroundColor": "#e11d48",
+   "strokeColor": "#881337",
+   "strokeWidth": 2,
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "A person catches more, and still misses a lot. Ask for evidence, and test the review.",
+    "fontSize": 20,
+    "fontFamily": 2,
+    "strokeColor": "#ffffff"
+   }
+  },
+  {
+   "type": "text",
+   "id": "cite",
+   "x": 80,
+   "y": 740,
+   "text": "Sources: #815 Angel Ortmann Lee (Duolingo) \u00b7 #1214 Laurie Voss (Arize AI)\n29% is 100% minus the 71% of false warnings rejected after the change. The two tests are not comparable with each other.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "strokeColor": "#475569"
+  }
+ ]
+}

@@ -20,7 +20,7 @@ Status: Published (10 chapters · 32,906 words).
 
 ## The Model Layer & The Long Tail: Training, Inference, and the Domains Beyond Text
 
-An early, source-anchored draft on how AI engineering is reshaping training, inference, and the long tail of domains beyond text. Status: Drafting (8 chapters · 18,079 words · 47 claims · 98 anchors).
+An early, source-anchored draft on how AI engineering is reshaping training, inference, and the long tail of domains beyond text. Status: Drafting (8 chapters · 17,826 words · 52 claims · 116 anchors).
 
 - [The Model Layer & The Long Tail](https://aiepress.com/second-book): the book's home page.
 - [Chapter 1: Training and the Turn to RL](https://aiepress.com/second-book/the-turn-to-rl): Why the center of gravity in model-building moved from pre-training to post-training — and reinforcement learning above all.
@@ -30,7 +30,7 @@ An early, source-anchored draft on how AI engineering is reshaping training, inf
 - [Chapter 5: Robotics and the Physical World](https://aiepress.com/second-book/robotics): Why robotics is not "agents plus a body" — the physical world adds constraints the standard harness never has to handle.
 - [Chapter 6: Regulated and High-Stakes Domains](https://aiepress.com/second-book/high-stakes-domains): Why finance, legal, insurance, and medicine need a different engineering posture, not just a smarter general model.
 - [Chapter 7: Creative, Education, and Games](https://aiepress.com/second-book/creative-and-games): Why creative, educational, and game applications keep the model in a narrow lane while structured systems hold the ground truth.
-- [Chapter 8: What the Edges Teach](https://aiepress.com/second-book/what-the-edges-teach): What the model layer and the long tail say together: capability consolidates, accountability does not, and the constraints were never compensation for a weak model.
+- [Chapter 8: What the Edges Teach](https://aiepress.com/second-book/what-the-edges-teach): Which rules around an agent to delete as models improve, which to keep because somebody has to answer for the result, and how to loosen the rest on evidence.
 
 ## The Shape of the Work: When Writing the Code Stops Being the Constraint
 

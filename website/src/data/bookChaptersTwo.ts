@@ -77,7 +77,7 @@ export const chaptersTwo: BookChapter[] = [
     number: '08',
     slug: 'what-the-edges-teach',
     title: 'What the Edges Teach',
-    promise: 'What the model layer and the long tail say together: capability consolidates, accountability does not, and the constraints were never compensation for a weak model.',
+    promise: 'Which rules around an agent to delete as models improve, which to keep because somebody has to answer for the result, and how to loosen the rest on evidence.',
     status: 'Drafting',
     wordCount: words08,
   },
