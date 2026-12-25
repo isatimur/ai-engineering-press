@@ -14,6 +14,11 @@ class TimedWord:
     timestamp: str
 
 
+def spoken_track(raw_dir: str | Path, video_id: str) -> Path:
+    as_spoken = Path(raw_dir) / f"{video_id}.en-orig.vtt"
+    return as_spoken if as_spoken.exists() else Path(raw_dir) / f"{video_id}.en.vtt"
+
+
 def normalize(token: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", token.lower())
 
