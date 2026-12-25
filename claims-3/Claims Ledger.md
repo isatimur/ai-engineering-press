@@ -665,11 +665,11 @@ Example of the form (inside a fence, so the verifier skips it):
     - **Anchor:** `AnsXWH2_EBU` 00:07:52.455 → 00:07:55.135 · confidence: high
     - **Quote:** "people are responsible for checking on the agent's evidence."
   - [[1428-AnsXWH2_EBU-how-anthropic-merges-30-000-code-changes-a-day-manish-kapur-sonar-addy-osmani-anthropic|#1428 — Manish Kapur, Sonar]] — the volume, as Kapur reads it from an Anthropic post.
-    - **Anchor:** `AnsXWH2_EBU` 00:05:50.969 → 00:05:54.397 · confidence: high
-    - **Quote:** "they merge about 30,000 code changes every day."
+    - **Anchor:** `AnsXWH2_EBU` 00:05:50.814 → 00:05:54.094 · confidence: high
+    - **Quote:** "they are merging about 30,000 code changes every single day."
   - [[1428-AnsXWH2_EBU-how-anthropic-merges-30-000-code-changes-a-day-manish-kapur-sonar-addy-osmani-anthropic|#1428 — Addy Osmani, Anthropic]] — the lower figure, dated by someone who works there.
-    - **Anchor:** `AnsXWH2_EBU` 00:06:15.231 → 00:06:18.525 · confidence: high
-    - **Quote:** "we merged about 2,500 changes back in May."
+    - **Anchor:** `AnsXWH2_EBU` 00:06:15.015 → 00:06:18.295 · confidence: high
+    - **Quote:** "we were merging about 2,500 changes all the way back in May."
 - **Caveats / counterevidence:** The 30,000 figure is second-hand: Kapur reports an Anthropic post, and Osmani does not repeat the number. Only Shaukat states the claim outright, and that company sells automated review. The talk does not name the agreement study. Horthy (#923) disagrees in part: with planning up front, reading every line stays feasible. Automated review is necessary but not sufficient: it covers correctness, not coherence or the team's shared understanding.
 - **Candidate chapters:** 10, 6, 12
 - **Reusable phrasing:** A human in the loop for a few seconds per change is the same attention spread thinner and relabelled as control.

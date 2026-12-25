@@ -6,7 +6,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from locate import locate_quote
-from vtt import load_word_stream
+from vtt import load_word_stream, spoken_track
 
 _DEFAULT_TRANSCRIPTS = Path(__file__).resolve().parents[2] / "transcripts" / "raw"
 
@@ -31,7 +31,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("video", help="11-char video id or a ledger wikilink target")
     parser.add_argument("phrase", help="search phrase to anchor")
     parser.add_argument("--transcripts", default=str(_DEFAULT_TRANSCRIPTS),
-                        help="directory holding <video_id>.en.vtt files")
+                        help="directory holding <video_id>.en-orig.vtt or <video_id>.en.vtt files")
     parser.add_argument("--markdown", action="store_true",
                         help="emit the ledger-format Anchor/Quote block instead of JSON, "
                              "ready to paste into a claims file")
@@ -48,7 +48,7 @@ def main(argv: list[str] | None = None) -> int:
         json.dump({"video_id": args.video, "error": str(exc)}, sys.stdout, ensure_ascii=False)
         sys.stdout.write("\n")
         return 1
-    vtt_path = Path(args.transcripts) / f"{video_id}.en.vtt"
+    vtt_path = spoken_track(args.transcripts, video_id)
     if not vtt_path.exists():
         json.dump({"video_id": video_id, "error": f"transcript not found: {vtt_path}"},
                   sys.stdout, ensure_ascii=False)

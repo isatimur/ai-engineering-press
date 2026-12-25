@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from locate import locate_quote  # noqa: E402
-from vtt import load_word_stream  # noqa: E402
+from vtt import load_word_stream, spoken_track  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[3]
 RAW = REPO / "99_Meta" / "transcripts" / "raw"
@@ -45,9 +45,7 @@ def on_tape(vid: str, phrase: str) -> tuple[bool, str]:
     plain = PLAIN / f"{vid}.txt"
     if plain.exists() and norm(phrase) in norm(plain.read_text()):
         return True, "text"
-    vtt = RAW / f"{vid}.en.vtt"
-    if not vtt.exists():
-        vtt = RAW / f"{vid}.en-orig.vtt"
+    vtt = spoken_track(RAW, vid)
     if not vtt.exists():
         return False, "no transcript"
     try:

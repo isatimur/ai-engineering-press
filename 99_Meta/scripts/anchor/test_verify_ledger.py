@@ -76,13 +76,15 @@ class TestVerifyLedger(unittest.TestCase):
         with tempfile.TemporaryDirectory() as empty:
             self.assertFails(entry(), "no transcript on disk", Path(empty))
 
-    def test_second_caption_track_can_hold_the_quote(self):
+    def test_only_the_original_captions_can_hold_the_quote(self):
         fixture = (RAW / "testvid0001.en.vtt").read_text(encoding="utf-8")
         with tempfile.TemporaryDirectory() as tmp:
             raw = Path(tmp)
             (raw / "testvid0001.en.vtt").write_text(fixture.replace("shifted", "drifted"))
             (raw / "testvid0001.en-orig.vtt").write_text(fixture)
             self.assertEqual(verify(entry(), raw)[0], 0)
+            back_translated = entry(SPOKEN.replace("shifted", "drifted"))
+            self.assertFails(back_translated, "NOT FOUND word for word", raw)
 
 
 if __name__ == "__main__":

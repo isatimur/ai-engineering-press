@@ -419,21 +419,21 @@
         },
         {
           "video_id": "AnsXWH2_EBU",
-          "start": "00:05:50.969",
-          "end": "00:05:54.397",
+          "start": "00:05:50.814",
+          "end": "00:05:54.094",
           "start_seconds": 350,
           "confidence": "high",
           "label": "#1428 — Manish Kapur, Sonar",
-          "quote": "they merge about 30,000 code changes every day."
+          "quote": "they are merging about 30,000 code changes every single day."
         },
         {
           "video_id": "AnsXWH2_EBU",
-          "start": "00:06:15.231",
-          "end": "00:06:18.525",
+          "start": "00:06:15.015",
+          "end": "00:06:18.295",
           "start_seconds": 375,
           "confidence": "high",
           "label": "#1428 — Addy Osmani, Anthropic",
-          "quote": "we merged about 2,500 changes back in May."
+          "quote": "we were merging about 2,500 changes all the way back in May."
         }
       ]
     },
@@ -1510,21 +1510,21 @@
         },
         {
           "video_id": "AnsXWH2_EBU",
-          "start": "00:05:50.969",
-          "end": "00:05:54.397",
+          "start": "00:05:50.814",
+          "end": "00:05:54.094",
           "start_seconds": 350,
           "confidence": "high",
           "label": "#1428 — Manish Kapur, Sonar",
-          "quote": "they merge about 30,000 code changes every day."
+          "quote": "they are merging about 30,000 code changes every single day."
         },
         {
           "video_id": "AnsXWH2_EBU",
-          "start": "00:06:15.231",
-          "end": "00:06:18.525",
+          "start": "00:06:15.015",
+          "end": "00:06:18.295",
           "start_seconds": 375,
           "confidence": "high",
           "label": "#1428 — Addy Osmani, Anthropic",
-          "quote": "we merged about 2,500 changes back in May."
+          "quote": "we were merging about 2,500 changes all the way back in May."
         }
       ]
     },
@@ -1752,21 +1752,21 @@
         },
         {
           "video_id": "AnsXWH2_EBU",
-          "start": "00:05:50.969",
-          "end": "00:05:54.397",
+          "start": "00:05:50.814",
+          "end": "00:05:54.094",
           "start_seconds": 350,
           "confidence": "high",
           "label": "#1428 — Manish Kapur, Sonar",
-          "quote": "they merge about 30,000 code changes every day."
+          "quote": "they are merging about 30,000 code changes every single day."
         },
         {
           "video_id": "AnsXWH2_EBU",
-          "start": "00:06:15.231",
-          "end": "00:06:18.525",
+          "start": "00:06:15.015",
+          "end": "00:06:18.295",
           "start_seconds": 375,
           "confidence": "high",
           "label": "#1428 — Addy Osmani, Anthropic",
-          "quote": "we merged about 2,500 changes back in May."
+          "quote": "we were merging about 2,500 changes all the way back in May."
         }
       ]
     }

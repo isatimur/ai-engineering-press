@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from vtt import load_word_stream, normalize  # noqa: E402
+from vtt import load_word_stream, normalize, spoken_track  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[3]
 
@@ -58,7 +58,7 @@ def main() -> int:
         quote_norm = [n for n in (normalize(w) for w in quote.split()) if n]
         if negations_in(quote_norm):
             continue
-        vtt = Path(a.transcripts) / f"{vid}.en.vtt"
+        vtt = spoken_track(a.transcripts, vid)
         if not vtt.exists():
             unreadable += 1
             continue

@@ -8,11 +8,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_evidence import ANCHOR, QUOTE, to_seconds  # noqa: E402
-from vtt import TimedWord, load_word_stream, normalize  # noqa: E402
+from vtt import TimedWord, load_word_stream, normalize, spoken_track  # noqa: E402
 
 _REPO = Path(__file__).resolve().parents[3]
 _ANCHOR_LABEL = "**Anchor:**"
-_CAPTION_SUFFIXES = (".en.vtt", ".en-orig.vtt")
 MAX_DRIFT_SECONDS = 10
 
 
@@ -61,18 +60,15 @@ def exact_positions(body: list[str], wanted: list[str]) -> list[int]:
             if body[i] == wanted[0] and body[i:i + size] == wanted]
 
 
-def exact_times(streams: list[list[TimedWord]], quote: str) -> list[str]:
-    wanted = words_of(quote)
-    return [stream[i].timestamp for stream in streams
-            for i in exact_positions([w.norm for w in stream], wanted)]
+def exact_times(stream: list[TimedWord], quote: str) -> list[str]:
+    return [stream[i].timestamp for i in exact_positions([w.norm for w in stream], words_of(quote))]
 
 
 def problem_with(pair: Pair, raw_dir: Path) -> str | None:
-    tracks = [raw_dir / f"{pair.video_id}{suffix}" for suffix in _CAPTION_SUFFIXES]
-    streams = [load_word_stream(str(t)) for t in tracks if t.exists()]
-    if not streams:
+    track = spoken_track(raw_dir, pair.video_id)
+    if not track.exists():
         return "no transcript on disk"
-    times = exact_times(streams, pair.quote)
+    times = exact_times(load_word_stream(str(track)), pair.quote)
     if not times:
         return f"quote NOT FOUND word for word\n        quote: {pair.quote[:80]}"
     anchored = to_seconds(pair.start)

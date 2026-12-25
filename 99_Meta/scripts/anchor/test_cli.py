@@ -1,6 +1,7 @@
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -46,6 +47,18 @@ class TestCli(unittest.TestCase):
         self.assertEqual(data["confidence"], "high")
         self.assertEqual(data["video_id"], "testvid0001")
         self.assertIn("productive", data["quote"])
+
+    def test_cli_quotes_the_original_captions_over_the_back_translation(self):
+        fixture = (TESTDATA / "testvid0001.en.vtt").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "testvid0001.en.vtt").write_text(fixture.replace("shifted", "drifted"))
+            (Path(tmp) / "testvid0001.en-orig.vtt").write_text(fixture)
+            result = subprocess.run(
+                [sys.executable, "cli.py", "testvid0001", "north star has shifted from helpfulness",
+                 "--transcripts", tmp],
+                cwd=ANCHOR_DIR, capture_output=True, text=True,
+            )
+        self.assertIn("shifted", json.loads(result.stdout)["quote"])
 
     def test_cli_missing_transcript_reports_error(self):
         result = subprocess.run(

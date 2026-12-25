@@ -12,6 +12,7 @@ Library (import by sibling name; this folder has no `__init__.py`):
 
 - `TimedWord(word, norm, timestamp)` dataclass; `timestamp` is `HH:MM:SS.mmm` [vtt.py:TimedWord]
 - `load_word_stream(vtt_path: str) -> list[TimedWord]` [vtt.py:load_word_stream]
+- `spoken_track(raw_dir, video_id) -> Path`, the caption file that holds the speaker's own words [vtt.py:spoken_track]
 - `normalize(token: str) -> str` lowercases and strips everything outside `[a-z0-9]` [vtt.py:normalize]
 - `Anchor(video_id, start, end, quote, confidence)` dataclass; `confidence` is `high`, `medium` or `low` [locate.py:Anchor]
 - `locate_quote(stream, phrase, video_id) -> Anchor` [locate.py:locate_quote]
@@ -47,8 +48,9 @@ Command-line tools (run from the repo root):
 - A video id is exactly 11 chars of `[A-Za-z0-9_-]` [cli.py:_BARE_ID].
 - Confidence bands: ratio >= 0.9 is `high`, >= 0.6 is `medium`, else `low` [locate.py:_confidence]. An empty phrase or a stream shorter than the phrase gives an empty `low` anchor [locate.py:locate_quote].
 - The VTT parser reads the last cue line that carries an inline `<HH:MM:SS.mmm>` tag. In a cue without one, a line that was not on screen in the cue before is new speech, usually a single word, and takes the cue's start time [vtt.py:load_word_stream].
+- The spoken caption track is `<id>.en-orig.vtt`, or `<id>.en.vtt` when there is no original. YouTube often translates `.en.vtt` back into English from another language, so its words can differ from what was said [vtt.py:spoken_track].
 - Ledger format: `**Anchor:** \`<id>\` start → end · confidence: <band>` followed by `**Quote:** "..."` at end of line. The arrow may be `→` or `->`. The verifier and the builder share one pattern [build_evidence.py:ANCHOR]. Claim headings match `^## (\d+)\)` [build_evidence.py:_CLAIM].
-- `verify_ledger.py` passes a quote only when every word matches one caption track in order (`.en.vtt` or `.en-orig.vtt`; case and punctuation do not count) and it is spoken within 10 seconds of the anchor. An anchor line that does not parse, an anchor with no quote, and a ledger with no pair all fail [verify_ledger.py:problem_with].
+- `verify_ledger.py` passes a quote only when every word matches the spoken caption track in order (case and punctuation do not count) and it is spoken within 10 seconds of the anchor. An anchor line that does not parse, an anchor with no quote, and a ledger with no pair all fail [verify_ledger.py:problem_with].
 - `subseq_match` may skip up to `max_gap` spoken words between quoted words, but never a negation such as "not" or "don't" [verify_prose_quotes.py:is_negation].
 - `check_quote_speakers.py` accepts a second-hand credit, `(X, quoted by Y)` or `(X, cited by Y)`, when Y gave the talk that holds the words [check_quote_speakers.py:RELAYED_BY].
 - `build_evidence.py` raises `ValueError` when a claim has Artifact anchors but no `**Candidate chapters:**`, or when an Artifact block misses or repeats one of `kind`, `ref`, `date`, `excerpt` [build_evidence.py:_artifact_anchors]. It adds `artifact_anchors` to the output only when present [build_evidence.py:build_index].
@@ -57,7 +59,7 @@ Command-line tools (run from the repo root):
 
 ## Side Effects
 
-- Reads `99_Meta/transcripts/raw/<id>.en.vtt` (fallback `.en-orig.vtt`) and `99_Meta/transcripts/plain/<id>.txt` [check_label_quotes.py:on_tape].
+- Reads `99_Meta/transcripts/raw/<id>.en-orig.vtt` (fallback `.en.vtt`) and `99_Meta/transcripts/plain/<id>.txt` [check_label_quotes.py:on_tape].
 - Reads `<ledger>/Claims Ledger.md` (default `claims/`), `01_Videos/*.md` file names, and chapter files under `public/drafting/` [check_quote_speakers.py:main].
 - Writes `website/src/evidence.json` (or `--out`) [build_evidence.py:main].
 - Writes unmatched spans to the `--json` path [verify_prose_quotes.py:--json].
