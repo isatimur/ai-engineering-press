@@ -605,19 +605,19 @@
       "title": "The Factory and Its Discontents — the argument",
       "file": "ch11/ch11-opener.png",
       "claimIds": [
-        "claims#31",
-        "claims#35",
-        "claims#38",
         "claims#39",
-        "claims#40"
+        "claims#46",
+        "claims#47"
       ],
       "sources": [
-        "#1237 — Dan Adler, Sourcegraph",
-        "#1432 — Tariq Shaukat, Sonar",
-        "#704 — Lou Bichard, Ona",
-        "#1210 — Zach Lloyd, Warp",
+        "#1756 — Justin McCarthy, Diffusion",
         "#923 — Dex Horthy, HumanLayer",
-        "#1206 — Ryan Cooke, WorkOS"
+        "#1742 — Dex Horthy, Factory",
+        "#1729 — Lauren Tan, SpaceXAI",
+        "#1743 — Jarred Sumner, Anthropic",
+        "#1692 — Luke Alvoeiro, Factory",
+        "#1636 — Keiji Kanazawa, Microsoft",
+        "#1754 — Dmitry Buykin, Maersk"
       ],
       "reviewed": false
     },
@@ -626,31 +626,14 @@
       "chapter": "11",
       "kind": "inline",
       "title": "How a factory differs from parallel agents",
-      "sectionHeading": "A definition worth arguing with",
+      "sectionHeading": "Two things called a factory",
       "file": "ch11/ch11-two-futures.png",
       "claimIds": [
         "claims#38"
       ],
       "sources": [
         "#704 — Lou Bichard, Ona",
-        "#1210 — Zach Lloyd, Warp"
-      ],
-      "reviewed": false
-    },
-    {
-      "id": "ch11-two-cracks",
-      "chapter": "11",
-      "kind": "inline",
-      "title": "How the lights-off factory produces its two failures",
-      "sectionHeading": "The cracks",
-      "file": "ch11/ch11-two-cracks.png",
-      "claimIds": [
-        "claims#39",
-        "claims#31"
-      ],
-      "sources": [
-        "#923 — Dex Horthy, HumanLayer",
-        "#1237 — Dan Adler, Sourcegraph"
+        "#1686 — Andrew Finch, Sonar"
       ],
       "reviewed": false
     },
@@ -659,7 +642,7 @@
       "chapter": "11",
       "kind": "inline",
       "title": "How a throughput metric hides whether the factory works",
-      "sectionHeading": "The measurement objection",
+      "sectionHeading": "What to count",
       "file": "ch11/ch11-proxy-vs-outcome.png",
       "claimIds": [
         "claims#40",
@@ -668,6 +651,23 @@
       "sources": [
         "#1206 — Ryan Cooke, WorkOS",
         "#1432 — Tariq Shaukat, Sonar"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "ch11-which-promises",
+      "chapter": "11",
+      "kind": "inline",
+      "title": "Which promises a factory can keep",
+      "sectionHeading": "Where to point it",
+      "file": "ch11/ch11-which-promises.png",
+      "claimIds": [
+        "claims#47",
+        "claims#39"
+      ],
+      "sources": [
+        "#1756 — Justin McCarthy, Diffusion",
+        "#923 — Dex Horthy, HumanLayer"
       ],
       "reviewed": false
     },

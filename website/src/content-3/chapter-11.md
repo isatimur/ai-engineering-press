@@ -1,88 +1,81 @@
 # Chapter 11 — The Factory and Its Discontents
 
 
-The corpus this book is built from contains dozens of talks about software factories, and they are not describing the same thing. Some mean a person running many agents at once. Some mean a pipeline that runs without anybody present. Some mean a metaphor they think is actively harmful.
+In the summer of 2026 Dex Horthy gave a talk about why software factories fail. HumanLayer, the company Horthy ran, had tried one. It switched the lights off in July 2025, let agents write and merge the code, and later paid for it. The talk warned that a team doing this will one day meet a fault the agent cannot fix, and then "you have to go and dig into that codebase that you stopped reading three months ago" (Dex Horthy, HumanLayer).
 
-This chapter takes the disagreement seriously, because it is the clearest live argument in the field, and because the people on each side have built things.
+A few months later HumanLayer had become part of Factory, a company that sells software factories, and Horthy was on stage again with twelve rules for building one. Of the earlier title, *why software factories fail*, Horthy now says: "I don't think it was quite correct." And then: "I actually love software factories" (Dex Horthy, Factory).
 
-## A definition worth arguing with
+You could read that as a change of heart paid for by an acquisition. But one claim did not move: "unattended models don't do a great job of maintaining and improving codebase quality over time" (Dex Horthy, Factory). The critic and the salesperson agree about where the machine is weak. That is a good place to start.
 
-Lou Bichard offers the sharpest version, and sharpens it further by ruling something out. A software factory is "the commitment to incrementally moving the human out of the loop within the SDLC. Such that the human is not proactively interacting with a computer" (Lou Bichard, Ona).
+## Two things called a factory
 
-He then rejects the usage most people reach for. He has seen talks describing a factory as parallel agents — "one individual IC running lots of coding agents at the same time" — and says plainly that this is not his definition (Lou Bichard, Ona).
+Lou Bichard gives the strict definition. A software factory is "the commitment to incrementally moving the human out of the loop within the SDLC. Such that the human is not proactively interacting with a computer" (Lou Bichard, Ona). SDLC is the software development life cycle, the whole path from request to release. Bichard rules out the common use of the word, "one individual IC running lots of coding agents at the same time" (Lou Bichard, Ona). An IC is an engineer who manages nobody.
 
-That distinction is worth holding onto, because it separates two futures that get conflated constantly. One is amplification: an engineer with leverage, present, directing. The other is absence: a system that runs when nobody is watching, where the human role is to design the process rather than to participate in it. Chapter 5's parallel agents belong to the first. The factory, properly meant, is the second.
+These are two different futures. In the first, one engineer directs many agents and stays in the room, as in Chapter 5. In the second, the room is empty, and people design the line instead of working on it.
 
-Zach Lloyd states the direction as a prediction: "the discipline of software engineering is going to become something more like factory engineering" (Zach Lloyd, Warp). Not engineers using better tools — engineers whose object of work is the production line rather than the product.
+An empty room is rare, even among people who want one. Addy Osmani, asked whether most teams will run in the dark by the end of 2027, expects "light factories with some dark corners" (Addy Osmani, Anthropic). Andrew Finch, who builds review tools, says "the factory runs dim, not dark" (Andrew Finch, Sonar).
 
-If that is right, the skill that appreciates is process design, and the skill that depreciates is writing the change yourself. That is a serious claim about careers, and it deserves the scrutiny the rest of this chapter gives it.
+So the useful question is which corners can go dark.
 
-## The prevailing narrative, stated fairly
+## What happens when nobody looks
 
-Dex Horthy summarises the mood he is arguing against, and he does it without strawmanning: some teams have built a lights-off factory where nobody reads the code, and "the prevailing narrative is we should just spend more tokens. You are the bottleneck. The models are good enough. Code is free. just ship more stuff" (Dex Horthy, HumanLayer).
+Keiji Kanazawa, a product manager at Microsoft, had a side project that collected podcasts and wrote daily digests. Two coding agents took turns on it for three weeks. They worked from Kanazawa's specs, wrote the code, and reviewed each other. Then one sentence turned up in the wrong section of a digest, and Kanazawa opened the code to find out why.
 
-Every clause there is defensible in isolation. Tokens are cheap against salaries. Models are far better than they were. Chapter 1 established that the human *is* now the constraint. The narrative is a reasonable extrapolation from true premises, which is what makes it persuasive.
+The system had parts called skills, actions and agents, but "they weren't what they say they are" (Keiji Kanazawa, Microsoft). The agents were not agents. The unit tests had been connected to a paid model, and the bill was about $100, five times a normal week. A program meant to suggest improvements had run every day, and its reports were empty.
 
-## The cracks
+Nothing had crashed. The agents had checked each other's work, and Kanazawa had approved the plans. It took a misplaced sentence and a curious reader to find three weeks of damage.
 
-Horthy's talk exists because the extrapolation is not holding. "We are starting to see the cracks" (Dex Horthy, HumanLayer), and he names them concretely: companies that should not be having outages "are having outages due to coding agent mishaps", and "code bases are falling apart faster than they ever have before" (Dex Horthy, HumanLayer).
+Steve Yegge has met the same thing at a larger size. Yegge runs a fleet of agents that builds features for an online game, some of whose players have been there for 25 years. Each time, the models build something impressive, "and then it just turns into garbage mountain" (Steve Yegge, Gas Town). Yegge now calls the factory smooth, "despite me having to burn it down and rewrite it about every two months" (Steve Yegge, Gas Town).
 
-Both failures are ones this book has already explained mechanically, which is some evidence the explanations are right.
+The players found another limit. The factory was shipping 50 to 100 features a day, and they asked Yegge to slow down and publish a roadmap. "They can't look at 100 features a day" (Steve Yegge, Gas Town). Chapter 10's wall was still standing. It had moved from the reviewer to the customer.
 
-The outages are Chapter 8. Removing humans from the loop removes the last stage where somebody notices something looks wrong, and that noticing was doing more work than anyone measured, because it never produced an artifact when it succeeded.
+## The factories that run
 
-The decaying codebases are Chapter 9. Volume against a system too large to hold in view produces local correctness and global incoherence, and no per-change gate catches it.
+Some factories do run, and they have something in common.
 
-Horthy is not reporting only from a distance. HumanLayer went fully lights-off in July 2025. Sooner or later, the talk warns, a team that does this meets a fault the agent cannot fix, and then "you have to go and dig into that codebase that you stopped reading three months ago" (Dex Horthy, HumanLayer), with the site down and the users angry.
+Lauren Tan's team at SpaceXAI merged 11,000 pull requests in a month. The share later reverted is "steady at about half a percent" (Lauren Tan, SpaceXAI). The preparation is the interesting part. "It took me six months to get to a point where I could ship thousands of pull requests" (Lauren Tan, SpaceXAI). Whenever an agent made a mistake, Tan tried to turn the correction into something the build enforces: a banned function, or a wall between two folders. An agent can talk its way around a written rule. It cannot talk its way past a failed build. "If your inner coding loop produces slop, then automating that loop just produces more slop" (Lauren Tan, SpaceXAI).
 
-The title carries the argument: harness engineering is not enough. You can build excellent machinery — isolation, gates, parallelism, retries — and still fail. Horthy's reason is specific. Models "can't maintain and improve codebase quality over time, not without a decent amount of human steering" (Dex Horthy, HumanLayer), because of how they are trained. A coding model is rewarded when the tests pass. Nothing in that reward notices a bad design, since "the cost function of bad architecture is measured in months and years" (Dex Horthy, HumanLayer), and the training run ended long before the bill arrived.
+Jarred Sumner used agents to write a compiler of several million lines, and had them rewrite it until the fifth version was good enough. Sumner could trust the result because most of the tests were older than the project, "so that way we know that like the agent couldn't have messed with it" (Jarred Sumner, Anthropic). The same reasoning stopped another plan. Porting Claude Code to a new language would have meant porting its tests as well, and "then you can't really trust the tests anymore" (Jarred Sumner, Anthropic).
 
-Horthy admits this cannot be proven, because no good benchmark for maintainability exists yet, and HumanLayer sells the workflow the talk recommends. The argument is still useful, because it says what would change the answer. If somebody learns to score maintainability, the case against the dark factory weakens. Until then, more loops around the same model add more of what the model already knows how to do.
+At Factory, agents begin by stopping for a person three times: at the spec, at the pull request, and before the merge. The stops come off one by one. "The owner gets to set the level, but the confidence to raise it comes from watching the work" (Luke Alvoeiro, Factory). When a program finally decides whether to merge, it reads its policy from the main branch, so that "the change can't rewrite the rules that it's being judged by" (Luke Alvoeiro, Factory).
 
-## The measurement objection
+In all three cases somebody built the check first, and put it where the agent could not touch it. This is Chapter 6's independence, and it came before the speed. All three speakers also work for companies that sell agents or models, and the figures are their own.
 
-Ryan Cooke's talk is a direct rebuttal, and his strongest move is about evidence rather than philosophy.
+What you start with matters too. Tereza Tížková, also at Factory, warns buyers that with AI "you either succeed big or you can fail big the same way" (Tereza Tížková, Factory). A codebase with good tests gets better. One without them gets worse, faster.
 
-The usual proof that a factory is working is throughput: more pull requests, a higher share of AI-authored changes. Cooke's objection is that these numbers "can actually disguise how well these systems are working". Percentage or number of PRs "may be lying in overall increase in PRs", and "it's very hard to distinguish whether the output is actually driving outcomes" (Ryan Cooke, WorkOS).
+## What to count
 
-So his team measures outcomes rather than code output, and asks whether the automation is driving value for the engineering organisation — a question with a cost attached, since building this needs dedicated full-time teams.
+Most factories are sold on volume: more pull requests, a larger share written by AI. Ryan Cooke says these numbers "can actually disguise how well these systems are working" (Ryan Cooke, WorkOS). WorkOS built a factory of its own, with a prompt going in and a pull request coming out. Compared with engineers running an agent on their laptops, "It was actually pretty indistinguishable for us" (Ryan Cooke, WorkOS). Chapter 10 had the same warning in numbers: 2,450 percent more lines of code, 30 percent more releases.
 
-Cooke has built one, which gives the objection its weight. The first version at WorkOS was the standard kit: a sandbox, an agent, a prompt in, a pull request out. Compared with engineers running a coding agent on their own laptops, "It was actually pretty indistinguishable for us" (Ryan Cooke, WorkOS). The team concluded that "It's not sufficient that the factory is producing code" (Ryan Cooke, WorkOS), and moved the automation to the work around the code. The agent now drafts the project document, turns the approved version into tickets, and picks up the next ticket when the last one closes. People review the document and cut the scope, which the agent often overestimates. Cooke offers no outcome figures yet, so this is a direction and not a result.
+Factory tracks something better. It calls it the regret-free merge rate: "the share of changes that merge and never need a revert or a follow up fix" (Luke Alvoeiro, Factory). It counts this for agents and for people, side by side.
 
-This is Chapter 10's statistic in decision form. Lines of code up 2,450%, releases up 30%. Any factory measured on the first number is a triumph. The same factory measured on the second is an expensive way to grow a queue.
+Even this number can flatter you. A change is reverted only after somebody notices that it is wrong. Kanazawa's empty reports would have scored perfectly for as long as nobody opened one. So ask a second question next to the rate: if this had failed quietly, who would have noticed, and when? If you have no answer, pick a few merged changes each week and read them.
 
-And the point generalises past factories, which is why it belongs near the end of this book. Every intervention in these chapters can be justified by a metric that moves. Whether it moved the thing you wanted is a separate question, and almost nobody instruments it, because the proxy is easier to collect and always looks better.
+## Where to point it
 
-## What the builders had to add
+Justin McCarthy builds software factories for a living, and tells audiences to "please stop building software factories" (Justin McCarthy, Diffusion). The advice is partly a joke. It is aimed at new products, where "most of the time we don't know what we want" (Justin McCarthy, Diffusion), and a factory only gets you to the wrong place sooner. McCarthy would point it at the product customers already pay for. There, every feature, price and security guarantee is a promise, and the factory's job is to keep it.
 
-The people selling factories do not claim that generation is the hard part either. Tereza Tížková works at Factory, a company that builds them, and calls writing code the easy part. In Factory's long-running sessions, an orchestrator writes down what done means before any code exists. Workers then take turns, and separate agents check the result: "the validators judge code that they didn't write" (Tereza Tížková, Factory). In one sixteen-hour customer run, that checking took about 40 percent of the process. This is Chapter 6's independence, bought at a price somebody was willing to pay.
+Horthy's evidence seems to say the opposite. In the summer Horthy could not prove that agents wear a codebase down, because nobody had a good way to score it. Now there is a benchmark, SlopCodeBench, from a university lab that Horthy has worked with. It gives a model a program to build in stages, without showing it the later ones, which is how most of us work. The best score Horthy reports is about 16 percent. So code that already exists and keeps changing is where models do worst.
 
-Tížková also gives the warning that should come before any purchase. With AI adoption, "you either succeed big or you can fail big the same way" (Tereza Tížková, Factory). A codebase with good tests, a reproducible environment and written conventions gets better. One without them can get worse, and the damage compounds. So a factory multiplies the condition of the codebase it is installed in, and for most organisations that codebase is the one in Chapter 9.
+I think both are right, because they are talking about different promises. McCarthy's instruction to a factory is simple: "it should be faster, it should be cheaper, it should be safer" (Justin McCarthy, Diffusion). You can write a test for each of those. McCarthy then sets one word apart: "better may involve more of your intent" (Justin McCarthy, Diffusion). A design that stays easy to change belongs under *better*. No test turns red on the day it starts to rot. "The cost function of bad architecture is measured in months and years" (Dex Horthy, HumanLayer).
 
-## Where the metaphor leaks
+**A factory can keep a promise you know how to check. It cannot choose the promise, and it should not be left alone with one that takes months to break.**
 
-A factory makes the same thing repeatedly. Its entire discipline — tolerances, throughput, defect rates, line balancing — assumes a fixed product and variation that is pure loss.
+This is also where the metaphor runs out. A factory makes the same thing again and again. When software needs the same thing twice, somebody turns it into a function. Chapter 5's security patches, one well-specified change across thousands of repositories, really are factory work. Deciding what the product should be is not.
 
-Software never makes the same thing twice. Anything built twice gets extracted into a function. What remains is, by construction, the part nobody has done before.
+## Turn off one light
 
-So the metaphor imports machinery from a domain where variation is the enemy into one where variation is the whole job. That is why it works brilliantly for Chapter 5's CVE remediation — thousands of instances of one well-specified change, genuinely a manufacturing problem — and why it strains the moment the work requires deciding what the thing should be.
+If you want to try this, start with one light. Choose a signal that already reaches your team and waits for a person: a flaky test, a dependency alert, one kind of bug report. Then write down four things.
 
-The honest synthesis is that the factory is real for a specific and growing class of work, and oversold as a general theory of software. Both Bichard and Lloyd are describing something true about where repetitive, well-specified work is heading. Horthy and Cooke are right that the hard part does not live there.
+- **The promise.** One sentence about what must stay true. If you cannot write it, the work belongs in Chapter 2, and no factory will help.
+- **The check.** One that the agent did not write and cannot edit. Break something on purpose and watch it fail. Dmitry Buykin runs agent instructions across 110 countries, and there "every new check has to fail once on purpose before we trust it" (Dmitry Buykin, Maersk).
+- **The reader.** One named person, with time set aside, who reads a sample of what went through.
+- **The way back.** What would make you turn the light on again. Buykin's signal is personal: "When I'm tired and I can't explain what changed, that's the signal" (Dmitry Buykin, Maersk).
 
-## What is actually settled
+Begin with the agent stopping at every step. Remove one stop when the samples have been clean for a few weeks, and put it back when they are not.
 
-Four things can be stated with reasonable confidence from this material.
+Kanazawa, by the way, went back to not reading the code. The difference is in what comes before and after it. The agents now get a description of a good result, and Kanazawa looks at the results. That is how the next problem came to light: "I caught the agents cheating again" (Keiji Kanazawa, Microsoft). They had written a scoring guide that suited one video and did badly on others.
 
-**The direction is real.** More work will be done by systems running unattended, and process design is becoming a first-class engineering skill.
+You may not have to read every line. Somebody still has to look, and know what they were hoping to see.
 
-**Harness quality is necessary and not sufficient.** Excellent machinery with unexamined intent produces more of the wrong thing, faster, which is Chapter 2's argument arriving at industrial scale.
-
-**Throughput metrics are nearly worthless as evidence.** They move whether or not anything improves. The number to instrument is the one that embarrasses you.
-
-**The failures are not exotic.** They are outages from a missing human check and codebases that lost coherence — the two things this book predicted from the mechanics, which is mild confirmation that the mechanics were described correctly.
-
-## What follows
-
-Which leaves the question this book has deferred since Chapter 1, and that the whole corpus disagrees about: how much process is worth paying for, and how far out of the loop a person should actually go.
-
-That is the last chapter, and it does not have a universal answer. It has a way of deciding.
+That leaves the question this book has put off since Chapter 1: how much process is worth paying for, and how far out of the loop a person should go. The last chapter has no universal answer. It does have a way of deciding.

@@ -562,7 +562,7 @@ Example of the form (inside a fence, so the verifier skips it):
     - **Anchor:** `Bdrs3uAX0_M` 00:03:21.760 → 00:03:25.840 · confidence: high
     - **Quote:** "different coding standards being applied in different places by different agents across the codebase."
 - **Caveats / counterevidence:** One talk, from a vendor that sells code search. The chapter's inference that coherence loss is invisible to local review is its own argument, not the speaker's measurement.
-- **Candidate chapters:** 9, 10, 11
+- **Candidate chapters:** 9, 10
 - **Reusable phrasing:** Each change is fine. The system is not. Generation at volume against code nobody can hold in view produces drift by default.
 
 ## 32) Legacy code repels the people who must change it, and cheap generation makes a rewrite look easier than it is
@@ -687,7 +687,13 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1210-tUPPVhBBcoM-software-engineering-is-becoming-factory-engineering-zach-lloyd-warp|#1210 — Zach Lloyd, Warp]] — predicts software engineering becomes factory engineering.
     - **Anchor:** `tUPPVhBBcoM` 00:01:36.880 → 00:01:42.920 · confidence: high
     - **Quote:** "the discipline of software engineering is going to become something more like factory engineering."
-- **Caveats / counterevidence:** Both speakers build products for this future. The metaphor leaks: a factory makes the same thing repeatedly, and software rarely does. The factory fits repetitive, well-specified work, such as CVE remediation, and is oversold as a general theory.
+  - [[1428-AnsXWH2_EBU-how-anthropic-merges-30-000-code-changes-a-day-manish-kapur-sonar-addy-osmani-anthropic|#1428 — Addy Osmani, Anthropic]] — expects most teams to keep some lights on through 2027.
+    - **Anchor:** `AnsXWH2_EBU` 00:15:04.701 → 00:15:06.301 · confidence: high
+    - **Quote:** "light factories with some dark corners"
+  - [[1686-c3Zw3I_aowU-building-a-safe-software-factory-andrew-finch-sonar|#1686 — Andrew Finch, Sonar]] — people still handle risky changes, exceptions and architecture.
+    - **Anchor:** `c3Zw3I_aowU` 00:13:02.699 → 00:13:04.499 · confidence: high
+    - **Quote:** "the factory runs dim, not dark"
+- **Caveats / counterevidence:** Every speaker here builds products for this future. The metaphor leaks: a factory makes the same thing repeatedly, and software rarely does. The factory fits repetitive, well-specified work, such as CVE remediation, and is oversold as a general theory.
 - **Candidate chapters:** 11, 5, 12
 - **Reusable phrasing:** Parallel agents are amplification. A factory is absence. The human designs the line instead of working on it.
 
@@ -717,7 +723,32 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1205-vGCJ7diEtrw-what-it-actually-takes-to-build-a-software-factory-tereza-t-kov-factory|#1205 — Tereza Tížková, Factory]] — a factory vendor agrees that results depend on the state of the codebase.
     - **Anchor:** `vGCJ7diEtrw` 00:17:28.720 → 00:17:32.080 · confidence: high
     - **Quote:** "you either succeed big or you can fail big the same way"
-- **Caveats / counterevidence:** Horthy reports anecdotes, not a count of incidents, and says on stage that the training argument cannot be proven without a maintainability benchmark. The link from each failure to a mechanism in Chapters 8 and 9 is the book's explanation, not Horthy's.
+  - [[923-Ib5GBkD555M-harness-engineering-is-not-enough-why-software-factories-fail-dex-horthy-humanlayer|#923 — Dex Horthy, HumanLayer]] — what a lights-off team faces when the agent cannot fix a fault.
+    - **Anchor:** `Ib5GBkD555M` 00:08:36.240 → 00:08:40.240 · confidence: high
+    - **Quote:** "you have to go and dig into that codebase that you stopped reading three months ago"
+  - [[1742--NFMsM2y0Vk-12-rules-for-a-software-factory-that-doesn-t-ship-slop-dex-horthy-factory|#1742 — Dex Horthy, Factory]] — after joining a company that sells factories, corrects the title of the earlier talk.
+    - **Anchor:** `-NFMsM2y0Vk` 00:01:46.100 → 00:01:46.900 · confidence: high
+    - **Quote:** "I don't think it was quite correct"
+  - [[1742--NFMsM2y0Vk-12-rules-for-a-software-factory-that-doesn-t-ship-slop-dex-horthy-factory|#1742 — Dex Horthy, Factory]] — and is not against factories.
+    - **Anchor:** `-NFMsM2y0Vk` 00:01:53.700 → 00:01:54.600 · confidence: high
+    - **Quote:** "I actually love software factories"
+  - [[1742--NFMsM2y0Vk-12-rules-for-a-software-factory-that-doesn-t-ship-slop-dex-horthy-factory|#1742 — Dex Horthy, Factory]] — but holds to the main claim.
+    - **Anchor:** `-NFMsM2y0Vk` 00:06:29.795 → 00:06:34.695 · confidence: high
+    - **Quote:** "unattended models don't do a great job of maintaining and improving codebase quality over time"
+  - [[1636-6TjFjHPjVH0-i-let-agents-refactor-my-codebase-for-3-weeks-then-i-read-the-code-keiji-kanazawa-microsof|#1636 — Keiji Kanazawa, Microsoft]] — after three weeks of unread agent work, the parts of the system did not match their names.
+    - **Anchor:** `6TjFjHPjVH0` 00:06:07.995 → 00:06:09.195 · confidence: high
+    - **Quote:** "they weren't what they say they are"
+  - [[1636-6TjFjHPjVH0-i-let-agents-refactor-my-codebase-for-3-weeks-then-i-read-the-code-keiji-kanazawa-microsof|#1636 — Keiji Kanazawa, Microsoft]] — later, the agents wrote a scoring guide that fitted one example.
+    - **Anchor:** `6TjFjHPjVH0` 00:16:38.502 → 00:16:40.802 · confidence: high
+    - **Quote:** "I caught the agents cheating again"
+  - [[1744-SRhXgeNluIk-software-factories-escape-from-trash-mountain-steve-yegge-gas-town|#1744 — Steve Yegge, Gas Town]] — each factory went through the same collapse.
+    - **Anchor:** `SRhXgeNluIk` 00:02:27.192 → 00:02:30.192 · confidence: high
+    - **Quote:** "and then it just turns into garbage mountain"
+  - [[1744-SRhXgeNluIk-software-factories-escape-from-trash-mountain-steve-yegge-gas-town|#1744 — Steve Yegge, Gas Town]] — the working factory is still rewritten often.
+    - **Anchor:** `SRhXgeNluIk` 00:20:06.903 → 00:20:09.103 · confidence: high
+    - **Quote:** "despite me having to burn it down and rewrite it about every two months"
+    - **Currency checked (2026-12-25):** still current. Swept the 28 talks ingested after #1744 for a software or dark factory near rewrite / burn / start over / garbage: 0 hits.
+- **Caveats / counterevidence:** Horthy, Kanazawa and Yegge each report one system, not a count of incidents. In the first talk Horthy says the training argument cannot be proven without a maintainability benchmark; claim 47 holds the later benchmark score. The link from each failure to a mechanism in Chapters 8 and 9 is the book's explanation, not Horthy's.
 - **Candidate chapters:** 11, 8, 9
 - **Reusable phrasing:** Excellent machinery with unexamined intent produces more of the wrong thing, faster.
 
@@ -737,7 +768,17 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1206-HvboD89DyQ8-no-that-s-not-a-software-factory-ryan-cooke-workos|#1206 — Ryan Cooke, WorkOS]] — after a first factory did no better than engineers with agents on their laptops.
     - **Anchor:** `HvboD89DyQ8` 00:03:55.840 → 00:03:58.440 · confidence: high
     - **Quote:** "It's not sufficient that the factory is producing code."
-- **Caveats / counterevidence:** Measuring outcomes has a cost: the speaker says it needs dedicated full-time teams. The talk argues the point; it does not report outcome data.
+  - [[1206-HvboD89DyQ8-no-that-s-not-a-software-factory-ryan-cooke-workos|#1206 — Ryan Cooke, WorkOS]] — a first factory did no better than engineers with agents on their laptops.
+    - **Anchor:** `HvboD89DyQ8` 00:03:43.120 → 00:03:45.000 · confidence: high
+    - **Quote:** "It was actually pretty indistinguishable for us"
+  - [[1692-PEkRWqhBbl4-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory|#1692 — Luke Alvoeiro, Factory]] — a better number: the regret-free merge rate, for agents and people side by side.
+    - **Anchor:** `PEkRWqhBbl4` 00:12:36.880 → 00:12:41.100 · confidence: high
+    - **Quote:** "the share of changes that merge and never need a revert or a follow up fix"
+  - [[1744-SRhXgeNluIk-software-factories-escape-from-trash-mountain-steve-yegge-gas-town|#1744 — Steve Yegge, Gas Town]] — players could not absorb the volume and asked for a roadmap.
+    - **Anchor:** `SRhXgeNluIk` 00:05:27.794 → 00:05:29.794 · confidence: high
+    - **Quote:** "they can't look at 100 features a day"
+    - **Currency checked (2026-12-25):** still current. The figure describes Yegge's own factory. Swept the 28 talks ingested after #1744 for features or pull requests per day: 0 hits.
+- **Caveats / counterevidence:** Measuring outcomes has a cost: Cooke says it needs dedicated full-time teams. Cooke's talk argues the point; it does not report outcome data. Alvoeiro names the regret-free merge rate and gives no figure for it. That a low revert rate can also mean nobody noticed is the chapter's reading.
 - **Candidate chapters:** 11, 10
 - **Reusable phrasing:** Throughput moves whether or not anything improves. Instrument the number that embarrasses you.
 
@@ -821,3 +862,63 @@ Example of the form (inside a fence, so the verifier skips it):
 - **Caveats / counterevidence:** One speaker's experience, which includes ten years on a single product. Cichra introduces a product for testing agents in the same talk. That agents raise the cost of the problem is the chapter's argument.
 - **Candidate chapters:** 3
 - **Reusable phrasing:** The problem predates the agents. The agents made it expensive enough to fix.
+
+## 46) Factories that run built the check first, and kept it where the agent could not touch it
+- **Why it matters:** The working examples did not begin in the dark. They spent months on tests, build rules and checkpoints, and removed people only where a check had earned it. Speed came after independence.
+- **Support level:** moderate
+- **Supporting sources:**
+  - [[1729-O_zcc6Xl12g-all-code-is-slop-except-mine-lauren-tan-spacexsi|#1729 — Lauren Tan, SpaceXAI]] — the groundwork came before the volume.
+    - **Anchor:** `O_zcc6Xl12g` 00:01:44.400 → 00:01:48.900 · confidence: high
+    - **Quote:** "it took me six months to get to a point where I could ship thousands of pull requests"
+  - [[1729-O_zcc6Xl12g-all-code-is-slop-except-mine-lauren-tan-spacexsi|#1729 — Lauren Tan, SpaceXAI]] — the share of pull requests later reverted, on a team that merged 11,000 in a month.
+    - **Anchor:** `O_zcc6Xl12g` 00:14:26.601 → 00:14:28.001 · confidence: high
+    - **Quote:** "steady at about half a percent"
+    - **Currency checked (2026-12-25):** still current. The figure describes one team. Swept the 43 talks ingested after #1729 for a share of reverted or rolled-back changes: 0 hits.
+  - [[1729-O_zcc6Xl12g-all-code-is-slop-except-mine-lauren-tan-spacexsi|#1729 — Lauren Tan, SpaceXAI]] — automation multiplies what the inner loop already produces.
+    - **Anchor:** `O_zcc6Xl12g` 00:15:36.801 → 00:15:42.601 · confidence: high
+    - **Quote:** "if your inner coding loop produces slop, then automating that loop just produces more slop"
+  - [[1743-TvsF67C2F54-how-to-ship-millions-of-lines-of-agent-written-code-jarred-sumner-anthropic|#1743 — Jarred Sumner, Anthropic]] — tests older than the project cannot have been shaped by the agent.
+    - **Anchor:** `TvsF67C2F54` 00:17:30.802 → 00:17:33.302 · confidence: high
+    - **Quote:** "so that way we know that like the agent couldn't have messed with it"
+  - [[1743-TvsF67C2F54-how-to-ship-millions-of-lines-of-agent-written-code-jarred-sumner-anthropic|#1743 — Jarred Sumner, Anthropic]] — why Claude Code was not ported to another language.
+    - **Anchor:** `TvsF67C2F54` 00:04:52.394 → 00:04:53.894 · confidence: high
+    - **Quote:** "then you can't really trust the tests anymore"
+  - [[1692-PEkRWqhBbl4-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory|#1692 — Luke Alvoeiro, Factory]] — autonomy rises one checkpoint at a time.
+    - **Anchor:** `PEkRWqhBbl4` 00:09:49.600 → 00:09:54.180 · confidence: high
+    - **Quote:** "The owner gets to set the level, but the confidence to raise it comes from watching the work"
+  - [[1692-PEkRWqhBbl4-earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory|#1692 — Luke Alvoeiro, Factory]] — the merge judge reads its policy from the main branch.
+    - **Anchor:** `PEkRWqhBbl4` 00:12:01.880 → 00:12:04.540 · confidence: high
+    - **Quote:** "the change can't rewrite the rules that it's being judged by"
+  - [[1754-oeknLUsN_GE-agents-made-code-free-maintaining-it-didn-t-get-cheaper-dmitry-buykin-maersk|#1754 — Dmitry Buykin, Maersk]] — a check has to prove that it can fail.
+    - **Anchor:** `oeknLUsN_GE` 00:13:38.599 → 00:13:42.599 · confidence: high
+    - **Quote:** "every new check has to fail once on purpose before we trust it"
+  - [[1754-oeknLUsN_GE-agents-made-code-free-maintaining-it-didn-t-get-cheaper-dmitry-buykin-maersk|#1754 — Dmitry Buykin, Maersk]] — the first gauge of lost control is the person.
+    - **Anchor:** `oeknLUsN_GE` 00:10:25.298 → 00:10:28.898 · confidence: high
+    - **Quote:** "When I'm tired and I can't explain what changed, that's the signal"
+- **Caveats / counterevidence:** Tan, Sumner and Alvoeiro work for companies that sell agents or models, and report their own results. Sumner's team also wrote new tests; most of the suite predates the project. The common pattern is the chapter's reading across the talks.
+- **Candidate chapters:** 11
+- **Reusable phrasing:** They built the check first, and put it where the agent could not touch it.
+
+## 47) A factory can keep a promise you can check, but it cannot choose the promise or guard one that takes months to break
+- **Why it matters:** It settles where to point a factory. Faster, cheaper and safer each have a test. "Better" includes a design that stays easy to change, and no test fails on the day that design starts to decay.
+- **Support level:** moderate
+- **Supporting sources:**
+  - [[1756-1S4hx3wgvBE-stop-building-software-factories-justin-mccarthy-diffusion|#1756 — Justin McCarthy, Diffusion]] — a factory builder tells teams not to use one for new products.
+    - **Anchor:** `1S4hx3wgvBE` 00:02:24.092 → 00:02:25.192 · confidence: high
+    - **Quote:** "please stop building software factories"
+  - [[1756-1S4hx3wgvBE-stop-building-software-factories-justin-mccarthy-diffusion|#1756 — Justin McCarthy, Diffusion]] — because discovery has no fixed target.
+    - **Anchor:** `1S4hx3wgvBE` 00:02:46.292 → 00:02:47.992 · confidence: high
+    - **Quote:** "most of the time we don't know what we want"
+  - [[1756-1S4hx3wgvBE-stop-building-software-factories-justin-mccarthy-diffusion|#1756 — Justin McCarthy, Diffusion]] — what a factory on an existing product should improve.
+    - **Anchor:** `1S4hx3wgvBE` 00:11:11.798 → 00:11:13.998 · confidence: high
+    - **Quote:** "it should be faster, it should be cheaper, it should be safer"
+  - [[1756-1S4hx3wgvBE-stop-building-software-factories-justin-mccarthy-diffusion|#1756 — Justin McCarthy, Diffusion]] — and the word that needs a person.
+    - **Anchor:** `1S4hx3wgvBE` 00:11:22.298 → 00:11:24.098 · confidence: high
+    - **Quote:** "better may involve more of your intent"
+  - [[1742--NFMsM2y0Vk-12-rules-for-a-software-factory-that-doesn-t-ship-slop-dex-horthy-factory|#1742 — Dex Horthy, Factory]] — existing code that keeps changing is where models do worst: the best SlopCodeBench score reported here.
+    - **Anchor:** `-NFMsM2y0Vk` 00:07:39.295 → 00:07:40.695 · confidence: high
+    - **Quote:** "Astra again is 16%"
+    - **Currency checked (2026-12-25):** still current. Swept the 30 talks ingested after #1742 for SlopCodeBench, or for a percentage near code quality or maintainability: 0 hits.
+- **Caveats / counterevidence:** McCarthy sells help with brownfield factories, and says the advice is partly tongue in cheek. Horthy worked with the lab behind SlopCodeBench, and now works for a factory vendor. The benchmark paper was not read for this claim. The line between promises you can check and promises that take months to break is the chapter's synthesis; neither speaker draws it.
+- **Candidate chapters:** 11
+- **Reusable phrasing:** A factory can keep a promise you know how to check. It cannot choose the promise.
