@@ -39,6 +39,7 @@ Command-line tools (run from the repo root):
 | `check_truncated_negation.py` | `--ledger` `--transcripts` `--lookback` `--strict` | `--strict` and a flag [check_truncated_negation.py:main] |
 | `check_time_bound_evidence.py` | `--ledger` `--strict` `--max-age-days` | `--strict` and an unmarked, expired or undated quote (module-level script) [check_time_bound_evidence.py:--strict] |
 | `check_dropped_quotes_in_prose.py` | `--since` (required) `--book` `--strict` | `--strict` and a hit [check_dropped_quotes_in_prose.py:main] |
+| `compare_quotes.py` | `--transcripts` `--out` | never; it lists every ledger quote that the transcript made from the audio hears differently, numbers and negations first [compare_quotes.py:main] |
 | `check_support_levels.py` | `--ledger` | never [check_support_levels.py:main] |
 | `rank_early_anchors.py` | `--ledger` `--cutoff` | never [rank_early_anchors.py:main] |
 

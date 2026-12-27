@@ -57,7 +57,8 @@ should be able to operate the whole KB from this table.
 |---|---|---|---|
 | Video ingest (notes+themes+synthesis) | nightly 07:00 UTC detect → **auto-ingest + PR when missing > 0** (manual `mode=check`/`mode=ingest` still available) | committed | channel-watcher issue auto-closes at 0 missing |
 | Transcripts (raw VTT + plain) | ingest fetches; `ingest_ai_engineer_videos.fetch_transcript` backfills | **local-only** (gitignored) + private mirror `isatimur/ai-engineer-corpus-transcripts` | recount vs notes after ingest; push mirror |
-| Whisper rescue (caption-less videos) | manual, local `whisper` base.en | local + mirror | permanent captions gap only |
+| Audio rescue (captions rate-limited) | `retry_ingest.py` on the laptop, through `speech_to_text.py` | local + mirror | a talk with no transcript gets no note |
+| Second transcript from the audio | `transcribe_talks.py` on the laptop, quoted talks first | local + mirror (`audio/`) | `transcribe_talks.py --status`; `anchor/compare_quotes.py` lists the quotes that differ |
 | Video descriptions | ingest workflow step (`fetch_video_descriptions.py`, resumable) — runs on every nightly ingest | committed (`99_Meta/video-descriptions.jsonl`) | gaps = new videos only |
 | Shared Artifacts registry + note sections | ingest workflow step (`build_shared_artifacts.py`, idempotent) — runs on every nightly ingest | committed | regenerated every ingest |
 | Stats / evidence / sitemap / llms.txt | push-triggered CI (`stats-regen`, `evidence-regen`) + website prebuild | committed / build-time | CI |

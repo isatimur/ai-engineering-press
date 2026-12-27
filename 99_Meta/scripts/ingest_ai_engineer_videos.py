@@ -15,6 +15,8 @@ from html import unescape
 from pathlib import Path
 from collections import Counter
 
+import speech_to_text
+
 ROOT = Path(__file__).resolve().parents[2]
 TRANSCRIPT_DIR = ROOT / "99_Meta" / "transcripts"
 BATCH_DIR = ROOT / "99_Meta" / "batches"
@@ -197,6 +199,8 @@ def fetch_transcript(video: Video) -> tuple[str, Path | None, Path | None]:
         transcript_status = "auto_en_orig"
     elif WHISPER_MARK in preferred.read_text(errors="ignore")[:400]:
         transcript_status = "whisper"
+    elif SPEECH_MODEL_MARK in preferred.read_text(errors="ignore")[:400]:
+        transcript_status = "speech_model"
     else:
         transcript_status = "auto_en"
     plain_path = TRANSCRIPT_DIR / "plain" / f"{video.id}.txt"
@@ -206,9 +210,9 @@ def fetch_transcript(video: Video) -> tuple[str, Path | None, Path | None]:
     return transcript_status, preferred, plain_path
 
 
-WHISPER_MODEL = os.environ.get("INGEST_WHISPER_MODEL", "mlx-community/whisper-large-v3-turbo")
 WHISPER_MARK = "NOTE transcript_source: whisper"
-MIN_WHISPER_WORDS = 300
+SPEECH_MODEL_MARK = "NOTE transcript_source: speech model"
+MIN_TALK_WORDS = 300
 
 
 def _vtt_ts(seconds: float) -> str:
@@ -217,8 +221,8 @@ def _vtt_ts(seconds: float) -> str:
     return f"{int(h):02d}:{int(m):02d}:{s:06.3f}"
 
 
-def whisper_vtt(segments: list[dict], model: str) -> str:
-    out = ["WEBVTT", "", f"{WHISPER_MARK} ({model}, local, from the talk's audio)", ""]
+def speech_vtt(segments: list[dict]) -> str:
+    out = ["WEBVTT", "", f"{SPEECH_MODEL_MARK} ({speech_to_text.MODEL}, local, from the talk's audio)", ""]
     for seg in segments:
         words = [w for w in seg.get("words") or [] if w.get("word", "").strip()]
         if not words:
@@ -231,7 +235,7 @@ def whisper_vtt(segments: list[dict], model: str) -> str:
 
 def looks_like_a_talk(segments: list[dict]) -> bool:
     words = [w["word"].strip().lower() for s in segments for w in s.get("words") or []]
-    if len(words) < MIN_WHISPER_WORDS:
+    if len(words) < MIN_TALK_WORDS:
         return False
     texts = [s.get("text", "").strip().lower() for s in segments if s.get("text", "").strip()]
     run = longest = 1
@@ -241,33 +245,33 @@ def looks_like_a_talk(segments: list[dict]) -> bool:
     return longest < 8
 
 
+def download_audio(url: str, folder: Path) -> tuple[subprocess.CompletedProcess, Path | None]:
+    proc = run([shutil.which("yt-dlp") or "yt-dlp", "-f", "bestaudio[ext=m4a]/bestaudio",
+                "--sleep-requests", os.environ.get("INGEST_SLEEP_REQUESTS", "2"),
+                "--retries", "2", "--extractor-retries", "1",
+                "-o", str(folder / "audio.%(ext)s"), url])
+    audio = sorted(folder.glob("audio.*"))
+    return proc, audio[0] if proc.returncode == 0 and audio else None
+
+
 def transcribe_audio(video: Video, vtt_path: Path, blocked: str) -> Path:
     def fail(why: str) -> TranscriptFetchBlocked:
         return TranscriptFetchBlocked(f"{blocked}; audio fallback failed: {why}. "
                                       "No note written; re-run this batch later.")
-    try:
-        import mlx_whisper
-    except ImportError:
-        raise fail("mlx_whisper is not installed") from None
+    if not speech_to_text.uv():
+        raise fail("uv is not installed")
     with tempfile.TemporaryDirectory() as tmp:
-        proc = run([shutil.which("yt-dlp") or "yt-dlp", "-f", "bestaudio[ext=m4a]/bestaudio",
-                    "--sleep-requests", os.environ.get("INGEST_SLEEP_REQUESTS", "2"),
-                    "--retries", "2", "--extractor-retries", "1",
-                    "-o", str(Path(tmp) / "audio.%(ext)s"), video.url])
-        audio = sorted(Path(tmp).glob("audio.*"))
-        if proc.returncode != 0 or not audio:
+        proc, audio = download_audio(video.url, Path(tmp))
+        if not audio:
             tail = (proc.stderr or "").strip().splitlines()
             raise fail(tail[-1][:160] if tail else "no audio file")
         try:
-            result = mlx_whisper.transcribe(str(audio[0]), path_or_hf_repo=WHISPER_MODEL,
-                                            language="en", word_timestamps=True,
-                                            condition_on_previous_text=False)
-        except Exception as exc:
+            segments = speech_to_text.transcribe(audio)
+        except speech_to_text.SpeechModelError as exc:
             raise fail(f"transcription error: {exc}") from None
-    segments = result.get("segments") or []
     if not looks_like_a_talk(segments):
         raise fail("transcript too short or looping")
-    vtt_path.write_text(whisper_vtt(segments, WHISPER_MODEL), encoding="utf-8")
+    vtt_path.write_text(speech_vtt(segments), encoding="utf-8")
     return vtt_path
 
 
