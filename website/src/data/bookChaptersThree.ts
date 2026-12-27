@@ -115,7 +115,7 @@ export const chaptersThree: BookChapter[] = [
     slug: 'the-factory-and-its-discontents',
     title: 'The Factory and Its Discontents',
     promise:
-      'A factory makes the same thing repeatedly. Software never makes the same thing twice — which is why the metaphor works for some work and strains everywhere else.',
+      'A software factory can keep a promise you know how to check. It cannot choose the promise. How to pick the one light to turn off first.',
     status: 'Drafting',
     wordCount: words11,
   },

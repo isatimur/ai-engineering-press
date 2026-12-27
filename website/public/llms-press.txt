@@ -47,7 +47,7 @@ Spec-driven development and the software factory: what happens to the lifecycle 
 - [Chapter 8: Shipping, and the Gap Between Merged and Live](https://aiepress.com/third-book/shipping-and-the-gap-between-merged-and-live): Thirty consecutive commits that deployed nothing while every indicator said success — and why an absence produces no artifact.
 - [Chapter 9: Brownfield and Spec Rot](https://aiepress.com/third-book/brownfield-and-spec-rot): When the system is too large to hold in view, every slice is locally correct and the whole drifts. Three different decays hide under one phrase.
 - [Chapter 10: The Review Wall](https://aiepress.com/third-book/the-review-wall): Lines of code up 2,450%. Commits up 240%. Releases up 30%. The gap is inventory, and "human in the loop" is where it gets relabelled as control.
-- [Chapter 11: The Factory and Its Discontents](https://aiepress.com/third-book/the-factory-and-its-discontents): A factory makes the same thing repeatedly. Software never makes the same thing twice — which is why the metaphor works for some work and strains everywhere else.
+- [Chapter 11: The Factory and Its Discontents](https://aiepress.com/third-book/the-factory-and-its-discontents): A software factory can keep a promise you know how to check. It cannot choose the promise. How to pick the one light to turn off first.
 - [Chapter 12: How Much Process, and How Far Out of the Loop](https://aiepress.com/third-book/how-much-process-and-how-far-out-of-the-loop): Two measured rounds where ceremony cost a third more tokens for an identical scorecard — and the one result no scorecard could see.
 
 ## Reference

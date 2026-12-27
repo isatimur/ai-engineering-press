@@ -6,7 +6,7 @@ export const AnchorCard = ({ anchor }: { anchor: Anchor }) => {
   const loose = anchor.confidence === 'low';
 
   return (
-    <li className="border border-[var(--color-border)] bg-[var(--color-paper)]">
+    <li className="min-w-0 border border-[var(--color-border)] bg-[var(--color-paper)]">
       <div className="aspect-video bg-black/5">
         {playing ? (
           <iframe
