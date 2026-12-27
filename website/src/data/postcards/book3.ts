@@ -434,13 +434,13 @@ export const BOOK3_POSTCARDS: Postcard[] = [
           basis: ['The share later reverted is "steady at about half a percent"', 'It took me six months to get to a point'],
         },
         {
-          value: '16%',
-          text: 'about the best score on code that keeps changing',
+          value: '77%',
+          text: 'of benchmark runs grew more tangled as the program grew',
           hot: true,
-          basis: ['The best score Horthy reports is about 16 percent.'],
+          basis: ['In 77 percent of the runs, more of the complexity ended up in functions that were already hard to follow.'],
         },
       ],
-      sources: 'Sources: #1756 — Justin McCarthy, Diffusion · #1636 — Keiji Kanazawa, Microsoft · #1729 — Lauren Tan, SpaceXAI · #1742 — Dex Horthy, Factory',
+      sources: 'Sources: #1756 — Justin McCarthy, Diffusion · #1636 — Keiji Kanazawa, Microsoft · #1729 — Lauren Tan, SpaceXAI · SlopCodeBench, arXiv 2603.24755',
     },
     quote: {
       text: 'The owner gets to set the level, but the confidence to raise it comes from watching the work',
