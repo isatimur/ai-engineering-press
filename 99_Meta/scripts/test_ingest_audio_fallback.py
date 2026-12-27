@@ -24,10 +24,10 @@ def talk(n_segments=60):
             for i in range(n_segments)]
 
 
-class WhisperVtt(unittest.TestCase):
+class SpeechVtt(unittest.TestCase):
     def write(self, segments):
         p = Path(tempfile.mkdtemp()) / "vid.en.vtt"
-        p.write_text(ing.whisper_vtt(segments, "test-model"), encoding="utf-8")
+        p.write_text(ing.speech_vtt(segments), encoding="utf-8")
         return p
 
     def test_anchor_parser_reads_every_word_with_its_time(self):
@@ -47,7 +47,7 @@ class WhisperVtt(unittest.TestCase):
 
     def test_provenance_is_marked_in_the_file(self):
         p = self.write([seg(0, "hello")])
-        self.assertIn(ing.WHISPER_MARK, p.read_text()[:400])
+        self.assertIn(ing.SPEECH_MODEL_MARK, p.read_text()[:400])
 
     def test_timestamps_past_an_hour(self):
         self.assertEqual(ing._vtt_ts(3723.25), "01:02:03.250")
