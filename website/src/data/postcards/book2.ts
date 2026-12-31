@@ -43,8 +43,8 @@ export const BOOK2_POSTCARDS: Postcard[] = [
       ],
       barNote: {
         value: '95%',
-        text: 'of generative-AI pilots never reach production at all (Cappelli, Adaptive ML)',
-        basis: ['ninety-five percent of generative-AI pilots never reach production at all'],
+        text: 'of generative-AI pilots never reach production, Cappelli says, without a source',
+        basis: ['ninety-five percent of generative-AI pilots never reach production. He names no source.'],
       },
       stats: [
         {
@@ -172,7 +172,7 @@ export const BOOK2_POSTCARDS: Postcard[] = [
       headline: ['Cut it into tokens, ', 'then let one model do the job.'],
       bars: [
         { label: 'zoo', text: 'a narrow model for every task' },
-        { label: 'one', text: 'a single foundation model behind every row', hot: true },
+        { label: 'one', text: 'one shared model that feeds them all', hot: true },
       ],
       barNote: {
         value: '2',
@@ -182,8 +182,8 @@ export const BOOK2_POSTCARDS: Postcard[] = [
       stats: [
         {
           value: '3',
-          text: 'of the largest personalization surfaces, one play: YouTube, Netflix, LinkedIn',
-          basis: ['It is the same play at three of the largest personalization surfaces in the world'],
+          text: 'of the largest personalization surfaces tried it; LinkedIn stopped its test',
+          basis: ['Three of the largest personalization surfaces in the world made the same play', 'later said it had stopped the test'],
         },
         {
           value: '5',
@@ -222,20 +222,20 @@ export const BOOK2_POSTCARDS: Postcard[] = [
       ],
       barNote: {
         value: '21%',
-        text: 'agent accuracy on data projects without a data harness (Petrov, citing Anthropic)',
-        basis: ['accuracy for data projects on their agents is only 21% until you add specific data harnesses to them'],
+        text: 'at most, on Anthropic’s own data questions; over 95% once skills explained the data',
+        basis: ['Claude answered at most 21% of analytics questions correctly', 'With them it passed 95%.'],
       },
       stats: [
         {
           value: '$8,999',
-          text: 'an open-source humanoid, built for developers (K-Scale Labs)',
+          text: 'an open-source humanoid; cancelled in 2025, its designs published (K-Scale Labs)',
           basis: ['an open-source humanoid, built hardware-to-software for developers, at $8,999'],
         },
         {
-          value: '$300',
+          value: '$399',
           text: 'Reachy Mini, a robot designed to be hacked (Hugging Face)',
           hot: true,
-          basis: ['Reachy Mini, a $300 robot that is designed to be hacked'],
+          basis: ['launched at about $300, now costs $399, and is designed to be hacked'],
         },
       ],
       sources:
@@ -263,13 +263,13 @@ export const BOOK2_POSTCARDS: Postcard[] = [
       kicker: 'Where the error tolerance is zero',
       headline: ['The eval is not a gate before launch. ', 'It is the product.'],
       bars: [
-        { label: 'model', text: 'about one answer in five confidently wrong' },
+        { label: 'model', text: 'given the wrong context, it still answers' },
         { label: 'verify', text: 'a separate check, a deterministic engine, a named human', hot: true },
       ],
       barNote: {
-        value: '81%',
-        text: 'the best model’s grounding-plus-answer score on finance (Alshikh, Writer)',
-        basis: ["Even the best model's combined grounding-plus-answer score tops out around 81%"],
+        value: '41%',
+        text: 'of tested finance cases where o3-mini made up information (Writer’s paper)',
+        basis: ['o3-mini, made up information in 41% of the tested cases'],
       },
       stats: [
         {
@@ -324,13 +324,13 @@ export const BOOK2_POSTCARDS: Postcard[] = [
         },
         {
           value: '70%',
-          text: 'of generative-AI users are Gen Z — education needs a wakeup call (Druga)',
+          text: 'of Gen Z said they use generative AI — education needs a wakeup call (Druga)',
           hot: true,
-          basis: ['70% of generative AI users are Generation Z'],
+          basis: ['70% of Generation Z said they use generative AI'],
         },
       ],
       sources:
-        'Sources: #677 — Dole & Steinskog, Play Magnus · #588 — Jeff Schomay · #822 — Stephan Steinfurt, TNG · #540 — Stefania Druga',
+        'Sources: #677 — Dole & Steinskog, Take Take Take · #588 — Jeff Schomay · #822 — Stephan Steinfurt, TNG · #540 — Stefania Druga',
     },
     quote: {
       text: 'Our puzzles are made by people. They’re not made by AI.',
@@ -369,16 +369,13 @@ export const BOOK2_POSTCARDS: Postcard[] = [
           basis: ['Rejections of the fake warnings rose from 50% to 71%.'],
         },
         {
-          value: '88%',
-          text: 'of attempts fooled a review agent; 35% got past people (Voss)',
+          value: '32 of 33',
+          text: 'disguised security holes got past AI review tools',
           hot: true,
-          basis: [
-            'fooled an autonomous review agent in 88% of attempts',
-            'Human reviewers let the same changes through 35% of the time.',
-          ],
+          basis: ['32 of 33 attacks got past two popular AI review tools'],
         },
       ],
-      sources: 'Sources: #815 — Angel Ortmann Lee, Duolingo · #1214 — Laurie Voss, Arize AI',
+      sources: 'Sources: #815 — Angel Ortmann Lee, Duolingo · Alexopoulos et al., arXiv 2603.18740',
     },
     quote: {
       text: 'The person who makes the decision owns the consequence.',

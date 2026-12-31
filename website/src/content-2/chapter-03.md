@@ -30,7 +30,7 @@ You do not need to settle this to plan well. If Patel is right, a larger model m
 
 ## When open weights are worth it
 
-For years the industry assumed that the best models would stay closed and that open weights would follow a generation or two behind. DeepSeek-R1 ended that assumption. Eugene Cheah of Featherless calls it "the first open source model to catch up and surpass" GPT-4, proof that "you do not need a billion dollars to compete" with the big labs. Others now make claims of their own; Olive Song says of MiniMax's M2, "I think we're on the top of the open source models." (Olive Song, MiniMax) These are vendors grading their own work. What they show is that the gap is small enough to argue about.
+For years the industry assumed that the best models would stay closed and that open weights would follow a generation or two behind. DeepSeek-R1 broke that assumption in public. Meta had already reported parity with GPT-4 for Llama 3.1 405B in July 2024, but R1 is the release that made the news. Eugene Cheah of Featherless calls it "the first open source model to catch up and surpass" GPT-4, proof that "you do not need a billion dollars to compete" with the big labs. Others now make claims of their own; Olive Song says of MiniMax's M2, "I think we're on the top of the open source models." (Olive Song, MiniMax) These are vendors grading their own work. What they show is that the gap is small enough to argue about.
 
 A small gap does not mean you should switch. In Barr Yaron's 2026 survey of AI engineers, 94% ran closed models in production and 45% ran open ones, and more than nine in ten of that second group ran both. "Open weights augment but they don't replace." (Barr Yaron, Amplify) The useful question is which part of your work belongs on them.
 
@@ -65,7 +65,7 @@ Alex Duffy of Every describes the life of a benchmark as a meme. One person has 
 
 Willison's answer was a home-made test. "I'm kind of beginning to lose trust in the leaderboards as well," Willison says, and leans instead on a small benchmark that "started as a joke and has actually turned into something that I I rely on quite a lot" (Simon Willison). It asks each new model to draw a pelican riding a bicycle, in code, with no image tools. A cheap model then judged 500 pairs of drawings to rank them all. The judging cost 18 cents.
 
-Your version should be duller and closer to home. Take fifty real cases from your product, including the ones that went wrong, and write down what a good answer looks like for each. That is enough to tell you, on the afternoon of a release, whether it helps you. It also has a property no public test can keep: nobody is training on it.
+Your version should be duller and closer to home. Take fifty real cases from your product, including the ones that went wrong, and write down what a good answer looks like for each. That is enough to show a big change, for better or worse, on the afternoon of a release. It will not show a gain of a few points; for that you need several hundred cases. It also has a property no public test can keep: nobody is training on it.
 
 Teams know they need this, and it is still where they struggle. In both the 2025 and 2026 editions of Yaron's survey, evaluation came out as the most painful part of the work, though in 2026 "by a very thin margin" (Barr Yaron, Amplify). If you do one thing after this chapter, build the fifty cases. Every other decision here depends on them.
 

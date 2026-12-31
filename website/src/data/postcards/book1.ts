@@ -215,7 +215,7 @@ export const BOOK1_POSTCARDS: Postcard[] = [
           value: '−49%',
           text: 'tool-load context when GitHub changed the default',
           hot: true,
-          basis: ['cutting the initial tool-load context by 49 percent'],
+          basis: ['cutting the initial tool-load context by about 49 percent'],
         },
       ],
       sources:
@@ -254,9 +254,9 @@ export const BOOK1_POSTCARDS: Postcard[] = [
         },
         {
           value: '3',
-          text: 'stand-ins for one missing primitive: coordination',
+          text: 'stand-ins for a primitive only now appearing: coordination',
           hot: true,
-          basis: ['three substitutes for one primitive that does not yet exist'],
+          basis: ['three substitutes for a primitive that is only now appearing'],
         },
       ],
       sources:
@@ -279,7 +279,7 @@ export const BOOK1_POSTCARDS: Postcard[] = [
       kicker: 'Assume the agent will be wrong',
       headline: ['Not a careful agent. ', 'Power with a shape.'],
       bars: [
-        { label: 'borrowed key', text: 'a standing credential — whole authority, nothing to revoke' },
+        { label: 'borrowed key', text: 'a standing credential — its limits fit the owner, not the task' },
         { label: 'scoped token', text: 'short-lived, one task, one user — withdrawn at will', hot: true },
       ],
       barNote: {
@@ -290,8 +290,8 @@ export const BOOK1_POSTCARDS: Postcard[] = [
       stats: [
         {
           value: '1 task',
-          text: 'what the right credential is bound to, with a session and a user (Hanson)',
-          basis: ['a short-lived, scoped token bound to a session, a user, and a task'],
+          text: 'what a scope should fit. A borrowed key’s scope was set for its owner',
+          basis: ['Any scope or expiry on that key was set for the key, not for this task.'],
         },
         {
           value: 'day 1',
@@ -369,9 +369,9 @@ export const BOOK1_POSTCARDS: Postcard[] = [
         },
         {
           value: '20M',
-          text: 'pull requests: volume rises, the real constraint goes unmeasured (Jellyfish)',
+          text: 'pull requests: about twice the merges, no significant change in reverts (Jellyfish)',
           hot: true,
-          basis: ['built on some twenty million pull requests'],
+          basis: ['built on some twenty million pull requests', 'no significant change in reverts'],
         },
       ],
       sources: 'Sources: chapter 9 (Meridian’s Monday) · #65 — Dan Shipper, Every · #101 — Nick Arcolano, Jellyfish · #761 — Zack Proser, WorkOS',

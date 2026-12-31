@@ -71,7 +71,7 @@
    "id": "role",
    "x": 80,
    "y": 138,
-   "text": "Play Magnus's game review. Everything that has to be true is computed before the LLM speaks.",
+   "text": "Take Take Take's game review. Everything that has to be true is computed before the LLM speaks.",
    "fontSize": 20,
    "fontFamily": 2,
    "strokeColor": "#64748b"
@@ -476,7 +476,7 @@
    "id": "cite",
    "x": 80,
    "y": 750,
-   "text": "Sources: #677 Dole & Steinskog (Play Magnus)",
+   "text": "Sources: #677 Dole & Steinskog (Take Take Take)",
    "fontSize": 15,
    "fontFamily": 2,
    "strokeColor": "#475569"

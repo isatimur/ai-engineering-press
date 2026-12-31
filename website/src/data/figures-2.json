@@ -292,7 +292,7 @@
       "id": "ch04-recsys-consolidation",
       "chapter": "04",
       "kind": "inline",
-      "title": "Recommendation swaps a zoo of models for one foundation model",
+      "title": "Recommendation is moving from a zoo of models toward a shared one",
       "sectionHeading": "The zoo of task-specific models is collapsing into one",
       "file": "ch04/ch04-recsys-consolidation.png",
       "claimIds": [
@@ -474,7 +474,7 @@
         "claims#43"
       ],
       "sources": [
-        "#677 — Dole & Steinskog, Play Magnus",
+        "#677 — Dole & Steinskog, Take Take Take",
         "#918 — Quoraishee & Song, NYT",
         "#588 — Jeff Schomay",
         "#827 — An & Hoe, Meta",
@@ -497,7 +497,7 @@
         "claims#38"
       ],
       "sources": [
-        "#677 — Dole & Steinskog, Play Magnus"
+        "#677 — Dole & Steinskog, Take Take Take"
       ],
       "reviewed": false
     },

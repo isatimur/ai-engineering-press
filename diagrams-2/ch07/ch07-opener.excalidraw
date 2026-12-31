@@ -38,6 +38,6 @@
   {"type": "text", "id": "t5", "x": 982, "y": 642, "text": "claims#40 · Jansepar, Druga", "fontSize": 13, "fontFamily": 2, "strokeColor": "#64748b"},
   {"type": "text", "id": "t6", "x": 1205, "y": 642, "text": "claims#41 · Schaeff, Young", "fontSize": 13, "fontFamily": 2, "strokeColor": "#64748b"},
 
-  {"type": "text", "id": "cite", "x": 80, "y": 710, "text": "Sources: #677 Dole & Steinskog (Play Magnus) · #918 Quoraishee & Song (NYT) · #588 Jeff Schomay · #827 An & Hoe (Meta) · #822 Steinfurt (TNG)\n#512 Jansepar (Khan Academy) · #540 Stefania Druga · #755 Schaeff (Google DeepMind) · #477 Phlo Young", "fontSize": 15, "fontFamily": 2, "strokeColor": "#475569"}
+  {"type": "text", "id": "cite", "x": 80, "y": 710, "text": "Sources: #677 Dole & Steinskog (Take Take Take) · #918 Quoraishee & Song (NYT) · #588 Jeff Schomay · #827 An & Hoe (Meta) · #822 Steinfurt (TNG)\n#512 Jansepar (Khan Academy) · #540 Stefania Druga · #755 Schaeff (Google DeepMind) · #477 Phlo Young", "fontSize": 15, "fontFamily": 2, "strokeColor": "#475569"}
  ]
 }
