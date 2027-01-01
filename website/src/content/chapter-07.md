@@ -45,7 +45,7 @@ Least privilege is easy to praise and surprisingly hard to operationalize in age
 
 A useless agent can be perfectly safe. The challenge is to make the system powerful enough to matter without giving it so much authority that one mistake becomes expensive. This is where many teams discover that access control is no longer a back-office function. It becomes part of the product experience.
 
-A strong design does not expose every tool and every permission up front. It gives the system a constrained initial surface, then expands authority only when the workflow truly requires it. GitHub’s production lessons point in this direction — scoping what the system can see based on existing credentials, filtering tool exposure by permission, using step-up flows for stronger actions. That pattern matters because it treats tool discovery and authorization as connected problems. OpenAI's Fouad Matin describes the same least-privilege default for code-executing agents: the sandbox by design means "it can only read and write files within the directory that it's run in."
+A strong design does not expose every tool and every permission up front. It gives the system a constrained initial surface, then expands authority only when the workflow truly requires it. GitHub’s production lessons point in this direction — scoping what the system can see based on existing credentials, filtering tool exposure by permission, using step-up flows for stronger actions. That pattern matters because it treats tool discovery and authorization as connected problems. The same default is easy to overstate for agents that run code. OpenAI's Fouad Matin said of the Codex sandbox that "it can only read and write files within the directory that it's run in." The write half held. Months later a maintainer explained in the project's issue tracker that the sandbox does not prevent reads outside that directory. Test the boundary you rely on, and keep secrets out of the agent's reach.
 
 A scope that looks harmless in isolation can compound once it is paired with retrieval, reasoning, persistence, and retries. The sharper question for an agent is not only what the minimum access is, but minimum access for which stage of the workflow.
 
@@ -89,7 +89,7 @@ The same is true in the Software Factory. A central access and policy layer can 
 
 The hard problem is not only authenticating the human user. It is safely carrying that user’s authority across multiple systems while preserving scope, duration, attribution, and revocation. The agent has to act on someone’s behalf without becoming an unbounded extension of their account.
 
-The most common shortcut makes the gap concrete: hand the agent a standing credential — a long-lived API key, or a personal access token borrowed from the operator. A standing credential is not a delegation. It is the agent inheriting the borrowed key’s whole authority, with no scope to revoke and no expiry that maps to the task.
+The most common shortcut makes the gap concrete: hand the agent a standing credential — a long-lived API key, or a personal access token borrowed from the operator. A standing credential is not a delegation. The agent inherits all the authority the borrowed key holds. Any scope or expiry on that key was set for the key, not for this task.
 
 The system must know four things: who the human is.
 What powers the agent has been granted.
@@ -100,7 +100,7 @@ That is what makes delegated identity different from ordinary session management
 
 This is why repeated ad hoc consent flows are not just annoying UX. They signal a deeper architectural gap. If every tool asks separately, the organization loses coherence. Users get habituated to clicking through permissions they do not fully understand. Security teams lose visibility into the aggregate authority the workflow has accumulated. The agent itself becomes a messy stack of partially granted powers rather than a cleanly governed delegated actor.
 
-Patrick Riley and Carlos Galan at Auth0 frame the fix: "we authorize agents, MCP servers" — the agent becomes a first-class principal with its own scopes, lifetime, and revocation path rather than riding on a human’s credential. Jared Hanson at Keycard argues the same shape: the right agent credential is a short-lived, scoped token bound to a session, a user, and a task. An agent authenticated as a blurry extension of a human is not delegated; it is impersonating.
+Patrick Riley and Carlos Galan at Auth0 start from the user: their first pillar is "AI needs to know who I am." Jared Hanson at Keycard argues for moving from static secrets to dynamic access, with tokens that are short-lived and rotated. Put the two together and the agent becomes a principal in its own right, with its own scopes, lifetime, and revocation path rather than a ride on a human’s credential. An agent authenticated as a blurry extension of a human is not delegated; it is impersonating.
 
 Cross-app access patterns and identity-provider mediation are attractive because they acknowledge that this sprawl will not scale. If agents are to become real workers inside enterprises, they need identities and authorization paths that are as manageable as those of human workers, while still being more bounded.
 
@@ -145,4 +145,4 @@ The next chapter asks whether bounded authority still holds when the room stops 
 - **Build for "the agent will sometimes be wrong," not for "the agent will behave."** Ask whether a mistake at this step is survivable before you ask whether the agent is capable of making it.
 - **Write one default-permission row per agent, not one blanket policy.** A research agent may need no write access at all; a support agent may read but not refund; know the minimum for each stage of the workflow, not just for the agent as a whole.
 - **Apply the MCP governance test before adding a server.** If a new tool connection grows your agents' reach faster than your team can answer who can call this, with what scope, logged where — standardization just expanded your attack surface, not your capability.
-- **Treat a standing credential as a red flag, not a shortcut.** An agent running on a borrowed API key isn't delegated authority; it's impersonation with no expiry and nothing to revoke.
+- **Treat a standing credential as a red flag, not a shortcut.** An agent running on a borrowed API key isn't delegated authority; it's impersonation. The key's scope and expiry fit its owner, not the task, and revoking it cuts off everyone else who uses it.

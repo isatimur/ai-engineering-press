@@ -19,7 +19,7 @@ That distinction sounds obvious once stated, but teams violate it constantly. Th
 
 Jack Morris puts the correction in a talk title — stuffing context is not memory, updating weights is. Shoving more tokens into the window is not a serious theory of knowledge use; it is closer to panic than architecture.
 
-Nupur Sharma’s Qodo work gives the mechanism behind it. Models privilege the start and end of the window and degrade in the middle, so a longer prompt does not buy more attention; it buys a wider blind spot. Her detection cue is concrete: when accuracy drops as you add more retrieved documents rather than rising, you are watching the middle get dropped, and the fix is assembly — summarization, graphs, iterative retrieval — not a bigger window.
+Nupur Sharma’s Qodo work gives the mechanism behind it. Models privilege the start and end of the window and degrade in the middle, so a longer prompt does not buy more attention; it buys a wider blind spot. A useful warning sign is accuracy that drops as you add retrieved documents. The answer may be lost in the middle, or the extra documents may be distracting the model. To tell which, move the passage that matters to the start and test again. Either way the fix is assembly — summarization, graphs, iterative retrieval — not a bigger window.
 
 A related point holds on the memory side. Teams often use retrieval as a universal substitute for state, history, and durable understanding. But memory across time, archival knowledge, and the active context surface are not the same layer. An agent may need all three, yet each has different update rules, different freshness requirements, and different failure modes.
 
@@ -81,7 +81,7 @@ Once those layers are explicit, the system can behave less like a desperate sear
 
 That image is useful because it makes the design standard obvious. A strong professional does not walk into a meeting carrying every file the firm has ever touched. They carry the current binder, the active notes, a few precedents, and a clear sense of what counts as governing authority. Context systems should aspire to the same selectivity.
 
-Chau Tran’s Glean work makes that selectivity operational. Much of it is filtering on signals the corpus already carries — the user’s permission scope, the freshness of the source, the document’s role in the organization — applied before the reranker, so material the task should never see never reaches the window. Rank on raw embedding similarity alone and the system will happily surface a deprecated wiki page that reads almost exactly like the current one.
+Chau Tran’s Glean work makes that selectivity operational. When hundreds of documents look alike, text similarity is not enough, so his team also ranks on authority: who made the item, how often it worked, and whether colleagues talk about it. Permission scope and freshness belong in front of that ranking, so material the task should never see never reaches the window. Rank on raw embedding similarity alone and the system will happily surface a deprecated wiki page that reads almost exactly like the current one.
 
 ## Graphs matter when evidence must be assembled, not merely fetched
 
@@ -103,7 +103,7 @@ Hierarchical memory is a better mental model. Some things belong in immediate wo
 
 This matters because every piece of carried-forward context has a cost. It occupies tokens. It competes for attention. It increases the chance that stale, irrelevant, or misleading information will quietly shape the next step. Bigger windows reduce one kind of pressure, but they do not remove the need for disciplined selection.
 
-Most of that budget hides in the input. Rajkumar Sakthivel’s team at Tesco states the decomposition bluntly: “90% of your AI cost is input. Files, search results, context you send in. Only 10% is output.” It inverts the usual instinct to reach first for a cheaper model: the model may be 30 percent of the cost, and what you feed it the other 70. Indexing a codebase and retrieving only the relevant slices, instead of pasting whole files, cut input tokens by 94 percent on their public benchmark — a best case measured against always reading whole files, which he is careful to say real setups will not match.
+Most of that budget hides in the input. Rajkumar Sakthivel’s team at Tesco states the decomposition bluntly: “90% of your AI cost is input. Files, search results, context you send in. Only 10% is output.” That share is his team's, and it changes with the workload. A cheaper model lowers the price of every token; better context lowers how many you buy. Indexing a codebase and retrieving only the relevant slices, instead of pasting whole files, cut input tokens by 94 percent on their public benchmark — a best case measured against always reading whole files, which he is careful to say real setups will not match. The saving means nothing without recall, and he is just as open about that: on a large project of 396 files, the tool stopped finding almost all of the right code.
 
 The software-factory case already hinted at this in Chapter 3. An agent working in a repo does not need the whole codebase in active view. It needs the right files, the relevant specs, and enough execution history to avoid losing the thread. Chapter 4 sharpened the same point from the measurement side: the system must preserve the right failures and slices. Chapter 5 extends the logic. Good context architecture means knowing what to keep live, what to summarize, what to index, and what to leave out. That restraint is not weakness but design maturity.
 
@@ -115,7 +115,7 @@ Matt Carey’s talk title names the trap precisely: the MCP mega context problem
 
 Sam Morrow’s lessons from GitHub’s remote MCP server push the point from diagnosis into operating practice. Progressive discovery, grouping, intent-aware exposure, and ruthless context reduction are not polish. They are core product decisions. The model should not receive a phone book of capabilities when what it needs is a small, discoverable menu relevant to the current task.
 
-GitHub’s own numbers make the practice concrete. When community contributions pushed that server past a hundred tools, the agents got measurably worse. The first fixes were elegant opt-in machinery: tool sets and dynamic discovery. Almost no one used them, because most users never touch the JSON config — the load-bearing lesson being any fix that depends on user configuration reaches a minority, so change the default instead. GitHub did, cutting the initial tool-load context by 49 percent. The number of tools the agent could call did not fall; the number it had to read did.
+GitHub’s own numbers make the practice concrete. When community contributions pushed that server past a hundred tools, the agents got measurably worse. The first fixes were elegant opt-in machinery: tool sets and dynamic discovery. Almost no one used them, because most users never touch the JSON config — the load-bearing lesson being any fix that depends on user configuration reaches a minority, so change the default instead. GitHub did, cutting the initial tool-load context by about 49 percent. The default now offers about forty tools. The rest still exist, but a user has to turn them on.
 
 Tool access is not merely an integration story. It is part of the same infrastructure problem as retrieval, memory, and evidence assembly: deciding what the model should see and what it should not.
 
@@ -153,11 +153,11 @@ Once the binder is assembled, something has to keep the work alive across time: 
 
 ## Practical checklist
 
-- **Watch for the wrong signal: accuracy dropping as you add documents.** That's the middle of the context window getting lost, not the model getting dumber — fix it with better assembly (summarization, graphs, iterative retrieval), not a bigger window.
+- **Watch for the wrong signal: accuracy dropping as you add documents.** That points to the context, not to a weaker model: the answer may be buried, or the extra documents may distract. Fix it with better assembly (summarization, graphs, iterative retrieval), not a bigger window.
 - **Instrument how little context the answer needed, not how much the index holds.** The right million tokens beats a trillion available ones; track how much of what you retrieved a task actually used.
 - **Match the retrieval mechanism to the shape of the answer.** Vector search for a single similar passage, graph traversal for a path along explicit relationships, keyword or metadata filters when exactness is what matters — don't make one mechanism carry all three jobs.
 - **Score retrieval and generation as two separate questions.** Check whether the governing passage even reached the working set before judging what the model did with it — otherwise a context-assembly bug looks exactly like a model getting dumber.
-- **When a fix depends on users opting in, assume almost no one will.** Change the default instead — that's the actual lesson behind cutting tool-load context by 49 percent, not a config flag nobody found.
+- **When a fix depends on users opting in, assume most won't.** Change the default instead — that's the actual lesson behind cutting tool-load context by about 49 percent, not a config flag nobody found.
 
 ---
 

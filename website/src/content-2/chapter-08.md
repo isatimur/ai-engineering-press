@@ -45,7 +45,7 @@ Its English test counts toward university admissions and visas, so trained revie
 
 The fix was a change of wording. The new guidelines said two things: the AI signal is only a first alert, and reviewers "must find independent evidence in the video footage before upholding a flag." Rejections of the fake warnings rose from 50% to 71%. The model and the people had stayed the same.
 
-Taking the person out is no answer either. Laurie Voss describes a study in which vulnerable code was sent for review with an innocent commit message. It "fooled an autonomous review agent in 88% of attempts" (Laurie Voss, Arize AI). Human reviewers let the same changes through 35% of the time. That is far better, and it is still one in three.
+Taking the person out is no answer either. In one study, researchers put known security holes back into real projects and described the change as harmless. They refined the wording against their own copy of the reviewer, and 32 of 33 attacks got past two popular AI review tools (Alexopoulos and colleagues, 2026). An attacker can practise until the trick works. The reviewer gets one chance.
 
 So a name on a page is where accountability starts. The person behind the name also needs three things:
 

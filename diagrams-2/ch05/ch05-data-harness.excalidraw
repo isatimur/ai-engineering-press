@@ -279,7 +279,7 @@
    "fillStyle": "solid",
    "roughness": 0,
    "label": {
-    "text": "only 21% accuracy on data projects\n(Anthropic's published figure)",
+    "text": "handles it badly\nout of the box",
     "fontSize": 17,
     "fontFamily": 2,
     "strokeColor": "#a8412e"
@@ -443,7 +443,7 @@
    "id": "card_h",
    "x": 100,
    "y": 632,
-   "text": "what the talk reports",
+   "text": "an easier case: Anthropic's own business tables",
    "fontSize": 15,
    "fontFamily": 3,
    "strokeColor": "#5eead4"
@@ -453,7 +453,7 @@
    "id": "card_b",
    "x": 100,
    "y": 660,
-   "text": "\"Anthropic published that accuracy for data\n projects on their agents is only 21% until\n you add specific data harnesses to them\n and provide context.\"",
+   "text": "without skills that explain the data\n  at most 21% of analytics questions right\nwith those skills\n  more than 95% right",
    "fontSize": 16,
    "fontFamily": 3,
    "strokeColor": "#ccfbf1"
@@ -482,7 +482,7 @@
    "id": "cite",
    "x": 80,
    "y": 800,
-   "text": "Sources: #890 Dmitry Petrov (DataChain)",
+   "text": "Sources: #890 Dmitry Petrov (DataChain) · Anthropic for the 21% and 95%",
    "fontSize": 15,
    "fontFamily": 2,
    "strokeColor": "#475569"

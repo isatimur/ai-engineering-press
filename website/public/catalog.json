@@ -10,7 +10,7 @@
       "blurb": "How AI Engineering Turns Models into Dependable Systems",
       "status": "Published",
       "maturity": "published",
-      "measure": "10 chapters · 32,906 words",
+      "measure": "10 chapters · 33,219 words",
       "url": "https://fromcopilottocolleague.com/",
       "readUrl": "https://fromcopilottocolleague.com/read/01-the-shift",
       "cover": "https://aiepress.com/covers/from-copilot-to-colleague-600w.webp",
@@ -49,7 +49,7 @@
           "title": "Harnesses, Specs, and Codebases Agents Can Actually Use",
           "promise": "How prepared environments make coding agents useful without accepting slop.",
           "status": "Drafting",
-          "wordCount": 3471,
+          "wordCount": 3482,
           "url": "https://fromcopilottocolleague.com/read/03-harnesses",
           "video": null
         },
@@ -59,7 +59,7 @@
           "title": "Evals Are the Control System",
           "promise": "Why production trust comes from measurement loops, not vibes.",
           "status": "Drafting",
-          "wordCount": 3823,
+          "wordCount": 3849,
           "url": "https://fromcopilottocolleague.com/read/04-evals",
           "video": null
         },
@@ -69,7 +69,7 @@
           "title": "Context Is Infrastructure",
           "promise": "Retrieval, memory, and knowledge layers as first-class system design.",
           "status": "Drafting",
-          "wordCount": 3594,
+          "wordCount": 3661,
           "url": "https://fromcopilottocolleague.com/read/05-context",
           "video": null
         },
@@ -79,7 +79,7 @@
           "title": "Runtimes, State, and the Human Control Plane",
           "promise": "Durable agents, replay vs snapshot, and why autonomy needs architecture.",
           "status": "Drafting",
-          "wordCount": 4159,
+          "wordCount": 4190,
           "url": "https://fromcopilottocolleague.com/read/06-runtimes",
           "video": null
         },
@@ -89,7 +89,7 @@
           "title": "Security, Identity, and High-Stakes Trust",
           "promise": "Why delegated authority needs boundaries, audit trails, and real controls.",
           "status": "Drafting",
-          "wordCount": 3299,
+          "wordCount": 3368,
           "url": "https://fromcopilottocolleague.com/read/07-security",
           "video": null
         },
@@ -99,7 +99,7 @@
           "title": "Realtime, Voice, and the Cost of Being Interruptible",
           "promise": "What voice, latency, and turn-taking reveal about production AI.",
           "status": "Drafting",
-          "wordCount": 2915,
+          "wordCount": 2947,
           "url": "https://fromcopilottocolleague.com/read/08-realtime",
           "video": null
         },
@@ -109,7 +109,7 @@
           "title": "The AI-Native Organization",
           "promise": "How teams and incentives change when AI becomes part of the workforce.",
           "status": "Drafting",
-          "wordCount": 3232,
+          "wordCount": 3309,
           "url": "https://fromcopilottocolleague.com/read/09-ai-native-org",
           "video": null
         },
@@ -132,7 +132,7 @@
       "blurb": "An early, source-anchored draft on how AI engineering is reshaping training, inference, and the long tail of domains beyond text.",
       "status": "Drafting",
       "maturity": "drafting",
-      "measure": "8 chapters · 17,826 words · 56 claims · 131 anchors",
+      "measure": "8 chapters · 18,253 words · 56 claims · 131 anchors",
       "url": "https://aiepress.com/second-book",
       "readUrl": "https://aiepress.com/second-book/the-turn-to-rl",
       "cover": "https://aiepress.com/covers/the-model-layer-and-the-long-tail-600w.webp",
@@ -143,7 +143,7 @@
           "title": "Training and the Turn to RL",
           "promise": "Why the center of gravity in model-building moved from pre-training to post-training — and reinforcement learning above all.",
           "status": "Drafting",
-          "wordCount": 2945,
+          "wordCount": 3033,
           "url": "https://aiepress.com/second-book/the-turn-to-rl",
           "video": {
             "url": "https://aiepress.com/video/book2/chapter-01-the-turn-to-rl.mp4",
@@ -157,7 +157,7 @@
           "title": "Inference Economics",
           "promise": "Why serving a model, not training it, is where the cost, the latency, and most AI engineering careers actually live.",
           "status": "Drafting",
-          "wordCount": 2696,
+          "wordCount": 2785,
           "url": "https://aiepress.com/second-book/inference-economics",
           "video": {
             "url": "https://aiepress.com/video/book2/chapter-02-inference-economics.mp4",
@@ -171,7 +171,7 @@
           "title": "Building Frontier Models",
           "promise": "How frontier labs choose what to work on, why some give the result away, and how to build so that you can change models.",
           "status": "Drafting",
-          "wordCount": 2655,
+          "wordCount": 2699,
           "url": "https://aiepress.com/second-book/frontier-models",
           "video": {
             "url": "https://aiepress.com/video/book2/chapter-03-frontier-models.mp4",
@@ -185,7 +185,7 @@
           "title": "Beyond Text: Models for Speech, Media, Perception, and Action",
           "promise": "How speech, media, recommendation, driving, and embodiment models are all converging on the same LLM-shaped design.",
           "status": "Drafting",
-          "wordCount": 1780,
+          "wordCount": 1809,
           "url": "https://aiepress.com/second-book/beyond-text",
           "video": {
             "url": "https://aiepress.com/video/book2/chapter-04-beyond-text.mp4",
@@ -199,7 +199,7 @@
           "title": "Robotics and the Physical World",
           "promise": "Why robotics is not \"agents plus a body\" — the physical world adds constraints the standard harness never has to handle.",
           "status": "Drafting",
-          "wordCount": 1673,
+          "wordCount": 1717,
           "url": "https://aiepress.com/second-book/robotics",
           "video": {
             "url": "https://aiepress.com/video/book2/chapter-05-robotics.mp4",
@@ -213,7 +213,7 @@
           "title": "Regulated and High-Stakes Domains",
           "promise": "Why finance, legal, insurance, and medicine need a different engineering posture, not just a smarter general model.",
           "status": "Drafting",
-          "wordCount": 2498,
+          "wordCount": 2584,
           "url": "https://aiepress.com/second-book/high-stakes-domains",
           "video": {
             "url": "https://aiepress.com/video/book2/chapter-06-high-stakes-domains.mp4",
@@ -227,7 +227,7 @@
           "title": "Creative, Education, and Games",
           "promise": "Why creative, educational, and game applications keep the model in a narrow lane while structured systems hold the ground truth.",
           "status": "Drafting",
-          "wordCount": 1563,
+          "wordCount": 1606,
           "url": "https://aiepress.com/second-book/creative-and-games",
           "video": {
             "url": "https://aiepress.com/video/book2/chapter-07-creative-and-games.mp4",
@@ -241,7 +241,7 @@
           "title": "What the Edges Teach",
           "promise": "Which rules around an agent to delete as models improve, which to keep because somebody has to answer for the result, and how to loosen the rest on evidence.",
           "status": "Drafting",
-          "wordCount": 2016,
+          "wordCount": 2020,
           "url": "https://aiepress.com/second-book/what-the-edges-teach",
           "video": {
             "url": "https://aiepress.com/video/book2/chapter-08-what-the-edges-teach.mp4",

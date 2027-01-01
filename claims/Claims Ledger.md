@@ -823,7 +823,7 @@
   - [[195-tbDDYKRFjhk-does-ai-actually-boost-developer-productivity-100k-devs-study-yegor-denisov-blanch-stanfor|#195 — Yegor Denisov-Blanch, Stanford (100k devs study)]] — corroborating dataset; AI-generated work creates rework that quietly eats the gain.
     - **Anchor:** `tbDDYKRFjhk` 00:01:20.240 → 00:01:26.080 · confidence: high
     - **Quote:** "I do think that AI increases developer productivity, but there's also cases in which it decreases developer productivity."
-  - [[101-WqZq8L-v9pA-what-data-from-20m-pull-requests-reveal-about-ai-transformation-nick-arcolano-jellyfish|#101 — Nick Arcolano, Jellyfish (20M PRs)]] — output volume rises, activity dashboards light up green, the actual constraint (review/integration/trust) goes unmeasured.
+  - [[101-WqZq8L-v9pA-what-data-from-20m-pull-requests-reveal-about-ai-transformation-nick-arcolano-jellyfish|#101 — Nick Arcolano, Jellyfish (20M PRs)]] — counterevidence, corrected 2026-12-31: full AI adoption went with about twice the merged pull requests, a 24% shorter cycle time, and no significant change in reverts or bug tickets. The talk does not show dashboards hiding a broken constraint.
     - **Anchor:** `WqZq8L-v9pA` 00:06:04.160 → 00:06:09.360 · confidence: high
     - **Quote:** "just plain old PR throughput. How many pull requests does the average engineer merge per week?"
   - [[063-4mRekpZpBZs-paying-engineers-like-salespeople-arman-hezarkhani-tenex|#63 — Arman Hezarkhani, Tenex]] — extending the metric problem to compensation: when effort is cheap, paying for effort produces the wrong incentives; outcome-based comp is one possible response.
@@ -1145,7 +1145,7 @@
   - [[251-QluDzKVfp6A-rl-for-autonomous-coding-aakanksha-chowdhery-reflection-ai|#251 — Aakanksha Chowdhery, Reflection.ai]] — the self-consistency / majority-vote lineage: sample N answers, take the agreed one, justified by cheap inference.
     - **Anchor:** `QluDzKVfp6A` 00:06:27.280 → 00:06:32.710 · confidence: high
     - **Quote:** "the models to generate multiple responses and then do majority voting."
-  - [[116-OMGPvW8TBHc-fuzzing-in-the-genai-era-leonard-tang-haize-labs|#116 — Leonard Tang, Haize Labs]] — the debate-panel lineage: weaker models debate and self-verify to judge a stronger one, building cheap-but-powerful judging systems.
+  - [[116-OMGPvW8TBHc-fuzzing-in-the-genai-era-leonard-tang-haize-labs|#116 — Leonard Tang, Haize Labs]] — weaker models debate and self-verify to judge a stronger one. In the team's paper (arXiv 2502.18018, Table 2, checked 2026-12-31) three GPT-4o judges plus a verifier beat o1 on ExpertQA, 79.17% to 69.91%; the debate system lost to o1 on JudgeBench, 63.55% to 75.43%.
     - **Anchor:** `OMGPvW8TBHc` 00:10:16.710 → 00:10:22.399 · confidence: high
     - **Quote:** "having LMS debate each other, having the weaker LLMs debate each other about what the stronger model is saying and seeing if that makes sense."
   - [[093-zfvEMNmVlNY-the-unbearable-lightness-of-agent-optimization-alberto-romero-jointly|#093 — Alberto Romero, Jointly]] — multi-model consensus across families with confidence-weighted voting as a verification tier.
@@ -1301,7 +1301,7 @@
 - **Why it matters:** The safe default is not maximum capability but a minimal initial surface — file access limited to the working directory, network off — with authority added only for the stage of the workflow that needs it. This reframes access control as a product-design decision made per workflow stage, not a one-time grant, and it is what makes 'minimum access for which stage' the sharper question than 'minimum access'.
 - **Support level:** moderate
 - **Supporting sources:**
-  - [[152-w7IMuYsBNr8-openai-on-securing-code-executing-ai-agents-fouad-matin-codex-agent-robustness|#152 — Fouad Matin, OpenAI (Codex, Agent Robustness)]] — Codex's full-auto sandbox is scoped as a constrained initial surface by design: "it can only read and write files within the directory that it's run in."
+  - [[152-w7IMuYsBNr8-openai-on-securing-code-executing-ai-agents-fouad-matin-codex-agent-robustness|#152 — Fouad Matin, OpenAI (Codex, Agent Robustness)]] — Codex's full-auto sandbox is scoped as a constrained initial surface by design: "it can only read and write files within the directory that it's run in." The read half is not how it works by default: an OpenAI maintainer says it does not prevent reads (github.com/openai/codex/issues/5237, November 2025; checked 2026-12-31).
     - **Anchor:** `w7IMuYsBNr8` 00:08:03.280 → 00:08:06.560 · confidence: high
     - **Quote:** "it can only read and write files within the directory that it's run in."
   - [[152-w7IMuYsBNr8-openai-on-securing-code-executing-ai-agents-fouad-matin-codex-agent-robustness|#152 — Fouad Matin, OpenAI (Codex, Agent Robustness)]] — The authoritative control is system-level, not model-level: a constrained agent "shouldn't even be able to make a call to HTTP bin in this case" — narrower powers remove the unsafe path rather than trusting the model to avoid it.

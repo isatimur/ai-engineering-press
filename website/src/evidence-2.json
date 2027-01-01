@@ -84,7 +84,7 @@
     },
     {
       "claim_id": "claims#5",
-      "text": "For reasoning quality, the data recipe beats model size",
+      "text": "For reasoning quality at a given size, the data recipe decides",
       "support_level": "strong",
       "anchors": [
         {
@@ -279,7 +279,7 @@
     },
     {
       "claim_id": "claims#5",
-      "text": "For reasoning quality, the data recipe beats model size",
+      "text": "For reasoning quality at a given size, the data recipe decides",
       "support_level": "strong",
       "anchors": [
         {
@@ -1121,7 +1121,7 @@
     {
       "claim_id": "claims#21",
       "text": "The consolidation move is \"one foundation model for all of it\"",
-      "support_level": "strong",
+      "support_level": "moderate",
       "anchors": [
         {
           "video_id": "AbZ4IYGbfpQ",
@@ -1231,7 +1231,7 @@
           "end": "00:08:58.520",
           "start_seconds": 536,
           "confidence": "high",
-          "label": "#677 — Dole & Steinskog, Play Magnus",
+          "label": "#677 — Dole & Steinskog, Take Take Take",
           "quote": "the LLM's job is only to translate this information"
         },
         {
@@ -1565,7 +1565,7 @@
     {
       "claim_id": "claims#21",
       "text": "The consolidation move is \"one foundation model for all of it\"",
-      "support_level": "strong",
+      "support_level": "moderate",
       "anchors": [
         {
           "video_id": "AbZ4IYGbfpQ",
@@ -2011,7 +2011,7 @@
           "end": "00:08:58.520",
           "start_seconds": 536,
           "confidence": "high",
-          "label": "#677 — Dole & Steinskog, Play Magnus",
+          "label": "#677 — Dole & Steinskog, Take Take Take",
           "quote": "the LLM's job is only to translate this information"
         },
         {

@@ -451,7 +451,7 @@
     {
       "chapter": "04",
       "index": 5,
-      "title": "Revert, then reproduce",
+      "title": "Rewind a real fix",
       "src": "/diagrams/inline/ch04-fig5.png",
       "sourceFile": "ch04-fig5-revert-and-reproduce.excalidraw"
     },
@@ -731,7 +731,7 @@
     {
       "chapter": "08",
       "index": 4,
-      "title": "Half-duplex is the ceiling",
+      "title": "Half-duplex is a ceiling",
       "src": "/diagrams/inline/ch08-fig4.png",
       "sourceFile": "ch08-fig4-half-duplex-ceiling.excalidraw"
     },
