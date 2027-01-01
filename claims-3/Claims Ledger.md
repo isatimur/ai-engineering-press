@@ -58,15 +58,15 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1216-Se8jHLliLXE-the-state-of-ai-in-software-development-data-from-400-orgs-justin-reock-dx|#1216 — Justin Reock, DX]] — Goldratt's theory-of-constraints rule; time savings eclipsed by meetings and context switching.
     - **Anchor:** `Se8jHLliLXE` 00:16:15.360 → 00:16:17.759 · confidence: high
     - **Quote:** "an hour saved on something that isn't the bottleneck is worthless."
-  - [[062-PmZDupFP3UM-leadership-in-ai-assisted-engineering-justin-reock-dx-acq-atlassian|#62 — Justin Reock, DX]] — a second dataset of almost 140,000 engineers makes the same point.
+  - [[062-PmZDupFP3UM-leadership-in-ai-assisted-engineering-justin-reock-dx-acq-atlassian|#62 — Justin Reock, DX]] — the same opinion in a second talk, stated without data.
     - **Anchor:** `PmZDupFP3UM` 00:04:59.600 → 00:05:02.960 · confidence: high
     - **Quote:** "For most organizations, writing code has never been the bottleneck,"
-- **Caveats / counterevidence:** The 14 to 16% figure is a hypothetical, not a measurement. Both talks come from one speaker and one research firm.
+- **Caveats / counterevidence:** The 14 to 16% figure is a hypothetical, not a measurement. Both talks come from one speaker and one research firm. The figure of almost 140,000 engineers in #62 belongs to a later point, about time savings lost to context switching and meetings.
 - **Candidate chapters:** 1
 - **Reusable phrasing:** Grant the models everything they claim, and the ceiling is still low. Most of the distance from idea to shipped change was never typing.
 
-## 2) The firms with large gains changed the end-to-end flow, not only the speed of coding
-- **Why it matters:** A leading fifth to a quarter of firms get a different kind of result. Faster coding gives the small number; changing the flow gives the large one. This shows the ceiling on tool adoption alone in a second dataset.
+## 2) A leading group of firms reports gains beyond faster coding, and the datasets disagree on how large they are
+- **Why it matters:** A fifth to a quarter of large firms in a McKinsey survey report 2x end to end. In DX's data the median gain was 7.7% and nobody reached 2x. Both agree that buying the tool is not enough.
 - **Support level:** moderate
 - **Supporting sources:**
   - [[1618-21tuT-e4NVo-what-the-top-companies-do-differently-with-ai-coding-martin-harrysson-prakhar-dixit-mckins|#1618 — Martin Harrysson & Prakhar Dixit, McKinsey]] — survey of large-enterprise clients; a leading group sees large benefits.
@@ -81,9 +81,9 @@ Example of the form (inside a fence, so the verifier skips it):
     - **Anchor:** `21tuT-e4NVo` 00:03:11.892 → 00:03:14.932 · confidence: high
     - **Quote:** "real, you know, 2x like end-to-end improvements."
     - **Currency checked (2026-11-23):** still current, on thin ground: only 15 talks were ingested after #1618. Swept them for a 2x or 3x end-to-end, productivity or throughput figure: 0 hits.
-- **Caveats / counterevidence:** A survey of a few hundred large-enterprise clients. It does not isolate which flow changes produced the gain.
+- **Caveats / counterevidence:** A survey of a few hundred large-enterprise clients, who report their own results. It does not isolate which changes produced the gain. Reock (#1216, same talk as claim 1) reports the contrary evidence: a median 7.7% on one speed metric, top performers in the 70% range, and "Nobody hit 2x".
 - **Candidate chapters:** 1
-- **Reusable phrasing:** Faster coding gives you 10 to 20%. Changing the flow gives you 2x.
+- **Reusable phrasing:** The datasets do not agree on the size of the prize. They agree that buying the tool is not enough.
 
 ## 3) The constraint moved to verification and to the human who steers the agents
 - **Why it matters:** Generation stopped being the limit; confidence and attention became the limit. Specification, judgment, review and release did not get cheaper, and more output now arrives at them per hour.
@@ -132,18 +132,18 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1392-Ve2bAarPA2I-better-ai-models-won-t-fix-your-engineering-team-nicholas-arcolano-jellyfish|#1392 — Nicholas Arcolano, Jellyfish]] — when AI outcomes disappoint, the model is usually not the fault.
     - **Anchor:** `Ve2bAarPA2I` 00:00:27.080 → 00:00:27.680 · confidence: high
     - **Quote:** "it's actually not the model,"
-- **Caveats / counterevidence:** Both talks describe patterns the speakers observe. Neither is a controlled measurement of team throughput.
+- **Caveats / counterevidence:** Both talks describe patterns the speakers observe. Neither is a controlled measurement of team throughput. Arcolano blames the individual engineer first: in that model of merged pull requests the tool explains under 1%, the workplace 12%, and the individual about three quarters. It counts merges, so it neither supports nor refutes the point about later stages.
 - **Candidate chapters:** 1
 - **Reusable phrasing:** You can buy a faster generator. You cannot buy a faster agreement about what to build.
 
 ## 6) The feeling of speed is not evidence of speed
-- **Why it matters:** Developers inside the work could not tell the sensation of moving fast from finishing sooner. Self-report is not a measurement, which is why this book backs each process claim with a dated artifact in a public repository.
+- **Why it matters:** Developers inside the work could not tell the sensation of moving fast from finishing sooner. Self-report is not a measurement, which is why this book names a talk, a paper or a commit for its claims.
 - **Support level:** moderate
 - **Supporting sources:**
   - [[036-k1t2xyWMUdY-how-metr-measures-long-tasks-and-experienced-open-source-dev-productivity-joel-becker-metr|#36 — Joel Becker, METR]] — METR's study of experienced open-source developers; perceived speed and actual speed came apart.
     - **Anchor:** `k1t2xyWMUdY` 00:09:46.720 → 00:09:48.920 · confidence: high
     - **Quote:** "developers will tell you that they were faster when they weren't."
-- **Caveats / counterevidence:** One study of experienced developers on mature repositories. Becker takes the J-curve explanation seriously: developers may be slower the first time with a new tool and recover later.
+- **Caveats / counterevidence:** One study of 16 experienced developers on 246 tasks in early 2025 (arXiv 2507.09089): they believed they were 20% faster and were 19% slower. METR's update of 24 February 2026 says developers are likely more sped up now and that its new data is very weak evidence for the size. Becker accepts that J-curves exist, doubts that one explains much of this result, and calls it an open question.
 - **Candidate chapters:** 1
 - **Reusable phrasing:** Self-report is not a measurement. Until you know where the constraint is, speed is a sensation rather than a result.
 
@@ -159,7 +159,7 @@ Example of the form (inside a fence, so the verifier skips it):
     - **Quote:** "this will lead to increased demand for people who can decide what to build."
 - **Caveats / counterevidence:** Both lines are second-hand: Dodds quotes Raad, and Lowe quotes Ng. Neither is a measurement.
 - **Candidate chapters:** 2
-- **Reusable phrasing:** Agents are not making worse code. They are making more of whatever they are pointed at.
+- **Reusable phrasing:** Agents make more of whatever they are pointed at, and most of the time nobody checked the pointing.
 
 ## 8) The engineer's half of product work is to connect what the customer needs to the technical choices
 - **Why it matters:** Data model, workflow shape, observability, constraints, failure modes and the smallest slice are all decisions a specification records but cannot make. Reaching them needs knowledge of the user's job, which the repository does not contain. A job statement is the instrument.
@@ -216,7 +216,7 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[265-8rABwKRsec4-the-new-code-sean-grove-openai|#265 — Sean Grove, OpenAI]] — without a specification there is only a vague idea.
     - **Anchor:** `8rABwKRsec4` 00:06:44.960 → 00:06:48.639 · confidence: high
     - **Quote:** "If you don't have a specification, you just have a vague idea."
-- **Caveats / counterevidence:** Single source. The waste is in specifications nobody disagreed with, which usually means nobody engaged.
+- **Caveats / counterevidence:** Single source. Grove holds both theories: in the same talk specifications are also "executable" and "testable", and the closing advice is to feed the specification to the model. The waste is in specifications nobody disagreed with, which usually means nobody engaged.
 - **Candidate chapters:** 3
 - **Reusable phrasing:** A specification is a surface for disagreement. Its first value is that it can be argued with.
 
@@ -238,7 +238,7 @@ Example of the form (inside a fence, so the verifier skips it):
 - **Reusable phrasing:** What was skipped does not bill until later. On Monday the code is still there; the understanding is gone.
 
 ## 13) In the generating model, the specification drives the work across the whole lifecycle instead of relying on the operator
-- **Why it matters:** Vibe coding ties quality to the discipline of whoever drives, which you cannot staff around. Kiro makes the specification the source and the code its output. This fails differently from an alignment document: it is satisfied exactly, including the parts that were wrong.
+- **Why it matters:** Vibe coding ties quality to the discipline of whoever drives, which you cannot staff around. Kiro turns requirements into a design and a task list that the agent works through. A document used this way fails differently from an alignment document: it is satisfied exactly, including the parts that were wrong.
 - **Support level:** moderate
 - **Supporting sources:**
   - [[040-HY_JyxAZsiE-spec-driven-development-agentic-coding-at-faang-scale-and-quality-al-harris-amazon-kiro|#40 — Al Harris, Amazon Kiro]] — vibe coding depends on the operator getting things right.
@@ -247,7 +247,7 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[040-HY_JyxAZsiE-spec-driven-development-agentic-coding-at-faang-scale-and-quality-al-harris-amazon-kiro|#40 — Al Harris, Amazon Kiro]] — Kiro shapes the specification around the whole SDLC.
     - **Anchor:** `HY_JyxAZsiE` 00:01:52.240 → 00:01:53.200 · confidence: high
     - **Quote:** "represent the holistic SDLC"
-- **Caveats / counterevidence:** A heavy process also depends on the operator; it moves the dependency into the quality of the thinking that filled the template. Harris describes his own product.
+- **Caveats / counterevidence:** A heavy process also depends on the operator; it moves the dependency into the quality of the thinking that filled the template. Harris describes his own product. Kiro does not treat code as disposable output; GitHub's Spec Kit guide (`spec-driven.md`) states that stronger position.
 - **Candidate chapters:** 3
 - **Reusable phrasing:** An alignment document fails by going stale while everyone nods. A generating document fails by being satisfied exactly.
 
@@ -276,14 +276,17 @@ Example of the form (inside a fence, so the verifier skips it):
 - **Candidate chapters:** 4, 5
 - **Reusable phrasing:** A step should be small enough to finish inside the good part of a context window, with its verification, and no smaller.
 
-## 16) Errors multiply upstream, so human review belongs on research and plans more than on diffs
-- **Why it matters:** A bad plan line can become a hundred bad lines of code, and a research mistake sends the model the wrong way entirely. A team that reviews only the diff inspects the cheapest artifact after the costly mistakes are already in it. At high volume the plan is the surface a lead can hold in their head.
+## 16) Errors multiply upstream, so human review starts with research and plans, and still reads the code
+- **Why it matters:** A bad plan line can become a hundred bad lines of code, and a research mistake sends the model the wrong way entirely. A team that reviews only the diff inspects the cheapest artifact after the costly mistakes are already in it. Agreeing on the plan first makes the code review shorter; it does not replace it.
 - **Support level:** moderate
 - **Supporting sources:**
   - [[089-rmvDxxNubIg-no-vibes-allowed-solving-hard-problems-in-complex-codebases-dex-horthy-humanlayer|#89 — Dex Horthy, HumanLayer]] — a bad line of code is one bad line; a bad plan or research step is many.
     - **Anchor:** `rmvDxxNubIg` 00:17:14.640 → 00:17:16.959 · confidence: high
     - **Quote:** "a bad line of code is a bad line of code"
-- **Caveats / counterevidence:** The same process that shipped 35,000 lines in a Saturday also failed on the Parquet Java Hadoop removal. The method raises the ceiling on what you can attempt; it does not remove the chance of being wrong.
+  - [[923-Ib5GBkD555M-harness-engineering-is-not-enough-why-software-factories-fail-dex-horthy-humanlayer|#923 — Dex Horthy, HumanLayer]] — the later, corrected advice: plan first, and still read the code.
+    - **Anchor:** `Ib5GBkD555M` 00:16:57.040 → 00:17:00.399 · confidence: high
+    - **Quote:** "so it's actually feasible to still read every line of code."
+- **Caveats / counterevidence:** The 2025 talk's "35,000 lines" in seven hours were two draft pull requests, partly generated code. BoundaryML/baml #2357 merged on 2025-08-26 (27,215 lines added, about 85% of them in test clients and lock files); #2330 (9,067 lines) was closed unmerged on 2025-12-15. The same process failed on the Parquet Java Hadoop removal. In 2026 HumanLayer revised its advice to "read the code" (humanlayer.dev/blog/humanlayer-resources). The method raises the ceiling on what you can attempt; it does not remove the chance of being wrong.
 - **Candidate chapters:** 4, 10
 - **Reusable phrasing:** A team reviewing only the diff inspects the cheapest artifact in the chain, after the expensive mistakes are amplified into it.
 
@@ -303,7 +306,7 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1044-_ehJyfHg1Vk-the-era-of-compound-engineering-kieran-klaassen-every-cora|#1044 — Kieran Klaassen, Every]] — even with almost no code reading, the thinking at the start stays human.
     - **Anchor:** `_ehJyfHg1Vk` 00:19:17.120 → 00:19:19.039 · confidence: high
     - **Quote:** "Don't offload the thinking to the AI."
-  - [[179-x_1EumTaXeE-beyond-the-prototype-using-ai-to-write-high-quality-code-josh-albrecht-imbue|#179 — Josh Albrecht, Imbue]] — the system prompt makes the planning stop mandatory.
+  - [[179-x_1EumTaXeE-beyond-the-prototype-using-ai-to-write-high-quality-code-josh-albrecht-imbue|#179 — Josh Albrecht, Imbue]] — the system prompt makes the request to plan first a stronger one.
     - **Anchor:** `x_1EumTaXeE` 00:05:30.000 → 00:05:34.080 · confidence: high
     - **Quote:** "force the AI agent to first make a plan without writing any code at all."
 - **Caveats / counterevidence:** Klaassen reads little of the code, so the agreement covers planning, not review. Horthy does not prescribe a fixed amount of process; he offers a sliding scale and says you learn it by repetition.
@@ -341,8 +344,8 @@ Example of the form (inside a fence, so the verifier skips it):
 - **Candidate chapters:** 05
 - **Reusable phrasing:** Where the spec is crisp and the check is mechanical, scale is available now. Where the spec is contested, nothing about parallelism helps.
 
-## 20) Where a feature mostly orchestrates existing capability, instructions can replace the implementation
-- **Why it matters:** Cursor deleted a full feature and replaced it with a skill built on two existing primitives. The specification stopped guiding execution and became the executable thing itself.
+## 20) Where a feature mostly orchestrates existing capability, instructions can replace the plumbing, but not the wall
+- **Why it matters:** Cursor deleted a full feature and replaced it with a skill built on two existing primitives. The plumbing survived the change. The hard isolation did not, and Cursor announced a native version in the same talk.
 - **Support level:** moderate
 - **Supporting sources:**
   - [[633-WE_Gnowy3uw-cursor-worktrees-deleting-12k-loc-code-with-200-loc-skills-david-gomes|#633 — David Gomes, Cursor]] — opening thesis that markdown is the new code.
@@ -357,7 +360,10 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[633-WE_Gnowy3uw-cursor-worktrees-deleting-12k-loc-code-with-200-loc-skills-david-gomes|#633 — David Gomes, Cursor]] — the replacement is close to, but not as good as, the original.
     - **Anchor:** `WE_Gnowy3uw` 00:04:39.919 → 00:04:41.520 · confidence: high
     - **Quote:** "almost as good as the previous one."
-- **Caveats / counterevidence:** "Almost as good" means something was lost. The trade holds because the capability underneath was already built and tested; the markdown replaced the orchestration, not the substance. An instruction file has no type checker. The talk title says 12K lines; the spoken figure is about 15,000.
+  - [[633-WE_Gnowy3uw-cursor-worktrees-deleting-12k-loc-code-with-200-loc-skills-david-gomes|#633 — David Gomes, Cursor]] — what was lost: the wall around each agent.
+    - **Anchor:** `WE_Gnowy3uw` 00:12:48.560 → 00:12:49.279 · confidence: high
+    - **Quote:** "It was physically impossible"
+- **Caveats / counterevidence:** "Almost as good" means something was lost: the old version made it impossible for an agent to leave its own copy, and the new one trusts the model. Cursor shipped improved worktrees in its Agents Window on 24 April 2026 (cursor.com/changelog/04-24-26). An instruction file has no type checker. The talk title says 12K lines; the spoken figure is about 15,000.
 - **Candidate chapters:** 05, 03
 - **Reusable phrasing:** If the code is mostly plumbing between things the agent can already do, the plumbing may be describable rather than buildable.
 
@@ -382,7 +388,7 @@ Example of the form (inside a fence, so the verifier skips it):
 - **Reusable phrasing:** Five agents running in the background is a management problem that arrives without the training that usually comes with one.
 
 ## 22) Agents make consequential errors often, and defects rise with AI code volume
-- **Why it matters:** This rate sizes every other argument about verification. It is low enough that an unreviewed agent looks competent most of the time, and high enough that it will ship something bad this month. Generation got cheap, defects per unit did not fall to zero, so the constraint moved to catching them.
+- **Why it matters:** This rate sizes every other argument about verification. It is low enough that an unreviewed agent looks competent most of the time, and high enough that it will sooner or later ship something bad. Generation got cheap, defects per unit did not fall to zero, so the constraint moved to catching them.
 - **Support level:** strong
 - **Supporting sources:**
   - [[1347-dYh7TQkuYFE-i-believe-everything-my-agents-tell-me-three-levels-of-review-corey-gallon-rexmore|#1347 — Corey Gallon, Rexmore]] — a review of his own sessions after over 107 billion tokens of agent use in a year.
@@ -396,7 +402,7 @@ Example of the form (inside a fence, so the verifier skips it):
 - **Reusable phrasing:** Not four in ten lines. Four in ten sessions contained a consequential error.
 
 ## 23) An automated verifier is not neutral: it can be systematically generous
-- **Why it matters:** On one web-agent benchmark the official judge scored a model at 74%, while a verifier aligned to human labels scored it around 38%. A generous judge reads as good news, and good news is rarely audited. When a verifier shares lineage or framing with what it judges, its errors correlate and confirm rather than cancel.
+- **Why it matters:** On one web-agent benchmark the official judge scored a model at 74%, while a verifier aligned to human labels scored it around 38%. A generous judge reads as good news, and good news is rarely audited. The cause there was the evidence the judge looked at. Shared mistakes between models are a second, separate risk.
 - **Support level:** moderate
 - **Supporting sources:**
   - [[1250-xLxhT2ZI7UM-your-llm-judge-is-a-confident-liar-building-better-verifiers-browserbase|#1250 — Browserbase]] — WebVoyager judge versus a human-aligned verifier on the same model and benchmark.
@@ -408,7 +414,7 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1091-EL123UNokkI-building-ureview-uber-s-multi-agent-code-review-engine-will-bond-ameya-ketkar-uber|#1091 — Ameya Ketkar, Uber]] — a review model's own confidence carries no signal.
     - **Anchor:** `EL123UNokkI` 00:06:38.200 → 00:06:39.520 · confidence: high
     - **Quote:** "the model doesn't know that it's wrong."
-- **Caveats / counterevidence:** One benchmark and one team. The human-aligned verifier is itself a model, so 38% is a better estimate of ground truth, not ground truth.
+- **Caveats / counterevidence:** One benchmark and one team. The human-aligned verifier is itself a model, so 38% is a better estimate of ground truth, not ground truth. The paper (arXiv 2604.06240, Tables 2 and 3) gives 74.6% and 37.9% for Fara-7B, and 90.6% and 71.0% for a GPT-5 agent. The new verifier failed 31 to 32% of the runs that people passed, so 38% is probably low. Putting GPT-5.2 in the old judge's seat improved agreement only modestly, so the study does not show shared lineage. The correlation evidence is Kim et al. (arXiv 2506.07962): over 350 models, the same wrong answer 60% of the time on one leaderboard when both were wrong, against one third by chance.
 - **Candidate chapters:** 06
 - **Reusable phrasing:** The judge did not shade the result. It nearly doubled it.
 
@@ -431,7 +437,7 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1347-dYh7TQkuYFE-i-believe-everything-my-agents-tell-me-three-levels-of-review-corey-gallon-rexmore|#1347 — Corey Gallon, Rexmore]] — an author's self-check passed a letter that context-free reviewers stopped.
     - **Anchor:** `dYh7TQkuYFE` 00:10:35.760 → 00:10:39.080 · confidence: high
     - **Quote:** "The original agent's own check had agreed with its own error."
-- **Caveats / counterevidence:** Sonar and Greptile sell verification, so both speakers have an interest in the thesis. Sonar's phrase appears in two other Sonar talks (#995, #1428), so it is a company line rather than independent agreement. Greptile's 10% is its own unpublished figure. Gallon's letter is one case, and it shows independence of context, not of model.
+- **Caveats / counterevidence:** Sonar and Greptile sell verification, so both speakers have an interest in the thesis. Sonar's phrase appears in two other Sonar talks (#995, #1428), so it is a company line rather than independent agreement. Greptile's 10% is its own unpublished figure, and the talk does not say whether it means points or a share of the old rate. Gallon's letter is one case, and it shows independence of context, not of model.
 - **Candidate chapters:** 06, 07
 - **Reusable phrasing:** Not a better model: a differently wrong one, plus methods that fail for unrelated reasons.
 
@@ -487,7 +493,7 @@ Example of the form (inside a fence, so the verifier skips it):
 - **Reusable phrasing:** No one decides to stop gates from failing. Sensible optimisations pile up until the pipeline is fast and green and nobody can say what it last caught.
 
 ## 28) A pipeline stage on an implicit trigger can fail with no signal, so merged is not live
-- **Why it matters:** In this repository, 30 consecutive bot stats commits triggered no deployment while every run reported success, because a push with the default automation token starts no workflow. Every gate asked about the commit; none asked whether it reached production. The fix was an explicit dispatch, not a better check.
+- **Why it matters:** In this repository, 30 consecutive bot stats commits triggered no deployment and nothing reported it, because a push with the default automation token starts no workflow. Every gate asked about the commit; none asked whether it reached production. The fix was an explicit dispatch, not a better check.
 - **Support level:** moderate
 - **Supporting sources:** No talk. The claim rests on the Lab incident in the Artifact anchors below.
 - **Artifact anchors:**
@@ -509,7 +515,7 @@ Example of the form (inside a fence, so the verifier skips it):
 - ref: 43779369138
 - date: 2026-11-16
 - excerpt: * [new ref]         504e5ac11c0dfa3aff8cc11934d58558699be940 -> origin/main
-- **Caveats / counterevidence:** The capture cannot separate two causes: every bot commit was pushed with the default token and also carried the skip-CI marker. The data proves the outcome (0 of 30, and 0 of 179), not which cause did the work. After the fix, 2 of 2 bot commits deployed; two is a small sample.
+- **Caveats / counterevidence:** The capture cannot separate two causes: every bot commit was pushed with the default token and also carried the skip-CI marker. The data proves the outcome (0 of 30, and 0 of 179), not which cause did the work. After the fix, 2 of 2 bot commits deployed; two is a small sample. The same evening a race between two runs published a wrong number, and that fault did leave a red run.
 - **Candidate chapters:** 08
 - **Reusable phrasing:** An absence is not an event. A stage that depends on an implicit trigger can stop working without producing an error.
 
@@ -543,7 +549,7 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[899-LqLoYksJ6do-we-gave-an-agent-production-code-access-and-then-tried-to-sleep-at-night-moritz-johner-for|#899 — Moritz Johner, Form3]] — first-hand: write access and CI triggers stay with a deterministic controller, away from the agent.
     - **Anchor:** `LqLoYksJ6do` 00:03:12.880 → 00:03:16.640 · confidence: high
     - **Quote:** "A useful coding agent is a supply chain actor, whether you plan for that or not."
-- **Caveats / counterevidence:** The Batchu incident is second-hand for the speaker, who does not name the company. Form3 is one team, and it reports having run a weaker design (an exposed Docker socket) in production first.
+- **Caveats / counterevidence:** The Batchu incident is second-hand for the speaker, who does not name the company. It matches the incident Railway described on 29 April 2026; Railway says it recovered the database and that the token covered the hosting account. Form3 is one team, and it reports having run a weaker design (an exposed Docker socket) in production first.
 - **Candidate chapters:** 08, 05
 - **Reusable phrasing:** A credential reachable from a development workspace is a production credential in a development workspace.
 
@@ -622,8 +628,8 @@ Example of the form (inside a fence, so the verifier skips it):
 - **Candidate chapters:** 9, 1
 - **Reusable phrasing:** The map tells you what the system does. Only people can tell you which parts a customer depends on.
 
-## 35) AI multiplied code output but barely moved releases, so the gap became a queue
-- **Why it matters:** It is the measured form of the book's first argument: generation was never the binding constraint. Lines of code rose twenty-five-fold and releases rose by less than a third. The difference is inventory that ages in review and deployment.
+## 35) AI multiplied code output but barely moved releases; much of the extra was discarded, and part of it became a queue
+- **Why it matters:** It is the measured form of the book's first argument: generation was never the binding constraint. Lines of code rose twenty-five-fold and releases rose by less than a third. Most of the difference is experimentation that was dropped, and human capacity at the late stages limits the rest.
 - **Support level:** moderate
 - **Supporting sources:**
   - [[1432-LQW_Wvqhp04-why-humans-can-t-keep-up-with-ai-written-code-tariq-shaukat-sonar|#1432 — Tariq Shaukat, Sonar]] — a study shows 2,450% more lines and 240% more commits, but 30% more releases.
@@ -633,9 +639,9 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1432-LQW_Wvqhp04-why-humans-can-t-keep-up-with-ai-written-code-tariq-shaukat-sonar|#1432 — Tariq Shaukat, Sonar]] — the industry has not learned to scale from producing to shipping.
     - **Anchor:** `LQW_Wvqhp04` 00:05:58.974 → 00:06:02.974 · confidence: high
     - **Quote:** "We haven't figured out how to scale from producing stuff to shipping stuff."
-- **Caveats / counterevidence:** One study, reported by a vendor of code-quality tools. The talk does not name the study's sample. The split of the gap between review and deployment is the chapter's inference.
+- **Caveats / counterevidence:** One study, reported by a vendor of code-quality tools. The figures match Demirer, Musolff and Yang, "Writing Code vs. Shipping Code" (NBER Working Paper 35275, version of 6 September 2026), on more than 500,000 GitHub developers. Releases could not be measured for autonomous agents. The paper says larger scope explains only a small fraction of the gap and that most of it reflects experimentation: additions rose 7.0 times and deletions 12.2 times with interactive agents. It does not measure a queue; that part is the chapter's inference.
 - **Candidate chapters:** 10, 1, 11
-- **Reusable phrasing:** Twenty-five times the lines did not become twenty-five times the value. It became a queue.
+- **Reusable phrasing:** Twenty-five times the lines did not become twenty-five times the value. Much of it was thrown away, and part of it became a queue.
 
 ## 36) Slop is generation outrunning judgement, so a better generator makes it worse
 - **Why it matters:** It locates the problem in the ratio, not in code quality. Much slop is decent code that nobody formed a view on. The only treatments are to generate less or to raise judgement throughput.
@@ -649,7 +655,7 @@ Example of the form (inside a fence, so the verifier skips it):
 - **Reusable phrasing:** Slop is not bad code. It is code nobody decided should exist.
 
 ## 37) "Human in the loop" does not scale, and at high volume it becomes a label for unsupervised output
-- **Why it matters:** The phrase turns an unsolved capacity problem into a policy that sounds solved. At 30,000 changes a day the human gets seconds per change. A reviewer who cannot refuse is not a reviewer.
+- **Why it matters:** The phrase turns an unsolved capacity problem into a policy that sounds solved. At 30,000 changes a day, either each change gets very little human attention or many get none. A reviewer who cannot refuse is not a reviewer.
 - **Support level:** moderate
 - **Supporting sources:**
   - [[1432-LQW_Wvqhp04-why-humans-can-t-keep-up-with-ai-written-code-tariq-shaukat-sonar|#1432 — Tariq Shaukat, Sonar]] — the usual governance answer, humans in the loop, does not scale.
@@ -670,9 +676,9 @@ Example of the form (inside a fence, so the verifier skips it):
   - [[1428-AnsXWH2_EBU-how-anthropic-merges-30-000-code-changes-a-day-manish-kapur-sonar-addy-osmani-anthropic|#1428 — Addy Osmani, Anthropic]] — the lower figure, dated by someone who works there.
     - **Anchor:** `AnsXWH2_EBU` 00:06:15.015 → 00:06:18.295 · confidence: high
     - **Quote:** "we were merging about 2,500 changes all the way back in May."
-- **Caveats / counterevidence:** The 30,000 figure is second-hand: Kapur reports an Anthropic post, and Osmani does not repeat the number. Only Shaukat states the claim outright, and that company sells automated review. The talk does not name the agreement study. Horthy (#923) disagrees in part: with planning up front, reading every line stays feasible. Automated review is necessary but not sufficient: it covers correctness, not coherence or the team's shared understanding.
+- **Caveats / counterevidence:** The 30,000 figure is second-hand: Kapur reports an Anthropic post, and Osmani does not repeat the number. Only Shaukat states the claim outright, and that company sells automated review. The talk does not name the agreement study. It appears to be Shaw and Nave, "Thinking—Fast, Slow, and Artificial" (Study 1: 92.7% and 79.8%), on short reasoning puzzles, counting only the trials where people asked the AI; in Study 3 incentives and feedback raised override rates from 20.0% to 42.3%. Anthropic's own account says low-risk changes need no human approval. Horthy (#923) disagrees in part: with planning up front, reading every line stays feasible. Automated review is necessary but not sufficient: it covers correctness, not coherence or the team's shared understanding.
 - **Candidate chapters:** 10, 6, 12
-- **Reusable phrasing:** A human in the loop for a few seconds per change is the same attention spread thinner and relabelled as control.
+- **Reusable phrasing:** Either each change gets very little attention, or many get none. The phrase covers both cases and calls them control.
 
 ## 38) A software factory, properly meant, removes the human from the loop, and engineering shifts toward designing the production line
 - **Why it matters:** It separates two futures that get conflated. Amplification keeps an engineer present and directing many agents. A factory runs with nobody watching, and the human designs the process. If so, process design gains value and writing the change yourself loses it.
@@ -817,7 +823,7 @@ Example of the form (inside a fence, so the verifier skips it):
 - date: 2026-11-16
 - excerpt: **+30% tokens and +50% wall time** over the Pocock arm, for an identical
 
-- **Caveats / counterevidence:** n = 2, one repo, one model. Both changes were repairs with a known right answer, not greenfield design. Spec Kit, OpenSpec and Elephant-Goldfish were not run, so nothing here judges them. The control arm is a capable model with strong defaults, not "no discipline".
+- **Caveats / counterevidence:** n = 2, one repo, one model. Both changes were repairs with a known right answer, not greenfield design. Spec Kit, OpenSpec and Elephant-Goldfish were not run, so nothing here judges them. The +30% and +50% are against the cheapest arm, Pocock's skills; against the control the cost was about 11% more tokens and 35% more time. In round one the ceremonial arm alone found a second defect. The control arm is a capable model with strong defaults, not "no discipline".
 - **Candidate chapters:** 12
 - **Reusable phrasing:** Adding process did not change the result. It changed the cost, and what it bought showed up in verification, not in the scorecard.
 

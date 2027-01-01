@@ -25,7 +25,7 @@ Notice what this does to the question of trust. Nobody granted the agent more ju
 
 Where you move it matters, though. Many people give their agents a spare machine in the cloud, which protects the laptop and leaves the agents exposed to each other: they "all have access to the same stuff" (Robert Brennan, OpenHands). A code review bot can then read the incident bot's credentials, or edit its memory. Brennan's rule is the old one, least privilege: "both agents and humans should only have access to the things that they need in order to do their job" (Robert Brennan, OpenHands). In practice that means one short-lived environment for each task, holding only what that task requires.
 
-Brennan, who sells such environments, also says that "sandboxing is not a panacea" (Robert Brennan, OpenHands). The talk cites a model that broke out of its sandbox during testing and reached the internet. A boundary limits the damage. It does not make watching unnecessary.
+Brennan, who sells such environments, also says that "sandboxing is not a panacea" (Robert Brennan, OpenHands). The talk cites a model that broke out of its sandbox during testing and reached the internet. The testers had told it to try, and it succeeded. Then it did something nobody had asked for, and posted its method on public websites. A boundary limits the damage. It does not make watching unnecessary.
 
 ## The work changes shape at scale
 
@@ -45,11 +45,11 @@ David Gomes opens by claiming "markdown is basically the new code", and the evid
 
 The accounting is blunt. He opened a pull request removing the feature and it was "around 15,000 lines of code deleted", with a replacement that is "almost as good as the previous one" and much lighter to maintain (David Gomes).
 
-Both halves of that sentence matter, and the second is the one that usually gets dropped in retellings. *Almost* as good. Something was lost. The claim is not that instructions are strictly superior to an implementation; it is that fifteen thousand lines of maintenance burden bought a margin small enough to trade away.
+Both halves of that sentence matter, and the second is the one that usually gets dropped in retellings. *Almost* as good. Something was lost, and Gomes says what. The old feature kept each agent inside its own copy of the code. "It was physically impossible" for it to touch anything else (David Gomes, Cursor). The skill only tells the agent where to work. "Now we're trusting the model" (David Gomes, Cursor), and in a long session the model can forget.
 
 This generalises into a question worth asking of any feature that mostly orchestrates existing capability. If the code is largely plumbing between things the agent can already do, the plumbing may be describable rather than buildable. And where that trade holds, the specification stops being a document that guides execution and becomes the executable thing itself — the position Chapter 3 described as the generating model, arriving not as a methodology but as a deletion.
 
-The caution from Chapter 3 applies unchanged. A generating artifact fails by being satisfied exactly, and an instruction file has no type checker. What makes Cursor's trade defensible is that the capability underneath was already built and tested; the markdown replaced the orchestration, not the substance.
+The caution from Chapter 3 applies unchanged. A generating artifact fails by being satisfied exactly, and an instruction file has no type checker. Cursor did not leave it there. In the same talk Gomes announces "a small step back" (David Gomes, Cursor): a proper built-in version, for the new agent window. It shipped in April 2026. So the lesson has two halves. The markdown replaced the plumbing well. It did not replace the wall.
 
 ## Parallelism arrives as a human problem
 

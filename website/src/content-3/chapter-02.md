@@ -9,7 +9,7 @@ Skipping it has always been possible. What changed is the speed at which skippin
 
 Kent C. Dodds opens his material on product engineering by quoting Dax Raad, who built OpenCode, on where the new capability tends to go on its own. The default place for new coding-agent ability to go, Raad says, "is work on the wrong things. Products go from good to bad faster than ever" (Dax Raad, quoted by Kent C. Dodds, EpicProduct.engineer).
 
-Read that as a claim about direction rather than quality. Agents are not making worse code. They are making more of whatever they are pointed at, and most of the time nobody checked the pointing. A team that was mildly wrong about its priorities now gets to be mildly wrong at several times the throughput, and the result arrives looking finished.
+Read that as a claim about direction. Set aside, for now, whether the code is worse; Chapter 6 comes to that. Agents make more of whatever they are pointed at, and most of the time nobody checked the pointing. A team that was mildly wrong about its priorities can now be wrong faster, and the result arrives looking finished.
 
 This is the first reason intent comes before specification. A specification written on top of an unexamined goal is not a safeguard. It is a faster path to the wrong destination, and a more convincing one, because the document makes the destination look deliberate.
 

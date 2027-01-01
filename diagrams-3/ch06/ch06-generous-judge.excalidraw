@@ -71,7 +71,7 @@
    "id": "t5",
    "x": 80,
    "y": 138,
-   "text": "Same model, same web-agent benchmark, two verifiers. Only one agrees with human labels.",
+   "text": "Same model, same web-agent benchmark, two verifiers. One was built to match human labels.",
    "fontSize": 20,
    "fontFamily": 2,
    "strokeColor": "#64748b"
@@ -347,7 +347,7 @@
    "id": "t23",
    "x": 404,
    "y": 426,
-   "text": "the gap: the judge says pass, ground truth does not",
+   "text": "the gap between the two judges",
    "fontSize": 14,
    "fontFamily": 2,
    "strokeColor": "#b42318"
@@ -405,7 +405,7 @@
    "id": "t27",
    "x": 80,
    "y": 662,
-   "text": "A judge that shares lineage, training or framing with what it judges has correlated errors. They do not cancel; they confirm.",
+   "text": "The stricter judge errs too: it failed about 3 in 10 runs that people had passed. The true score is probably between the two.",
    "fontSize": 15,
    "fontFamily": 2,
    "strokeColor": "#475569"

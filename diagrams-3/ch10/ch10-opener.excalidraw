@@ -15,7 +15,7 @@
 {"type": "text", "id": "band_t", "x": 560, "y": 214, "text": "more changes for judgement", "fontSize": 17, "fontFamily": 2, "strokeColor": "#3f4c5f"},
 {"type": "text", "id": "wall_t", "x": 1010, "y": 300, "text": "the wall", "fontSize": 16, "fontFamily": 2, "strokeColor": "#b42318"},
 
-{"type": "rectangle", "id": "c1", "x": 80, "y": 360, "width": 315, "height": 160, "backgroundColor": "#fbe0e0", "strokeColor": "#b42318", "strokeWidth": 2, "fillStyle": "solid", "roughness": 0, "label": {"text": "AI multiplied code output\nbut barely moved releases:\nthe gap is a queue", "fontSize": 18, "fontFamily": 2, "strokeColor": "#7a1a12"}},
+{"type": "rectangle", "id": "c1", "x": 80, "y": 360, "width": 315, "height": 160, "backgroundColor": "#fbe0e0", "strokeColor": "#b42318", "strokeWidth": 2, "fillStyle": "solid", "roughness": 0, "label": {"text": "AI multiplied code output\nbut barely moved releases:\nmuch was discarded, some waits", "fontSize": 18, "fontFamily": 2, "strokeColor": "#7a1a12"}},
 {"type": "ellipse", "id": "n1", "x": 216, "y": 332, "width": 42, "height": 42, "backgroundColor": "#ea580c", "strokeColor": "#9a3412", "strokeWidth": 2, "fillStyle": "solid", "roughness": 0, "label": {"text": "1", "fontSize": 18, "fontFamily": 2, "strokeColor": "#ffffff"}},
 {"type": "text", "id": "t1", "x": 90, "y": 532, "text": "claims#35 · Shaukat, Sonar", "fontSize": 14, "fontFamily": 2, "strokeColor": "#64748b"},
 
@@ -27,7 +27,7 @@
 {"type": "ellipse", "id": "n3", "x": 886, "y": 332, "width": 42, "height": 42, "backgroundColor": "#ea580c", "strokeColor": "#9a3412", "strokeWidth": 2, "fillStyle": "solid", "roughness": 0, "label": {"text": "3", "fontSize": 18, "fontFamily": 2, "strokeColor": "#ffffff"}},
 {"type": "text", "id": "t3", "x": 760, "y": 532, "text": "claims#37 · Shaukat, Sonar", "fontSize": 14, "fontFamily": 2, "strokeColor": "#64748b"},
 
-{"type": "rectangle", "id": "c4", "x": 1085, "y": 360, "width": 315, "height": 160, "backgroundColor": "#e6ebf1", "strokeColor": "#3f4c5f", "strokeWidth": 2, "fillStyle": "solid", "roughness": 0, "label": {"text": "Errors multiply upstream:\nput human review on\nresearch and plans", "fontSize": 18, "fontFamily": 2, "strokeColor": "#1f2a3a"}},
+{"type": "rectangle", "id": "c4", "x": 1085, "y": 360, "width": 315, "height": 160, "backgroundColor": "#e6ebf1", "strokeColor": "#3f4c5f", "strokeWidth": 2, "fillStyle": "solid", "roughness": 0, "label": {"text": "Errors multiply upstream:\nagree on the plan first,\nthen still read the code", "fontSize": 18, "fontFamily": 2, "strokeColor": "#1f2a3a"}},
 {"type": "ellipse", "id": "n4", "x": 1221, "y": 332, "width": 42, "height": 42, "backgroundColor": "#ea580c", "strokeColor": "#9a3412", "strokeWidth": 2, "fillStyle": "solid", "roughness": 0, "label": {"text": "4", "fontSize": 18, "fontFamily": 2, "strokeColor": "#ffffff"}},
 {"type": "text", "id": "t4", "x": 1095, "y": 532, "text": "claims#16 · Horthy, HumanLayer", "fontSize": 14, "fontFamily": 2, "strokeColor": "#64748b"},
 

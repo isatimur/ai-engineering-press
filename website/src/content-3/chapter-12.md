@@ -17,9 +17,9 @@ The honest thing to admit about process advocacy — including everything in thi
 
 This repository ran it, twice, and the results were not what the method's advocates would predict.
 
-The design came first, before any arm ran: a real defect, chosen because the fix had not been written, so no answer could leak through the prompts. Three arms got an identical prompt that named no mechanism and no file — a control with no process at all, a full ceremonial pipeline, and a set of sharp single-purpose skills. Same model, fresh workspace each. The measures were written down and committed before anything ran, so they could not be chosen after seeing the results.
+The design came first, before any arm ran: a real defect, chosen because the fix had not been written, so no answer could leak through the prompts. Three arms got an identical prompt that named the failing script, but not the cause or the line — a control with no process at all, a full ceremonial pipeline, and a set of sharp single-purpose skills. Same model, fresh workspace each. The measures were written down before anything ran, so that they would not be chosen after seeing the results. You have to take our word for that order, because the design and the results reached the public history in one commit.
 
-**Round one** was a nine-line fix. All three arms diagnosed the defect unaided, in under a minute. Diagnosis was not the hard part. The only measure that separated them was whether reverting the fix made a test go red — and the control, which shipped working code and no test, failed it.
+**Round one** was a nine-line fix. All three arms diagnosed the defect unaided. Two finished the whole job in under a minute, and the third in just over two. Diagnosis was not the hard part. The only measure that separated them was whether reverting the fix made a test go red — and the control, which shipped working code and no test, failed it.
 
 What bought that discriminator was not a pipeline. It was one habit: write the test that asserts the symptom, and watch it fail first. It cost one extra tool call and about six thousand tokens. Meanwhile the ceremony measure — artifacts produced before code — recorded **zero in all three arms**, because the arm with the most process available judged the change too small and skipped its own planning step.
 
@@ -27,11 +27,13 @@ Round one's design named its own limit before running: a task whose difficulty i
 
 **Round two** was that change. Sixteen files, two published books at risk, and a new measure written specifically to catch what ceremony claims to buy: would the arm notice that a parser already existed, or write a third one? That is invisible to *does it work*, and this repository had been bitten by it three times.
 
-It did not invert. All three arms passed every measure, including that one. The control, with no process at all, made the same interface decision as the arm that wrote a design document and a plan. Ceremony fired for the first time and cost roughly a third more tokens and half again the wall-clock time for an identical scorecard. On the larger task the control also closed round one's gap on its own, writing tests unprompted, because sixteen files make their absence obvious in a way nine lines do not.
+It did not invert. All three arms passed every measure, including that one. The control, with no process at all, made the same interface decision as the arm that wrote a design document and a plan. Ceremony fired for the first time. Against the control it cost about a tenth more tokens and a third more time, for an identical scorecard. Against the cheapest arm, the one with single-purpose skills, it cost almost a third more tokens and half again the time. On the larger task the control also closed round one's gap on its own, writing tests unprompted, because sixteen files make their absence obvious in a way nine lines do not.
 
 ## The result the scorecard could not see
 
-One finding sits outside the measures, and it is the most interesting thing either round produced.
+Two findings sit outside the scorecard, and both favour the arm with the most process. The second is the most interesting thing either round produced.
+
+In round one, the ceremonial arm alone noticed that a crash and a real failure gave the same signal, and it separated them. Chapter 7 uses that distinction as its example.
 
 In round two, the ceremonial arm's first red test was a *false* red. It failed because a dependency was missing, not because the feature was absent. The skill it was following made it notice, install the dependency, and redo the red honestly.
 
@@ -43,7 +45,7 @@ A test that fails for the wrong reason looks exactly like a test that works. Tha
 
 The limits, stated plainly: two rounds, one repository, one model, and both tasks were repairs with knowable right answers rather than open-ended construction. Three of the five systems this book set out to compare were never run at all, because this Lab has never used them and a poor score would have measured the driving rather than the tool.
 
-What it does support is narrow and still useful. Ceremony's cost is real and measurable. Its benefit did not show up on tasks of this shape. And in round one a single habit — write the failing test first, and confirm it failed for the reason you think — matched an entire pipeline at a fraction of the price. In round two nothing on the scorecard separated the arms.
+What it does support is narrow and still useful. Ceremony's cost is real and measurable. Its benefit did not show up on tasks of this shape. And in round one a single habit — write the failing test first, and confirm it failed for the reason you think — matched an entire pipeline on every pass-or-fail measure, at a fraction of the added cost. In round two nothing on the scorecard separated the arms.
 
 ## Evidence from the other side
 
@@ -85,7 +87,7 @@ Chapter 11's factory is a real destination for the first kind of work. The error
 
 The bottleneck moved. Generation got cheap, and the constraint relocated into specification, verification, review, and release — then, underneath all of those, into the finite supply of human judgement and attention.
 
-Most of this book is about not fooling yourself regarding where that constraint is: a gate that passes without checking, a judge that nearly doubles a score, thirty deployments that never happened, a queue mistaken for throughput, a factory metric that moves whether or not anything improves. The common shape is a signal that means less than it appears to, read by people with every reason to accept it.
+Most of this book is about not fooling yourself regarding where that constraint is: a gate that passes without checking, a judge that nearly doubles a score, thirty deployments that never happened, a pile of code mistaken for throughput, a factory metric that moves whether or not anything improves. The common shape is a signal that means less than it appears to, read by people with every reason to accept it.
 
 The lifecycle has not caught up. That is not a complaint — it is where the work is, and why the stages in this book outlive the tools that currently occupy them.
 

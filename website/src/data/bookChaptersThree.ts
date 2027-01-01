@@ -52,7 +52,7 @@ export const chaptersThree: BookChapter[] = [
     slug: 'decomposition-and-the-plan',
     title: 'Decomposition and the Plan',
     promise:
-      'Why the size of a planned step is a context constraint rather than a matter of taste, and why a bad line in a plan costs a hundred bad lines of code.',
+      'Why the size of a planned step is a context constraint rather than a matter of taste, and why a bad line in a plan can cost a hundred bad lines of code.',
     status: 'Drafting',
     wordCount: words04,
   },
@@ -88,7 +88,7 @@ export const chaptersThree: BookChapter[] = [
     slug: 'shipping-and-the-gap-between-merged-and-live',
     title: 'Shipping, and the Gap Between Merged and Live',
     promise:
-      'Thirty consecutive commits that deployed nothing while every indicator said success — and why an absence produces no artifact.',
+      'Thirty consecutive commits that deployed nothing while no indicator said so — and why an absence produces no artifact.',
     status: 'Drafting',
     wordCount: words08,
   },
@@ -106,7 +106,7 @@ export const chaptersThree: BookChapter[] = [
     slug: 'the-review-wall',
     title: 'The Review Wall',
     promise:
-      'Lines of code up 2,450%. Commits up 240%. Releases up 30%. The gap is inventory, and "human in the loop" is where it gets relabelled as control.',
+      'Lines of code up 2,450%. Commits up 240%. Releases up 30%. Much of the extra was thrown away, and the rest waits for a person.',
     status: 'Drafting',
     wordCount: words10,
   },
@@ -124,7 +124,7 @@ export const chaptersThree: BookChapter[] = [
     slug: 'how-much-process-and-how-far-out-of-the-loop',
     title: 'How Much Process, and How Far Out of the Loop',
     promise:
-      'Two measured rounds where ceremony cost a third more tokens for an identical scorecard — and the one result no scorecard could see.',
+      'Two measured rounds where ceremony cost the most for an identical scorecard — and the two results no scorecard could see.',
     status: 'Drafting',
     wordCount: words12,
   },

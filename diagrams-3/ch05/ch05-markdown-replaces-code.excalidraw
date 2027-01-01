@@ -19,11 +19,11 @@
 
     { "type": "rectangle", "id": "trade", "x": 770, "y": 410, "width": 600, "height": 270, "backgroundColor": "#ffffff", "strokeColor": "#3f4c5f", "strokeWidth": 2, "fillStyle": "solid", "roughness": 0 },
     { "type": "text", "id": "trade_head", "x": 795, "y": 428, "text": "THE TRADE", "fontSize": 18, "fontFamily": 2, "strokeColor": "#3f4c5f" },
-    { "type": "text", "id": "trade_lost", "x": 795, "y": 470, "text": "Lost: a small margin of quality\n\"almost as good as the previous one\"", "fontSize": 19, "fontFamily": 2, "strokeColor": "#7a1a12" },
+    { "type": "text", "id": "trade_lost", "x": 795, "y": 470, "text": "Lost: the wall around each agent\n\"Now we're trusting the model\"", "fontSize": 19, "fontFamily": 2, "strokeColor": "#7a1a12" },
     { "type": "text", "id": "trade_won", "x": 795, "y": 560, "text": "Bought: ~15,000 fewer lines to maintain\n\"markdown is basically the new code\"", "fontSize": 19, "fontFamily": 2, "strokeColor": "#1f2a3a" },
 
-    { "type": "rectangle", "id": "warn", "x": 80, "y": 730, "width": 640, "height": 100, "backgroundColor": "#fbe0e0", "strokeColor": "#b42318", "strokeWidth": 2, "fillStyle": "solid", "roughness": 0, "label": { "text": "An instruction file has no type checker. The trade\nholds only when the capability underneath\nis already built and tested.", "fontSize": 17, "fontFamily": 2, "strokeColor": "#7a1a12" } },
-    { "type": "ellipse", "id": "claim", "x": 770, "y": 725, "width": 600, "height": 110, "backgroundColor": "#ea580c", "strokeColor": "#9a3412", "strokeWidth": 2, "fillStyle": "solid", "roughness": 0, "label": { "text": "The markdown replaced the\norchestration, not the substance.", "fontSize": 22, "fontFamily": 2, "strokeColor": "#ffffff" } },
+    { "type": "rectangle", "id": "warn", "x": 80, "y": 730, "width": 640, "height": 100, "backgroundColor": "#fbe0e0", "strokeColor": "#b42318", "strokeWidth": 2, "fillStyle": "solid", "roughness": 0, "label": { "text": "An instruction can be forgotten in a long session.\nIn the same talk Cursor announced that\na built-in version was coming back.", "fontSize": 17, "fontFamily": 2, "strokeColor": "#7a1a12" } },
+    { "type": "ellipse", "id": "claim", "x": 770, "y": 725, "width": 600, "height": 110, "backgroundColor": "#ea580c", "strokeColor": "#9a3412", "strokeWidth": 2, "fillStyle": "solid", "roughness": 0, "label": { "text": "The markdown replaced the\nplumbing, not the wall.", "fontSize": 22, "fontFamily": 2, "strokeColor": "#ffffff" } },
 
     { "type": "text", "id": "cite", "x": 80, "y": 870, "text": "Sources: #633 David Gomes (Cursor)", "fontSize": 15, "fontFamily": 2, "strokeColor": "#475569" }
   ]

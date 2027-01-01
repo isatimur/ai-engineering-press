@@ -89,7 +89,7 @@
    "fillStyle": "solid",
    "roughness": 0,
    "label": {
-    "text": "DESIGN · committed before any arm ran\na real open defect · one identical prompt that names no mechanism and no file · same model · fresh workspace each",
+    "text": "DESIGN · written before any arm ran\na real open defect · one identical prompt that names the script, not the cause · same model · fresh workspace each",
     "fontSize": 17,
     "fontFamily": 2,
     "strokeColor": "#1f2a3a"
@@ -228,7 +228,7 @@
    "fillStyle": "solid",
    "roughness": 0,
    "label": {
-    "text": "ROUND 1 · a nine-line fix\nall three diagnosed it unaided, in under a minute\nonly discriminator: revert the fix, does a test go red?\ncontrol FAILS: working code, no test\ntest-first habit: +1 tool call, ~6k tokens\nartifacts before code: zero in all three arms",
+    "text": "ROUND 1 · a nine-line fix\nall three diagnosed it unaided\nonly discriminator: revert the fix, does a test go red?\ncontrol FAILS: working code, no test\ntest-first habit: +1 tool call, ~6k tokens\nartifacts before code: zero in all three arms",
     "fontSize": 17,
     "fontFamily": 2,
     "strokeColor": "#1f2a3a"
@@ -247,7 +247,7 @@
    "fillStyle": "solid",
    "roughness": 0,
    "label": {
-    "text": "ROUND 2 · sixteen files, two published books at risk\nnew measure: reuse the existing parser, or write a third?\nall three arms passed every measure\ncontrol made the same interface call as the plan arm\nceremony fired for the first time:\n+30% tokens, +50% wall time over the skills arm",
+    "text": "ROUND 2 · sixteen files, two published books at risk\nnew measure: reuse the existing parser, or write a third?\nall three arms passed every measure\ncontrol made the same interface call as the plan arm\nceremony fired: +11% tokens, +35% time over the control\n(+30% and +50% over the skills arm)",
     "fontSize": 17,
     "fontFamily": 2,
     "strokeColor": "#1f2a3a"

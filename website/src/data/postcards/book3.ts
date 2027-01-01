@@ -43,13 +43,13 @@ export const BOOK3_POSTCARDS: Postcard[] = [
       },
       stats: [
         {
-          value: '10–20%',
-          text: 'faster, when only the coding sped up',
-          basis: ['not just the sort of 10 15 20% like a little bit faster coding'],
+          value: '7.7%',
+          text: 'the median gain DX measured; nobody in that data hit 2× (Reock)',
+          basis: ['In the DX data the median gain in delivery speed was 7.7%', 'Nobody hit 2x'],
         },
         {
           value: '2×',
-          text: 'end to end, when the flow changed — 20–25% of companies (McKinsey)',
+          text: 'end to end, as 20–25% of large firms report it (McKinsey survey)',
           hot: true,
           basis: ['real, you know, 2x like end-to-end improvements', "there's a 20 25% of of companies"],
         },
@@ -127,7 +127,7 @@ export const BOOK3_POSTCARDS: Postcard[] = [
         },
         {
           value: '2nd',
-          text: 'reader: the agent, which reads everything and cannot ask why',
+          text: 'reader: the agent, which reads everything and often guesses why',
           hot: true,
           basis: ['the document now has a second audience that did not exist before, and that audience reads everything'],
         },
@@ -162,10 +162,10 @@ export const BOOK3_POSTCARDS: Postcard[] = [
           basis: ['He calls the region past roughly forty percent of the window the dumb zone'],
         },
         {
-          value: '35,000',
-          text: 'lines in about seven hours, after research and a read plan',
+          value: '7 hours',
+          text: 'to draft two features estimated at one to two weeks; one of them merged',
           hot: true,
-          basis: ['about seven hours on a Saturday and shipping some 35,000 lines'],
+          basis: ['In about seven hours on a Saturday, Horthy and the maintainer drafted two features'],
         },
       ],
       sources: 'Sources: #89 — Dex Horthy, HumanLayer (citing Geoffrey Huntley)',
@@ -282,9 +282,9 @@ export const BOOK3_POSTCARDS: Postcard[] = [
         },
         {
           value: '90 days',
-          text: 'then GitHub expires the logs — and missing evidence reads as a pass',
+          text: 'then GitHub deletes the logs — and missing evidence can read as a pass',
           hot: true,
-          basis: ['GitHub expires workflow logs after ninety days'],
+          basis: ['By default GitHub deletes workflow logs after ninety days'],
         },
       ],
       sources: 'Sources: #837 — Sumaiya Shrabony · #1356 — Gautam Korlam, Sonar · chapter 7 (this repository)',
@@ -296,7 +296,7 @@ export const BOOK3_POSTCARDS: Postcard[] = [
   },
   {
     ...base('08', 'EIGHT', 'MERGED IS NOT LIVE'),
-    riddle: 'Every run said success and every tick was green. Why did the site never change?',
+    riddle: 'Thirty changes landed and nothing complained. Why was the site still out of date?',
     art: art(
       '08',
       'A postman drops letters into a pillar box on a country lane; the box has no back, and unopened letters pile up in the grass while the village waits.',
@@ -310,7 +310,7 @@ export const BOOK3_POSTCARDS: Postcard[] = [
       ],
       barNote: {
         value: '30',
-        text: 'automated commits in a row, zero deployments, every run green',
+        text: 'automated commits in a row, zero deployments, and no alert',
         basis: ['thirty consecutive automated commits had produced no deployment at all'],
       },
       stats: [
@@ -378,7 +378,7 @@ export const BOOK3_POSTCARDS: Postcard[] = [
     ),
     back: {
       kicker: 'All of it arrives at a person',
-      headline: ['More code made ', 'a queue, not more releases.'],
+      headline: ['Far more code. ', 'Only a few more releases.'],
       bars: [
         { label: 'generation', text: 'cheaper every month' },
         { label: 'judgement', text: 'the one input that did not get cheaper', hot: true },
@@ -435,9 +435,12 @@ export const BOOK3_POSTCARDS: Postcard[] = [
         },
         {
           value: '77%',
-          text: 'of benchmark runs grew more tangled as the program grew',
+          text: 'of benchmark runs grew more tangled as the program grew; 53% of human projects did',
           hot: true,
-          basis: ['In 77 percent of the runs, more of the complexity ended up in functions that were already hard to follow.'],
+          basis: [
+            'In 77 percent of the runs, a larger share of the complexity ended up in hard-to-follow functions.',
+            'In projects written by people, that happened in 53 percent.',
+          ],
         },
       ],
       sources: 'Sources: #1756 — Justin McCarthy, Diffusion · #1636 — Keiji Kanazawa, Microsoft · #1729 — Lauren Tan, SpaceXAI · SlopCodeBench, arXiv 2603.24755',
@@ -469,8 +472,8 @@ export const BOOK3_POSTCARDS: Postcard[] = [
       stats: [
         {
           value: '+⅓',
-          text: 'more tokens for ceremony, and half again the time — same scorecard',
-          basis: ['cost roughly a third more tokens and half again the wall-clock time for an identical scorecard'],
+          text: 'more time for ceremony than for no process at all — same scorecard',
+          basis: ['Against the control it cost about a tenth more tokens and a third more time, for an identical scorecard.'],
         },
         {
           value: '16',
