@@ -324,7 +324,7 @@
    "fillStyle": "solid",
    "roughness": 0,
    "label": {
-    "text": "Errors multiply upstream.\nReview research and\nplans, not only diffs.",
+    "text": "Errors multiply upstream.\nStart with the plan, and\nstill read the code.",
     "fontSize": 17,
     "fontFamily": 2,
     "strokeColor": "#1f2a3a"

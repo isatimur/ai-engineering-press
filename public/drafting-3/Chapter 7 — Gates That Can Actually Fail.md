@@ -65,7 +65,7 @@ Three properties, all cheap, none of which require a product.
 
 **It can distinguish *broken* from *failed*.** A check that crashes and a check that found a real problem are different events, and collapsing them is how crashes get read as findings — or worse, how a crash gets read as a pass. A verifier in this repository was changed to exit 2 when it crashed, 1 when it legitimately failed, and 0 when clean, precisely because the first two had been indistinguishable.
 
-**It can say it could not check.** This is the property most gates lack. GitHub expires workflow logs after ninety days, and a verifier reading an expired log gets an empty response rather than an error — so evidence that has aged out is indistinguishable from evidence that was never there. The fix is a third outcome alongside pass and fail: *unverifiable*, meaning the check ran, could not reach the evidence, and is telling you so. Without it, every aging artifact silently becomes a pass.
+**It can say it could not check.** This is the property most gates lack. By default GitHub deletes workflow logs after ninety days. A script that reads only the output of the request, and ignores the error, gets an empty log, so evidence that has aged out looks like evidence that was never there. The fix is a third outcome alongside pass and fail: *unverifiable*, meaning the check ran, could not reach the evidence, and is telling you so. Without it, every aging artifact silently becomes a pass.
 
 That third state is the structural answer to this whole chapter. Most gates offer two answers to a three-answer question, and the missing answer always defaults to the reassuring one.
 

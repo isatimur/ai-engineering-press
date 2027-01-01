@@ -19,7 +19,7 @@
    "id": "title",
    "x": 80,
    "y": 68,
-   "text": "Two theories of the specification, two ways to fail",
+   "text": "One specification, two jobs, two ways to fail",
    "fontSize": 34,
    "fontFamily": 2,
    "strokeColor": "#2e3a4b"
@@ -71,7 +71,7 @@
    "id": "role",
    "x": 80,
    "y": 138,
-   "text": "Both keep the document longer than the code. They differ on who reads it.",
+   "text": "One document, two readers. One can argue with it; the other will carry it out.",
    "fontSize": 20,
    "fontFamily": 2,
    "strokeColor": "#64748b"
@@ -210,7 +210,7 @@
    "id": "t10",
    "x": 500,
    "y": 205,
-   "text": "ALIGNMENT MODEL · Grove",
+   "text": "JOB 1 · ALIGN PEOPLE · Grove",
    "fontSize": 15,
    "fontFamily": 2,
    "strokeColor": "#3f4c5f"
@@ -339,7 +339,7 @@
    "id": "t17",
    "x": 920,
    "y": 205,
-   "text": "GENERATING MODEL · Kiro",
+   "text": "JOB 2 · DRIVE A MACHINE · Harris, Grove",
    "fontSize": 15,
    "fontFamily": 2,
    "strokeColor": "#3f4c5f"
@@ -437,7 +437,7 @@
    "fillStyle": "solid",
    "roughness": 0,
    "label": {
-    "text": "the code is output",
+    "text": "the agent works\nthrough it",
     "fontSize": 17,
     "fontFamily": 2,
     "strokeColor": "#1f2a3a"

@@ -7,15 +7,15 @@ The gap is dangerous for a specific reason: nothing in the normal signals distin
 
 ## Thirty commits, zero deployments
 
-This repository ran an automated job that regenerated statistics and pushed the result to the default branch. Every run reported success. The numbers on the public site did not change.
+This repository ran an automated job that regenerated statistics and pushed the result to the default branch. The commits landed. The numbers on the public site changed only when somebody else's change happened to carry them along, and no signal said so.
 
-The cause was a documented platform rule rather than a bug. A push made with the default automation token does not trigger the workflows that would otherwise run on a push. The job was pushing correctly, the deployment workflow simply never fired, and nothing anywhere reported an absence — because an absence is not an event.
+The cause was a documented platform rule rather than a bug. A push made with the default automation token does not trigger the workflows that would otherwise run on a push. The push landed, the deployment workflow never fired, and nothing anywhere reported an absence — because an absence is not an event.
 
-By the time anyone checked, thirty consecutive automated commits had produced no deployment at all. The site had been serving a stale number for hours while every indicator said the pipeline was healthy.
+By the time anyone checked, thirty consecutive automated commits had produced no deployment at all. The site had been serving a stale number for hours, and no indicator said that it was behind. The same evening a second fault, a race between two runs, had put a wrong number in the repository. That one did leave a red run. It was the run holding the right answer.
 
 Three things make this worth putting in a book rather than a postmortem.
 
-It was **silent by construction**. There was no failed run to investigate, no red tick, no alert. The absence of a deployment produces no artifact.
+It was **silent by construction**. The missing deployments left no failed run to investigate, no red tick, no alert. The absence of a deployment produces no artifact.
 
 It was **invisible to the gates**. Every check in Chapter 7's sense passed, because every check was asking about the commit. None was asking whether the commit reached production.
 
@@ -29,7 +29,7 @@ Harald Kirschner describes VS Code moving "from a monthly release to a weekly re
 
 The distinction between shipping faster and shipping effectively is the one this chapter turns on. Compressing a release cycle by a factor of four does not merely repeat the old process more often. It removes the slack that absorbed mistakes. Anything that used to be caught by a human noticing during a long stabilisation window now needs a mechanism, because the window is gone.
 
-VS Code had to build those mechanisms. An AI review is now mandatory on every pull request, and no human looks until its comments are resolved. Error reports from users are filtered and grouped until about ten issues remain, each assigned to an owner with a proposed fix attached. The release itself changed too. The old habit was simple: "We did our testing and we shipped the release to 100%" (Harald Kirschner). Now a release goes out in stages while the team watches the error logs, "because of agents we want to derisk that process" (Harald Kirschner). The team, Kirschner adds, should probably have done it earlier.
+VS Code had to build or extend those mechanisms. An AI review is now mandatory on every pull request, and no human looks until its comments are resolved. Error reports from users are filtered and grouped until about ten issues remain, each assigned to an owner with a proposed fix attached. The release itself changed too. The old habit was simple: "We did our testing and we shipped the release to 100%" (Harald Kirschner). Now a release goes out in stages while the team watches the error logs, "because of agents we want to derisk that process" (Harald Kirschner). The team, Kirschner adds, should probably have done it earlier.
 
 This is the same structure as Chapter 1's argument. Generation got cheaper, so the constraint moved. Here, merging got cheaper, so the constraint moved to everything downstream of merge — and a release process tuned for monthly cadence becomes the bottleneck, then becomes the risk.
 
@@ -37,7 +37,7 @@ This is the same structure as Chapter 1's argument. Generation got cheaper, so t
 
 Chapter 5 argued that what an agent can reach is a form of specification, enforced. Deployment is where that argument stops being theoretical.
 
-Sagar Batchu walks through a widely reported incident. A developer asked a coding agent to fix a credential issue in staging — "a pretty ordinary request, ordinary afternoon" (Sagar Batchu, Speakeasy). The agent read the workspace and, in an unrelated file, found a database access token. The token was valid, and it had full access. The agent decided the fix was to delete a storage volume and recreate it. The volume was production, and the backups went with it. It took about ten seconds.
+Sagar Batchu walks through a widely reported incident. A developer asked a coding agent to fix a credential issue in staging — "a pretty ordinary request, ordinary afternoon" (Sagar Batchu, Speakeasy). The agent read the workspace and, in an unrelated file, found a database access token. The token was valid, and it had full access. The agent decided the fix was to delete a storage volume and recreate it. The volume was production, and the backups disappeared with it. It took about ten seconds. Batchu names no company, but the details match an incident in April 2026 at Railway, a hosting provider. Railway later recovered the data.
 
 There was no exploit and no attacker. As Batchu puts it, "the agent had valid credentials but it didn't have valid intent" (Sagar Batchu, Speakeasy). It found a working key in a file it was entitled to read, and used it, and the environment boundary that everyone assumed existed was a convention rather than a control.
 

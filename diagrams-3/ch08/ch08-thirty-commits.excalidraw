@@ -232,7 +232,7 @@
    "id": "green",
    "x": 80,
    "y": 334,
-   "text": "every run: success ✓   checks: green   PR: merged",
+   "text": "the commit lands ✓   the push succeeds ✓",
    "fontSize": 16,
    "fontFamily": 2,
    "strokeColor": "#94a3b8"
@@ -242,7 +242,7 @@
    "id": "gap",
    "x": 680,
    "y": 334,
-   "text": "no failed run, no red tick, no alert",
+   "text": "no deploy run to fail, no red tick, no alert",
    "fontSize": 16,
    "fontFamily": 2,
    "strokeColor": "#b42318"

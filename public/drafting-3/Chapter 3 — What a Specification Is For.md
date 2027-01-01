@@ -19,7 +19,7 @@ If that is right, then a team that keeps only its code has been discarding its m
 
 Grove's positive claim is sharper than *write things down*. A specification, he says, "effectively aligns humans and it is the artifact that you use to communicate and to discuss and debate and refer to and synchronize on" (Sean Grove, OpenAI). And then the line that does the most work in this chapter: "If you don't have a specification, you just have a vague idea" (Sean Grove, OpenAI).
 
-Note what that makes the document for. Not instructions for a machine. A surface for disagreement. Its first value is that it can be argued with — that two people reading it can discover they wanted different things, early, while changing their minds is still cheap.
+Note what that makes the document for. Before it is an instruction to a machine, it is a surface for disagreement. Its first value is that it can be argued with — that two people reading it can discover they wanted different things, early, while changing their minds is still cheap.
 
 This reframes the usual complaint about specification work. Teams say the document went stale, or nobody read it, as though the writing were therefore wasted. But if the document's job was to surface a disagreement in week one, it did that job whether or not anybody opened it again in week nine. The waste is not in writing specifications that age. It is in writing ones nobody ever disagreed with, which usually means nobody engaged.
 
@@ -45,17 +45,17 @@ What is new is that the document now has a second audience that did not exist be
 
 Michal Cichra frames his material as capturing decisions for humans and AI alike, and reports that the consistency problems teams face with AI "show up in every product I have seen" (Michal Cichra, Safe Intelligence). That career includes ten years on a single product. The problem predates the agents. The agents made it expensive enough to fix.
 
-A human picking up unfamiliar code asks a colleague why it is that way. An agent does not. It infers, confidently, from whatever is in front of it, and writes more code consistent with its inference. Where a missing rationale used to cost one awkward conversation, it now propagates. That is the economic change: documentation of decisions moved from courtesy to load-bearing infrastructure, because the fastest-moving contributor on the team cannot ask.
+A human picking up unfamiliar code asks a colleague why it is that way. An agent can ask too, but often it does not. It infers, confidently, from whatever is in front of it, and writes more code consistent with its inference. When it runs in the background, nobody is there to answer. Where a missing rationale used to cost one awkward conversation, it now propagates. That is the economic change: documentation of decisions moved from courtesy to load-bearing infrastructure, because the fastest-moving contributor on the team guesses first.
 
 ## When the specification is meant to generate the work
 
 Al Harris describes Amazon's Kiro, and is direct about the problem it was built against. Vibe coding is great, he says, but "vibe coding relies a lot on me as the operator getting things right" (Al Harris, Amazon) — the operator supplying the guardrails and holding the agent to a workflow. Quality then tracks the discipline of whoever is driving, which is not a property you can staff around.
 
-Kiro's answer is to make the specification the thing that drives, and to shape it around the whole lifecycle rather than the coding step alone — to "represent the holistic SDLC", drawing on decades of accumulated practice rather than inventing a process from scratch (Al Harris, Amazon).
+Kiro's answer is to make the specification the thing that drives, and to shape it around the whole lifecycle rather than the coding step alone — to "represent the holistic SDLC", drawing on decades of accumulated practice rather than inventing a process from scratch (Al Harris, Amazon). Kiro writes requirements, a design and a task list, and the agent works through them. GitHub's Spec Kit goes further, at least on paper. Its guide says that the code serves the specification, and that the specification is the source the implementation is generated from.
 
-This is a different theory of the document from Grove's, and the difference is the book's subject. For Grove the specification aligns people and the code follows. In the generating model the specification is executable: it is the source, and the code is output. Both treat the document as more durable than the code. They disagree about who it is addressed to.
+Grove wants this job done as well. In the same talk the specification that aligns people is also "executable" and "testable" (Sean Grove, OpenAI), and the closing advice is to feed it to the model. So these are not two camps. They are two jobs for one document: to align people, and to drive a machine. The jobs pull the document in different directions, because one reader can argue with it and the other will carry it out. That tension is the book's subject.
 
-They also fail differently, which matters more. An alignment document fails by going stale while everyone nods. A generating document fails by being satisfied exactly — producing precisely what was written, including the parts that were wrong, with the fidelity of the pipeline concealing that nobody checked the premise.
+The two jobs also fail differently, which matters more. An alignment document fails by going stale while everyone nods. A generating document fails by being satisfied exactly — producing precisely what was written, including the parts that were wrong, with the fidelity of the pipeline concealing that nobody checked the premise.
 
 ## The failure that looks like rigour
 

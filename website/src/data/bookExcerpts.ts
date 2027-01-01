@@ -169,7 +169,7 @@ export const bookExcerpts: BookExcerpt[] = [
         focus: { x: 75, y: 40, zoom: 1.7 },
       },
       {
-        quote: 'Each engineer is measurably quicker. The organization is not.',
+        quote: 'Each engineer feels quicker, and some are. The organization is not.',
         figure: draftFig(figuresThree, 'ch01-shared-stages'),
       },
       {

@@ -133,7 +133,7 @@
    "id": "card_b",
    "x": 490,
    "y": 277,
-   "text": "outcome   same scorecard, both rounds\nceremony  +30% tokens, +50% wall time\n          (round 2)\nhabit     write the failing test first",
+   "text": "round 1   one habit matched a pipeline\nround 2   same scorecard, all arms\nceremony  +11% tokens, +35% time\nhabit     write the failing test first",
    "fontSize": 16,
    "fontFamily": 3,
    "strokeColor": "#f5ede4"

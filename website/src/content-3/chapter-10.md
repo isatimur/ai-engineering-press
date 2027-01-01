@@ -9,19 +9,21 @@ Every efficiency in this book — cheaper generation, parallel agents, isolated 
 
 Anthropic merges roughly 30,000 code changes a day. A few months earlier the figure was around 2,500 to 3,000 (Manish Kapur, Sonar, describing Anthropic's reported scale). Addy Osmani, who works on Claude Code at Anthropic, shared the stage and dated the lower figure to May. An order of magnitude, in months, inside one organisation.
 
-Treat that as a preview rather than an anomaly. It is what a team looks like when the constraints this book has described are addressed one by one and the review stage is the only one left.
+Treat that as a preview rather than an anomaly. Anthropic says that at this volume its bottleneck became the machinery built for human scale: source control, builds and CI. This chapter is about another stage under the same load, review.
 
-Tariq Shaukat supplies the industry-wide version, and the shape of it is the single most useful statistic in this chapter: "2,450% increase in lines of code, 240% increase in commits, but the same study showed only a 30% increase in releases" (Tariq Shaukat, Sonar).
+Tariq Shaukat supplies a wider version, and the shape of it is the single most useful statistic in this chapter: "2,450% increase in lines of code, 240% increase in commits, but the same study showed only a 30% increase in releases" (Tariq Shaukat, Sonar).
 
-Sit with those three numbers. Lines of code up twenty-five-fold. Commits up by a factor of three and a half. Releases up by less than a third.
+Sit with those three numbers. Lines of code up twenty-five-fold. Commits up by a factor of three and a half. Releases up by less than a third. The numbers match a 2026 working paper by Mert Demirer, Leon Musolff and Liyuan Yang, who studied more than 500,000 developers on GitHub. They could not measure releases for fully autonomous agents, so the last number leaves those out.
 
-His conclusion is the right one: "We haven't figured out how to scale from producing stuff to shipping stuff" (Tariq Shaukat, Sonar).
+Shaukat's conclusion is the right one: "We haven't figured out how to scale from producing stuff to shipping stuff" (Tariq Shaukat, Sonar).
 
-This is Chapter 1's argument with a measurement attached. Code generation was never the bottleneck, and here is what it looks like to remove a constraint that was not binding — enormous movement in the metric you optimised, almost none in the outcome anyone wanted. The twenty-five-fold increase in lines did not become twenty-five times the value. It became a queue.
+This is Chapter 1's argument with a measurement attached. Code generation was never the bottleneck, and here is what it looks like to remove a constraint that was not binding — enormous movement in the metric you optimised, almost none in the outcome anyone wanted. The twenty-five-fold increase in lines did not become twenty-five times the value. Much of it was thrown away, and part of it became a queue.
 
 ## Where the queue sits
 
-The gap between 240% more commits and 30% more releases is work that was done and has not reached anyone. Some sits in review. Some sits in the deployment gap of Chapter 8. All of it is inventory: completed, unvalidated, and ageing.
+So where did the extra work go? The paper's answer is mostly experiments. Developers deleted far more than before, opened more branches, and started more projects that they dropped within a month. That is not all waste. Trying five versions and keeping one is a fair use of cheap code. A smaller part shipped inside bigger releases.
+
+The rest waits. Some sits in review. Some sits in the deployment gap of Chapter 8. That part is inventory: completed, unvalidated, and ageing. The paper does not measure its size. It does say what holds the work back: people, at the late stages, who can only look at so much.
 
 Inventory has costs that are easy to miss because nothing fails. Each unreviewed change decays as the code around it moves. Each one holds context in somebody's head, or loses it. The cost of reviewing a change rises with how long it has waited, because the reviewer has to reconstruct a situation that no longer exists — which makes the queue self-reinforcing.
 
@@ -39,9 +41,9 @@ Shaukat's other observation is about what organisations say when asked how they 
 
 His verdict is blunt: "human in the loop doesn't scale" (Tariq Shaukat, Sonar).
 
-The phrase is doing something specific in those conversations, and it is worth naming. It converts an unsolved capacity problem into a solved-sounding policy. A human is in the loop — therefore the output is supervised, therefore the risk is managed. But the human in the loop at 30,000 changes a day is a human in the loop for a few seconds per change, which is the same human attention spread thinner and relabelled as control.
+The phrase is doing something specific in those conversations, and it is worth naming. It converts an unsolved capacity problem into a solved-sounding policy. A human is in the loop — therefore the output is supervised, therefore the risk is managed. But at 30,000 changes a day, either each change gets very little human attention, or many get none. The phrase covers both cases and calls them control.
 
-Speed is only half of the trouble. Shaukat cites a study of how often people agree with an AI. When the AI is right, they agree 93 percent of the time. "And four out of five times they agree with it when the AI is wrong" (Tariq Shaukat, Sonar). The name for this is cognitive surrender. Shaukat sells automated verification, and the talk does not name the study, so hold the exact figures loosely. The shape is what matters. A reviewer who approves nearly everything that is right and most of what is wrong is adding very little information, and giving that reviewer more time would not obviously help.
+Speed is only half of the trouble. Shaukat cites a study of how often people agree with an AI. When the AI is right, they agree 93 percent of the time. "And four out of five times they agree with it when the AI is wrong" (Tariq Shaukat, Sonar). The name for this is cognitive surrender. Shaukat sells automated verification, and the talk does not name the study. It appears to be one by Steven Shaw and Gideon Nave of Wharton. Nobody in it reviewed code. People solved short reasoning puzzles, and the figures cover only the times they chose to ask the AI. So hold the numbers loosely and keep the warning. A reviewer who approves nearly everything that is right and most of what is wrong is adding very little information. The same paper also found something that helps. When people were paid for right answers and told how they did, they rejected wrong advice about twice as often.
 
 This is Chapter 6's independence argument in organisational form. A check that cannot fail is not a check. A reviewer who cannot refuse, because refusing means becoming the bottleneck for the entire org, is not a reviewer. Both are structures that produce the appearance of verification, and both are believed because the alternative is admitting the thing is unsupervised.
 
@@ -57,7 +59,7 @@ The way out is not a better review tool. It is being precise about which of revi
 
 The third is the one that does not survive the volume, and it is the one nobody notices losing. Correctness is checkable. Coherence degrades visibly over months. Mental alignment degrades invisibly, and the symptom shows up quarters later as a team that cannot reason about its own system.
 
-Horthy's practical answer from Chapter 4 is the best available: move the human attention upstream, to the plans, where one artifact covers a hundred lines of consequence and reading is still possible. You do not scale review by reading faster. You scale it by making fewer, larger decisions reviewable.
+Horthy's answer from Chapter 4, in its corrected form, is the best available: agree on the plan first, where one artifact covers a hundred lines of consequence, and then still read the code. You do not scale review by reading faster. You scale it by sending it fewer, better changes that people have already agreed on.
 
 ## Spend attention where the door is one-way
 
@@ -65,7 +67,7 @@ Matt Pocock works on the same problem from the other end, at the pull request it
 
 Two of Pocock's other habits cut the work rather than sort it. An automated reviewer should fix what it finds. If it only leaves comments, "it's providing more work for the human reviewer" (Matt Pocock, AIHero), who now has a change to read and a list of opinions to read as well. And "you never want to write the same comment twice" (Matt Pocock, AIHero). A comment made once should become a check or a written standard, so the next change arrives without the fault. This is how review pays back: each pass can make the next one smaller.
 
-Osmani describes where the person ends up. At Anthropic, Claude reviews first and tries the change out as a user would, and "people are responsible for checking on the agent's evidence" (Addy Osmani, Anthropic). The change still carries a human owner: "If something goes wrong, I have to go and fix it" (Addy Osmani, Anthropic).
+Osmani describes where the person ends up. At Anthropic, Claude reviews first and tries the change out as a user would, and "people are responsible for checking on the agent's evidence" (Addy Osmani, Anthropic). How many people depends on the risk. By the team's published account, a low-risk change can merge with no human approval, and the riskiest need two. The change still carries a human owner: "If something goes wrong, I have to go and fix it" (Addy Osmani, Anthropic).
 
 Pocock and Horthy part ways here, and the difference is worth keeping. Pocock is content to leave some two-way doors unread. Horthy wants every line read, and plans hard so that it stays possible. The deciding question is what a bad merge costs you. If a mistake can be undone in minutes, Pocock's rule is enough. But a revert undoes a behaviour. It does not undo a year of small reversible changes that each made the system a little harder to understand.
 

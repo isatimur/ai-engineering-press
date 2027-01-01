@@ -45,7 +45,7 @@
     },
     {
       "claim_id": "claims#2",
-      "text": "The firms with large gains changed the end-to-end flow, not only the speed of coding",
+      "text": "A leading group of firms reports gains beyond faster coding, and the datasets disagree on how large they are",
       "support_level": "moderate",
       "anchors": [
         {
@@ -256,7 +256,7 @@
     },
     {
       "claim_id": "claims#35",
-      "text": "AI multiplied code output but barely moved releases, so the gap became a queue",
+      "text": "AI multiplied code output but barely moved releases; much of the extra was discarded, and part of it became a queue",
       "support_level": "moderate",
       "anchors": [
         {
@@ -742,7 +742,7 @@
     },
     {
       "claim_id": "claims#20",
-      "text": "Where a feature mostly orchestrates existing capability, instructions can replace the implementation",
+      "text": "Where a feature mostly orchestrates existing capability, instructions can replace the plumbing, but not the wall",
       "support_level": "moderate",
       "anchors": [
         {
@@ -780,6 +780,15 @@
           "confidence": "high",
           "label": "#633 — David Gomes, Cursor",
           "quote": "almost as good as the previous one."
+        },
+        {
+          "video_id": "WE_Gnowy3uw",
+          "start": "00:12:48.560",
+          "end": "00:12:49.279",
+          "start_seconds": 768,
+          "confidence": "high",
+          "label": "#633 — David Gomes, Cursor",
+          "quote": "It was physically impossible"
         }
       ]
     },
@@ -1158,7 +1167,7 @@
     },
     {
       "claim_id": "claims#16",
-      "text": "Errors multiply upstream, so human review belongs on research and plans more than on diffs",
+      "text": "Errors multiply upstream, so human review starts with research and plans, and still reads the code",
       "support_level": "moderate",
       "anchors": [
         {
@@ -1169,6 +1178,15 @@
           "confidence": "high",
           "label": "#89 — Dex Horthy, HumanLayer",
           "quote": "a bad line of code is a bad line of code"
+        },
+        {
+          "video_id": "Ib5GBkD555M",
+          "start": "00:16:57.040",
+          "end": "00:17:00.399",
+          "start_seconds": 1017,
+          "confidence": "high",
+          "label": "#923 — Dex Horthy, HumanLayer",
+          "quote": "so it's actually feasible to still read every line of code."
         }
       ]
     },
@@ -1312,7 +1330,7 @@
     },
     {
       "claim_id": "claims#20",
-      "text": "Where a feature mostly orchestrates existing capability, instructions can replace the implementation",
+      "text": "Where a feature mostly orchestrates existing capability, instructions can replace the plumbing, but not the wall",
       "support_level": "moderate",
       "anchors": [
         {
@@ -1350,6 +1368,15 @@
           "confidence": "high",
           "label": "#633 — David Gomes, Cursor",
           "quote": "almost as good as the previous one."
+        },
+        {
+          "video_id": "WE_Gnowy3uw",
+          "start": "00:12:48.560",
+          "end": "00:12:49.279",
+          "start_seconds": 768,
+          "confidence": "high",
+          "label": "#633 — David Gomes, Cursor",
+          "quote": "It was physically impossible"
         }
       ]
     },
@@ -1486,7 +1513,7 @@
   "10": [
     {
       "claim_id": "claims#16",
-      "text": "Errors multiply upstream, so human review belongs on research and plans more than on diffs",
+      "text": "Errors multiply upstream, so human review starts with research and plans, and still reads the code",
       "support_level": "moderate",
       "anchors": [
         {
@@ -1497,6 +1524,15 @@
           "confidence": "high",
           "label": "#89 — Dex Horthy, HumanLayer",
           "quote": "a bad line of code is a bad line of code"
+        },
+        {
+          "video_id": "Ib5GBkD555M",
+          "start": "00:16:57.040",
+          "end": "00:17:00.399",
+          "start_seconds": 1017,
+          "confidence": "high",
+          "label": "#923 — Dex Horthy, HumanLayer",
+          "quote": "so it's actually feasible to still read every line of code."
         }
       ]
     },
@@ -1536,7 +1572,7 @@
     },
     {
       "claim_id": "claims#35",
-      "text": "AI multiplied code output but barely moved releases, so the gap became a queue",
+      "text": "AI multiplied code output but barely moved releases; much of the extra was discarded, and part of it became a queue",
       "support_level": "moderate",
       "anchors": [
         {
@@ -2362,7 +2398,7 @@
   "11": [
     {
       "claim_id": "claims#35",
-      "text": "AI multiplied code output but barely moved releases, so the gap became a queue",
+      "text": "AI multiplied code output but barely moved releases; much of the extra was discarded, and part of it became a queue",
       "support_level": "moderate",
       "anchors": [
         {

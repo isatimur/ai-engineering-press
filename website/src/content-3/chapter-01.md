@@ -13,13 +13,13 @@ Justin Reock is deputy CTO at DX, where he runs research on developer experience
 
 The sentence is easy to nod at and easy to underrate. Reock does the arithmetic that makes it bite. Suppose the models were perfect. Suppose an engineer received flawless code the instant they asked for it. In his estimate you would "still only be attacking anywhere from maybe 14 to 16% of the overall value stream" (Justin Reock, DX). That figure is a hypothetical, not a measurement — it describes a world nobody lives in, where accuracy is total and latency is zero. It is useful precisely because it is generous. Grant the technology everything it claims, and the ceiling is still low, because most of the distance between an idea and a shipped change was never typing.
 
-In a separate talk, drawing on data from almost 140,000 engineers, Reock makes the same argument from the other direction: "For most organizations, writing code has never been the bottleneck" (Justin Reock, DX). Productivity rises a little with completion. The larger constraints sit elsewhere in the lifecycle, and they sat there before any agent arrived.
+In a separate talk Reock says it again: "For most organizations, writing code has never been the bottleneck" (Justin Reock, DX). Later in that talk comes the data, from almost 140,000 engineers. AI saved them time, and interruptions, context switching and meetings took more of it away. The larger constraints sit elsewhere in the lifecycle, and they sat there before any agent arrived.
 
-A second enterprise dataset points the same way, and its shape matters more than its size. Martin Harrysson and colleagues at McKinsey surveyed a few hundred large-enterprise clients and found a leading group — "there's a 20 25% of of companies that are really starting to see some some pretty massive benefits" (Martin Harrysson, McKinsey).
+A second enterprise dataset agrees with part of this and disagrees with the rest. Martin Harrysson and colleagues at McKinsey surveyed a few hundred large-enterprise clients and found a leading group — "there's a 20 25% of of companies that are really starting to see some some pretty massive benefits" (Martin Harrysson, McKinsey).
 
 The useful part is how he distinguishes that group from everyone else. The benefit is "not just the sort of 10 15 20% like a little bit faster coding", but "real, you know, 2x like end-to-end improvements" (Martin Harrysson, McKinsey).
 
-Read those two numbers against each other. A fifth to a quarter of firms are getting a different *kind* of result, not a larger quantity of the same one. Faster coding produces the small number. Changing something about the end-to-end flow produces the large one. That is Reock's value-stream argument appearing independently in another dataset, and it suggests the ceiling on tool adoption alone is real rather than theoretical.
+Now set that beside Reock's own measurements. In the DX data the median gain in delivery speed was 7.7%. The best teams were near 70%, and "Nobody hit 2x" (Justin Reock, DX). So the two datasets do not agree on the size of the prize. One is a survey, where firms report their own results. The other follows a single speed metric over a few months. What they agree on is smaller: buying the tool is not enough. Neither one proves which change made the difference.
 
 He borrows the governing rule from Eliyahu Goldratt's theory of constraints: "an hour saved on something that isn't the bottleneck is worthless" (Justin Reock, DX). This is the sentence to keep. It explains why a team can adopt an excellent tool, measure a real time saving, and ship no faster. The saving was real. It was banked somewhere that did not control the outcome. Reock's own data describes exactly that pattern — annualized time savings from AI, eclipsed by context switching, interruption, and meeting-heavy days.
 
@@ -49,7 +49,7 @@ So the constraint did not merely relocate to a different queue. It relocated int
 
 The displacement shows up first as a puzzle about arithmetic that does not add up.
 
-Matt Dailey of Ref describes the pattern he sees repeatedly: "individual engineers are going really fast with AI, but the team as a whole is not" (Matt Dailey, Ref). Each engineer is measurably quicker. The organization is not. Nothing about that is mysterious once you accept that the constraint moved. Individual speed loads work onto shared stages — review, integration, release — that no one made faster, and those stages were already the constraint.
+Matt Dailey of Ref describes the pattern he sees repeatedly: "individual engineers are going really fast with AI, but the team as a whole is not" (Matt Dailey, Ref). Each engineer feels quicker, and some are. The organization is not. Nothing about that is mysterious once you accept that the constraint moved. Individual speed loads work onto shared stages — review, integration, release — that no one made faster, and those stages were already the constraint.
 
 This is why the problem is a lifecycle problem and not a tooling problem, and why a book about it cannot be a tour of tools. You can buy a faster generator. You cannot buy a faster agreement about what should be built, and that turns out to be the thing in the way.
 
@@ -57,19 +57,21 @@ This is why the problem is a lifecycle problem and not a tooling problem, and wh
 
 Here the chapter has to complicate its own case, because the evidence most teams rely on is their own impression, and that impression is not reliable.
 
-Joel Becker works on METR's study of experienced open-source developers. His finding about perception is blunt: "developers will tell you that they were faster when they weren't" (Joel Becker, METR). Not that they lied. That the sensation of moving quickly and the fact of finishing sooner came apart, and the people inside the work could not tell.
+In early 2025 METR, a research group, timed 16 experienced open-source developers on 246 tasks, some with AI and some without. Afterwards the developers believed that AI had made them about 20% faster. The clock said 19% slower. Joel Becker, who works on the study, puts it bluntly: "developers will tell you that they were faster when they weren't" (Joel Becker, METR). Not that they lied. That the sensation of moving quickly and the fact of finishing sooner came apart, and the people inside the work could not tell.
 
-Becker is careful about what this does and does not establish, and so should we be. He takes seriously the explanation that developers are slower the first time they use a new tool and recover the cost later — a J-curve, real in software and elsewhere. A single study of experienced developers on mature repositories does not settle the general question.
+Becker is careful about what this does and does not establish, and so should we be. People can be slow with a new tool and recover later. Becker accepts that, but doubts that it explains much of this result. And the tools have moved since. In February 2026 METR said that developers are probably faster with AI now, and that its newer data is too weak to say by how much. So do not quote the 19% as a fact about today.
 
-What it does settle is narrower and sharper: self-report is not a measurement. A team that believes it has solved its constraint, on the strength of how the week felt, has believed something it has no instrument for. That cuts against this chapter too. "The bottleneck moved" is a claim, and if it rests on vibes it is worth no more than the vibes it displaced.
+The part that lasts is the gap between the feeling and the clock: self-report is not a measurement. A team that believes it has solved its constraint, on the strength of how the week felt, has believed something it has no instrument for. That cuts against this chapter too. "The bottleneck moved" is a claim, and if it rests on vibes it is worth no more than the vibes it displaced.
 
-That is the reason this book is built the way it is. Every claim it makes about process is demonstrable on a repository you can clone — specs, plans, CI runs, failures, and the commits that fixed them, accumulated in public. Where the argument depends on something happening, there is an artifact with a date on it.
+That is the reason this book is built the way it is. Most of its claims rest on a talk, and each one names the speaker, so you can go and listen. Where this repository is the example, the commits are public, with the failures and the fixes in them, and you can read those too.
 
 ## It is not the model
 
 One more reflex is worth disarming early, because it absorbs so much attention.
 
-Nicholas Arcolano, head of AI and research at Jellyfish, opens a talk about disappointing AI outcomes by naming where the fault usually is not: if you are not getting the outcomes you want, "it's actually not the model" (Nicholas Arcolano, Jellyfish). The next model will be better. It will also arrive into the same review queue, the same unclear requirements, and the same release process, and it will be metered by them exactly as its predecessor was.
+Nicholas Arcolano, head of AI and research at Jellyfish, opens a talk about disappointing AI outcomes by naming where the fault usually is not: if you are not getting the outcomes you want, "it's actually not the model" (Nicholas Arcolano, Jellyfish). The sentence ends by blaming you. In Arcolano's data the tool explains less than 1% of the change in merged pull requests. The individual engineer explains about three quarters, and the workplace 12%.
+
+That is not quite this book's argument, and the difference is worth stating. Arcolano counts merged pull requests. What happens to them afterwards, in release and in use, is outside the picture. The next model will be better, and some engineers will merge more with it. Their work will still arrive into the same unclear requirements and the same release process.
 
 This is the practical consequence of Goldratt's rule. Upgrading a non-constraint produces no throughput. It produces a better non-constraint, and a team that is confused about why nothing improved.
 

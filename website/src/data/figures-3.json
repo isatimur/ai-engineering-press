@@ -171,7 +171,7 @@
       "id": "ch03-two-theories",
       "chapter": "03",
       "kind": "inline",
-      "title": "Two theories of the specification, two ways to fail",
+      "title": "One specification, two jobs, two ways to fail",
       "sectionHeading": "When the specification is meant to generate the work",
       "file": "ch03/ch03-two-theories.png",
       "claimIds": [
@@ -570,7 +570,7 @@
       "id": "ch10-queue",
       "chapter": "10",
       "kind": "inline",
-      "title": "How more code turns into a queue",
+      "title": "Where the extra code goes",
       "sectionHeading": "The numbers are not incremental",
       "file": "ch10/ch10-queue.png",
       "claimIds": [

@@ -269,7 +269,7 @@
           "title": "The Bottleneck Moved",
           "promise": "Why \"code generation was never the bottleneck\" reframes the whole lifecycle — and why the feeling of going faster is not evidence that you are.",
           "status": "Drafting",
-          "wordCount": 2098,
+          "wordCount": 2238,
           "url": "https://aiepress.com/third-book/the-bottleneck-moved",
           "video": {
             "url": "https://aiepress.com/video/book3/chapter-01-the-bottleneck-moved.mp4",
@@ -283,7 +283,7 @@
           "title": "Intent Before Specification",
           "promise": "What has to be settled before any document helps — and why the instinct to specify first fails on capabilities nobody has mapped yet.",
           "status": "Drafting",
-          "wordCount": 1500,
+          "wordCount": 1498,
           "url": "https://aiepress.com/third-book/intent-before-specification",
           "video": {
             "url": "https://aiepress.com/video/book3/chapter-02-intent-before-specification.mp4",
@@ -297,7 +297,7 @@
           "title": "What a Specification Is For",
           "promise": "Code is a lossy projection of the reasoning that produced it. A specification is the surface you argue on before that reasoning is lost.",
           "status": "Drafting",
-          "wordCount": 1566,
+          "wordCount": 1657,
           "url": "https://aiepress.com/third-book/what-a-specification-is-for",
           "video": {
             "url": "https://aiepress.com/video/book3/chapter-03-what-a-specification-is-for.mp4",
@@ -309,9 +309,9 @@
           "number": "04",
           "slug": "decomposition-and-the-plan",
           "title": "Decomposition and the Plan",
-          "promise": "Why the size of a planned step is a context constraint rather than a matter of taste, and why a bad line in a plan costs a hundred bad lines of code.",
+          "promise": "Why the size of a planned step is a context constraint rather than a matter of taste, and why a bad line in a plan can cost a hundred bad lines of code.",
           "status": "Drafting",
-          "wordCount": 1707,
+          "wordCount": 1881,
           "url": "https://aiepress.com/third-book/decomposition-and-the-plan",
           "video": {
             "url": "https://aiepress.com/video/book3/chapter-04-decomposition-and-the-plan.mp4",
@@ -325,7 +325,7 @@
           "title": "Execution Under a Spec",
           "promise": "A specification binds through exactly two mechanisms — what the agent can reach, and what gets checked afterwards. Everything else is advisory.",
           "status": "Drafting",
-          "wordCount": 1666,
+          "wordCount": 1746,
           "url": "https://aiepress.com/third-book/execution-under-a-spec",
           "video": {
             "url": "https://aiepress.com/video/book3/chapter-05-execution-under-a-spec.mp4",
@@ -339,7 +339,7 @@
           "title": "The Independence Problem",
           "promise": "A judge that nearly doubled a benchmark score, and why the most dangerous gate in your pipeline is the one you wrote yourself.",
           "status": "Drafting",
-          "wordCount": 1928,
+          "wordCount": 2168,
           "url": "https://aiepress.com/third-book/the-independence-problem",
           "video": {
             "url": "https://aiepress.com/video/book3/chapter-06-the-independence-problem.mp4",
@@ -353,7 +353,7 @@
           "title": "Gates That Can Actually Fail",
           "promise": "Gates die two ways: crying wolf, or never objecting. The second is silent, gets praised, and is far more dangerous.",
           "status": "Drafting",
-          "wordCount": 1652,
+          "wordCount": 1655,
           "url": "https://aiepress.com/third-book/gates-that-can-actually-fail",
           "video": {
             "url": "https://aiepress.com/video/book3/chapter-07-gates-that-can-actually-fail.mp4",
@@ -365,9 +365,9 @@
           "number": "08",
           "slug": "shipping-and-the-gap-between-merged-and-live",
           "title": "Shipping, and the Gap Between Merged and Live",
-          "promise": "Thirty consecutive commits that deployed nothing while every indicator said success — and why an absence produces no artifact.",
+          "promise": "Thirty consecutive commits that deployed nothing while no indicator said so — and why an absence produces no artifact.",
           "status": "Drafting",
-          "wordCount": 1559,
+          "wordCount": 1629,
           "url": "https://aiepress.com/third-book/shipping-and-the-gap-between-merged-and-live",
           "video": {
             "url": "https://aiepress.com/video/book3/chapter-08-shipping-and-the-gap-between-merged-and-live.mp4",
@@ -381,7 +381,7 @@
           "title": "Brownfield and Spec Rot",
           "promise": "When the system is too large to hold in view, every slice is locally correct and the whole drifts. Three different decays hide under one phrase.",
           "status": "Drafting",
-          "wordCount": 1677,
+          "wordCount": 1678,
           "url": "https://aiepress.com/third-book/brownfield-and-spec-rot",
           "video": {
             "url": "https://aiepress.com/video/book3/chapter-09-brownfield-and-spec-rot.mp4",
@@ -393,9 +393,9 @@
           "number": "10",
           "slug": "the-review-wall",
           "title": "The Review Wall",
-          "promise": "Lines of code up 2,450%. Commits up 240%. Releases up 30%. The gap is inventory, and \"human in the loop\" is where it gets relabelled as control.",
+          "promise": "Lines of code up 2,450%. Commits up 240%. Releases up 30%. Much of the extra was thrown away, and the rest waits for a person.",
           "status": "Drafting",
-          "wordCount": 1712,
+          "wordCount": 1906,
           "url": "https://aiepress.com/third-book/the-review-wall",
           "video": {
             "url": "https://aiepress.com/video/book3/chapter-10-the-review-wall.mp4",
@@ -409,7 +409,7 @@
           "title": "The Factory and Its Discontents",
           "promise": "A software factory can keep a promise you know how to check. It cannot choose the promise. How to pick the one light to turn off first.",
           "status": "Drafting",
-          "wordCount": 2032,
+          "wordCount": 2049,
           "url": "https://aiepress.com/third-book/the-factory-and-its-discontents",
           "video": {
             "url": "https://aiepress.com/video/book3/chapter-11-the-factory-and-its-discontents.mp4",
@@ -421,9 +421,9 @@
           "number": "12",
           "slug": "how-much-process-and-how-far-out-of-the-loop",
           "title": "How Much Process, and How Far Out of the Loop",
-          "promise": "Two measured rounds where ceremony cost a third more tokens for an identical scorecard — and the one result no scorecard could see.",
+          "promise": "Two measured rounds where ceremony cost the most for an identical scorecard — and the two results no scorecard could see.",
           "status": "Drafting",
-          "wordCount": 1866,
+          "wordCount": 1974,
           "url": "https://aiepress.com/third-book/how-much-process-and-how-far-out-of-the-loop",
           "video": {
             "url": "https://aiepress.com/video/book3/chapter-12-how-much-process-and-how-far-out-of-the-loop.mp4",

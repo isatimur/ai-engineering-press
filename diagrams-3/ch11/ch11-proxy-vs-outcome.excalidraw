@@ -203,7 +203,7 @@
    "id": "gap",
    "x": 560,
    "y": 340,
-   "text": "everything between the bars waits in a queue:\n\"We haven't figured out how to scale from\nproducing stuff to shipping stuff.\" (Tariq Shaukat, Sonar)",
+   "text": "much of the difference was discarded, and some waits:\n\"We haven't figured out how to scale from\nproducing stuff to shipping stuff.\" (Tariq Shaukat, Sonar)",
    "fontSize": 16,
    "fontFamily": 3,
    "strokeColor": "#f5ede4"

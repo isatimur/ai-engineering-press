@@ -71,7 +71,7 @@
    "id": "role",
    "x": 80,
    "y": 138,
-   "text": "Errors multiply as you move upstream, so human attention should move with them.",
+   "text": "Errors multiply as you move upstream, so human review should start there.",
    "fontSize": 20,
    "fontFamily": 2,
    "strokeColor": "#64748b"
@@ -348,7 +348,7 @@
    "fillStyle": "solid",
    "roughness": 0,
    "label": {
-    "text": "HUMAN REVIEW BELONGS HERE: read the research and the plan",
+    "text": "HUMAN REVIEW STARTS HERE: the research and the plan, then the code",
     "fontSize": 17,
     "fontFamily": 2,
     "strokeColor": "#7c2d12"
@@ -420,7 +420,7 @@
    "fillStyle": "solid",
    "roughness": 0,
    "label": {
-    "text": "Read the plan\nbefore it runs.",
+    "text": "Read the plan first.\nThen read the code.",
     "fontSize": 21,
     "fontFamily": 2,
     "strokeColor": "#ffffff"
